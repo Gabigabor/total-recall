@@ -1,0 +1,46 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="About" />
+
+# Ingrid design system
+
+A code-first design system: **the code is the source of truth, and Figma is generated from it.**
+Tokens, icons and components are written and reviewed here; the Figma library is rebuilt from
+the same files, so design and code can't drift apart. A difference between the two is a bug in
+Figma.
+
+It is a proof of concept for building a design system the modern way: React components on
+[React Aria](https://react-spectrum.adobe.com/react-aria/), styled only with tokens, each
+described by a machine-readable contract that both people and tools can check.
+
+## What's inside
+
+- **Foundation / Tokens**: every design decision as a token, in three tiers. Primitives hold
+  raw values, semantic tokens give them roles (light and dark), and category tokens (such as
+  Inputs) are what components use. Sizes are px in Figma and rem in code.
+- **Foundation / Icons**: icons by semantic name (`chevron-down`, `error`), currently drawn
+  from [Remix Icon](https://remixicon.com). The set can be swapped without touching components.
+- **Inputs**: Button, Icon Button, Checkbox, Switch, Text Field, Select, and the Form Label and
+  Form Helper Text building blocks.
+
+## How to read a component page
+
+- **Docs** is the main page: a live example with its code, the properties, and the
+  **Contract** section (usage rules, anatomy, variants, states, accessibility and tokens).
+- **Controls** changes the example; the names match the Figma component properties.
+- **Tokens** shows which token is behind each property of the example, as you hover, press or
+  tab through it.
+- **Contract** shows what the contract says for the current combination, checked against the CSS.
+- The **Light / Dark** switch in the toolbar changes the colour mode.
+
+## Principles
+
+1. **Code first.** Every change starts in code and goes through review; Figma follows.
+2. **Tokens only.** Components use category tokens, text styles and the focus-ring tokens,
+   never raw values.
+3. **Contracts.** Each component's props, states, anatomy, tokens and rules live in one JSON
+   contract, validated on every change.
+4. **Accessible by default.** Behaviour, focus and keyboard support come from React Aria;
+   disabled states use dedicated tokens, not opacity.
+
+Source: [github.com/Gabigabor/updown](https://github.com/Gabigabor/updown)

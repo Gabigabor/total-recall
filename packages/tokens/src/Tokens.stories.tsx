@@ -224,7 +224,7 @@ function TextStyleList() {
 }
 
 const meta = {
-  title: 'Tokens',
+  title: 'Foundation/Tokens',
   parameters: { layout: 'fullscreen', controls: { disable: true }, actions: { disable: true } },
 } satisfies Meta;
 export default meta;
