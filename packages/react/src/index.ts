@@ -19,6 +19,6 @@ export { default as selectContract } from './select/Select.contract.json';
 export { FormLabel } from './form-label/FormLabel.tsx';
 export type { FormLabelProps, FormLabelSize } from './form-label/FormLabel.tsx';
 export { default as formLabelContract } from './form-label/FormLabel.contract.json';
-export { FormHelperText } from './form-helper-text/FormHelperText.tsx';
-export type { FormHelperTextProps } from './form-helper-text/FormHelperText.tsx';
+export { FormHelperText, FormValidationMessage } from './form-helper-text/FormHelperText.tsx';
+export type { FormHelperTextProps, FormValidationMessageProps } from './form-helper-text/FormHelperText.tsx';
 export { default as formHelperTextContract } from './form-helper-text/FormHelperText.contract.json';

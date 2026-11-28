@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { Text, type TextProps } from 'react-aria-components';
+import { useContext, type ReactNode } from 'react';
+import { FieldErrorContext, Text, type TextProps, type ValidationResult } from 'react-aria-components';
 import { textStyles } from '@updown/tokens';
 import styles from './FormHelperText.module.css';
 
@@ -30,5 +30,29 @@ export function FormHelperText({ isInvalid, isDisabled, children, className, ...
     >
       {children}
     </Text>
+  );
+}
+
+export interface FormValidationMessageProps extends Omit<FormHelperTextProps, 'isInvalid' | 'children'> {
+  /** The message; a function gets React Aria's validation result. Default: the built-in messages. */
+  errorMessage?: ReactNode | ((validation: ValidationResult) => ReactNode);
+}
+
+/**
+ * FormHelperText as a field's validation message: reads the field's validation result (from
+ * isInvalid, isRequired or validate) and shows `errorMessage`, or the built-in messages.
+ * Use it inside a React Aria field, while the field is invalid.
+ */
+export function FormValidationMessage({ errorMessage, ...rest }: FormValidationMessageProps) {
+  const validation = useContext(FieldErrorContext);
+  const message =
+    typeof errorMessage === 'function'
+      ? validation && errorMessage(validation)
+      : (errorMessage ?? validation?.validationErrors.join(' '));
+  if (message == null || message === '') return null;
+  return (
+    <FormHelperText {...rest} isInvalid>
+      {message}
+    </FormHelperText>
   );
 }

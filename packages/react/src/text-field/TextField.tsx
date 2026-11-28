@@ -4,7 +4,7 @@ import { textStyles } from '@updown/tokens';
 import type { PropValue } from '@updown/contracts';
 import contract from './TextField.contract.json';
 import { FormLabel } from '../form-label/FormLabel.tsx';
-import { FormHelperText } from '../form-helper-text/FormHelperText.tsx';
+import { FormHelperText, FormValidationMessage } from '../form-helper-text/FormHelperText.tsx';
 import styles from './TextField.module.css';
 
 export type TextFieldSize = PropValue<typeof contract, 'size'>;
@@ -45,7 +45,7 @@ export function TextField({
 }: TextFieldProps) {
   return (
     <AriaTextField {...rest} className={[styles.textField, className].filter(Boolean).join(' ')} data-size={size} data-part="container">
-      {({ isInvalid, isDisabled, validation }) => (
+      {({ isInvalid, isDisabled }) => (
         <>
           {label != null && label !== '' && (
             <FormLabel size={size} isDisabled={isDisabled} data-part="label">
@@ -57,17 +57,15 @@ export function TextField({
             <Input className={[styles.value, VALUE_STYLE[size]].join(' ')} placeholder={placeholder} data-part="value" />
             <span className={styles.focusRing} data-part="focus-ring" aria-hidden="true" />
           </Group>
-          {isInvalid
-            ? errorMessage != null && (
-                <FormHelperText isInvalid isDisabled={isDisabled} data-part="error-message">
-                  {typeof errorMessage === 'function' ? errorMessage(validation) : errorMessage}
-                </FormHelperText>
-              )
-            : description != null && (
-                <FormHelperText isDisabled={isDisabled} data-part="description">
-                  {description}
-                </FormHelperText>
-              )}
+          {isInvalid ? (
+            <FormValidationMessage errorMessage={errorMessage} isDisabled={isDisabled} data-part="error-message" />
+          ) : (
+            description != null && (
+              <FormHelperText isDisabled={isDisabled} data-part="description">
+                {description}
+              </FormHelperText>
+            )
+          )}
         </>
       )}
     </AriaTextField>

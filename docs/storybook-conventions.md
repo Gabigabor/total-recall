@@ -71,8 +71,9 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
 | `FormHelperText` | the hint under a field **and** its validation message | `isInvalid` switches to the error colour and the field's errorMessage slot; show the hint while valid, the message while invalid |
 
 New fields (Text Area, Combo Box, Radio Group…) use these instead of their own label or helper
-markup. Read `isInvalid`, `isDisabled` and `validation` from React Aria's render props so
-built-in validation (`isRequired`, `validate`) shows up too.
+markup. Read `isInvalid` and `isDisabled` from React Aria's render props; while invalid, render
+`FormValidationMessage` (a FormHelperText that reads the field's validation result), so
+built-in validation (`isRequired`, `validate`) shows its messages when no `errorMessage` is given.
 
 ## 3. Stories (`<Name>.stories.tsx`)
 
