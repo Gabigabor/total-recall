@@ -8,6 +8,7 @@
     "build": "storybook build -o ../../storybook-static"
   },
   "dependencies": {
+    "@fontsource/source-sans-pro": "^5.2.5",
     "@updown/contracts": "workspace:*",
     "@updown/icons": "workspace:*",
     "@updown/react": "workspace:*",
