@@ -50,7 +50,15 @@ function Anatomy({ contract, theme, nested, children }: { contract: Contract; th
       const box = root.getBoundingClientRect();
       const rectOf = (part: string) => {
         const el = root.querySelector(`[data-part="${part}"]`);
-        const r = el?.getBoundingClientRect();
+        // A text-only part (label, value, hint) can be a full-width block: point at its text.
+        const textOnly = el && el.childNodes.length > 0 && [...el.childNodes].every((n) => n.nodeType === Node.TEXT_NODE);
+        let r = el?.getBoundingClientRect();
+        if (textOnly && el) {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const t = range.getBoundingClientRect();
+          if (t.width > 0) r = t;
+        }
         return r && r.width > 0 ? r : null;
       };
       const container = rectOf(contract.anatomy[0] ?? 'container');
