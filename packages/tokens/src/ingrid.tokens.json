@@ -11029,7 +11029,7 @@
         "label": {
           "$type": "color",
           "$value": "{colors.surface.on-surface.disabled}",
-          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Label text colour (icons use it too for now) of disabled inputs (all styles).",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Text colour of disabled inputs (all styles): labels, values, placeholders and helper text. Icons use color/disabled/icon.",
           "$extensions": {
             "com.figma": {
               "collection": "Inputs",
@@ -11039,6 +11039,26 @@
               "scopes": [
                 "SHAPE_FILL",
                 "TEXT_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.surface.on-surface.disabled}"
+              }
+            }
+          }
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{colors.surface.on-surface.disabled}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Icon colour of disabled inputs (all styles): button icons, check marks, switch thumbs, select chevrons. Pairs with color/disabled/label.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-disabled-icon)"
+              },
+              "scopes": [
+                "SHAPE_FILL",
+                "STROKE_COLOR"
               ],
               "modes": {
                 "Value": "{colors.surface.on-surface.disabled}"
@@ -11194,7 +11214,7 @@
           "label": {
             "$type": "color",
             "$value": "{colors.state.inverse.disabled}",
-            "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Label text colour of disabled inverse inputs, on surface/inverse.",
+            "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Text colour of disabled inverse inputs (on surface/inverse). Icons use color/inverse/disabled/icon.",
             "$extensions": {
               "com.figma": {
                 "collection": "Inputs",
@@ -11204,6 +11224,26 @@
                 "scopes": [
                   "SHAPE_FILL",
                   "TEXT_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.state.inverse.disabled}"
+                }
+              }
+            }
+          },
+          "icon": {
+            "$type": "color",
+            "$value": "{colors.state.inverse.disabled}",
+            "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Icon colour of disabled inverse inputs (on surface/inverse). Pairs with color/inverse/disabled/label.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Inputs",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-input-inverse-disabled-icon)"
+                },
+                "scopes": [
+                  "SHAPE_FILL",
+                  "STROKE_COLOR"
                 ],
                 "modes": {
                   "Value": "{colors.state.inverse.disabled}"

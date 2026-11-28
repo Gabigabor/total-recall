@@ -42,7 +42,20 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   `data-focus-visible`, `data-disabled`. Inverse variants set `data-theme="light"`.
 - The state overlay and the focus ring are their own layers (spans), as in Figma: the overlay
   covers the container, the focus ring sits outside the border and shows on
-  `[data-focus-visible]`. Disabled uses the disabled tokens, never opacity.
+  `[data-focus-visible]`.
+- **Disabled** looks the same on every component, from four dedicated tokens (Button is the
+  reference), never from opacity:
+
+  | What | Token | Examples |
+  | --- | --- | --- |
+  | Fills | `color/disabled/background` | filled button, checked checkbox, on switch track |
+  | Outlines | `color/disabled/border` | outlined button, unchecked checkbox, off switch, field border |
+  | Text | `color/disabled/label` | labels, values, placeholders, helper text |
+  | Icons and marks | `color/disabled/icon` | button icons, check and dash, switch thumb, select chevron |
+
+  Inverse variants use the same four under `color/inverse/disabled/`. Unfilled surfaces (an
+  empty field, an unchecked box) keep their normal background. A colour that applies only when
+  disabled must be one of these tokens **(checked)**.
 - CSS uses only `var(--ingrid-…)` category tokens, text-style classes and the focus-ring tokens;
   no raw values **(checked by `pnpm lint:css`)**. Sizes come out of the tokens as rem.
 

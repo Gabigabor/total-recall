@@ -10,6 +10,7 @@
   --_bg: var(--ingrid-input-control-background);
   --_border: var(--ingrid-input-control-border);
   --_label: var(--ingrid-input-form-label);
+  --_mark: var(--ingrid-input-control-selected-mark);
   --_overlay: transparent;
 
   display: inline-flex;
@@ -31,7 +32,7 @@
   border: var(--ingrid-input-border-width) solid var(--_border);
   border-radius: var(--ingrid-input-border-radius);
   background: var(--_bg);
-  color: var(--ingrid-input-control-selected-mark);
+  color: var(--_mark);
 }
 
 /* State overlay: its own layer over the box (border included). */
@@ -102,4 +103,5 @@
 .checkbox[data-disabled][data-indeterminate] {
   --_bg: var(--ingrid-input-disabled-background);
   --_border: var(--ingrid-input-disabled-background);
+  --_mark: var(--ingrid-input-disabled-icon);
 }

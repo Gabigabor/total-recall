@@ -10,6 +10,8 @@
   --_label: var(--ingrid-input-form-label);
   --_border: var(--ingrid-input-field-border);
   --_value: var(--ingrid-input-field-text);
+  --_placeholder: var(--ingrid-input-field-placeholder);
+  --_description: var(--ingrid-input-form-description);
   --_overlay: transparent;
 
   display: inline-flex;
@@ -52,12 +54,12 @@
   outline: none;
 }
 .value::placeholder {
-  color: var(--ingrid-input-field-placeholder);
+  color: var(--_placeholder);
   opacity: 1;
 }
 
 .description {
-  color: var(--ingrid-input-form-description);
+  color: var(--_description);
 }
 .error {
   color: var(--ingrid-input-invalid-text);
@@ -106,6 +108,8 @@
 .textField[data-disabled][data-size] {
   --_label: var(--ingrid-input-disabled-label);
   --_value: var(--ingrid-input-disabled-label);
+  --_placeholder: var(--ingrid-input-disabled-label);
+  --_description: var(--ingrid-input-disabled-label);
   --_border: var(--ingrid-input-disabled-border);
 }
 .textField[data-disabled] .field {

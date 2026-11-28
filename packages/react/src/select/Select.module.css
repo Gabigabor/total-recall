@@ -12,6 +12,8 @@
   --_label: var(--ingrid-input-form-label);
   --_border: var(--ingrid-input-field-border);
   --_value: var(--ingrid-input-field-text);
+  --_placeholder: var(--ingrid-input-field-placeholder);
+  --_description: var(--ingrid-input-form-description);
   --_overlay: transparent;
 
   display: inline-flex;
@@ -58,10 +60,12 @@
   white-space: nowrap;
 }
 .value[data-placeholder] {
-  color: var(--ingrid-input-field-placeholder);
+  color: var(--_placeholder);
 }
 
 .icon {
+  /* The chevron follows the value colour, except when disabled (its own icon token). */
+  color: var(--_icon-color, currentColor);
   position: relative;
   display: inline-flex;
   flex: none;
@@ -74,7 +78,7 @@
 }
 
 .description {
-  color: var(--ingrid-input-form-description);
+  color: var(--_description);
 }
 .error {
   color: var(--ingrid-input-invalid-text);
@@ -166,6 +170,9 @@
 .select[data-disabled][data-size] {
   --_label: var(--ingrid-input-disabled-label);
   --_value: var(--ingrid-input-disabled-label);
+  --_placeholder: var(--ingrid-input-disabled-label);
+  --_description: var(--ingrid-input-disabled-label);
+  --_icon-color: var(--ingrid-input-disabled-icon);
   --_border: var(--ingrid-input-disabled-border);
 }
 .select[data-disabled] .field {

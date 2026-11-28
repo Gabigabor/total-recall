@@ -54,8 +54,10 @@ fits. Missing ones go through the `ds-add-token` skill. Show the plan and wait f
    and focus ring are their own spans, like the Figma layers); `pnpm contracts` checks this.
 3. **`<Name>.module.css`**: only `var(--ingrid-…)` tokens that the contract lists, and every
    one of them. No raw values. The state overlay is a layer covering the container, the focus
-   ring a layer outside the border shown on `[data-focus-visible]`, disabled uses the disabled
-   tokens (never opacity).
+   ring a layer outside the border shown on `[data-focus-visible]`. Disabled uses exactly the
+   four disabled tokens, like Button: fills → `color/disabled/background`, outlines →
+   `…/border`, text → `…/label`, icons and marks → `…/icon` (never opacity; see section 2 of
+   `docs/storybook-conventions.md`).
 4. **`<Name>.stories.tsx`**, laid out like `Button.stories.tsx` and section 3 of
    `docs/storybook-conventions.md`:
    - meta with `tags: ['autodocs']`, so the Docs page (live example, Show code, property

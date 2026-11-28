@@ -144,6 +144,15 @@ declare const contract: {
     readonly "token": "color/control/selected/mark";
     readonly "when": {
       readonly "checked": readonly ["checked", "indeterminate"];
+      readonly "state": readonly ["default", "hovered", "pressed", "focused"];
+    };
+  }, {
+    readonly "part": "mark";
+    readonly "property": "color";
+    readonly "token": "color/disabled/icon";
+    readonly "when": {
+      readonly "checked": readonly ["checked", "indeterminate"];
+      readonly "state": readonly ["disabled"];
     };
   }, {
     readonly "part": "label";

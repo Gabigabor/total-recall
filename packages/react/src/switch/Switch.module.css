@@ -106,11 +106,11 @@
   --_overlay: transparent;
   --_label: var(--ingrid-input-disabled-label);
   --_track-border: var(--ingrid-input-disabled-border);
-  --_thumb: var(--ingrid-input-disabled-border);
+  --_thumb: var(--ingrid-input-disabled-icon);
   cursor: not-allowed;
 }
 .switch[data-disabled][data-selected] {
   --_track-bg: var(--ingrid-input-disabled-background);
   --_track-border: var(--ingrid-input-disabled-background);
-  --_thumb: var(--ingrid-input-control-selected-mark);
+  --_thumb: var(--ingrid-input-disabled-icon);
 }

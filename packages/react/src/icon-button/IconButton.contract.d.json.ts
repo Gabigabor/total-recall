@@ -164,7 +164,7 @@ declare const contract: {
   }, {
     readonly "part": "icon";
     readonly "property": "color";
-    readonly "token": "color/disabled/label";
+    readonly "token": "color/disabled/icon";
     readonly "when": {
       readonly "state": readonly ["disabled"];
       readonly "variant": readonly ["primary", "neutral", "destructive"];
@@ -190,7 +190,7 @@ declare const contract: {
   }, {
     readonly "part": "icon";
     readonly "property": "color";
-    readonly "token": "color/inverse/disabled/label";
+    readonly "token": "color/inverse/disabled/icon";
     readonly "when": {
       readonly "state": readonly ["disabled"];
       readonly "variant": readonly ["inverse"];

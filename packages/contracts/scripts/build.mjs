@@ -11,7 +11,9 @@
 //   5. <Name>.module.css uses exactly the --ingrid- tokens the contract lists, no more, no less;
 //   6. <Name>.stories.tsx exists, exports Playground and has the contract's title;
 //   7. every anatomy part is marked with data-part="<part>" in <Name>.tsx, and every rule
-//      example uses valid values for the contract's variant props.
+//      example uses valid values for the contract's variant props;
+//   8. colours that apply only when disabled use the four disabled tokens:
+//      color/(inverse/)disabled/background | border | label | icon.
 //
 // It also writes <Name>.contract.d.json.ts: the contract's exact literal types, so that
 // `import contract from './Button.contract.json'` gives 'filled' | 'outlined' | 'text'
@@ -159,6 +161,13 @@ for (const file of files.sort()) {
     cells.push(cell);
   }
   contract.tokens.forEach((b, i) => { if (!used.get(i)) err(`tokens[${i}] (${b.part}.${b.property}) never applies`); });
+  // 8. disabled colours
+  contract.tokens.forEach((b, i) => {
+    const onlyDisabled = b.when?.state?.length === 1 && b.when.state[0] === 'disabled';
+    if (onlyDisabled && b.token.startsWith('color/') && !/^color\/(inverse\/)?disabled\/(background|border|label|icon)$/.test(b.token)) {
+      err(`tokens[${i}] (${b.part}.${b.property}) is disabled-only but uses ${b.token}; use color/disabled/background, border, label or icon`);
+    }
+  });
 
   // 5. CSS module matches the contract
   const cssFile = path.join(dir, `${name}.module.css`);
