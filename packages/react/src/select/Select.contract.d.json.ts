@@ -10,6 +10,8 @@ declare const contract: {
     readonly "label": "FormLabel";
     readonly "description": "FormHelperText";
     readonly "error-message": "FormHelperText";
+    readonly "menu": "Menu";
+    readonly "option": "MenuItem";
   };
   readonly "icons": {
     readonly "icon": readonly ["chevron-down"];
@@ -188,50 +190,6 @@ declare const contract: {
     readonly "when": {
       readonly "state": readonly ["focused"];
     };
-  }, {
-    readonly "part": "menu";
-    readonly "property": "background";
-    readonly "token": "color/menu/background";
-  }, {
-    readonly "part": "menu";
-    readonly "property": "border";
-    readonly "token": "color/menu/border";
-  }, {
-    readonly "part": "menu";
-    readonly "property": "border-width";
-    readonly "token": "size/border-width";
-  }, {
-    readonly "part": "menu";
-    readonly "property": "corner-radius";
-    readonly "token": "size/menu/border-radius";
-  }, {
-    readonly "part": "menu";
-    readonly "property": "padding";
-    readonly "token": "size/menu/padding";
-  }, {
-    readonly "part": "option";
-    readonly "property": "height";
-    readonly "token": "size/{size}/height";
-  }, {
-    readonly "part": "option";
-    readonly "property": "padding-x";
-    readonly "token": "size/{size}/padding-x";
-  }, {
-    readonly "part": "option";
-    readonly "property": "corner-radius";
-    readonly "token": "size/border-radius";
-  }, {
-    readonly "part": "option";
-    readonly "property": "color";
-    readonly "token": "color/field/text";
-  }, {
-    readonly "part": "option";
-    readonly "property": "selected-background";
-    readonly "token": "color/menu/selected";
-  }, {
-    readonly "part": "option";
-    readonly "property": "hover-overlay";
-    readonly "token": "color/state/hover";
   }];
   readonly "a11y": {
     readonly "role": "button + listbox";

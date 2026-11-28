@@ -10,7 +10,8 @@
 //   4. every binding applies to at least one combination (no dead bindings);
 //   5. <Name>.module.css uses exactly the --ingrid- tokens the contract lists, no more, no less;
 //   6. <Name>.stories.tsx exists, exports Playground and has the contract's title;
-//   7. every anatomy part is marked with data-part="<part>" in <Name>.tsx, and every rule
+//   7. every anatomy part is marked with data-part="<part>" in <Name>.tsx (or handed on as
+//      'data-part': '<part>'), and every rule
 //      example uses valid values for the contract's variant props;
 //   8. colours that apply only when disabled use the four disabled tokens:
 //      color/(inverse/)disabled/background | border | label | icon;
@@ -195,7 +196,9 @@ for (const file of files.sort()) {
     const tsx = fs.readFileSync(tsxFile, 'utf8');
     tsxSource = tsx;
     for (const part of contract.anatomy) {
-      if (!tsx.includes(`data-part="${part}"`)) err(`anatomy part "${part}" is not marked with data-part="${part}" in ${name}.tsx`);
+      // data-part="x" on an element, or 'data-part': 'x' in props handed to a nested component
+      // (a Menu marks the items inside it as "item").
+      if (!tsx.includes(`data-part="${part}"`) && !tsx.includes(`'data-part': '${part}'`)) err(`anatomy part "${part}" is not marked with data-part="${part}" in ${name}.tsx`);
     }
   }
   for (const kind of ['do', 'dont']) {

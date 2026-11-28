@@ -93,6 +93,7 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
 | --- | --- | --- |
 | `FormLabel` | the label of every form control | `size` matches the field; `isDisabled` from the field |
 | `ControlLabel` | the text next to a selection control (Checkbox, Switch, Radio) | `size` matches the control; `isDisabled` from the control's render props; Body/* text style (Form Label is Label/*) |
+| `Menu` + `MenuItem` | any list that opens over the page: action menus (`MenuTrigger`, `MenuPopover`, `Menu`, `MenuItem`) and option lists (`MenuListBox`, `MenuOption`, as in Select) | the surface is the Menu element itself (renders in place too); `MenuPopover` only positions it; items take their size from the Menu; sections and separators via `MenuSection`, `MenuSeparator` |
 | `FormHelperText` | the hint under a field **and** its validation message | `isInvalid` switches to the error colour and the field's errorMessage slot; show the hint while valid, the message while invalid |
 | `Icon` (`@updown/icons`) | every icon, by semantic name | 1em square, `currentColor`; the slot sets the size |
 

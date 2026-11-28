@@ -1,0 +1,110 @@
+/*
+ * Menu Item. Every value comes from a token listed in MenuItem.contract.json; the contract check
+ * fails if this file uses a token the contract doesn't list, or misses one it does.
+ *
+ * Props arrive as data attributes: data-size, data-variant. React Aria adds data-selected,
+ * data-hovered, data-focused / data-focus-visible, data-pressed and data-disabled.
+ */
+
+.item {
+  --_label: var(--ingrid-input-field-text);
+  --_overlay: transparent;
+
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--_gap);
+  height: var(--_height);
+  padding: 0 var(--_padding-x);
+  border-radius: var(--ingrid-input-border-radius);
+  color: var(--_label);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.item[data-selected] {
+  background: var(--ingrid-input-menu-selected);
+}
+
+/* State overlay: its own layer, so the selected background never changes. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--_overlay);
+  pointer-events: none;
+}
+
+.icon,
+.check {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: var(--_icon);
+  height: var(--_icon);
+  color: var(--_icon-color, currentColor);
+}
+.icon > svg,
+.check > svg {
+  width: 100%;
+  height: 100%;
+}
+.check {
+  margin-left: auto;
+}
+
+.label {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- Size ----------------------------------------------------------------------------- */
+.item[data-size='small'] {
+  --_height: var(--ingrid-input-small-height);
+  --_padding-x: var(--ingrid-input-small-padding-x);
+  --_gap: var(--ingrid-input-small-gap);
+  --_icon: var(--ingrid-input-small-icon-size);
+}
+.item[data-size='medium'] {
+  --_height: var(--ingrid-input-medium-height);
+  --_padding-x: var(--ingrid-input-medium-padding-x);
+  --_gap: var(--ingrid-input-medium-gap);
+  --_icon: var(--ingrid-input-medium-icon-size);
+}
+.item[data-size='large'] {
+  --_height: var(--ingrid-input-large-height);
+  --_padding-x: var(--ingrid-input-large-padding-x);
+  --_gap: var(--ingrid-input-large-gap);
+  --_icon: var(--ingrid-input-large-icon-size);
+}
+
+/* ---- Variant -------------------------------------------------------------------------- */
+.item[data-variant='destructive'] {
+  --_label: var(--ingrid-input-destructive-text-label);
+}
+
+/* ---- States (later rules win: focus < hover < pressed) --------------------------------- */
+.item[data-focused],
+.item[data-focus-visible] {
+  --_overlay: var(--ingrid-input-state-focus);
+}
+.item[data-hovered] {
+  --_overlay: var(--ingrid-input-state-hover);
+}
+.item[data-pressed] {
+  --_overlay: var(--ingrid-input-state-pressed);
+}
+
+/* Disabled: two attributes, so it outranks the rules above. */
+.item[data-disabled][data-variant] {
+  --_label: var(--ingrid-input-disabled-label);
+  --_icon-color: var(--ingrid-input-disabled-icon);
+  --_overlay: transparent;
+  cursor: not-allowed;
+}

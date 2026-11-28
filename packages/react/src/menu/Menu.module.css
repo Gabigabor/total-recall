@@ -1,0 +1,58 @@
+/*
+ * Menu. Every value comes from a token listed in Menu.contract.json; the contract check fails
+ * if this file uses a token the contract doesn't list, or misses one it does.
+ *
+ * The surface is the Menu (or MenuListBox) element itself, so it renders the same in place and
+ * inside a MenuPopover. The popover only positions it. Props arrive as data-size.
+ */
+
+.popover {
+  outline: none;
+}
+
+.menu {
+  box-sizing: border-box;
+  /* In a popover, at least as wide as the trigger (React Aria sets --trigger-width). */
+  min-width: var(--trigger-width);
+  max-height: inherit;
+  overflow: auto;
+  padding: var(--ingrid-input-menu-padding);
+  border: var(--ingrid-input-border-width) solid var(--ingrid-input-menu-border);
+  border-radius: var(--ingrid-input-menu-border-radius);
+  background: var(--ingrid-input-menu-background);
+  outline: none;
+}
+
+.section {
+  display: block;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--_height);
+  padding: 0 var(--_padding-x);
+  color: var(--ingrid-input-form-description);
+}
+
+.separator {
+  height: var(--ingrid-input-border-width);
+  margin: var(--ingrid-input-menu-padding) 0;
+  border: 0;
+  background: var(--ingrid-input-menu-border);
+}
+
+/* ---- Size ----------------------------------------------------------------------------- */
+.header[data-size='small'] {
+  --_height: var(--ingrid-input-small-height);
+  --_padding-x: var(--ingrid-input-small-padding-x);
+}
+.header[data-size='medium'] {
+  --_height: var(--ingrid-input-medium-height);
+  --_padding-x: var(--ingrid-input-medium-padding-x);
+}
+.header[data-size='large'] {
+  --_height: var(--ingrid-input-large-height);
+  --_padding-x: var(--ingrid-input-large-padding-x);
+}

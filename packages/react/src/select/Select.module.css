@@ -2,10 +2,10 @@
  * Select. Every value comes from a token listed in Select.contract.json; the contract check
  * fails if this file uses a token the contract doesn't list, or misses one it does.
  *
- * Props arrive as data attributes: data-size (on the root and on the list, which opens in a
- * portal). React Aria adds data-invalid and data-disabled on the root; data-hovered,
- * data-pressed and data-focus-visible on the field; data-selected, data-hovered and
- * data-focused on options; data-placeholder on the value while nothing is selected.
+ * Props arrive as data attributes: data-size. React Aria adds data-invalid and data-disabled on
+ * the root; data-hovered, data-pressed and data-focus-visible on the field; data-placeholder on
+ * the value while nothing is selected. The list is the Menu building block (Menu.module.css,
+ * MenuItem.module.css).
  */
 
 .select {
@@ -88,58 +88,20 @@
   display: block;
 }
 
-/* ---- The list ------------------------------------------------------------------------- */
-.menu {
-  box-sizing: border-box;
-  min-width: var(--trigger-width);
-  padding: var(--ingrid-input-menu-padding);
-  border: var(--ingrid-input-border-width) solid var(--ingrid-input-menu-border);
-  border-radius: var(--ingrid-input-menu-border-radius);
-  background: var(--ingrid-input-menu-background);
-  overflow: auto;
-}
-.list {
-  outline: none;
-}
-.option {
-  --_option-bg: transparent;
-  --_option-overlay: transparent;
-
-  display: flex;
-  align-items: center;
-  height: var(--_height);
-  padding: 0 var(--_padding-x);
-  border-radius: var(--ingrid-input-border-radius);
-  background: linear-gradient(var(--_option-overlay), var(--_option-overlay)), var(--_option-bg);
-  color: var(--ingrid-input-field-text);
-  cursor: pointer;
-  outline: none;
-}
-.option[data-selected] {
-  --_option-bg: var(--ingrid-input-menu-selected);
-}
-.option[data-hovered],
-.option[data-focused] {
-  --_option-overlay: var(--ingrid-input-state-hover);
-}
-
-/* ---- Size (root and list) ------------------------------------------------------------- */
-.select[data-size='small'],
-.menu[data-size='small'] {
+/* ---- Size ---------------------------------------------------------------------------- */
+.select[data-size='small'] {
   --_height: var(--ingrid-input-small-height);
   --_padding-x: var(--ingrid-input-small-padding-x);
   --_gap: var(--ingrid-input-small-gap);
   --_icon: var(--ingrid-input-small-icon-size);
 }
-.select[data-size='medium'],
-.menu[data-size='medium'] {
+.select[data-size='medium'] {
   --_height: var(--ingrid-input-medium-height);
   --_padding-x: var(--ingrid-input-medium-padding-x);
   --_gap: var(--ingrid-input-medium-gap);
   --_icon: var(--ingrid-input-medium-icon-size);
 }
-.select[data-size='large'],
-.menu[data-size='large'] {
+.select[data-size='large'] {
   --_height: var(--ingrid-input-large-height);
   --_padding-x: var(--ingrid-input-large-padding-x);
   --_gap: var(--ingrid-input-large-gap);

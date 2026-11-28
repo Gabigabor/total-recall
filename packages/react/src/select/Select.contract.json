@@ -20,7 +20,9 @@
   "components": {
     "label": "FormLabel",
     "description": "FormHelperText",
-    "error-message": "FormHelperText"
+    "error-message": "FormHelperText",
+    "menu": "Menu",
+    "option": "MenuItem"
   },
   "icons": {
     "icon": ["chevron-down"]
@@ -77,18 +79,7 @@
     {"part": "state-overlay", "property": "fill", "token": "color/state/{state}", "when": {"state": ["hovered", "pressed", "focused"]}},
     {"part": "focus-ring", "property": "stroke", "token": "colors/focus-ring", "when": {"state": ["focused"]}},
     {"part": "focus-ring", "property": "stroke-width", "token": "sizes/focus-ring/width", "when": {"state": ["focused"]}},
-    {"part": "focus-ring", "property": "offset", "token": "sizes/focus-ring/offset", "when": {"state": ["focused"]}},
-    {"part": "menu", "property": "background", "token": "color/menu/background"},
-    {"part": "menu", "property": "border", "token": "color/menu/border"},
-    {"part": "menu", "property": "border-width", "token": "size/border-width"},
-    {"part": "menu", "property": "corner-radius", "token": "size/menu/border-radius"},
-    {"part": "menu", "property": "padding", "token": "size/menu/padding"},
-    {"part": "option", "property": "height", "token": "size/{size}/height"},
-    {"part": "option", "property": "padding-x", "token": "size/{size}/padding-x"},
-    {"part": "option", "property": "corner-radius", "token": "size/border-radius"},
-    {"part": "option", "property": "color", "token": "color/field/text"},
-    {"part": "option", "property": "selected-background", "token": "color/menu/selected"},
-    {"part": "option", "property": "hover-overlay", "token": "color/state/hover"}
+    {"part": "focus-ring", "property": "offset", "token": "sizes/focus-ring/offset", "when": {"state": ["focused"]}}
   ],
   "a11y": {
     "role": "button + listbox",

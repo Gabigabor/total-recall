@@ -1,0 +1,115 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "MenuItem",
+  "status": "beta",
+  "description": "One row in a Menu: an action to run (MenuItem) or an option to choose (MenuOption). It can show an icon before the text and a check mark when selected; destructive items are red. Hovered, Focused and Pressed come from React Aria.",
+  "category": "inputs",
+  "anatomy": ["container", "state-overlay", "icon", "label", "check"],
+  "icons": {
+    "check": ["check"]
+  },
+  "iconSlots": {
+    "icon": {
+      "prop": "icon",
+      "figma": "Icon",
+      "toggle": "Show icon",
+      "default": "edit",
+      "description": "Icon before the text, by name from the Icons page. Use icons for every item of a menu or for none."
+    }
+  },
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Height: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px). Inside a Menu it follows the Menu’s Size."
+    },
+    "variant": {
+      "values": ["neutral", "destructive"],
+      "default": "neutral",
+      "figma": "Variant",
+      "description": "Neutral for most items, Destructive for actions that delete or can’t be undone."
+    },
+    "selected": {
+      "values": ["false", "true"],
+      "default": "false",
+      "figma": "Selected",
+      "description": "The chosen option: the selected background and a check mark. Set by the Menu’s selectedKeys.",
+      "args": {
+        "false": {
+          "isSelected": false
+        },
+        "true": {
+          "isSelected": true
+        }
+      }
+    }
+  },
+  "states": ["default", "hovered", "focused", "pressed", "disabled"],
+  "stateTokenNames": {
+    "hovered": "hover",
+    "focused": "focus",
+    "pressed": "pressed"
+  },
+  "tokens": [
+    {"part": "container", "property": "height", "token": "size/{size}/height"},
+    {"part": "container", "property": "padding-x", "token": "size/{size}/padding-x"},
+    {"part": "container", "property": "gap", "token": "size/{size}/gap"},
+    {"part": "container", "property": "corner-radius", "token": "size/border-radius"},
+    {"part": "container", "property": "background", "token": "color/menu/selected", "when": {"selected": ["true"]}},
+    {"part": "state-overlay", "property": "fill", "token": "color/state/{state}", "when": {"state": ["hovered", "focused", "pressed"]}},
+    {"part": "icon", "property": "size", "token": "size/{size}/icon-size"},
+    {"part": "icon", "property": "color", "token": "color/field/text", "when": {"variant": ["neutral"], "state": ["default", "hovered", "focused", "pressed"]}},
+    {"part": "icon", "property": "color", "token": "color/destructive/text/label", "when": {"variant": ["destructive"], "state": ["default", "hovered", "focused", "pressed"]}},
+    {"part": "icon", "property": "color", "token": "color/disabled/icon", "when": {"state": ["disabled"]}},
+    {"part": "label", "property": "color", "token": "color/field/text", "when": {"variant": ["neutral"], "state": ["default", "hovered", "focused", "pressed"]}},
+    {"part": "label", "property": "color", "token": "color/destructive/text/label", "when": {"variant": ["destructive"], "state": ["default", "hovered", "focused", "pressed"]}},
+    {"part": "label", "property": "color", "token": "color/disabled/label", "when": {"state": ["disabled"]}},
+    {"part": "label", "property": "textStyle", "token": "Body/Small", "when": {"size": ["small"]}},
+    {"part": "label", "property": "textStyle", "token": "Body/Medium", "when": {"size": ["medium"]}},
+    {"part": "label", "property": "textStyle", "token": "Body/Large", "when": {"size": ["large"]}},
+    {"part": "check", "property": "size", "token": "size/{size}/icon-size", "when": {"selected": ["true"]}},
+    {"part": "check", "property": "color", "token": "color/field/text", "when": {"selected": ["true"], "variant": ["neutral"], "state": ["default", "hovered", "focused", "pressed"]}},
+    {"part": "check", "property": "color", "token": "color/destructive/text/label", "when": {"selected": ["true"], "variant": ["destructive"], "state": ["default", "hovered", "focused", "pressed"]}},
+    {"part": "check", "property": "color", "token": "color/disabled/icon", "when": {"selected": ["true"], "state": ["disabled"]}}
+  ],
+  "a11y": {
+    "role": "menuitem (actions), menuitemradio / menuitemcheckbox (selection) or option (MenuOption)",
+    "requires": ["Text in every item, even with an icon (or textValue for custom content)"],
+    "keyboard": ["Enter / Space", "Arrow keys move between items"]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Start an action with a verb, and give every item in a menu an icon, or none.",
+        "example": [
+          {"children": "Duplicate", "showIcon": true, "icon": "copy"}
+        ]
+      },
+      {
+        "text": "Mark destructive actions with the destructive variant and put them last.",
+        "example": [
+          {"children": "Delete", "variant": "destructive", "showIcon": true, "icon": "delete"}
+        ]
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t use the destructive variant to draw attention to an item that isn’t destructive.",
+        "example": [
+          {"children": "Share", "variant": "destructive"}
+        ]
+      },
+      {
+        "text": "Don’t write long sentences in an item; keep it to a few words."
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Menu Item",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Inputs/Menu Item"
+  }
+}

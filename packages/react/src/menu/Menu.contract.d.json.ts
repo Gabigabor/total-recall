@@ -1,0 +1,95 @@
+// Generated from Menu.contract.json by packages/contracts/scripts/build.mjs. Do not edit.
+// Gives the JSON import its exact literal types (TypeScript allowArbitraryExtensions).
+declare const contract: {
+  readonly "name": "Menu";
+  readonly "status": "beta";
+  readonly "description": "An overlay surface that lists items: actions to run (Menu) or options to choose from (MenuListBox, what a Select opens). It holds Menu Items, grouped by optional headed sections and separators.";
+  readonly "category": "inputs";
+  readonly "anatomy": readonly ["container", "item", "section-header", "separator"];
+  readonly "components": {
+    readonly "item": "MenuItem";
+  };
+  readonly "props": {
+    readonly "size": {
+      readonly "values": readonly ["small", "medium", "large"];
+      readonly "default": "medium";
+      readonly "figma": "Size";
+      readonly "description": "Size of the items inside: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px) high.";
+    };
+  };
+  readonly "states": readonly ["default"];
+  readonly "tokens": readonly [{
+    readonly "part": "container";
+    readonly "property": "background";
+    readonly "token": "color/menu/background";
+  }, {
+    readonly "part": "container";
+    readonly "property": "border";
+    readonly "token": "color/menu/border";
+  }, {
+    readonly "part": "container";
+    readonly "property": "border-width";
+    readonly "token": "size/border-width";
+  }, {
+    readonly "part": "container";
+    readonly "property": "corner-radius";
+    readonly "token": "size/menu/border-radius";
+  }, {
+    readonly "part": "container";
+    readonly "property": "padding";
+    readonly "token": "size/menu/padding";
+  }, {
+    readonly "part": "section-header";
+    readonly "property": "height";
+    readonly "token": "size/{size}/height";
+  }, {
+    readonly "part": "section-header";
+    readonly "property": "padding-x";
+    readonly "token": "size/{size}/padding-x";
+  }, {
+    readonly "part": "section-header";
+    readonly "property": "color";
+    readonly "token": "color/form/description";
+  }, {
+    readonly "part": "section-header";
+    readonly "property": "textStyle";
+    readonly "token": "Label/Small";
+  }, {
+    readonly "part": "separator";
+    readonly "property": "background";
+    readonly "token": "color/menu/border";
+  }, {
+    readonly "part": "separator";
+    readonly "property": "height";
+    readonly "token": "size/border-width";
+  }, {
+    readonly "part": "separator";
+    readonly "property": "margin-y";
+    readonly "token": "size/menu/padding";
+  }];
+  readonly "a11y": {
+    readonly "role": "menu (actions) or listbox (options)";
+    readonly "requires": readonly ["A trigger with a visible label or aria-label; the menu takes its name from it", "Every item has text, even when it shows an icon"];
+    readonly "keyboard": readonly ["Arrow Up / Arrow Down", "Home / End", "Enter / Space", "Escape", "Typing a letter jumps to the first item that starts with it"];
+  };
+  readonly "rules": {
+    readonly "do": readonly [{
+      readonly "text": "Group related actions in sections, and put destructive actions last, after a separator.";
+    }, {
+      readonly "text": "Keep item text short: a verb for actions (Edit, Duplicate), a noun for options.";
+    }];
+    readonly "dont": readonly [{
+      readonly "text": "Don’t put more than about 10 to 15 items in one menu; split it into sections or use a searchable list.";
+    }, {
+      readonly "text": "Don’t nest more than one level of submenus.";
+    }];
+  };
+  readonly "figma": {
+    readonly "componentSet": "Menu";
+    readonly "stateProperty": "State";
+  };
+  readonly "storybook": {
+    readonly "title": "Inputs/Menu";
+  };
+};
+export default contract;
