@@ -17,7 +17,7 @@ const union = (values: readonly string[]) => values.map((v) => `'${v}'`).join(' 
 
 const meta = {
   // Storybook needs a string literal here; pnpm contracts checks it equals contract.storybook.title.
-  title: 'Inputs/Icon Button',
+  title: 'Buttons/Icon Button',
   // The stories supply the icon, so it is optional in their args.
   component: IconButton as ComponentType<IconButtonStoryArgs>,
   tags: ['autodocs'],

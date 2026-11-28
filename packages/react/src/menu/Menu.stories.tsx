@@ -30,7 +30,7 @@ const items = (
 
 const meta = {
   // Storybook needs a string literal here; pnpm contracts checks it equals contract.storybook.title.
-  title: 'Inputs/Menu',
+  title: 'Containers/Menu',
   component: Menu as unknown as ComponentType<MenuStoryArgs>,
   tags: ['autodocs'],
   args: { size: size.default, 'aria-label': 'Actions' },

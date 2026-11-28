@@ -66,8 +66,9 @@ const preview: Preview = {
     },
   ],
   parameters: {
-    // Sidebar: About first, then Foundation (tokens, icons), then the component groups.
-    options: { storySort: { order: ['About', 'Foundation', ['Tokens', 'Typography', 'Icons'], 'Inputs'] } },
+    // Sidebar: About first, then Foundation, then the component groups: Buttons (actions), Inputs
+    // (form controls and their building blocks), Containers (elements that hold other content).
+    options: { storySort: { order: ['About', 'Foundation', ['Tokens', 'Typography', 'Icons'], 'Buttons', 'Inputs', 'Containers'] } },
     // Docs page: the default blocks, plus the component's contract under the property table.
     docs: {
       page: () => (

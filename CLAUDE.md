@@ -24,6 +24,9 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
 - `docs/storybook-conventions.md`: the rulebook for every contract, story file and Docs page,
   and for how token values are shown in Storybook.
 - `.claude/skills/`: `ds-add-token`, `ds-new-component`.
+- `docs/proposals/`: open proposals. `token-collections-and-names.md` (role-based token names,
+  one token collection per group) must be raised again when the first container (Card,
+  Dialog…) is planned, before any token work for it.
 
 ## Rules
 
