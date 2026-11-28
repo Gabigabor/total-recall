@@ -3,7 +3,7 @@
 import { createElement, useLayoutEffect, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
 import { useOf } from '@storybook/addon-docs/blocks';
 import contractsData from '../../../../packages/contracts/dist/contracts.json';
-import { axisName, combinationCount, isLockedLight, whenText, type Contract, type ContractParameters, type ContractRule } from './shared';
+import { argsFor, axisName, combinationCount, docsHref, isLockedLight, whenText, type Contract, type ContractParameters, type ContractRule } from './shared';
 
 type Render = (args: Record<string, unknown>) => ReactNode;
 type Theme = 'light' | 'dark';
@@ -37,7 +37,7 @@ function Stage({ theme, inverse, height = 120, children }: { theme: Theme; inver
 // ---- anatomy ----------------------------------------------------------------------------
 type Callout = { n: number; part: string; bx: number; by: number; tx: number; ty: number };
 
-function Anatomy({ contract, theme, children }: { contract: Contract; theme: Theme; children: ReactNode }) {
+function Anatomy({ contract, theme, nested, children }: { contract: Contract; theme: Theme; nested: (part: string) => ReactNode; children: ReactNode }) {
   const stage = useRef<HTMLDivElement>(null);
   const [callouts, setCallouts] = useState<Callout[]>([]);
   const height = 220;
@@ -58,10 +58,10 @@ function Anatomy({ contract, theme, children }: { contract: Contract; theme: The
       const bigUsed = { top: 0, bottom: 0 };
       contract.anatomy.forEach((part, i) => {
         const row = i % 2 === 0 ? 'top' : 'bottom';
-        // Parts with no box of their own right now (e.g. the focus ring when not focused) are
-        // shown just outside the container.
+        // The focus ring has no box until the component is focused: point just outside the
+        // container. Other parts not rendered in this example get no callout.
         let r = rectOf(part);
-        if (!r && container) r = new DOMRect(container.left - 6, container.top - 6, container.width + 12, container.height + 12);
+        if (!r && container && part === 'focus-ring') r = new DOMRect(container.left - 6, container.top - 6, container.width + 12, container.height + 12);
         if (!r) return;
         const big = container ? r.width >= container.width * 0.9 : false;
         const f = big ? (bigFractions[row][bigUsed[row]++ % 3] ?? 0.5) : 0.5;
@@ -111,6 +111,8 @@ function Anatomy({ contract, theme, children }: { contract: Contract; theme: The
           <li key={part} style={{ display: 'flex', gap: 10, alignItems: 'center', fontSize: 13, color: ink }}>
             {badge(i + 1)}
             <code style={chip}>{part}</code>
+            {nested(part)}
+            {!callouts.some((c) => c.part === part) && <span style={{ fontSize: 12, color: quiet }}>not shown in this example</span>}
           </li>
         ))}
       </ol>
@@ -163,7 +165,21 @@ export function ContractSection() {
     if (meta.render) return meta.render(args, {});
     return meta.component ? createElement(meta.component, args) : null;
   };
-  const built = (contractsData as unknown as { contracts: { name: string; resolvedTokens: Record<string, string> }[] }).contracts.find((c) => c.name === contract.name);
+  const all = (contractsData as unknown as { contracts: { name: string; resolvedTokens: Record<string, string>; storybook: { title: string } }[] }).contracts;
+  const built = all.find((c) => c.name === contract.name);
+  const components = contract.components ?? {};
+  // A link to a building block's Docs page (opens in the whole Storybook, not inside this frame).
+  const componentLink = (name: string) => {
+    const title = all.find((c) => c.name === name)?.storybook.title;
+    const label = title?.split('/').at(-1) ?? name;
+    return title ? (
+      <a href={docsHref(title)} target="_top" style={{ color: 'var(--ingrid-color-surface-on-surface-brand)' }}>{label}</a>
+    ) : (
+      <span>{label}</span>
+    );
+  };
+  const nested = (part: string) =>
+    components[part] ? <span style={{ fontSize: 12, color: quiet }}>↳ {componentLink(components[part])}</span> : null;
   const tokenCount = built ? Object.keys(built.resolvedTokens).length : undefined;
   const anatomyNumber = (part: string) => contract.anatomy.indexOf(part) + 1;
 
@@ -194,6 +210,17 @@ export function ContractSection() {
         <span style={{ padding: '2px 10px', borderRadius: 6, fontSize: 12, fontWeight: 600, background: 'var(--ingrid-color-warning-subtle)', color: 'var(--ingrid-color-warning-on-warning-subtle)' }}>{contract.status}</span>
         <span style={{ fontSize: 13, color: quiet }}>
           category: {contract.category} · {combinationCount(contract)} combinations{tokenCount ? ` · ${tokenCount} tokens` : ''} · source: <code>{contract.name}.contract.json</code>
+          {Object.keys(components).length > 0 && (
+            <>
+              {' · built from '}
+              {[...new Set(Object.values(components))].map((name, i) => (
+                <span key={name}>
+                  {i > 0 && ', '}
+                  {componentLink(name)}
+                </span>
+              ))}
+            </>
+          )}
         </span>
         <span style={{ marginLeft: 'auto' }}>{toggle}</span>
       </div>
@@ -212,7 +239,7 @@ export function ContractSection() {
 
       {/* Anatomy */}
       <h3 style={h3}>Anatomy</h3>
-      <Anatomy contract={contract} theme={theme}>
+      <Anatomy contract={contract} theme={theme} nested={nested}>
         {render({ ...(meta.parameters?.contractDocs?.anatomy ?? {}) })}
       </Anatomy>
 
@@ -230,7 +257,7 @@ export function ContractSection() {
               {def.values.map((value) => (
                 <div key={value} style={{ display: 'grid', gridTemplateRows: '1fr auto' }}>
                   <Stage theme={theme} inverse={isLockedLight(contract, { [key]: value })} height={96}>
-                    {render({ [key]: value })}
+                    {render(argsFor(contract, key, value))}
                   </Stage>
                   <div style={{ padding: '6px 10px', fontSize: 12, textAlign: 'center', color: value === def.default ? ink : quiet, fontWeight: value === def.default ? 600 : 400 }}>
                     {value}
@@ -290,7 +317,21 @@ export function ContractSection() {
         </thead>
         <tbody>
           {contract.anatomy.flatMap((part) =>
-            contract.tokens
+            components[part]
+              ? [
+                  <tr key={`${part}-nested`}>
+                    <td style={{ padding: '6px 8px', borderBottom: `1px solid ${line}`, whiteSpace: 'nowrap' }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                        {badge(anatomyNumber(part))}
+                        {part}
+                      </span>
+                    </td>
+                    <td colSpan={3} style={{ padding: '6px 8px', borderBottom: `1px solid ${line}`, color: quiet }}>
+                      A {componentLink(components[part]!)} component: its tokens are in its own contract.
+                    </td>
+                  </tr>,
+                ]
+              : contract.tokens
               .filter((b) => b.part === part)
               .map((b, i) => (
                 <tr key={`${part}-${i}`}>

@@ -71,6 +71,8 @@
 }
 
 .icon {
+  /* Icons follow the label, except where a state gives them their own token (disabled). */
+  color: var(--_icon-color, currentColor);
   display: inline-flex;
   box-sizing: border-box;
   flex: none;
@@ -169,10 +171,14 @@
 .button[data-disabled][data-appearance][data-variant] {
   --_overlay: transparent;
   --_label: var(--ingrid-input-disabled-label);
+  --_icon-color: var(--ingrid-input-disabled-icon);
   cursor: not-allowed;
 }
 .button[data-disabled][data-appearance='filled'][data-variant] { --_bg: var(--ingrid-input-disabled-background); }
 .button[data-disabled][data-appearance='outlined'][data-variant] { --_border: var(--ingrid-input-disabled-border); }
-.button[data-disabled][data-appearance][data-variant='inverse'] { --_label: var(--ingrid-input-inverse-disabled-label); }
+.button[data-disabled][data-appearance][data-variant='inverse'] {
+  --_label: var(--ingrid-input-inverse-disabled-label);
+  --_icon-color: var(--ingrid-input-inverse-disabled-icon);
+}
 .button[data-disabled][data-appearance='filled'][data-variant='inverse'] { --_bg: var(--ingrid-input-inverse-disabled-background); }
 .button[data-disabled][data-appearance='outlined'][data-variant='inverse'] { --_border: var(--ingrid-input-inverse-disabled-border); }

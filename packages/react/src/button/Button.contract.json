@@ -60,7 +60,11 @@
     {"part": "label", "property": "color", "token": "color/disabled/label", "when": {"state": ["disabled"], "variant": ["primary", "neutral", "destructive"]}},
     {"part": "container", "property": "background", "token": "color/inverse/disabled/background", "when": {"state": ["disabled"], "appearance": ["filled"], "variant": ["inverse"]}},
     {"part": "container", "property": "border", "token": "color/inverse/disabled/border", "when": {"state": ["disabled"], "appearance": ["outlined"], "variant": ["inverse"]}},
-    {"part": "label", "property": "color", "token": "color/inverse/disabled/label", "when": {"state": ["disabled"], "variant": ["inverse"]}}
+    {"part": "label", "property": "color", "token": "color/inverse/disabled/label", "when": {"state": ["disabled"], "variant": ["inverse"]}},
+    {"part": "leading-icon", "property": "color", "token": "color/disabled/icon", "when": {"state": ["disabled"], "variant": ["primary", "neutral", "destructive"]}},
+    {"part": "leading-icon", "property": "color", "token": "color/inverse/disabled/icon", "when": {"state": ["disabled"], "variant": ["inverse"]}},
+    {"part": "trailing-icon", "property": "color", "token": "color/disabled/icon", "when": {"state": ["disabled"], "variant": ["primary", "neutral", "destructive"]}},
+    {"part": "trailing-icon", "property": "color", "token": "color/inverse/disabled/icon", "when": {"state": ["disabled"], "variant": ["inverse"]}}
   ],
   "a11y": {
     "role": "button",

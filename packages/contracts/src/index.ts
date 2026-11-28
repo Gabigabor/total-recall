@@ -24,6 +24,11 @@ export interface VariantProp {
   /** Figma component property name, e.g. "Appearance". */
   figma: string;
   description?: string;
+  /**
+   * For props that are React Aria booleans in code: the component props each value stands for,
+   * e.g. { false: { isSelected: false }, true: { isSelected: true } }.
+   */
+  args?: Readonly<Record<string, Readonly<Record<string, string | number | boolean>>>>;
 }
 
 /**
@@ -65,6 +70,11 @@ export interface Contract {
   category: string;
   /** Named layers. These become Figma layer names; each is marked with data-part in the component. */
   anatomy: readonly string[];
+  /**
+   * Parts that are other components (building blocks), e.g. { label: 'FormLabel' }. Their tokens
+   * live in that component's contract; in Figma they are nested instances.
+   */
+  components?: Readonly<Record<string, string>>;
   props: Readonly<Record<string, VariantProp>>;
   /** Interaction states. 'default' first. In Figma they become the State property. */
   states: readonly string[];

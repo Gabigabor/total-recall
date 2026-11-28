@@ -11029,7 +11029,7 @@
         "label": {
           "$type": "color",
           "$value": "{colors.surface.on-surface.disabled}",
-          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Label text colour (icons use it too for now) of disabled inputs (all styles).",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Text colour of disabled inputs (all styles): labels, values, placeholders and helper text. Icons use color/disabled/icon.",
           "$extensions": {
             "com.figma": {
               "collection": "Inputs",
@@ -11039,6 +11039,26 @@
               "scopes": [
                 "SHAPE_FILL",
                 "TEXT_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.surface.on-surface.disabled}"
+              }
+            }
+          }
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{colors.surface.on-surface.disabled}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Icon colour of disabled inputs (all styles): button icons, check marks, switch thumbs, select chevrons. Pairs with color/disabled/label.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-disabled-icon)"
+              },
+              "scopes": [
+                "SHAPE_FILL",
+                "STROKE_COLOR"
               ],
               "modes": {
                 "Value": "{colors.surface.on-surface.disabled}"
@@ -11194,7 +11214,7 @@
           "label": {
             "$type": "color",
             "$value": "{colors.state.inverse.disabled}",
-            "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Label text colour of disabled inverse inputs, on surface/inverse.",
+            "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Text colour of disabled inverse inputs (on surface/inverse). Icons use color/inverse/disabled/icon.",
             "$extensions": {
               "com.figma": {
                 "collection": "Inputs",
@@ -11204,6 +11224,26 @@
                 "scopes": [
                   "SHAPE_FILL",
                   "TEXT_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.state.inverse.disabled}"
+                }
+              }
+            }
+          },
+          "icon": {
+            "$type": "color",
+            "$value": "{colors.state.inverse.disabled}",
+            "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Icon colour of disabled inverse inputs (on surface/inverse). Pairs with color/inverse/disabled/label.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Inputs",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-input-inverse-disabled-icon)"
+                },
+                "scopes": [
+                  "SHAPE_FILL",
+                  "STROKE_COLOR"
                 ],
                 "modes": {
                   "Value": "{colors.state.inverse.disabled}"
@@ -11424,6 +11464,316 @@
             }
           }
         }
+      },
+      "field": {
+        "background": {
+          "$type": "color",
+          "$value": "{colors.surface.default}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Background of text fields and select triggers. Pair with color/field/text.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-field-background)"
+              },
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.surface.default}"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{colors.border.bold}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Border of text fields and select triggers; strong enough for 3:1 contrast against the page.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-field-border)"
+              },
+              "scopes": [
+                "STROKE_COLOR"
+              ],
+              "modes": {
+                "Value": "{colors.border.bold}"
+              }
+            }
+          }
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{colors.surface.on-surface.default}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Value text and icons inside text fields and select triggers.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-field-text)"
+              },
+              "scopes": [
+                "SHAPE_FILL",
+                "TEXT_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.surface.on-surface.default}"
+              }
+            }
+          }
+        },
+        "placeholder": {
+          "$type": "color",
+          "$value": "{colors.surface.on-surface.subtle}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Placeholder text in empty text fields and select triggers.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-field-placeholder)"
+              },
+              "scopes": [
+                "SHAPE_FILL",
+                "TEXT_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.surface.on-surface.subtle}"
+              }
+            }
+          }
+        }
+      },
+      "form": {
+        "label": {
+          "$type": "color",
+          "$value": "{colors.surface.on-surface.default}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Label text of fields, checkboxes and switches.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-form-label)"
+              },
+              "scopes": [
+                "SHAPE_FILL",
+                "TEXT_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.surface.on-surface.default}"
+              }
+            }
+          }
+        },
+        "description": {
+          "$type": "color",
+          "$value": "{colors.surface.on-surface.subtle}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Helper text under a field or next to a control.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-form-description)"
+              },
+              "scopes": [
+                "SHAPE_FILL",
+                "TEXT_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.surface.on-surface.subtle}"
+              }
+            }
+          }
+        }
+      },
+      "invalid": {
+        "border": {
+          "$type": "color",
+          "$value": "{colors.semantic.error.default}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Border of an invalid field or checkbox. Pair with color/invalid/text for the error message.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-invalid-border)"
+              },
+              "scopes": [
+                "STROKE_COLOR"
+              ],
+              "modes": {
+                "Value": "{colors.semantic.error.default}"
+              }
+            }
+          }
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{colors.semantic.error.darker}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Error message text under an invalid field or control.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-invalid-text)"
+              },
+              "scopes": [
+                "SHAPE_FILL",
+                "TEXT_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.semantic.error.darker}"
+              }
+            }
+          }
+        }
+      },
+      "control": {
+        "background": {
+          "$type": "color",
+          "$value": "{colors.surface.default}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Background of an unchecked checkbox and an off switch track. Pair with color/control/border.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-control-background)"
+              },
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.surface.default}"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{colors.border.bold}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Border of an unchecked checkbox and an off switch, and the off switch’s thumb.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-control-border)"
+              },
+              "scopes": [
+                "STROKE_COLOR",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.border.bold}"
+              }
+            }
+          }
+        },
+        "selected": {
+          "background": {
+            "$type": "color",
+            "$value": "{colors.primary.default}",
+            "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Fill of a checked or indeterminate checkbox and an on switch track. Pair with color/control/selected/mark.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Inputs",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-input-control-selected-background)"
+                },
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.primary.default}"
+                }
+              }
+            }
+          },
+          "mark": {
+            "$type": "color",
+            "$value": "{colors.primary.on-primary}",
+            "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Check and dash marks on a checked checkbox, and the on switch’s thumb.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Inputs",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-input-control-selected-mark)"
+                },
+                "scopes": [
+                  "SHAPE_FILL",
+                  "TEXT_FILL",
+                  "FRAME_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.primary.on-primary}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "menu": {
+        "background": {
+          "$type": "color",
+          "$value": "{colors.surface.overlay}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Background of the list that opens from a select. Pair with color/menu/border.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-menu-background)"
+              },
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.surface.overlay}"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{colors.border.subtle}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Border of the list that opens from a select.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-menu-border)"
+              },
+              "scopes": [
+                "STROKE_COLOR"
+              ],
+              "modes": {
+                "Value": "{colors.border.subtle}"
+              }
+            }
+          }
+        },
+        "selected": {
+          "$type": "color",
+          "$value": "{colors.state.selected}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Background of the selected option in a select list.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-menu-selected)"
+              },
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.state.selected}"
+              }
+            }
+          }
+        }
       }
     },
     "size": {
@@ -11541,6 +11891,63 @@
               }
             }
           }
+        },
+        "control-size": {
+          "$type": "number",
+          "$value": "{sizes.dimension.xs}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Checkbox box and switch height (1rem, 16px) of small controls.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-small-control-size)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.xs}"
+              }
+            }
+          }
+        },
+        "thumb-size": {
+          "$type": "number",
+          "$value": "{sizes.dimension.2xs}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Switch thumb size (0.75rem, 12px) of small switches.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-small-thumb-size)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.2xs}"
+              }
+            }
+          }
+        },
+        "track-width": {
+          "$type": "number",
+          "$value": "{sizes.dimension.lg}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Switch track width (2rem, 32px) of small switches.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-small-track-width)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.lg}"
+              }
+            }
+          }
         }
       },
       "medium": {
@@ -11619,6 +12026,63 @@
               }
             }
           }
+        },
+        "control-size": {
+          "$type": "number",
+          "$value": "{sizes.dimension.sm}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Checkbox box and switch height (1.25rem, 20px) of medium controls.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-medium-control-size)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.sm}"
+              }
+            }
+          }
+        },
+        "thumb-size": {
+          "$type": "number",
+          "$value": "{sizes.dimension.xs}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Switch thumb size (1rem, 16px) of medium switches.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-medium-thumb-size)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.xs}"
+              }
+            }
+          }
+        },
+        "track-width": {
+          "$type": "number",
+          "$value": "{sizes.dimension.2xl}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Switch track width (2.5rem, 40px) of medium switches.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-medium-track-width)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.2xl}"
+              }
+            }
+          }
         }
       },
       "large": {
@@ -11694,6 +12158,160 @@
               ],
               "modes": {
                 "Value": "{sizes.dimension.md}"
+              }
+            }
+          }
+        },
+        "control-size": {
+          "$type": "number",
+          "$value": "{sizes.dimension.md}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Checkbox box and switch height (1.5rem, 24px) of large controls.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-large-control-size)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.md}"
+              }
+            }
+          }
+        },
+        "thumb-size": {
+          "$type": "number",
+          "$value": "{sizes.dimension.sm}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Switch thumb size (1.25rem, 20px) of large switches.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-large-thumb-size)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.sm}"
+              }
+            }
+          }
+        },
+        "track-width": {
+          "$type": "number",
+          "$value": "{sizes.dimension.4xl}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Switch track width (3rem, 48px) of large switches.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-large-track-width)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.4xl}"
+              }
+            }
+          }
+        }
+      },
+      "control-inset": {
+        "$type": "number",
+        "$value": "{sizes.spacing.3xs}",
+        "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Gap (0.125rem, 2px) between a switch thumb and the edge of its track.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Inputs",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-input-control-inset)"
+            },
+            "scopes": [
+              "GAP"
+            ],
+            "modes": {
+              "Value": "{sizes.spacing.3xs}"
+            }
+          }
+        }
+      },
+      "border-radius-full": {
+        "$type": "number",
+        "$value": "{sizes.border-radius.pill}",
+        "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Fully rounded corners for switch tracks and thumbs.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Inputs",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-input-border-radius-full)"
+            },
+            "scopes": [
+              "CORNER_RADIUS"
+            ],
+            "modes": {
+              "Value": "{sizes.border-radius.pill}"
+            }
+          }
+        }
+      },
+      "label-gap": {
+        "$type": "number",
+        "$value": "{sizes.spacing.2xs}",
+        "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Gap (0.25rem, 4px) between a field’s label, the field and its helper or error text.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Inputs",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-input-label-gap)"
+            },
+            "scopes": [
+              "GAP"
+            ],
+            "modes": {
+              "Value": "{sizes.spacing.2xs}"
+            }
+          }
+        }
+      },
+      "menu": {
+        "border-radius": {
+          "$type": "number",
+          "$value": "{sizes.border-radius.soft}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Corner radius (0.5rem, 8px) of the list that opens from a select.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-menu-border-radius)"
+              },
+              "scopes": [
+                "CORNER_RADIUS"
+              ],
+              "modes": {
+                "Value": "{sizes.border-radius.soft}"
+              }
+            }
+          }
+        },
+        "padding": {
+          "$type": "number",
+          "$value": "{sizes.spacing.2xs}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Inner padding (0.25rem, 4px) of the list that opens from a select.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-menu-padding)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.2xs}"
               }
             }
           }

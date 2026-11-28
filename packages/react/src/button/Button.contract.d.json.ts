@@ -238,6 +238,38 @@ declare const contract: {
       readonly "state": readonly ["disabled"];
       readonly "variant": readonly ["inverse"];
     };
+  }, {
+    readonly "part": "leading-icon";
+    readonly "property": "color";
+    readonly "token": "color/disabled/icon";
+    readonly "when": {
+      readonly "state": readonly ["disabled"];
+      readonly "variant": readonly ["primary", "neutral", "destructive"];
+    };
+  }, {
+    readonly "part": "leading-icon";
+    readonly "property": "color";
+    readonly "token": "color/inverse/disabled/icon";
+    readonly "when": {
+      readonly "state": readonly ["disabled"];
+      readonly "variant": readonly ["inverse"];
+    };
+  }, {
+    readonly "part": "trailing-icon";
+    readonly "property": "color";
+    readonly "token": "color/disabled/icon";
+    readonly "when": {
+      readonly "state": readonly ["disabled"];
+      readonly "variant": readonly ["primary", "neutral", "destructive"];
+    };
+  }, {
+    readonly "part": "trailing-icon";
+    readonly "property": "color";
+    readonly "token": "color/inverse/disabled/icon";
+    readonly "when": {
+      readonly "state": readonly ["disabled"];
+      readonly "variant": readonly ["inverse"];
+    };
   }];
   readonly "a11y": {
     readonly "role": "button";

@@ -1,0 +1,108 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "Switch",
+  "status": "beta",
+  "description": "Turns a setting on or off at once, with no save step. Hovered, Pressed and Focused come from React Aria.",
+  "category": "inputs",
+  "anatomy": ["container", "track", "thumb", "label", "state-overlay", "focus-ring"],
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Track: Small 2rem × 1rem (32 × 16px), Medium 2.5rem × 1.25rem (40 × 20px), Large 3rem × 1.5rem (48 × 24px)."
+    },
+    "selected": {
+      "values": ["false", "true"],
+      "default": "false",
+      "figma": "Selected",
+      "description": "Off or on.",
+      "args": {
+        "false": {
+          "isSelected": false
+        },
+        "true": {
+          "isSelected": true
+        }
+      }
+    }
+  },
+  "states": ["default", "hovered", "pressed", "focused", "disabled"],
+  "stateTokenNames": {
+    "hovered": "hover",
+    "pressed": "pressed",
+    "focused": "focus"
+  },
+  "tokens": [
+    {"part": "container", "property": "gap", "token": "size/{size}/gap"},
+    {"part": "track", "property": "width", "token": "size/{size}/track-width"},
+    {"part": "track", "property": "height", "token": "size/{size}/control-size"},
+    {"part": "track", "property": "corner-radius", "token": "size/border-radius-full"},
+    {"part": "track", "property": "border-width", "token": "size/border-width"},
+    {"part": "track", "property": "background", "token": "color/control/background", "when": {"selected": ["false"]}},
+    {"part": "track", "property": "background", "token": "color/control/selected/background", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "track", "property": "background", "token": "color/disabled/background", "when": {"selected": ["true"], "state": ["disabled"]}},
+    {"part": "track", "property": "border", "token": "color/control/border", "when": {"selected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "track", "property": "border", "token": "color/control/selected/background", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "track", "property": "border", "token": "color/disabled/border", "when": {"selected": ["false"], "state": ["disabled"]}},
+    {"part": "track", "property": "border", "token": "color/disabled/background", "when": {"selected": ["true"], "state": ["disabled"]}},
+    {"part": "thumb", "property": "width", "token": "size/{size}/thumb-size"},
+    {"part": "thumb", "property": "height", "token": "size/{size}/thumb-size"},
+    {"part": "thumb", "property": "corner-radius", "token": "size/border-radius-full"},
+    {"part": "thumb", "property": "inset", "token": "size/control-inset"},
+    {"part": "thumb", "property": "fill", "token": "color/control/border", "when": {"selected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "thumb", "property": "fill", "token": "color/control/selected/mark", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "thumb", "property": "fill", "token": "color/disabled/icon", "when": {"state": ["disabled"]}},
+    {"part": "label", "property": "color", "token": "color/form/label", "when": {"state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "label", "property": "color", "token": "color/disabled/label", "when": {"state": ["disabled"]}},
+    {"part": "label", "property": "textStyle", "token": "Body/Small", "when": {"size": ["small"]}},
+    {"part": "label", "property": "textStyle", "token": "Body/Medium", "when": {"size": ["medium"]}},
+    {"part": "label", "property": "textStyle", "token": "Body/Large", "when": {"size": ["large"]}},
+    {"part": "state-overlay", "property": "fill", "token": "color/state/{state}", "when": {"state": ["hovered", "pressed", "focused"]}},
+    {"part": "focus-ring", "property": "stroke", "token": "colors/focus-ring", "when": {"state": ["focused"]}},
+    {"part": "focus-ring", "property": "stroke-width", "token": "sizes/focus-ring/width", "when": {"state": ["focused"]}},
+    {"part": "focus-ring", "property": "offset", "token": "sizes/focus-ring/offset", "when": {"state": ["focused"]}}
+  ],
+  "a11y": {
+    "role": "switch",
+    "requires": ["A visible label that names the setting, or aria-label"],
+    "keyboard": ["Space"]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Use a switch for a setting that applies the moment it changes.",
+        "example": [
+          {"selected": "true", "isSelected": true, "children": "Dark mode"}
+        ]
+      },
+      {
+        "text": "Name the setting in the label, not the action: “Notifications”, not “Turn on notifications”.",
+        "example": [
+          {"selected": "false", "children": "Notifications"}
+        ]
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t use a switch inside a form that is saved with a button; use a checkbox.",
+        "example": [
+          {"selected": "true", "isSelected": true, "children": "I accept the terms"}
+        ]
+      },
+      {
+        "text": "Don’t change the label to describe the current state (“On” / “Off”); the switch already shows it.",
+        "example": [
+          {"selected": "true", "isSelected": true, "children": "On"}
+        ]
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Switch",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Inputs/Switch"
+  }
+}

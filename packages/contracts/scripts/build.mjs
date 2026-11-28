@@ -11,7 +11,11 @@
 //   5. <Name>.module.css uses exactly the --ingrid- tokens the contract lists, no more, no less;
 //   6. <Name>.stories.tsx exists, exports Playground and has the contract's title;
 //   7. every anatomy part is marked with data-part="<part>" in <Name>.tsx, and every rule
-//      example uses valid values for the contract's variant props.
+//      example uses valid values for the contract's variant props;
+//   8. colours that apply only when disabled use the four disabled tokens:
+//      color/(inverse/)disabled/background | border | label | icon;
+//   9. every part listed in "components" is an anatomy part, has no token bindings of its own
+//      (they belong to the nested component), and names a component that has a contract.
 //
 // It also writes <Name>.contract.d.json.ts: the contract's exact literal types, so that
 // `import contract from './Button.contract.json'` gives 'filled' | 'outlined' | 'text'
@@ -123,6 +127,9 @@ for (const file of files.sort()) {
   for (const [prop, def] of Object.entries(contract.props)) {
     if (!def.values.includes(def.default)) err(`props.${prop}.default "${def.default}" is not one of its values`);
     if (!def.figma) err(`props.${prop} has no Figma property name`);
+    for (const value of Object.keys(def.args ?? {})) {
+      if (!def.values.includes(value)) err(`props.${prop}.args has "${value}", which is not one of its values`);
+    }
   }
 
   // 2–4. bindings
@@ -156,6 +163,13 @@ for (const file of files.sort()) {
     cells.push(cell);
   }
   contract.tokens.forEach((b, i) => { if (!used.get(i)) err(`tokens[${i}] (${b.part}.${b.property}) never applies`); });
+  // 8. disabled colours
+  contract.tokens.forEach((b, i) => {
+    const onlyDisabled = b.when?.state?.length === 1 && b.when.state[0] === 'disabled';
+    if (onlyDisabled && b.token.startsWith('color/') && !/^color\/(inverse\/)?disabled\/(background|border|label|icon)$/.test(b.token)) {
+      err(`tokens[${i}] (${b.part}.${b.property}) is disabled-only but uses ${b.token}; use color/disabled/background, border, label or icon`);
+    }
+  });
 
   // 5. CSS module matches the contract
   const cssFile = path.join(dir, `${name}.module.css`);
@@ -188,6 +202,12 @@ for (const file of files.sort()) {
     });
   }
 
+  // 9. nested components (checked against the full list after the loop)
+  for (const [part, component] of Object.entries(contract.components ?? {})) {
+    if (!contract.anatomy.includes(part)) err(`components.${part}: "${part}" is not an anatomy part`);
+    if (contract.tokens.some((b) => b.part === part)) err(`components.${part}: part "${part}" is ${component}; its tokens belong in ${component}.contract.json`);
+  }
+
   // 6. stories
   const storyFile = path.join(dir, `${name}.stories.tsx`);
   if (!fs.existsSync(storyFile)) err(`missing ${name}.stories.tsx`);
@@ -207,6 +227,13 @@ for (const file of files.sort()) {
 
   const { $schema, ...data } = contract;
   out.push({ ...data, source: rel, combinations: cells.length, resolvedTokens: Object.fromEntries(resolved), matrix: cells });
+}
+
+const names = new Set(out.map((c) => c.name));
+for (const c of out) {
+  for (const [part, component] of Object.entries(c.components ?? {})) {
+    if (!names.has(component)) problems.push(`${c.source}: components.${part} names ${component}, which has no contract`);
+  }
 }
 
 if (problems.length) {

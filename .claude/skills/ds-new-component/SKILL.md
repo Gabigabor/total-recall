@@ -9,6 +9,10 @@ Code is the source of truth, and the contract is the component's specification. 
 first; the component, CSS, stories and later the Figma component set all follow from it.
 Use `packages/react/src/button/` as the reference for every file.
 
+**Read `docs/storybook-conventions.md` first, every time.** It is the rulebook for the contract,
+the stories, the Docs page and how token values are shown; where this skill and that file
+disagree, the file wins.
+
 ## 1. Agree the definition (ask, don't guess)
 
 1. **Category collection.** List the category collections in `packages/tokens/src/ingrid.tokens.json`
@@ -40,7 +44,9 @@ fits. Missing ones go through the `ds-add-token` skill. Show the plan and wait f
    drawn live on the Docs page (a rule may have no example; `"background": "surface"` keeps a
    locked combination, e.g. inverse, off its dark background for a Don't). Run `pnpm contracts`:
    it validates the file and generates `<Name>.contract.d.json.ts` (commit it, never edit it).
-2. **`<Name>.tsx`**: wraps the React Aria component. Prop types and defaults come from the
+2. **`<Name>.tsx`**: wraps the React Aria component. Labels, hints and validation messages
+   are the `FormLabel` and `FormHelperText` building blocks (list them in the contract's
+   `components` and pass `data-part="<part>"`), never new markup. Prop types and defaults come from the
    contract (`import contract from './<Name>.contract.json'`,
    `PropValue<typeof contract, 'size'>`, `contract.props.size.default`). Props
    reach CSS as `data-*` attributes; React Aria adds `data-hovered`, `data-pressed`,
@@ -50,9 +56,12 @@ fits. Missing ones go through the `ds-add-token` skill. Show the plan and wait f
    and focus ring are their own spans, like the Figma layers); `pnpm contracts` checks this.
 3. **`<Name>.module.css`**: only `var(--ingrid-…)` tokens that the contract lists, and every
    one of them. No raw values. The state overlay is a layer covering the container, the focus
-   ring a layer outside the border shown on `[data-focus-visible]`, disabled uses the disabled
-   tokens (never opacity).
-4. **`<Name>.stories.tsx`**, laid out like `Button.stories.tsx`:
+   ring a layer outside the border shown on `[data-focus-visible]`. Disabled uses exactly the
+   four disabled tokens, like Button: fills → `color/disabled/background`, outlines →
+   `…/border`, text → `…/label`, icons and marks → `…/icon` (never opacity; see section 2 of
+   `docs/storybook-conventions.md`).
+4. **`<Name>.stories.tsx`**, laid out like `Button.stories.tsx` and section 3 of
+   `docs/storybook-conventions.md`:
    - meta with `tags: ['autodocs']`, so the Docs page (live example, Show code, property
      table) is the component's main page;
    - controls named after the Figma property names in the contract (`contract.props.x.figma`),

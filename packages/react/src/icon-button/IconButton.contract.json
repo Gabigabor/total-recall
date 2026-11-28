@@ -1,0 +1,103 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "IconButton",
+  "status": "beta",
+  "description": "A square button that shows only an icon. It always needs an aria-label, because there is no visible text.",
+  "category": "inputs",
+  "anatomy": ["container", "icon", "state-overlay", "focus-ring"],
+  "props": {
+    "appearance": {
+      "values": ["filled", "outlined", "text"],
+      "default": "filled",
+      "figma": "Appearance",
+      "description": "Emphasis: Filled (highest), Outlined (medium), Text (lowest)."
+    },
+    "variant": {
+      "values": ["primary", "neutral", "destructive", "inverse"],
+      "default": "primary",
+      "figma": "Variant",
+      "description": "Primary for the main action, Neutral for secondary actions, Destructive for actions that delete or can’t be undone, Inverse only on dark backgrounds (surface/inverse)."
+    },
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Square: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px)."
+    }
+  },
+  "states": ["default", "hovered", "pressed", "focused", "disabled"],
+  "stateTokenNames": {
+    "hovered": "hover",
+    "pressed": "pressed",
+    "focused": "focus"
+  },
+  "tokens": [
+    {"part": "container", "property": "height", "token": "size/{size}/height"},
+    {"part": "container", "property": "width", "token": "size/{size}/height"},
+    {"part": "container", "property": "corner-radius", "token": "size/border-radius"},
+    {"part": "container", "property": "border-width", "token": "size/border-width", "when": {"appearance": ["outlined"]}},
+    {"part": "icon", "property": "size", "token": "size/{size}/icon-size"},
+    {"part": "container", "property": "background", "token": "color/{variant}/filled/background", "when": {"appearance": ["filled"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "container", "property": "border", "token": "color/{variant}/outlined/border", "when": {"appearance": ["outlined"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "icon", "property": "color", "token": "color/{variant}/{appearance}/label", "when": {"state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "state-overlay", "property": "fill", "token": "color/state/{state}", "when": {"state": ["hovered", "pressed", "focused"], "variant": ["primary", "destructive"]}},
+    {"part": "state-overlay", "property": "fill", "token": "color/state/{state}", "when": {"state": ["hovered", "pressed", "focused"], "variant": ["neutral"], "appearance": ["outlined", "text"]}},
+    {"part": "state-overlay", "property": "fill", "token": "color/state/{state}", "when": {"state": ["hovered", "pressed", "focused"], "variant": ["inverse"], "appearance": ["filled"]}},
+    {"part": "state-overlay", "property": "fill", "token": "color/state/inverse/{state}", "when": {"state": ["hovered", "pressed", "focused"], "variant": ["neutral"], "appearance": ["filled"]}},
+    {"part": "state-overlay", "property": "fill", "token": "color/state/inverse/{state}", "when": {"state": ["hovered", "pressed", "focused"], "variant": ["inverse"], "appearance": ["outlined", "text"]}},
+    {"part": "focus-ring", "property": "stroke", "token": "colors/focus-ring", "when": {"state": ["focused"]}},
+    {"part": "focus-ring", "property": "stroke-width", "token": "sizes/focus-ring/width", "when": {"state": ["focused"]}},
+    {"part": "focus-ring", "property": "offset", "token": "sizes/focus-ring/offset", "when": {"state": ["focused"]}},
+    {"part": "container", "property": "background", "token": "color/disabled/background", "when": {"state": ["disabled"], "appearance": ["filled"], "variant": ["primary", "neutral", "destructive"]}},
+    {"part": "container", "property": "border", "token": "color/disabled/border", "when": {"state": ["disabled"], "appearance": ["outlined"], "variant": ["primary", "neutral", "destructive"]}},
+    {"part": "icon", "property": "color", "token": "color/disabled/icon", "when": {"state": ["disabled"], "variant": ["primary", "neutral", "destructive"]}},
+    {"part": "container", "property": "background", "token": "color/inverse/disabled/background", "when": {"state": ["disabled"], "appearance": ["filled"], "variant": ["inverse"]}},
+    {"part": "container", "property": "border", "token": "color/inverse/disabled/border", "when": {"state": ["disabled"], "appearance": ["outlined"], "variant": ["inverse"]}},
+    {"part": "icon", "property": "color", "token": "color/inverse/disabled/icon", "when": {"state": ["disabled"], "variant": ["inverse"]}}
+  ],
+  "a11y": {
+    "role": "button",
+    "requires": ["aria-label: the action in words, e.g. “Add item”, because the button shows no text"],
+    "keyboard": ["Enter", "Space"]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Use an icon button for frequent, well-known actions in tight spaces, and give it an aria-label.",
+        "example": [
+          {"appearance": "text", "variant": "neutral", "aria-label": "Add"},
+          {"appearance": "text", "variant": "neutral", "aria-label": "Add"},
+          {"appearance": "text", "variant": "neutral", "aria-label": "Add"}
+        ]
+      },
+      {
+        "text": "Match the emphasis of the buttons around it: outlined next to outlined, text in toolbars.",
+        "example": [
+          {"appearance": "outlined", "variant": "neutral", "aria-label": "Add"},
+          {"appearance": "outlined", "variant": "neutral", "aria-label": "Add"}
+        ]
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t use an icon button for the main action of a view; use a Button with a label.",
+        "example": [
+          {"appearance": "filled", "variant": "primary", "aria-label": "Add"}
+        ]
+      },
+      {
+        "text": "Don’t leave out the aria-label: screen reader users hear only “button”."
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Icon Button",
+    "stateProperty": "State",
+    "lockLightMode": {
+      "variant": ["inverse"]
+    }
+  },
+  "storybook": {
+    "title": "Inputs/Icon Button"
+  }
+}

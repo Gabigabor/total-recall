@@ -54,14 +54,38 @@ export function isLockedLight(c: Contract, props: Record<string, unknown>) {
   return Object.entries(lock).every(([key, vals]) => vals.includes(String(props[key] ?? c.props[key]?.default)));
 }
 
+/** Storybook Docs URL for a story title, e.g. "Inputs/Form Label" -> /?path=/docs/inputs-form-label--docs. */
+export const docsHref = (title: string) => `/?path=/docs/${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}--docs`;
+
 /** Number of prop × state combinations the contract covers. */
 export const combinationCount = (c: Contract) =>
   Object.values(c.props).reduce((n, p) => n * p.values.length, 1) * c.states.length;
 
+/**
+ * Story args for one value of a contract prop: the contract key itself (stories may use it,
+ * e.g. checked: 'indeterminate') plus the component props it stands for (isIndeterminate: true).
+ */
+export const argsFor = (c: Contract, key: string, value: string): Record<string, unknown> => ({
+  [key]: value,
+  ...(c.props[key]?.args?.[value] ?? {}),
+});
+
+/** Which value of a contract prop the given component props stand for. */
+export function valueFromArgs(c: Contract, key: string, args: Record<string, unknown>) {
+  const def = c.props[key];
+  if (!def) return '';
+  const direct = args[key];
+  if (typeof direct === 'string' && def.values.includes(direct)) return direct;
+  if (!def.args) return String(direct ?? def.default);
+  const matches = (m: Readonly<Record<string, unknown>>) =>
+    Object.entries(m).every(([k, v]) => (args[k] ?? (typeof v === 'boolean' ? false : undefined)) === v);
+  return def.values.filter((v) => v !== def.default).find((v) => def.args?.[v] && matches(def.args[v])) ?? def.default;
+}
+
 /** The current combination from story args (defaults filled in) and a live state. */
 export function comboFrom(c: Contract, args: Record<string, unknown>, state: string) {
   const combo: Record<string, string> = {};
-  for (const [key, def] of Object.entries(c.props)) combo[key] = String(args[key] ?? def.default);
+  for (const key of Object.keys(c.props)) combo[key] = valueFromArgs(c, key, args);
   combo.state = state;
   return combo;
 }

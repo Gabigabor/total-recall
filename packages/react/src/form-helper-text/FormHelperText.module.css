@@ -1,0 +1,19 @@
+/*
+ * Form Helper Text. Every value comes from a token listed in FormHelperText.contract.json; the
+ * contract check fails if this file uses a token the contract doesn't list, or misses one it
+ * does. The text style (Body/Small) is a class set by the component.
+ */
+
+.text {
+  margin: 0;
+  color: var(--ingrid-input-form-description);
+}
+
+.text[data-invalid] {
+  color: var(--ingrid-input-invalid-text);
+}
+
+/* Disabled wins over invalid (later rule, same specificity). */
+.text[data-disabled] {
+  color: var(--ingrid-input-disabled-label);
+}

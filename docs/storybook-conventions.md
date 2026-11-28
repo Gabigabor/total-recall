@@ -1,0 +1,156 @@
+# Storybook, Docs page and contract conventions
+
+Every component's stories, Docs page and contract follow these rules. `packages/react/src/button/`
+is the reference implementation: when in doubt, do what Button does. The `ds-new-component`
+skill follows this file; `pnpm contracts` enforces the rules marked **(checked)**.
+
+## 1. Contract (`<Name>.contract.json`)
+
+- JSON, starting with `"$schema": "../../../contracts/contract.schema.json"`.
+- Layout: run `pnpm contracts:format`. Short lists, each token binding and each rule example sit
+  on one line, so the file reads like a table.
+- `pnpm contracts` validates it **(checked)** and generates `<Name>.contract.d.json.ts`, which
+  gives the component exact prop types. Commit the generated file; never edit it.
+- **Props** use Ingrid's names where they fit: `appearance` (filled, outlined, text), `variant`
+  (primary, neutral, destructive, inverse), `size` (small, medium, large). `figma` is the Figma
+  property name (Appearance, Variant, Size) and becomes the Storybook control name.
+  `description` is one sentence; write sizes as rem with px: `Small 1.5rem (24px)`.
+- **States**: `default` first **(checked)**, then hovered, pressed, focused, disabled. States are
+  not props: they come from React Aria.
+- **Anatomy**: every layer the Figma component will have, including `state-overlay` and
+  `focus-ring`. Each one is a real element marked `data-part="<name>"` in `<Name>.tsx`
+  **(checked)**; the root is `container`.
+- **Tokens**: only the category collection, text styles and the shared `colors/focus-ring`,
+  `sizes/focus-ring/width`, `sizes/focus-ring/offset` **(checked)**. Each binding says with
+  `when` which combinations it applies to; every combination resolves to one token per
+  part/property **(checked)**, and the CSS Module uses exactly these tokens **(checked)**.
+- **Rules**: objects, `{"text": "…", "example": [{…props, "children": "Label"}]}`.
+  - Give every rule a live example unless it can't be shown (e.g. "don't use opacity").
+  - A do usually shows the right pairing (filled primary + outlined neutral); a don't shows the
+    mistake itself (two filled primaries).
+  - Example props must use valid values **(checked)**.
+  - Locked combinations (inverse) sit on `surface/inverse` automatically; use
+    `"background": "surface"` to show one on the wrong surface in a don't.
+- **Building blocks**: a part that is another component is listed in `components`
+  (`{"label": "FormLabel"}`). It has no token bindings in this contract (they live in the
+  building block's contract) **(checked)**, and the component passes `data-part="<part>"` to it.
+  In Figma it is a nested instance. The Docs page links to it.
+- `storybook.title` is `<Category>/<Name>`, e.g. `Inputs/Button`.
+
+## 2. Component and CSS
+
+- Prop types and defaults come from the contract:
+  `import contract from './<Name>.contract.json'`, `PropValue<typeof contract, 'size'>`,
+  `contract.props.size.default`.
+- Props reach CSS as `data-*` attributes; React Aria adds `data-hovered`, `data-pressed`,
+  `data-focus-visible`, `data-disabled`. Inverse variants set `data-theme="light"`.
+- The state overlay and the focus ring are their own layers (spans), as in Figma: the overlay
+  covers the container, the focus ring sits outside the border and shows on
+  `[data-focus-visible]`.
+- **Disabled** looks the same on every component, from four dedicated tokens (Button is the
+  reference), never from opacity:
+
+  | What | Token | Examples |
+  | --- | --- | --- |
+  | Fills | `color/disabled/background` | filled button, checked checkbox, on switch track |
+  | Outlines | `color/disabled/border` | outlined button, unchecked checkbox, off switch, field border |
+  | Text | `color/disabled/label` | labels, values, placeholders, helper text |
+  | Icons and marks | `color/disabled/icon` | button icons, check and dash, switch thumb, select chevron |
+
+  Inverse variants use the same four under `color/inverse/disabled/`. Unfilled surfaces (an
+  empty field, an unchecked box) keep their normal background. A colour that applies only when
+  disabled must be one of these tokens **(checked)**.
+- CSS uses only `var(--ingrid-…)` category tokens, text-style classes and the focus-ring tokens;
+  no raw values **(checked by `pnpm lint:css`)**. Sizes come out of the tokens as rem.
+
+### Building blocks to reuse
+
+| Building block | Use it for | Notes |
+| --- | --- | --- |
+| `FormLabel` | the label of every form control | `size` matches the field; `isDisabled` from the field |
+| `FormHelperText` | the hint under a field **and** its validation message | `isInvalid` switches to the error colour and the field's errorMessage slot; show the hint while valid, the message while invalid |
+
+New fields (Text Area, Combo Box, Radio Group…) use these instead of their own label or helper
+markup. Read `isInvalid` and `isDisabled` from React Aria's render props; while invalid, render
+`FormValidationMessage` (a FormHelperText that reads the field's validation result), so
+built-in validation (`isRequired`, `validate`) shows its messages when no `errorMessage` is given.
+
+## 3. Stories (`<Name>.stories.tsx`)
+
+Lay the file out like `Button.stories.tsx`:
+
+- **Meta**
+  - `title`: a string literal equal to `contract.storybook.title` **(checked)**.
+  - `tags: ['autodocs']`: the Docs page is the component's main page.
+  - `args`: the contract defaults (`appearance.default` …), the label, and every optional part
+    (icons) and `isDisabled` switched off.
+  - `argTypes` and `parameters.controls.include`, in this order: **Label**, the contract props
+    by their Figma names, optional parts (**Leading icon**, **Trailing icon**), **Disabled**.
+    Each description is the contract's description followed by ``Prop: `name`.``; each
+    `table` gives the type union and the default.
+  - `parameters.tokenInspector.selector`: the component root, e.g. `button[data-appearance]`.
+  - `parameters.contract`: the imported contract JSON.
+  - `parameters.contractDocs`: `selector` (the root) and `anatomy` (props for the anatomy
+    drawing, every optional part switched on).
+  - A decorator that puts inverse variants on `surface/inverse` with `data-theme="light"`.
+  - A `render` that maps the story-only switches (`showLeadingIcon`) to real props.
+- **Stories**
+  - `Playground` with `tags: ['!dev']`: shown at the top of the Docs page only (it must exist
+    **(checked)**).
+  - One story per value of the main visual prop (Button: `Filled`, `Outlined`, `Text`), each a
+    single component set only through `args`, so it starts from the meta defaults (primary) and
+    works with Controls.
+  - `AllVariants`: every combination of the variant props plus disabled, laid out like the
+    Figma component set, inverse rows on `surface/inverse`; `tags: ['!autodocs']`, token
+    inspector disabled.
+  - No `AllStates` story: states are shown live (hover, press, tab) and in the Contract tab.
+
+## 4. Docs page
+
+Nothing to write per component: `.storybook/preview.tsx` builds every Docs page from the default
+blocks (title, description, primary story, controls), then the **Contract section** from
+`parameters.contract`, then the other stories. The Contract section shows, from the contract:
+
+- header: status, combinations, token count, a Light/Dark switch for the examples;
+- **Usage**: do / don't cards with the live examples;
+- **Anatomy**: the real component with numbered callouts on each `data-part`;
+- **Variants**: every value of every prop, rendered, the default marked;
+- **States** and **Accessibility**;
+- **Tokens**: grouped by part, numbered like the anatomy, conditions in plain words.
+
+The section pins Light mode (the Docs page around it is light); only the example stages follow
+its switch. So: a component looks right on its Docs page as soon as its contract, `data-part`
+markers and story parameters are right.
+
+## 5. Showing token values
+
+Everywhere a token value is shown (Tokens pages, Tokens tab, Contract tab):
+
+- **Alias on top**, as its Figma variable name (`Colors` · **`primary/default`**); colour +
+  opacity as both (`color/black` + `opacity/5`).
+- **Raw value under it**, following every alias, in that mode (`#7fbd00`, `#000000 at 5%`).
+  Primitives show the raw value only.
+- **Sizes as rem with px**: `1.5rem (24px)`.
+
+Use the shared pieces, never a local copy: `aliasRefs` and `rawValue` from
+`.storybook/tokens-css.ts`, `TokenValueView` from `.storybook/token-value.tsx`, `withPx` from
+`.storybook/units.ts`.
+
+## 6. Storybook add-on code
+
+- Files the add-on panels import (`manager.tsx`, `*/Panel.tsx`, `token-value.tsx`) are compiled
+  with the classic JSX transform: each needs `import React from 'react'`.
+- Panels can't import token files (`?raw` CSS); the story side (decorators) works out values and
+  sends them over the channel.
+- The theme toolbar sets `data-theme` on `<html>` on story pages, so Dark mode is dark edge to
+  edge; Docs pages keep the theme on the example boxes only.
+
+## 7. Before you hand off
+
+```sh
+pnpm check       # tokens, taxonomy, contracts, component CSS
+pnpm typecheck
+pnpm storybook   # Docs page in Light and Dark; each story; Tokens and Contract tabs
+```
+
+Then commit on a branch and ask whether to open a pull request.

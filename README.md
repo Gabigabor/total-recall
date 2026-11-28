@@ -31,6 +31,7 @@ Requires Node 22 or later and pnpm 10.
 | `packages/react` | `@updown/react`: components on [React Aria Components](https://react-spectrum.adobe.com/react-aria/), styled only with tokens. |
 | `apps/storybook` | Storybook 10 config: Light/Dark toolbar; a **Tokens** tab next to Controls that shows which token is behind each property of the selected component; a **Contract** section on every Docs page (usage do/don'ts with live examples, anatomy drawing, variants, states, accessibility, tokens) and a **Contract** tab that checks the current combination against the CSS. Stories live next to their code: `packages/*/src/**/*.stories.tsx`. |
 | `scripts/check-css-tokens.mjs` | Fails on raw values or non-category tokens in component CSS. |
+| `docs/storybook-conventions.md` | The rulebook for contracts, stories, Docs pages and how token values are shown. |
 | `.claude/skills` | Claude skills: `ds-add-token`, `ds-new-component`. |
 
 ## The checks

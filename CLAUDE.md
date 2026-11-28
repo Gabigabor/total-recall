@@ -14,6 +14,8 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
 - `apps/storybook/.storybook`: Storybook 10 config; the Tokens tab (`token-inspector/`); the
   Contract section of Docs pages and the Contract tab (`contract/`), both drawn from contracts.
 - `packages/tokens/src/Tokens.stories.tsx`: the Tokens pages (one per collection).
+- `docs/storybook-conventions.md`: the rulebook for every contract, story file and Docs page,
+  and for how token values are shown in Storybook.
 - `.claude/skills/`: `ds-add-token`, `ds-new-component`.
 
 ## Rules
@@ -25,6 +27,8 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
   shows them as `1.5rem (24px)`. Write new size values in px in the JSON.
 - Each token tier aliases only the tier above it. Every token carries scopes, WEB code
   syntax and a description, because Figma is rebuilt from the JSON alone.
+- Every contract, story file and Docs page follows `docs/storybook-conventions.md` (Button is
+  the reference implementation). Change that file first when a convention changes.
 - Never rename or delete a token, prop or variant without asking: both are breaking changes.
 - Figma is on the Professional plan: no Variables REST API, no Code Connect. Figma writes go
   through the Plugin API only.

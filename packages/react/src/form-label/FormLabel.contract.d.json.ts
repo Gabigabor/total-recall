@@ -1,0 +1,95 @@
+// Generated from FormLabel.contract.json by packages/contracts/scripts/build.mjs. Do not edit.
+// Gives the JSON import its exact literal types (TypeScript allowArbitraryExtensions).
+declare const contract: {
+  readonly "name": "FormLabel";
+  readonly "status": "beta";
+  readonly "description": "The label of a form control. A building block: Text Field and Select use it, and so can any new field.";
+  readonly "category": "inputs";
+  readonly "anatomy": readonly ["container"];
+  readonly "props": {
+    readonly "size": {
+      readonly "values": readonly ["small", "medium", "large"];
+      readonly "default": "medium";
+      readonly "figma": "Size";
+      readonly "description": "Matches the field it labels: Label/Small, Label/Medium or Label/Large.";
+    };
+  };
+  readonly "states": readonly ["default", "disabled"];
+  readonly "tokens": readonly [{
+    readonly "part": "container";
+    readonly "property": "color";
+    readonly "token": "color/form/label";
+    readonly "when": {
+      readonly "state": readonly ["default"];
+    };
+  }, {
+    readonly "part": "container";
+    readonly "property": "color";
+    readonly "token": "color/disabled/label";
+    readonly "when": {
+      readonly "state": readonly ["disabled"];
+    };
+  }, {
+    readonly "part": "container";
+    readonly "property": "textStyle";
+    readonly "token": "Label/Small";
+    readonly "when": {
+      readonly "size": readonly ["small"];
+    };
+  }, {
+    readonly "part": "container";
+    readonly "property": "textStyle";
+    readonly "token": "Label/Medium";
+    readonly "when": {
+      readonly "size": readonly ["medium"];
+    };
+  }, {
+    readonly "part": "container";
+    readonly "property": "textStyle";
+    readonly "token": "Label/Large";
+    readonly "when": {
+      readonly "size": readonly ["large"];
+    };
+  }];
+  readonly "a11y": {
+    readonly "role": "label";
+    readonly "requires": readonly ["Inside a field it is linked automatically; on its own, point it at the control with htmlFor"];
+    readonly "keyboard": readonly [];
+  };
+  readonly "rules": {
+    readonly "do": readonly [{
+      readonly "text": "Name what to enter in one or two words, in sentence case.";
+      readonly "example": readonly [{
+        readonly "children": "Email address";
+      }];
+    }, {
+      readonly "text": "Use the size of the field it labels.";
+      readonly "example": readonly [{
+        readonly "size": "small";
+        readonly "children": "Small";
+      }, {
+        readonly "size": "medium";
+        readonly "children": "Medium";
+      }, {
+        readonly "size": "large";
+        readonly "children": "Large";
+      }];
+    }];
+    readonly "dont": readonly [{
+      readonly "text": "Don’t end a label with a colon or write it in capitals.";
+      readonly "example": readonly [{
+        readonly "children": "EMAIL ADDRESS:";
+      }];
+    }, {
+      readonly "text": "Don’t replace the label with a placeholder; the label stays visible while the user types.";
+    }];
+  };
+  readonly "figma": {
+    readonly "componentSet": "Form Label";
+    readonly "stateProperty": "State";
+  };
+  readonly "storybook": {
+    readonly "title": "Inputs/Form Label";
+  };
+};
+export default contract;
