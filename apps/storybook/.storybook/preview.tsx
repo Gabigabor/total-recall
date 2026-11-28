@@ -1,4 +1,4 @@
-import type { ArgTypesEnhancer, Preview } from '@storybook/react-vite';
+import type { Preview } from '@storybook/react-vite';
 import { Controls, Description, Primary, Stories, Subtitle, Title } from '@storybook/addon-docs/blocks';
 import { withTokenInspector } from './token-inspector/decorator';
 import { withContract } from './contract/decorator';
@@ -9,6 +9,7 @@ import '@updown/tokens/text-styles.css';
 // Controls and the property table follow parameters.controls.include. Without this, Storybook
 // lists the props it reads from the component's types first, in their source order
 // (e.g. Disabled before Label), whatever order the story's argTypes use.
+type ArgTypesEnhancer = NonNullable<Preview['argTypesEnhancers']>[number];
 const orderByInclude: ArgTypesEnhancer = ({ argTypes, parameters }) => {
   const include: unknown = parameters.controls?.include;
   if (!Array.isArray(include)) return argTypes;
