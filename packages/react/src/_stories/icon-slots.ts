@@ -51,7 +51,7 @@ export function iconSlotArgs(contract: { iconSlots?: Readonly<Record<string, Ico
   }
 
   /** Story args → component props: drops icons whose switch is off, and the switches. */
-  function apply<T extends Record<string, unknown>>(storyArgs: T): T {
+  function apply<T extends object>(storyArgs: T): T {
     const props: Record<string, unknown> = { ...storyArgs };
     for (const slot of slots) {
       if (!slot.toggle) continue;
