@@ -3,7 +3,8 @@
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { tokens, textStyles } from '../dist/tokens.js';
-import { declared, shortValue } from '../../../apps/storybook/.storybook/tokens-css';
+import { aliasRefs, rawValue } from '../../../apps/storybook/.storybook/tokens-css';
+import { TokenValueView } from '../../../apps/storybook/.storybook/token-value';
 import { withPx } from '../../../apps/storybook/.storybook/units';
 
 const PREFIX = '--ingrid-';
@@ -19,6 +20,13 @@ const allTokens: Token[] = Object.entries(tokens).map(([path, ref]) => {
     name: parts.at(-1) ?? '',
   };
 });
+
+type Mode = 'light' | 'dark';
+
+/** Value cell: the alias as its Figma variable name, the raw value under it. Primitives: raw only. */
+function TokenValue({ cssVar, mode }: { cssVar: string; mode: Mode }) {
+  return <TokenValueView alias={aliasRefs(cssVar, mode)} raw={rawValue(cssVar, mode)} subtle={text.subtle} />;
+}
 
 const text = {
   default: 'var(--ingrid-color-surface-on-surface-default)',
@@ -122,15 +130,12 @@ function TokenTable({ collection, theme, modes }: { collection: string; theme: s
                 ) : (
                   <th style={head}>Value</th>
                 )}
-                <th style={head}>Resolved{modes ? ` (${theme})` : ''}</th>
               </tr>
             </thead>
             <tbody>
               {shown
                 .filter((t) => t.group === group)
                 .map((t) => {
-                  const light = declared.light.get(t.cssVar);
-                  const dark = declared.dark.get(t.cssVar) ?? light;
                   return (
                     <tr key={t.path}>
                       <td style={cell}>
@@ -148,13 +153,18 @@ function TokenTable({ collection, theme, modes }: { collection: string; theme: s
                       </td>
                       {modes ? (
                         <>
-                          <td style={{ ...cell, ...mono, fontWeight: theme === 'light' ? 600 : 400 }}>{withPx(shortValue(light))}</td>
-                          <td style={{ ...cell, ...mono, fontWeight: theme === 'dark' ? 600 : 400 }}>{withPx(shortValue(dark))}</td>
+                          <td style={{ ...cell, opacity: theme === 'light' ? 1 : 0.7 }}>
+                            <TokenValue cssVar={t.cssVar} mode="light" />
+                          </td>
+                          <td style={{ ...cell, opacity: theme === 'dark' ? 1 : 0.7 }}>
+                            <TokenValue cssVar={t.cssVar} mode="dark" />
+                          </td>
                         </>
                       ) : (
-                        <td style={{ ...cell, ...mono }}>{withPx(shortValue(light))}</td>
+                        <td style={cell}>
+                          <TokenValue cssVar={t.cssVar} mode="light" />
+                        </td>
                       )}
-                      <td style={{ ...cell, ...mono, color: text.subtle }}>{withPx(resolved[t.cssVar])}</td>
                     </tr>
                   );
                 })}
