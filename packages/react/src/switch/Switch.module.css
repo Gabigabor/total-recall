@@ -1,0 +1,116 @@
+/*
+ * Switch. Every value comes from a token listed in Switch.contract.json; the contract check
+ * fails if this file uses a token the contract doesn't list, or misses one it does.
+ *
+ * Props arrive as data attributes: data-size. React Aria adds data-selected, data-hovered,
+ * data-pressed, data-focus-visible and data-disabled.
+ */
+
+.switch {
+  --_track-bg: var(--ingrid-input-control-background);
+  --_track-border: var(--ingrid-input-control-border);
+  --_thumb: var(--ingrid-input-control-border);
+  --_label: var(--ingrid-input-form-label);
+  --_overlay: transparent;
+  --_shift: 0;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--_gap);
+  color: var(--_label);
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.track {
+  position: relative;
+  box-sizing: border-box;
+  flex: none;
+  width: var(--_track-width);
+  height: var(--_track-height);
+  border: var(--ingrid-input-border-width) solid var(--_track-border);
+  border-radius: var(--ingrid-input-border-radius-full);
+  background: var(--_track-bg);
+}
+
+/* State overlay: its own layer over the track (border included). */
+.overlay {
+  position: absolute;
+  inset: calc(var(--ingrid-input-border-width) * -1);
+  border-radius: inherit;
+  background: var(--_overlay);
+  pointer-events: none;
+}
+
+/* Thumb: control-inset from the track's outer edge; slides to the other end when on. */
+.thumb {
+  position: absolute;
+  top: calc(var(--ingrid-input-control-inset) - var(--ingrid-input-border-width));
+  left: calc(var(--ingrid-input-control-inset) - var(--ingrid-input-border-width));
+  width: var(--_thumb-size);
+  height: var(--_thumb-size);
+  border-radius: var(--ingrid-input-border-radius-full);
+  background: var(--_thumb);
+  transform: translateX(var(--_shift));
+}
+
+/* Focus ring: its own layer outside the track, shown only on keyboard focus. */
+.focusRing {
+  position: absolute;
+  inset: calc((var(--ingrid-input-border-width) + var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width)) * -1);
+  border: var(--ingrid-focus-ring-width) solid var(--ingrid-color-focus-ring);
+  border-radius: var(--ingrid-input-border-radius-full);
+  pointer-events: none;
+  display: none;
+}
+.switch[data-focus-visible] .focusRing {
+  display: block;
+}
+
+/* ---- Size ----------------------------------------------------------------------------- */
+.switch[data-size='small'] {
+  --_track-width: var(--ingrid-input-small-track-width);
+  --_track-height: var(--ingrid-input-small-control-size);
+  --_thumb-size: var(--ingrid-input-small-thumb-size);
+  --_gap: var(--ingrid-input-small-gap);
+}
+.switch[data-size='medium'] {
+  --_track-width: var(--ingrid-input-medium-track-width);
+  --_track-height: var(--ingrid-input-medium-control-size);
+  --_thumb-size: var(--ingrid-input-medium-thumb-size);
+  --_gap: var(--ingrid-input-medium-gap);
+}
+.switch[data-size='large'] {
+  --_track-width: var(--ingrid-input-large-track-width);
+  --_track-height: var(--ingrid-input-large-control-size);
+  --_thumb-size: var(--ingrid-input-large-thumb-size);
+  --_gap: var(--ingrid-input-large-gap);
+}
+
+/* ---- Selected ------------------------------------------------------------------------- */
+.switch[data-selected] {
+  --_track-bg: var(--ingrid-input-control-selected-background);
+  --_track-border: var(--ingrid-input-control-selected-background);
+  --_thumb: var(--ingrid-input-control-selected-mark);
+  --_shift: calc(var(--_track-width) - var(--_thumb-size) - var(--ingrid-input-control-inset) * 2);
+}
+
+/* ---- States (later rules win: focus < hover < pressed) ---------------------------------- */
+.switch[data-focus-visible] { --_overlay: var(--ingrid-input-state-focus); }
+.switch[data-hovered] { --_overlay: var(--ingrid-input-state-hover); }
+.switch[data-pressed] { --_overlay: var(--ingrid-input-state-pressed); }
+
+/* Disabled: two attributes, so it outranks the rules above. */
+.switch[data-disabled][data-size] {
+  --_overlay: transparent;
+  --_label: var(--ingrid-input-disabled-label);
+  --_track-border: var(--ingrid-input-disabled-border);
+  --_thumb: var(--ingrid-input-disabled-border);
+  cursor: not-allowed;
+}
+.switch[data-disabled][data-selected] {
+  --_track-bg: var(--ingrid-input-disabled-background);
+  --_track-border: var(--ingrid-input-disabled-background);
+  --_thumb: var(--ingrid-input-control-selected-mark);
+}

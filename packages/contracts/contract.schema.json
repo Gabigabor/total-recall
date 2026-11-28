@@ -83,6 +83,20 @@
           },
           "description": {
             "type": "string"
+          },
+          "args": {
+            "type": "object",
+            "description": "For props that are React Aria booleans in code (Checked, Selected, Invalid): the component props each value stands for, e.g. {\"false\": {\"isSelected\": false}, \"true\": {\"isSelected\": true}}.",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              }
+            }
           }
         }
       }

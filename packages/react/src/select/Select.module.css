@@ -1,0 +1,174 @@
+/*
+ * Select. Every value comes from a token listed in Select.contract.json; the contract check
+ * fails if this file uses a token the contract doesn't list, or misses one it does.
+ *
+ * Props arrive as data attributes: data-size (on the root and on the list, which opens in a
+ * portal). React Aria adds data-invalid and data-disabled on the root; data-hovered,
+ * data-pressed and data-focus-visible on the field; data-selected, data-hovered and
+ * data-focused on options; data-placeholder on the value while nothing is selected.
+ */
+
+.select {
+  --_label: var(--ingrid-input-form-label);
+  --_border: var(--ingrid-input-field-border);
+  --_value: var(--ingrid-input-field-text);
+  --_overlay: transparent;
+
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--ingrid-input-label-gap);
+  color: var(--_label);
+}
+
+.field {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--_gap);
+  height: var(--_height);
+  margin: 0;
+  padding: 0 var(--_padding-x);
+  border: var(--ingrid-input-border-width) solid var(--_border);
+  border-radius: var(--ingrid-input-border-radius);
+  background: var(--ingrid-input-field-background);
+  color: var(--_value);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* State overlay: its own layer over the field (border included). */
+.overlay {
+  position: absolute;
+  inset: calc(var(--ingrid-input-border-width) * -1);
+  border-radius: inherit;
+  background: var(--_overlay);
+  pointer-events: none;
+}
+
+.value {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.value[data-placeholder] {
+  color: var(--ingrid-input-field-placeholder);
+}
+
+.icon {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: var(--_icon);
+  height: var(--_icon);
+}
+.icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.description {
+  color: var(--ingrid-input-form-description);
+}
+.error {
+  color: var(--ingrid-input-invalid-text);
+}
+.select[data-invalid] .description {
+  display: none;
+}
+
+/* Focus ring: its own layer outside the field, shown only on keyboard focus. */
+.focusRing {
+  position: absolute;
+  inset: calc((var(--ingrid-input-border-width) + var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width)) * -1);
+  border: var(--ingrid-focus-ring-width) solid var(--ingrid-color-focus-ring);
+  border-radius: calc(var(--ingrid-input-border-radius) + var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width));
+  pointer-events: none;
+  display: none;
+}
+.field[data-focus-visible] .focusRing {
+  display: block;
+}
+
+/* ---- The list ------------------------------------------------------------------------- */
+.menu {
+  box-sizing: border-box;
+  min-width: var(--trigger-width);
+  padding: var(--ingrid-input-menu-padding);
+  border: var(--ingrid-input-border-width) solid var(--ingrid-input-menu-border);
+  border-radius: var(--ingrid-input-menu-border-radius);
+  background: var(--ingrid-input-menu-background);
+  overflow: auto;
+}
+.list {
+  outline: none;
+}
+.option {
+  --_option-bg: transparent;
+  --_option-overlay: transparent;
+
+  display: flex;
+  align-items: center;
+  height: var(--_height);
+  padding: 0 var(--_padding-x);
+  border-radius: var(--ingrid-input-border-radius);
+  background: linear-gradient(var(--_option-overlay), var(--_option-overlay)), var(--_option-bg);
+  color: var(--ingrid-input-field-text);
+  cursor: pointer;
+  outline: none;
+}
+.option[data-selected] {
+  --_option-bg: var(--ingrid-input-menu-selected);
+}
+.option[data-hovered],
+.option[data-focused] {
+  --_option-overlay: var(--ingrid-input-state-hover);
+}
+
+/* ---- Size (root and list) ------------------------------------------------------------- */
+.select[data-size='small'],
+.menu[data-size='small'] {
+  --_height: var(--ingrid-input-small-height);
+  --_padding-x: var(--ingrid-input-small-padding-x);
+  --_gap: var(--ingrid-input-small-gap);
+  --_icon: var(--ingrid-input-small-icon-size);
+}
+.select[data-size='medium'],
+.menu[data-size='medium'] {
+  --_height: var(--ingrid-input-medium-height);
+  --_padding-x: var(--ingrid-input-medium-padding-x);
+  --_gap: var(--ingrid-input-medium-gap);
+  --_icon: var(--ingrid-input-medium-icon-size);
+}
+.select[data-size='large'],
+.menu[data-size='large'] {
+  --_height: var(--ingrid-input-large-height);
+  --_padding-x: var(--ingrid-input-large-padding-x);
+  --_gap: var(--ingrid-input-large-gap);
+  --_icon: var(--ingrid-input-large-icon-size);
+}
+
+/* ---- Invalid, states (later rules win: focus < hover < pressed) ------------------------- */
+.select[data-invalid] {
+  --_border: var(--ingrid-input-invalid-border);
+}
+.field[data-focus-visible] { --_overlay: var(--ingrid-input-state-focus); }
+.field[data-hovered] { --_overlay: var(--ingrid-input-state-hover); }
+.field[data-pressed] { --_overlay: var(--ingrid-input-state-pressed); }
+
+/* Disabled: two attributes, so it outranks the rules above. */
+.select[data-disabled][data-size] {
+  --_label: var(--ingrid-input-disabled-label);
+  --_value: var(--ingrid-input-disabled-label);
+  --_border: var(--ingrid-input-disabled-border);
+}
+.select[data-disabled] .field {
+  --_overlay: transparent;
+  cursor: not-allowed;
+}

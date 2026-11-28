@@ -1,0 +1,129 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "Checkbox",
+  "status": "beta",
+  "description": "Turns one option on or off, or shows that some of a group is selected (indeterminate). Hovered, Pressed and Focused come from React Aria.",
+  "category": "inputs",
+  "anatomy": ["container", "box", "mark", "label", "state-overlay", "focus-ring"],
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Box: Small 1rem (16px), Medium 1.25rem (20px), Large 1.5rem (24px)."
+    },
+    "checked": {
+      "values": ["unchecked", "checked", "indeterminate"],
+      "default": "unchecked",
+      "figma": "Checked",
+      "description": "Unchecked, Checked, or Indeterminate (part of a group is selected).",
+      "args": {
+        "unchecked": {
+          "isSelected": false,
+          "isIndeterminate": false
+        },
+        "checked": {
+          "isSelected": true,
+          "isIndeterminate": false
+        },
+        "indeterminate": {
+          "isIndeterminate": true
+        }
+      }
+    },
+    "invalid": {
+      "values": ["false", "true"],
+      "default": "false",
+      "figma": "Invalid",
+      "description": "Shows the error border, e.g. when a required box is left unchecked.",
+      "args": {
+        "false": {
+          "isInvalid": false
+        },
+        "true": {
+          "isInvalid": true
+        }
+      }
+    }
+  },
+  "states": ["default", "hovered", "pressed", "focused", "disabled"],
+  "stateTokenNames": {
+    "hovered": "hover",
+    "pressed": "pressed",
+    "focused": "focus"
+  },
+  "tokens": [
+    {"part": "container", "property": "gap", "token": "size/{size}/gap"},
+    {"part": "box", "property": "width", "token": "size/{size}/control-size"},
+    {"part": "box", "property": "height", "token": "size/{size}/control-size"},
+    {"part": "box", "property": "corner-radius", "token": "size/border-radius"},
+    {"part": "box", "property": "border-width", "token": "size/border-width"},
+    {"part": "box", "property": "background", "token": "color/control/background", "when": {"checked": ["unchecked"]}},
+    {"part": "box", "property": "background", "token": "color/control/selected/background", "when": {"checked": ["checked", "indeterminate"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "box", "property": "background", "token": "color/disabled/background", "when": {"checked": ["checked", "indeterminate"], "state": ["disabled"]}},
+    {"part": "box", "property": "border", "token": "color/control/border", "when": {"checked": ["unchecked"], "invalid": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "box", "property": "border", "token": "color/control/selected/background", "when": {"checked": ["checked", "indeterminate"], "invalid": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "box", "property": "border", "token": "color/invalid/border", "when": {"invalid": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "box", "property": "border", "token": "color/disabled/border", "when": {"checked": ["unchecked"], "state": ["disabled"]}},
+    {"part": "box", "property": "border", "token": "color/disabled/background", "when": {"checked": ["checked", "indeterminate"], "state": ["disabled"]}},
+    {"part": "mark", "property": "color", "token": "color/control/selected/mark", "when": {"checked": ["checked", "indeterminate"]}},
+    {"part": "label", "property": "color", "token": "color/form/label", "when": {"state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "label", "property": "color", "token": "color/disabled/label", "when": {"state": ["disabled"]}},
+    {"part": "label", "property": "textStyle", "token": "Body/Small", "when": {"size": ["small"]}},
+    {"part": "label", "property": "textStyle", "token": "Body/Medium", "when": {"size": ["medium"]}},
+    {"part": "label", "property": "textStyle", "token": "Body/Large", "when": {"size": ["large"]}},
+    {"part": "state-overlay", "property": "fill", "token": "color/state/{state}", "when": {"state": ["hovered", "pressed", "focused"]}},
+    {"part": "focus-ring", "property": "stroke", "token": "colors/focus-ring", "when": {"state": ["focused"]}},
+    {"part": "focus-ring", "property": "stroke-width", "token": "sizes/focus-ring/width", "when": {"state": ["focused"]}},
+    {"part": "focus-ring", "property": "offset", "token": "sizes/focus-ring/offset", "when": {"state": ["focused"]}}
+  ],
+  "a11y": {
+    "role": "checkbox",
+    "requires": ["A visible label, or aria-label when the box stands alone"],
+    "keyboard": ["Space"]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Use a checkbox for an option that takes effect when the form is submitted.",
+        "example": [
+          {"checked": "checked", "children": "Email me updates"},
+          {"checked": "unchecked", "children": "Text me updates"}
+        ]
+      },
+      {
+        "text": "Use indeterminate on a parent box when only some of its children are checked.",
+        "example": [
+          {"checked": "indeterminate", "children": "All notifications"}
+        ]
+      },
+      {
+        "text": "Mark a required box as invalid if it’s left unchecked.",
+        "example": [
+          {"checked": "unchecked", "invalid": "true", "isInvalid": true, "children": "I accept the terms"}
+        ]
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t use a checkbox for a setting that applies at once; use a switch.",
+        "example": [
+          {"checked": "checked", "children": "Dark mode"}
+        ]
+      },
+      {
+        "text": "Don’t write a negative label: checking “Don’t send emails” is hard to read.",
+        "example": [
+          {"checked": "checked", "children": "Don’t send me emails"}
+        ]
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Checkbox",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Inputs/Checkbox"
+  }
+}

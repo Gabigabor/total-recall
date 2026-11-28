@@ -1,0 +1,47 @@
+import type { ReactNode } from 'react';
+import { Button as AriaButton, type ButtonProps as AriaButtonProps } from 'react-aria-components';
+import type { PropValue } from '@updown/contracts';
+import contract from './IconButton.contract.json';
+import styles from './IconButton.module.css';
+
+// Prop types and defaults come from the contract, so code and contract can't disagree.
+export type IconButtonAppearance = PropValue<typeof contract, 'appearance'>;
+export type IconButtonVariant = PropValue<typeof contract, 'variant'>;
+export type IconButtonSize = PropValue<typeof contract, 'size'>;
+
+export interface IconButtonProps extends Omit<AriaButtonProps, 'className' | 'style' | 'children'> {
+  /** The action in words. Required: the button shows no text. */
+  'aria-label': string;
+  /** Any SVG; sized by the button and coloured with the label colour. */
+  icon: ReactNode;
+  appearance?: IconButtonAppearance;
+  /** Colour role. Use inverse only on surface/inverse backgrounds. */
+  variant?: IconButtonVariant;
+  size?: IconButtonSize;
+  className?: string;
+}
+
+export function IconButton({
+  icon,
+  appearance = contract.props.appearance.default,
+  variant = contract.props.variant.default,
+  size = contract.props.size.default,
+  className,
+  ...rest
+}: IconButtonProps) {
+  return (
+    <AriaButton
+      {...rest}
+      className={[styles.button, className].filter(Boolean).join(' ')}
+      data-appearance={appearance}
+      data-variant={variant}
+      data-size={size}
+      data-theme={variant === 'inverse' ? 'light' : undefined}
+      data-part="container"
+    >
+      <span className={styles.overlay} data-part="state-overlay" aria-hidden="true" />
+      <span className={styles.icon} data-part="icon" aria-hidden="true">{icon}</span>
+      <span className={styles.focusRing} data-part="focus-ring" aria-hidden="true" />
+    </AriaButton>
+  );
+}

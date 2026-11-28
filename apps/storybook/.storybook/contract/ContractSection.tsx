@@ -3,7 +3,7 @@
 import { createElement, useLayoutEffect, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
 import { useOf } from '@storybook/addon-docs/blocks';
 import contractsData from '../../../../packages/contracts/dist/contracts.json';
-import { axisName, combinationCount, isLockedLight, whenText, type Contract, type ContractParameters, type ContractRule } from './shared';
+import { argsFor, axisName, combinationCount, isLockedLight, whenText, type Contract, type ContractParameters, type ContractRule } from './shared';
 
 type Render = (args: Record<string, unknown>) => ReactNode;
 type Theme = 'light' | 'dark';
@@ -58,10 +58,10 @@ function Anatomy({ contract, theme, children }: { contract: Contract; theme: The
       const bigUsed = { top: 0, bottom: 0 };
       contract.anatomy.forEach((part, i) => {
         const row = i % 2 === 0 ? 'top' : 'bottom';
-        // Parts with no box of their own right now (e.g. the focus ring when not focused) are
-        // shown just outside the container.
+        // The focus ring has no box until the component is focused: point just outside the
+        // container. Other parts not rendered in this example get no callout.
         let r = rectOf(part);
-        if (!r && container) r = new DOMRect(container.left - 6, container.top - 6, container.width + 12, container.height + 12);
+        if (!r && container && part === 'focus-ring') r = new DOMRect(container.left - 6, container.top - 6, container.width + 12, container.height + 12);
         if (!r) return;
         const big = container ? r.width >= container.width * 0.9 : false;
         const f = big ? (bigFractions[row][bigUsed[row]++ % 3] ?? 0.5) : 0.5;
@@ -111,6 +111,7 @@ function Anatomy({ contract, theme, children }: { contract: Contract; theme: The
           <li key={part} style={{ display: 'flex', gap: 10, alignItems: 'center', fontSize: 13, color: ink }}>
             {badge(i + 1)}
             <code style={chip}>{part}</code>
+            {!callouts.some((c) => c.part === part) && <span style={{ fontSize: 12, color: quiet }}>not shown in this example</span>}
           </li>
         ))}
       </ol>
@@ -230,7 +231,7 @@ export function ContractSection() {
               {def.values.map((value) => (
                 <div key={value} style={{ display: 'grid', gridTemplateRows: '1fr auto' }}>
                   <Stage theme={theme} inverse={isLockedLight(contract, { [key]: value })} height={96}>
-                    {render({ [key]: value })}
+                    {render(argsFor(contract, key, value))}
                   </Stage>
                   <div style={{ padding: '6px 10px', fontSize: 12, textAlign: 'center', color: value === def.default ? ink : quiet, fontWeight: value === def.default ? 600 : 400 }}>
                     {value}

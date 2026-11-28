@@ -1,0 +1,135 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "Select",
+  "status": "beta",
+  "description": "Picks one option from a list that opens under the field. Hovered, Pressed and Focused come from React Aria.",
+  "category": "inputs",
+  "anatomy": [
+    "container",
+    "label",
+    "field",
+    "value",
+    "icon",
+    "description",
+    "error-message",
+    "state-overlay",
+    "focus-ring",
+    "menu",
+    "option"
+  ],
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Field and option height: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px)."
+    },
+    "invalid": {
+      "values": ["false", "true"],
+      "default": "false",
+      "figma": "Invalid",
+      "description": "Shows the error border and the error message instead of the helper text.",
+      "args": {
+        "false": {
+          "isInvalid": false
+        },
+        "true": {
+          "isInvalid": true
+        }
+      }
+    }
+  },
+  "states": ["default", "hovered", "pressed", "focused", "disabled"],
+  "stateTokenNames": {
+    "hovered": "hover",
+    "pressed": "pressed",
+    "focused": "focus"
+  },
+  "tokens": [
+    {"part": "container", "property": "gap", "token": "size/label-gap"},
+    {"part": "label", "property": "color", "token": "color/form/label", "when": {"state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "label", "property": "color", "token": "color/disabled/label", "when": {"state": ["disabled"]}},
+    {"part": "label", "property": "textStyle", "token": "Label/Small", "when": {"size": ["small"]}},
+    {"part": "label", "property": "textStyle", "token": "Label/Medium", "when": {"size": ["medium"]}},
+    {"part": "label", "property": "textStyle", "token": "Label/Large", "when": {"size": ["large"]}},
+    {"part": "field", "property": "height", "token": "size/{size}/height"},
+    {"part": "field", "property": "padding-x", "token": "size/{size}/padding-x"},
+    {"part": "field", "property": "gap", "token": "size/{size}/gap"},
+    {"part": "field", "property": "corner-radius", "token": "size/border-radius"},
+    {"part": "field", "property": "border-width", "token": "size/border-width"},
+    {"part": "field", "property": "background", "token": "color/field/background"},
+    {"part": "field", "property": "border", "token": "color/field/border", "when": {"invalid": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "field", "property": "border", "token": "color/invalid/border", "when": {"invalid": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "field", "property": "border", "token": "color/disabled/border", "when": {"state": ["disabled"]}},
+    {"part": "value", "property": "color", "token": "color/field/text", "when": {"state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "value", "property": "color", "token": "color/disabled/label", "when": {"state": ["disabled"]}},
+    {"part": "value", "property": "placeholder-color", "token": "color/field/placeholder"},
+    {"part": "value", "property": "textStyle", "token": "Body/Small", "when": {"size": ["small"]}},
+    {"part": "value", "property": "textStyle", "token": "Body/Medium", "when": {"size": ["medium"]}},
+    {"part": "value", "property": "textStyle", "token": "Body/Large", "when": {"size": ["large"]}},
+    {"part": "icon", "property": "size", "token": "size/{size}/icon-size"},
+    {"part": "icon", "property": "color", "token": "color/field/text", "when": {"state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "icon", "property": "color", "token": "color/disabled/label", "when": {"state": ["disabled"]}},
+    {"part": "description", "property": "color", "token": "color/form/description", "when": {"invalid": ["false"]}},
+    {"part": "description", "property": "textStyle", "token": "Body/Small", "when": {"invalid": ["false"]}},
+    {"part": "error-message", "property": "color", "token": "color/invalid/text", "when": {"invalid": ["true"]}},
+    {"part": "error-message", "property": "textStyle", "token": "Body/Small", "when": {"invalid": ["true"]}},
+    {"part": "state-overlay", "property": "fill", "token": "color/state/{state}", "when": {"state": ["hovered", "pressed", "focused"]}},
+    {"part": "focus-ring", "property": "stroke", "token": "colors/focus-ring", "when": {"state": ["focused"]}},
+    {"part": "focus-ring", "property": "stroke-width", "token": "sizes/focus-ring/width", "when": {"state": ["focused"]}},
+    {"part": "focus-ring", "property": "offset", "token": "sizes/focus-ring/offset", "when": {"state": ["focused"]}},
+    {"part": "menu", "property": "background", "token": "color/menu/background"},
+    {"part": "menu", "property": "border", "token": "color/menu/border"},
+    {"part": "menu", "property": "border-width", "token": "size/border-width"},
+    {"part": "menu", "property": "corner-radius", "token": "size/menu/border-radius"},
+    {"part": "menu", "property": "padding", "token": "size/menu/padding"},
+    {"part": "option", "property": "height", "token": "size/{size}/height"},
+    {"part": "option", "property": "padding-x", "token": "size/{size}/padding-x"},
+    {"part": "option", "property": "corner-radius", "token": "size/border-radius"},
+    {"part": "option", "property": "color", "token": "color/field/text"},
+    {"part": "option", "property": "selected-background", "token": "color/menu/selected"},
+    {"part": "option", "property": "hover-overlay", "token": "color/state/hover"}
+  ],
+  "a11y": {
+    "role": "button + listbox",
+    "requires": ["A visible label", "An error message that says what to choose"],
+    "keyboard": ["Enter", "Space", "Arrow keys", "Escape"]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Use a select for one choice from about 5 to 15 options; label it and say what to choose in the placeholder.",
+        "example": [
+          {"label": "Country", "placeholder": "Choose a country"}
+        ]
+      },
+      {
+        "text": "Tell the user what to choose when nothing is selected.",
+        "example": [
+          {"label": "Country", "invalid": "true", "isInvalid": true, "errorMessage": "Choose the country you live in."}
+        ]
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t use a select for two or three options; show them all, e.g. as buttons or radio buttons.",
+        "example": [
+          {"label": "Delivery", "placeholder": "Standard or express"}
+        ]
+      },
+      {
+        "text": "Don’t leave out the label and rely on the placeholder.",
+        "example": [
+          {"label": "", "placeholder": "Country", "aria-label": "Country"}
+        ]
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Select",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Inputs/Select"
+  }
+}

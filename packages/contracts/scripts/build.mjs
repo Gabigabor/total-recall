@@ -123,6 +123,9 @@ for (const file of files.sort()) {
   for (const [prop, def] of Object.entries(contract.props)) {
     if (!def.values.includes(def.default)) err(`props.${prop}.default "${def.default}" is not one of its values`);
     if (!def.figma) err(`props.${prop} has no Figma property name`);
+    for (const value of Object.keys(def.args ?? {})) {
+      if (!def.values.includes(value)) err(`props.${prop}.args has "${value}", which is not one of its values`);
+    }
   }
 
   // 2–4. bindings

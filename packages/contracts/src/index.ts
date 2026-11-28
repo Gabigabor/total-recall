@@ -24,6 +24,11 @@ export interface VariantProp {
   /** Figma component property name, e.g. "Appearance". */
   figma: string;
   description?: string;
+  /**
+   * For props that are React Aria booleans in code: the component props each value stands for,
+   * e.g. { false: { isSelected: false }, true: { isSelected: true } }.
+   */
+  args?: Readonly<Record<string, Readonly<Record<string, string | number | boolean>>>>;
 }
 
 /**

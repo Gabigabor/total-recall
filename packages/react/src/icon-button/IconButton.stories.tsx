@@ -1,0 +1,132 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { ComponentProps } from 'react';
+import { IconButton } from './IconButton.tsx';
+import contract from './IconButton.contract.json';
+
+const { appearance, variant, size } = contract.props;
+
+const Plus = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+);
+
+/** The icon is fixed in the stories; examples and controls only set the other props. */
+type IconButtonStoryArgs = Omit<ComponentProps<typeof IconButton>, 'icon'> & { icon?: ComponentProps<typeof IconButton>['icon'] };
+
+const union = (values: readonly string[]) => values.map((v) => `'${v}'`).join(' | ');
+
+const meta = {
+  // Storybook needs a string literal here; pnpm contracts checks it equals contract.storybook.title.
+  title: 'Inputs/Icon Button',
+  component: IconButton,
+  tags: ['autodocs'],
+  decorators: [
+    (Story, { args }) =>
+      args.variant === 'inverse' ? (
+        <div data-theme="light" style={{ display: 'inline-block', padding: 16, background: 'var(--ingrid-color-surface-inverse)' }}>
+          <Story />
+        </div>
+      ) : (
+        <Story />
+      ),
+  ],
+  args: {
+    'aria-label': 'Add',
+    appearance: appearance.default,
+    variant: variant.default,
+    size: size.default,
+    isDisabled: false,
+  },
+  argTypes: {
+    'aria-label': {
+      name: 'Label',
+      control: 'text',
+      description: 'The action in words, read by screen readers. Required: the button shows no text. Prop: `aria-label`.',
+      table: { type: { summary: 'string' } },
+    },
+    appearance: {
+      name: appearance.figma,
+      control: 'radio',
+      options: appearance.values,
+      description: `${appearance.description} Prop: \`appearance\`.`,
+      table: { type: { summary: union(appearance.values) }, defaultValue: { summary: appearance.default } },
+    },
+    variant: {
+      name: variant.figma,
+      control: 'radio',
+      options: variant.values,
+      description: `${variant.description} Prop: \`variant\`.`,
+      table: { type: { summary: union(variant.values) }, defaultValue: { summary: variant.default } },
+    },
+    size: {
+      name: size.figma,
+      control: 'radio',
+      options: size.values,
+      description: `${size.description} Prop: \`size\`.`,
+      table: { type: { summary: union(size.values) }, defaultValue: { summary: size.default } },
+    },
+    isDisabled: {
+      name: 'Disabled',
+      control: 'boolean',
+      description: 'Uses the shared 25% disabled colours and ignores presses. Prop: `isDisabled`.',
+      table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
+    },
+    icon: { table: { disable: true } },
+  },
+  parameters: {
+    docs: {
+      description: {
+        component: `${contract.description} Every colour and size comes from the Inputs tokens; the full specification is \`IconButton.contract.json\`.`,
+      },
+    },
+    tokenInspector: { selector: 'button[data-appearance]' },
+    contract,
+    contractDocs: { selector: 'button[data-appearance]', anatomy: {} },
+    controls: { include: ['Label', appearance.figma, variant.figma, size.figma, 'Disabled'] },
+  },
+  render: ({ icon, ...args }) => <IconButton {...args} icon={icon ?? <Plus />} />,
+} satisfies Meta<IconButtonStoryArgs>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+/** Shown at the top of the Docs page; hidden from the sidebar, because the Docs page replaces it. */
+export const Playground: Story = { tags: ['!dev'] };
+
+/** Highest emphasis. Change Variant in Controls for the other colours. */
+export const Filled: Story = { args: { appearance: 'filled' } };
+
+/** Medium emphasis: next to outlined buttons. */
+export const Outlined: Story = { args: { appearance: 'outlined' } };
+
+/** Lowest emphasis: toolbars and dense layouts. */
+export const Text: Story = { args: { appearance: 'text' } };
+
+/** Every Appearance × Variant × Size, like the Figma component set. Inverse sits on the inverse surface. */
+export const AllVariants: Story = {
+  tags: ['!autodocs'],
+  parameters: { tokenInspector: { disable: true } },
+  render: () => (
+    <div style={{ display: 'grid', gap: 24 }}>
+      {appearance.values.map((a) => (
+        <div key={a} style={{ display: 'grid', gap: 8 }}>
+          {variant.values.map((v) => (
+            <div
+              key={v}
+              data-theme={v === 'inverse' ? 'light' : undefined}
+              style={{ display: 'flex', gap: 12, alignItems: 'center', padding: 8, background: v === 'inverse' ? 'var(--ingrid-color-surface-inverse)' : undefined }}
+            >
+              {size.values.map((s) => (
+                <IconButton key={s} aria-label="Add" icon={<Plus />} appearance={a} variant={v} size={s} />
+              ))}
+              {size.values.map((s) => (
+                <IconButton key={`d-${s}`} aria-label="Add" icon={<Plus />} appearance={a} variant={v} size={s} isDisabled />
+              ))}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  ),
+};

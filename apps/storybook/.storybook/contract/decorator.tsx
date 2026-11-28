@@ -21,8 +21,11 @@ function liveState(el: Element, c: Contract) {
     ['data-pressed', 'pressed'],
     ['data-hovered', 'hovered'],
     ['data-focus-visible', 'focused'],
+    ['data-focus-within', 'focused'], // text fields show their focus ring on any focus
   ];
-  const hit = order.find(([attr, state]) => el.hasAttribute(attr) && c.states.includes(state));
+  // React Aria puts some of these on an inner element (a field's input group, a select's button).
+  const has = (attr: string) => el.hasAttribute(attr) || el.querySelector(`[data-part][${attr}]`) !== null;
+  const hit = order.find(([attr, state]) => has(attr) && c.states.includes(state));
   return hit ? hit[1] : 'default';
 }
 
