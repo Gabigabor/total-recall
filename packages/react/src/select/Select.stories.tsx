@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, ComponentType } from 'react';
 import { Select, SelectOption } from './Select.tsx';
 import contract from './Select.contract.json';
 
@@ -20,7 +20,8 @@ const union = (values: readonly string[]) => values.map((v) => `'${v}'`).join(' 
 const meta = {
   // Storybook needs a string literal here; pnpm contracts checks it equals contract.storybook.title.
   title: 'Inputs/Select',
-  component: Select,
+  // Select is generic and the stories supply the options, so its args are typed for the stories.
+  component: Select as unknown as ComponentType<SelectStoryArgs>,
   tags: ['autodocs'],
   args: {
     label: 'Country',

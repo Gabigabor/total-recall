@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, ComponentType } from 'react';
 import { IconButton } from './IconButton.tsx';
 import contract from './IconButton.contract.json';
 
@@ -19,7 +19,8 @@ const union = (values: readonly string[]) => values.map((v) => `'${v}'`).join(' 
 const meta = {
   // Storybook needs a string literal here; pnpm contracts checks it equals contract.storybook.title.
   title: 'Inputs/Icon Button',
-  component: IconButton,
+  // The stories supply the icon, so it is optional in their args.
+  component: IconButton as ComponentType<IconButtonStoryArgs>,
   tags: ['autodocs'],
   decorators: [
     (Story, { args }) =>
