@@ -198,14 +198,14 @@ export function ContractSection() {
       {partIcons[part]?.map((name) => (
         <span key={name} title={name in icons ? icons[name as IconName].description : undefined} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12, color: quiet }}>
           {name in icons && <Icon name={name as IconName} style={{ fontSize: 16, color: ink }} />}
-          <a href="/?path=/story/icons--all-icons" target="_top" style={{ color: 'inherit' }}>{name}</a>
+          <a href="/?path=/story/foundation-icons--all-icons" target="_top" style={{ color: 'inherit' }}>{name}</a>
         </span>
       ))}
       {slot && (
         <span title={slot.description} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12, color: quiet, whiteSpace: 'nowrap' }}>
           swappable, default
           {slot.default in icons && <Icon name={slot.default as IconName} style={{ fontSize: 16, color: ink }} />}
-          <a href="/?path=/story/icons--all-icons" target="_top" style={{ color: 'inherit' }}>{slot.default}</a>
+          <a href="/?path=/story/foundation-icons--all-icons" target="_top" style={{ color: 'inherit' }}>{slot.default}</a>
         </span>
       )}
     </>

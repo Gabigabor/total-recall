@@ -99,7 +99,7 @@ function Sizes() {
 }
 
 const meta = {
-  title: 'Icons',
+  title: 'Foundation/Icons',
   parameters: { layout: 'fullscreen', controls: { disable: true }, actions: { disable: true } },
 } satisfies Meta;
 export default meta;
