@@ -74,7 +74,7 @@ const meta = {
         component: `${contract.description} Every colour and size comes from the Inputs tokens; the full specification is \`TextField.contract.json\`.`,
       },
     },
-    tokenInspector: { selector: '[data-part="field"]' },
+    tokenInspector: { selector: 'div[data-part="container"]' },
     contract,
     contractDocs: { selector: 'div[data-part="container"]', anatomy: { defaultValue: 'name@example.com' } },
     controls: { include: ['Label', 'Placeholder', 'Description', 'Error message', size.figma, invalid.figma, 'Disabled'] },

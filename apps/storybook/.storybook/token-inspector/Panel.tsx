@@ -47,23 +47,28 @@ export function TokensPanel() {
         <thead>
           <tr>
             <th style={{ ...head, width: 40 }} />
+            <th style={head}>Part</th>
             <th style={head}>Property</th>
             <th style={head}>Token</th>
             <th style={head}>Value ({data.theme})</th>
           </tr>
         </thead>
         {GROUPS.map((group) => {
-          const rows = data.rows.filter((r) => r.group === group);
+          // Grouped by part, parts in the order the component renders them.
+          const partOrder = [...new Set(data.rows.map((r) => r.part))];
+          const rows = data.rows
+            .filter((r) => r.group === group)
+            .sort((a, b) => partOrder.indexOf(a.part) - partOrder.indexOf(b.part));
           if (!rows.length) return null;
           return (
             <tbody key={group}>
               <tr>
-                <td colSpan={4} style={{ ...cell, fontWeight: 700, paddingTop: 14, borderTop: 'none' }}>
+                <td colSpan={5} style={{ ...cell, fontWeight: 700, paddingTop: 14, borderTop: 'none' }}>
                   {group}
                 </td>
               </tr>
-              {rows.map((r) => (
-                <tr key={r.prop} title={`Set by: ${r.selector}`} style={{ opacity: r.active === false ? 0.55 : 1 }}>
+              {rows.map((r, i) => (
+                <tr key={`${r.part}|${r.prop}`} title={`Set by: ${r.selector}`} style={{ opacity: r.active === false ? 0.55 : 1 }}>
                   <td style={cell}>
                     {r.isColour && (
                       <div style={{ width: 24, height: 24, borderRadius: 4, background: checker, overflow: 'hidden' }}>
@@ -71,6 +76,7 @@ export function TokensPanel() {
                       </div>
                     )}
                   </td>
+                  <td style={{ ...cell, ...mono, color: muted }}>{i === 0 || rows[i - 1]?.part !== r.part ? r.part : ''}</td>
                   <td style={cell}>
                     {r.label}
                     {r.active && (

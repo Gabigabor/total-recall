@@ -6,13 +6,29 @@ import type { Decorator } from '@storybook/react-vite';
 import { addons } from 'storybook/preview-api';
 import { textStyles } from '@updown/tokens';
 import contractsData from '../../../../packages/contracts/dist/contracts.json';
-import { winningDeclarations } from '../token-inspector/decorator';
+import { componentParts, winningDeclarations } from '../token-inspector/decorator';
 import { aliasRefs, rawValue, type Theme } from '../tokens-css';
 import { REQUEST_EVENT, RESULT_EVENT, axisName, comboFrom, hasContract, type Contract, type ContractParameters, type ContractResult, type ContractRow } from './shared';
 
 type Binding = { part: string; property: string; token?: string; css?: string; textStyle?: string };
 type Cell = { combo: Record<string, string>; bindings: Binding[] };
-const built = (contractsData as unknown as { contracts: { name: string; matrix: Cell[] }[] }).contracts;
+type Built = Contract & { matrix: Cell[] };
+const built = (contractsData as unknown as { contracts: Built[] }).contracts;
+
+/**
+ * A building block's combination, read from its own element: data-<prop> attributes
+ * (data-size="small", data-invalid present → "true") and data-disabled for the state.
+ */
+function nestedCombo(el: Element, c: Contract) {
+  const combo: Record<string, string> = {};
+  for (const [key, def] of Object.entries(c.props)) {
+    const attr = el.getAttribute(`data-${key}`);
+    const boolean = def.values.length === 2 && def.values.includes('true') && def.values.includes('false');
+    combo[key] = boolean ? (attr !== null && attr !== 'false' ? 'true' : 'false') : attr && def.values.includes(attr) ? attr : def.default;
+  }
+  combo.state = el.hasAttribute('data-disabled') && c.states.includes('disabled') ? 'disabled' : 'default';
+  return combo;
+}
 
 /** The contract state the element is in right now (React Aria's data attributes). */
 function liveState(el: Element, c: Contract) {
@@ -34,9 +50,10 @@ function check(el: Element, c: Contract, args: Record<string, unknown>, theme: s
   const cell = built.find((b) => b.name === c.name)?.matrix.find((m) => Object.entries(combo).every(([k, v]) => m.combo[k] === v));
   if (!cell) return null;
 
-  // Every --ingrid- token the CSS really applies, on the root and on each marked part.
+  // Every --ingrid- token the CSS really applies, on the root and on each marked part (an open
+  // menu included).
   const parts = new Map<string, Element>([[c.anatomy[0] ?? 'container', el]]);
-  el.querySelectorAll('[data-part]').forEach((p) => parts.set(p.getAttribute('data-part') ?? '', p));
+  for (const { part, el: node } of componentParts(el)) if (node !== el && !parts.has(part)) parts.set(part, node);
   const used = new Set<string>();
   for (const node of parts.values()) {
     for (const d of winningDeclarations(node).values()) {
@@ -45,16 +62,15 @@ function check(el: Element, c: Contract, args: Record<string, unknown>, theme: s
   }
 
   const style = getComputedStyle(el);
-  const rows: ContractRow[] = cell.bindings.map((b) => {
+  const mode: Theme = theme === 'dark' ? 'dark' : 'light';
+  const row = (b: Binding, target: Element | undefined, via?: string): ContractRow => {
     if (b.textStyle) {
       const className = (textStyles as Record<string, string>)[b.textStyle];
-      const target = parts.get(b.part);
       const ok = target ? !!className && (target.closest(`.${className}`) !== null || target.classList.contains(className)) : null;
-      return { part: b.part, property: b.property, token: b.textStyle, textStyle: b.textStyle, ok };
+      return { part: b.part, property: b.property, token: b.textStyle, textStyle: b.textStyle, ok, via };
     }
     const css = b.css ?? '';
-    const resolved = style.getPropertyValue(css).trim();
-    const mode: Theme = theme === 'dark' ? 'dark' : 'light';
+    const resolved = getComputedStyle(target ?? el).getPropertyValue(css).trim() || style.getPropertyValue(css).trim();
     return {
       part: b.part,
       property: b.property,
@@ -64,9 +80,23 @@ function check(el: Element, c: Contract, args: Record<string, unknown>, theme: s
       alias: aliasRefs(css, mode),
       raw: rawValue(css, mode),
       isColour: !!resolved && !/^-?[\d.]+(px|rem)?$/.test(resolved) && CSS.supports('color', resolved),
-      ok: parts.has(b.part) ? used.has(css) : null,
+      ok: target ? used.has(css) : null,
+      via,
     };
-  });
+  };
+
+  const rows: ContractRow[] = [];
+  for (const b of cell.bindings) rows.push(row(b, parts.get(b.part)));
+  // Building blocks (a field's FormLabel, FormHelperText): their tokens are in their own
+  // contract, for the combination their element is in.
+  for (const [part, name] of Object.entries(c.components ?? {})) {
+    const target = parts.get(part);
+    const nested = built.find((n) => n.name === name);
+    if (!target || !nested) continue;
+    const combo = nestedCombo(target, nested);
+    const nestedCell = nested.matrix.find((m) => Object.entries(combo).every(([k, v]) => m.combo[k] === v));
+    for (const b of nestedCell?.bindings ?? []) rows.push(row({ ...b, part }, target, name));
+  }
 
   return {
     name: c.name,
