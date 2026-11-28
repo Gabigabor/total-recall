@@ -1,0 +1,73 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "Menu",
+  "status": "beta",
+  "description": "An overlay surface that lists items: actions to run (Menu) or options to choose from (MenuListBox, what a Select opens). It holds Menu Items, grouped by optional headed sections and separators.",
+  "category": "inputs",
+  "anatomy": ["container", "item", "section-header", "separator"],
+  "components": {
+    "item": "MenuItem"
+  },
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Size of the items inside: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px) high."
+    }
+  },
+  "states": ["default"],
+  "tokens": [
+    {"part": "container", "property": "background", "token": "color/menu/background"},
+    {"part": "container", "property": "border", "token": "color/menu/border"},
+    {"part": "container", "property": "border-width", "token": "size/border-width"},
+    {"part": "container", "property": "corner-radius", "token": "size/menu/border-radius"},
+    {"part": "container", "property": "padding", "token": "size/menu/padding"},
+    {"part": "section-header", "property": "height", "token": "size/{size}/height"},
+    {"part": "section-header", "property": "padding-x", "token": "size/{size}/padding-x"},
+    {"part": "section-header", "property": "color", "token": "color/form/description"},
+    {"part": "section-header", "property": "textStyle", "token": "Label/Small"},
+    {"part": "separator", "property": "background", "token": "color/menu/border"},
+    {"part": "separator", "property": "height", "token": "size/border-width"},
+    {"part": "separator", "property": "margin-y", "token": "size/menu/padding"}
+  ],
+  "a11y": {
+    "role": "menu (actions) or listbox (options)",
+    "requires": [
+      "A trigger with a visible label or aria-label; the menu takes its name from it",
+      "Every item has text, even when it shows an icon"
+    ],
+    "keyboard": [
+      "Arrow Up / Arrow Down",
+      "Home / End",
+      "Enter / Space",
+      "Escape",
+      "Typing a letter jumps to the first item that starts with it"
+    ]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Group related actions in sections, and put destructive actions last, after a separator."
+      },
+      {
+        "text": "Keep item text short: a verb for actions (Edit, Duplicate), a noun for options."
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t put more than about 10 to 15 items in one menu; split it into sections or use a searchable list."
+      },
+      {
+        "text": "Don’t nest more than one level of submenus."
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Menu",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Inputs/Menu"
+  }
+}

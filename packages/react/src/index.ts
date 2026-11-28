@@ -25,3 +25,9 @@ export { default as formHelperTextContract } from './form-helper-text/FormHelper
 export { ControlLabel } from './control-label/ControlLabel.tsx';
 export type { ControlLabelProps, ControlLabelSize } from './control-label/ControlLabel.tsx';
 export { default as controlLabelContract } from './control-label/ControlLabel.contract.json';
+export { Menu, MenuListBox, MenuPopover, MenuSection, MenuSeparator, MenuTrigger, SubmenuTrigger } from './menu/Menu.tsx';
+export type { MenuProps, MenuListBoxProps, MenuPopoverProps, MenuSectionProps, MenuSize } from './menu/Menu.tsx';
+export { default as menuContract } from './menu/Menu.contract.json';
+export { MenuItem, MenuOption } from './menu-item/MenuItem.tsx';
+export type { MenuItemProps, MenuOptionProps, MenuItemSize, MenuItemVariant } from './menu-item/MenuItem.tsx';
+export { default as menuItemContract } from './menu-item/MenuItem.contract.json';

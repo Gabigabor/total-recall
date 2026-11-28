@@ -1,12 +1,8 @@
 import type { ReactNode } from 'react';
 import {
   Button,
-  ListBox,
-  ListBoxItem,
-  Popover,
   Select as AriaSelect,
   SelectValue,
-  type ListBoxItemProps,
   type SelectProps as AriaSelectProps,
   type ValidationResult,
 } from 'react-aria-components';
@@ -16,6 +12,8 @@ import { Icon } from '@updown/icons';
 import contract from './Select.contract.json';
 import { FormLabel } from '../form-label/FormLabel.tsx';
 import { FormHelperText, FormValidationMessage } from '../form-helper-text/FormHelperText.tsx';
+import { MenuListBox, MenuPopover } from '../menu/Menu.tsx';
+import { MenuOption, type MenuOptionProps } from '../menu-item/MenuItem.tsx';
 import styles from './Select.module.css';
 
 export type SelectSize = PropValue<typeof contract, 'size'>;
@@ -44,9 +42,9 @@ const VALUE_STYLE: Record<SelectSize, string> = {
 };
 
 // Invalid is React Aria's isInvalid (data-invalid on the root). The field is a Button, so it gets
-// data-hovered, data-pressed and data-focus-visible. The list opens in a Popover (a portal), so it
-// carries data-size itself. Label, hint and validation message are the FormLabel and
-// FormHelperText building blocks.
+// data-hovered, data-pressed and data-focus-visible. Label, hint and validation message are the
+// FormLabel and FormHelperText building blocks; the list is the Menu surface (MenuListBox in a
+// MenuPopover) with MenuOption rows.
 export function Select<T extends object>({
   size = contract.props.size.default,
   label,
@@ -84,18 +82,21 @@ export function Select<T extends object>({
               </FormHelperText>
             )
           )}
-          <Popover className={styles.menu} data-size={size} data-part="menu">
-            <ListBox items={items} className={[styles.list, VALUE_STYLE[size]].join(' ')}>
+          <MenuPopover>
+            <MenuListBox items={items} size={size} data-part="menu">
               {children}
-            </ListBox>
-          </Popover>
+            </MenuListBox>
+          </MenuPopover>
         </>
       )}
     </AriaSelect>
   );
 }
 
-/** One option in a Select. Its text is the `children`; give it an `id` to select it by value. */
-export function SelectOption(props: Omit<ListBoxItemProps, 'className' | 'style'>) {
-  return <ListBoxItem {...props} className={styles.option} data-part="option" />;
+/**
+ * One option in a Select: a MenuOption. Its text is the `children`; give it an `id` to select it
+ * by value. It can show an icon (`icon`), and the selected option shows a check mark.
+ */
+export function SelectOption(props: Omit<MenuOptionProps, 'className'>) {
+  return <MenuOption {...props} data-part="option" />;
 }
