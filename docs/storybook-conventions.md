@@ -113,7 +113,9 @@ Lay the file out like `Button.stories.tsx`:
     by their Figma names, the icon slots (**Show leading icon**, **Leading icon**, …), **Disabled**.
     Each description is the contract's description followed by ``Prop: `name`.``; each
     `table` gives the type union and the default.
-  - `parameters.tokenInspector.selector`: the component root, e.g. `button[data-appearance]`.
+  - `parameters.tokenInspector.selector`: the component root, e.g. `button[data-appearance]`, the
+    same element as `contractDocs.selector`. The Tokens tab reads the root and every part inside it
+    (and an open menu), so never point it at an inner part.
   - `parameters.contract`: the imported contract JSON.
   - `parameters.contractDocs`: `selector` (the root) and `anatomy` (props for the anatomy
     drawing, every optional part switched on).
@@ -161,6 +163,15 @@ Everywhere a token value is shown (Tokens pages, Tokens tab, Contract tab):
 - **Raw value under it**, following every alias, in that mode (`#7fbd00`, `#000000 at 5%`).
   Primitives show the raw value only.
 - **Sizes as rem with px**: `1.5rem (24px)`.
+
+What each tab covers:
+
+- **Tokens tab**: every token the rendered component uses right now, on the root and on each
+  part, grouped by part. A private property set on the root (`--_border`) is listed under the
+  part that uses it (the field).
+- **Contract tab**: every binding the contract lists for the current combination, each checked
+  against the CSS, followed by the tokens of its building blocks (Form Label, Form Helper
+  Text), read from their own contracts for the combination their element is in.
 
 Use the shared pieces, never a local copy: `aliasRefs` and `rawValue` from
 `.storybook/tokens-css.ts`, `TokenValueView` from `.storybook/token-value.tsx`, `withPx` from

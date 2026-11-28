@@ -18,6 +18,8 @@ export type TokenInspectorParameter = { selector?: string; disable?: boolean };
 export const GROUPS = ['Colour', 'States', 'Size & spacing', 'Typography'] as const;
 
 export type TokenRow = {
+  /** The contract anatomy part (data-part) the property belongs to. */
+  part: string;
   label: string;
   prop: string;
   /**

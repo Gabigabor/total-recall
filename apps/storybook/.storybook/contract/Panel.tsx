@@ -65,7 +65,16 @@ export function ContractPanel() {
         <tbody>
           {data.rows.map((r, i) => (
             <tr key={i}>
-              <td style={cell}>{i === 0 || data.rows[i - 1]?.part !== r.part ? r.part : ''}</td>
+              <td style={cell}>
+                {i === 0 || data.rows[i - 1]?.part !== r.part || data.rows[i - 1]?.via !== r.via ? (
+                  <>
+                    {r.part}
+                    {r.via && <div style={{ fontSize: 11, color: muted }}>{r.via} contract</div>}
+                  </>
+                ) : (
+                  ''
+                )}
+              </td>
               <td style={cell}>{r.property}</td>
               <td style={cell}>
                 <code style={mono}>{r.css ?? r.textStyle}</code>

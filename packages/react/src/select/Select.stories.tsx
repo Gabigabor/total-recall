@@ -83,7 +83,7 @@ const meta = {
         component: `${contract.description} Options are \`SelectOption\` elements. Every colour and size comes from the Inputs tokens; the full specification is \`Select.contract.json\`.`,
       },
     },
-    tokenInspector: { selector: 'button[data-part="field"]' },
+    tokenInspector: { selector: 'div[data-part="container"]' },
     contract,
     contractDocs: { selector: 'div[data-part="container"]', anatomy: { defaultSelectedKey: 'Hungary' } },
     controls: { include: ['Label', 'Placeholder', 'Description', 'Error message', size.figma, invalid.figma, 'Disabled'] },

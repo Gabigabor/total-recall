@@ -105,6 +105,8 @@ export type ContractRow = {
   isColour?: boolean;
   /** true: the rendered component uses it; false: it doesn't; null: can't tell (part not rendered). */
   ok: boolean | null;
+  /** Set when the part is a building block: the nested component whose contract lists the token. */
+  via?: string;
 };
 
 export type ContractResult = {

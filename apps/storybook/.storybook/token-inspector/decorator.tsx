@@ -1,5 +1,6 @@
 // Story side of the "Tokens" tab (ported from Ingrid): works out which tokens the rendered component is using
-// right now (current props, interaction state and colour mode) and sends them to the tab.
+// right now (current props, interaction state and colour mode) and sends them to the tab. It reads
+// the root and every part (data-part), so tokens set on an inner element show up too.
 //
 // The browser only exposes final values (#7fbd00), so the token names come from the CSS rules
 // themselves: we find every rule that matches the element, pick the winning declaration the way
@@ -100,43 +101,81 @@ export function winningDeclarations(el: Element) {
 
 const isColour = (v: string) => !!v && !/^-?[\d.]+(px|rem)?$/.test(v) && CSS.supports('color', v);
 
-function inspect(el: Element, theme: Theme): TokenResult {
-  const style = getComputedStyle(el);
-  const rows: TokenRow[] = [];
-  for (const d of winningDeclarations(el).values()) {
-    const names = [...d.value.matchAll(/var\((--ingrid-[\w-]+)\)/g)].map((m) => m[1] ?? '');
-    const resolved = d.prop.startsWith('--_')
-      ? style.getPropertyValue(d.prop).trim()
-      : names.length === 1
-        ? style.getPropertyValue(names[0] ?? '').trim()
-        : style.getPropertyValue(d.prop).trim();
-    const colour = isColour(resolved);
-    rows.push({
-      label: label(d.prop),
-      prop: d.prop,
-      tokens: names.map((name) => ({
-        name,
-        pointsTo: aliasChain(name, theme).map((c) => shortValue(`var(${c})`)),
-        alias: aliasRefs(name, theme),
-        raw: rawValue(name, theme),
-      })),
-      value: d.value,
-      resolved,
-      isColour: colour,
-      selector: d.selector,
-      group:
-        d.prop in STATE_PROPS
-          ? 'States'
-          : /font|line-height|letter/.test(d.prop)
-            ? 'Typography'
-            : colour || d.prop === 'outline'
-              ? 'Colour'
-              : 'Size & spacing',
-      active: d.prop in STATE_PROPS ? el.hasAttribute(STATE_PROPS[d.prop] ?? '') : undefined,
-    });
+/**
+ * The rendered component as its contract parts: the root, every [data-part] inside it, and an
+ * open popover's parts (a Select's menu and options live in a portal outside the root).
+ */
+export function componentParts(root: Element): { part: string; el: Element }[] {
+  const els = new Set<Element>([root, ...Array.from(root.querySelectorAll('[data-part]'))]);
+  if (root.querySelector('[aria-expanded="true"]')) {
+    document.querySelectorAll('[data-part="menu"], [data-part="menu"] [data-part]').forEach((el) => els.add(el));
   }
-  const states = ['disabled', 'pressed', 'hovered', 'focus-visible'].filter((s) => el.hasAttribute(`data-${s}`));
-  return { rows, state: states.length ? states.join(' + ') : 'default', theme };
+  return [...els].map((el) => ({ part: el.getAttribute('data-part') ?? 'container', el }));
+}
+
+function inspect(root: Element, theme: Theme): TokenResult {
+  const parts = componentParts(root);
+  const declared = parts.map(({ part, el }) => ({ part, el, decls: [...winningDeclarations(el).values()] }));
+
+  // A private property (--_border) is often set on the root and used by a part (the field's
+  // border): show it under the part that uses it.
+  const consumer = new Map<string, string>();
+  for (const { part, el, decls } of declared) {
+    for (const d of decls) {
+      for (const m of d.value.matchAll(/var\((--_[\w-]+)/g)) {
+        const name = m[1] ?? '';
+        if (!consumer.has(name) || el !== root) consumer.set(name, part);
+      }
+    }
+  }
+
+  const rows: TokenRow[] = [];
+  const seen = new Set<string>();
+  for (const { part: ownPart, el, decls } of declared) {
+    const style = getComputedStyle(el);
+    for (const d of decls) {
+      const part = d.prop.startsWith('--_') ? (consumer.get(d.prop) ?? ownPart) : ownPart;
+      const key = `${part}|${d.prop}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const names = [...d.value.matchAll(/var\((--ingrid-[\w-]+)\)/g)].map((m) => m[1] ?? '');
+      const resolved = d.prop.startsWith('--_')
+        ? style.getPropertyValue(d.prop).trim()
+        : names.length === 1
+          ? style.getPropertyValue(names[0] ?? '').trim()
+          : style.getPropertyValue(d.prop).trim();
+      const colour = isColour(resolved);
+      rows.push({
+        part,
+        label: label(d.prop),
+        prop: d.prop,
+        tokens: names.map((name) => ({
+          name,
+          pointsTo: aliasChain(name, theme).map((c) => shortValue(`var(${c})`)),
+          alias: aliasRefs(name, theme),
+          raw: rawValue(name, theme),
+        })),
+        value: d.value,
+        resolved,
+        isColour: colour,
+        selector: d.selector,
+        group:
+          d.prop in STATE_PROPS
+            ? 'States'
+            : /font|line-height|letter/.test(d.prop)
+              ? 'Typography'
+              : colour || d.prop === 'outline'
+                ? 'Colour'
+                : 'Size & spacing',
+        active: d.prop in STATE_PROPS ? parts.some((p) => p.el.hasAttribute(STATE_PROPS[d.prop] ?? '')) : undefined,
+      });
+    }
+  }
+  // React Aria sets some states on an inner part (a field's input group, a select's button).
+  const states = ['disabled', 'pressed', 'hovered', 'focus-visible', 'focus-within'].filter((s) =>
+    parts.some((p) => p.el.hasAttribute(`data-${s}`)),
+  );
+  return { rows, state: states.length ? [...new Set(states.map((s) => (s === 'focus-within' ? 'focus-visible' : s)))].join(' + ') : 'default', theme };
 }
 
 function Inspector({ selector, theme, children }: { selector: string; theme: Theme; children: React.ReactNode }) {
