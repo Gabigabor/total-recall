@@ -49,7 +49,13 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   `packages/icons/icons.json` and `<Name>.tsx` draws it with `<Icon name="…">` **(checked)**.
   Icon slots the user fills (a Button's leading icon) are not listed. The Docs page shows the
   icons next to their part in the anatomy.
-- `storybook.title` is `<Category>/<Name>`, e.g. `Inputs/Button`.
+- `storybook.title` is `<Group>/<Name>`, e.g. `Buttons/Button`. The group is the navigation
+  group (Storybook sidebar, later Figma pages), not the token collection (`category`):
+  - **Buttons**: actions (Button, Icon Button).
+  - **Inputs**: form controls and their building blocks (Text Field, Select, Checkbox, Switch,
+    Form Label, Form Helper Text, Control Label, Menu Item).
+  - **Containers**: elements that hold other content (Menu; later Card, Dialog…).
+  A new group also goes into `storySort` in `.storybook/preview.tsx`.
 
 ## 2. Component and CSS
 

@@ -68,6 +68,6 @@
     "stateProperty": "State"
   },
   "storybook": {
-    "title": "Inputs/Menu"
+    "title": "Containers/Menu"
   }
 }

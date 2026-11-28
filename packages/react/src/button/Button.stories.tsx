@@ -20,7 +20,7 @@ const union = (values: readonly string[]) => values.map((v) => `'${v}'`).join(' 
 
 const meta = {
   // Storybook needs a string literal here; pnpm contracts checks it equals contract.storybook.title.
-  title: 'Inputs/Button',
+  title: 'Buttons/Button',
   component: Button,
   // Docs page: the live example with a "Show code" button, then the property table with controls.
   tags: ['autodocs'],

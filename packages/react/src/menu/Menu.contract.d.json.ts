@@ -89,7 +89,7 @@ declare const contract: {
     readonly "stateProperty": "State";
   };
   readonly "storybook": {
-    readonly "title": "Inputs/Menu";
+    readonly "title": "Containers/Menu";
   };
 };
 export default contract;

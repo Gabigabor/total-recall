@@ -378,7 +378,7 @@ declare const contract: {
     };
   };
   readonly "storybook": {
-    readonly "title": "Inputs/Button";
+    readonly "title": "Buttons/Button";
   };
 };
 export default contract;
