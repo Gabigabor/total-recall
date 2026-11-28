@@ -52,14 +52,14 @@ export function iconSlotArgs(contract: { iconSlots?: Readonly<Record<string, Ico
 
   /** Story args → component props: drops icons whose switch is off, and the switches. */
   function apply<T extends object>(storyArgs: T): T {
-    const props: Record<string, unknown> = { ...storyArgs };
+    const props = { ...storyArgs } as Record<string, unknown>;
     for (const slot of slots) {
       if (!slot.toggle) continue;
       const toggle = toggleArg(slot.prop);
       if (!props[toggle]) props[slot.prop] = undefined;
       delete props[toggle];
     }
-    return props as T;
+    return props as unknown as T;
   }
 
   /** Every slot showing its default icon (anatomy drawings, overview stories). */
