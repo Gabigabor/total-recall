@@ -8,15 +8,17 @@
     "node": ">=22"
   },
   "scripts": {
+    "icons": "node packages/icons/scripts/build.mjs",
+    "icons:sync": "node packages/icons/scripts/sync.mjs",
     "tokens": "node packages/tokens/scripts/build.mjs",
     "tokens:validate": "node packages/tokens/scripts/validate.mjs",
     "contracts": "node packages/contracts/scripts/build.mjs",
     "contracts:format": "node packages/contracts/scripts/format.mjs",
     "lint:css": "node scripts/check-css-tokens.mjs",
-    "check": "pnpm tokens && pnpm tokens:validate && pnpm contracts && pnpm lint:css",
-    "typecheck": "tsc -p packages/react --noEmit && tsc -p packages/tokens --noEmit && tsc -p apps/storybook --noEmit",
-    "storybook": "pnpm tokens && pnpm contracts && pnpm --filter @updown/storybook dev",
-    "build-storybook": "pnpm tokens && pnpm contracts && pnpm --filter @updown/storybook build"
+    "check": "pnpm icons && pnpm tokens && pnpm tokens:validate && pnpm contracts && pnpm lint:css",
+    "typecheck": "tsc -p packages/react --noEmit && tsc -p packages/tokens --noEmit && tsc -p packages/icons --noEmit && tsc -p apps/storybook --noEmit",
+    "storybook": "pnpm icons && pnpm tokens && pnpm contracts && pnpm --filter @updown/storybook dev",
+    "build-storybook": "pnpm icons && pnpm tokens && pnpm contracts && pnpm --filter @updown/storybook build"
   },
   "devDependencies": {
     "typescript": "^5.9.0"

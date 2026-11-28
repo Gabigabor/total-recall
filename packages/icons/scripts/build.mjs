@@ -1,0 +1,114 @@
+// Validates icons.json against the committed SVGs of the active set and generates
+// src/generated/icons.ts (the data the <Icon> component draws) and dist/icons.json (the same
+// icons as SVG strings, for the Figma sync plugin).
+//
+// It checks that:
+//   1. every icon name is kebab-case and has a source, a group and a description;
+//   2. the set has a set.json and a license file;
+//   3. every source has an SVG in sets/<set>/svg, and no SVG is unused (pnpm icons:sync fixes both);
+//   4. every SVG uses the set's viewBox and only simple shapes (path, circle, rect, line,
+//      polyline, polygon), so it can be drawn from data and rebuilt in Figma.
+// No dependencies: `node packages/icons/scripts/build.mjs`.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const mapping = JSON.parse(fs.readFileSync(path.join(root, 'icons.json'), 'utf8'));
+const setDir = path.join(root, 'sets', mapping.set ?? '');
+const problems = [];
+
+if (!fs.existsSync(path.join(setDir, 'set.json'))) {
+  console.error(`Icon check failed: sets/${mapping.set}/set.json is missing.`);
+  process.exit(1);
+}
+const set = JSON.parse(fs.readFileSync(path.join(setDir, 'set.json'), 'utf8'));
+for (const key of ['name', 'package', 'version', 'url', 'license', 'licenseFile', 'viewBox', 'iconsDir']) {
+  if (!set[key]) problems.push(`sets/${mapping.set}/set.json has no "${key}"`);
+}
+if (set.licenseFile && !fs.existsSync(path.join(setDir, set.licenseFile))) problems.push(`sets/${mapping.set}/${set.licenseFile} is missing`);
+
+// Root attributes that carry the drawing style (fill icons vs stroke icons), as React props.
+const ROOT_ATTRS = { fill: 'fill', stroke: 'stroke', 'stroke-width': 'strokeWidth', 'stroke-linecap': 'strokeLinecap', 'stroke-linejoin': 'strokeLinejoin' };
+const SHAPES = new Set(['path', 'circle', 'rect', 'line', 'polyline', 'polygon']);
+const SHAPE_ATTRS = new Set(['d', 'cx', 'cy', 'r', 'rx', 'ry', 'x', 'y', 'width', 'height', 'x1', 'y1', 'x2', 'y2', 'points', 'fill-rule', 'clip-rule', 'opacity']);
+const camel = (s) => s.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+const attrs = (s) => Object.fromEntries([...s.matchAll(/([a-zA-Z:-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
+
+function parse(file, svg) {
+  const m = svg.match(/^<svg\b([^>]*)>([\s\S]*)<\/svg>\s*$/);
+  if (!m) { problems.push(`${file}: not a single <svg> element`); return null; }
+  const rootAttrs = attrs(m[1]);
+  if (rootAttrs.viewBox !== set.viewBox) problems.push(`${file}: viewBox is "${rootAttrs.viewBox}", the set uses "${set.viewBox}"`);
+  const style = {};
+  for (const [k, prop] of Object.entries(ROOT_ATTRS)) if (rootAttrs[k] !== undefined) style[prop] = rootAttrs[k];
+  const shapes = [];
+  const body = m[2].replace(/<!--[\s\S]*?-->/g, '').trim();
+  const rest = body.replace(/<([a-z]+)\b([^>]*?)\/>/g, (_, tag, a) => {
+    if (!SHAPES.has(tag)) { problems.push(`${file}: <${tag}> is not supported (only ${[...SHAPES].join(', ')})`); return ''; }
+    const props = {};
+    for (const [k, v] of Object.entries(attrs(a))) {
+      if (!SHAPE_ATTRS.has(k)) problems.push(`${file}: attribute ${k} on <${tag}> is not supported`);
+      else props[camel(k)] = v;
+    }
+    shapes.push({ tag, props });
+    return '';
+  });
+  if (rest.trim()) problems.push(`${file}: unsupported markup "${rest.trim().slice(0, 40)}…"`);
+  return { style, shapes };
+}
+
+const svgDir = path.join(setDir, 'svg');
+const files = new Set(fs.existsSync(svgDir) ? fs.readdirSync(svgDir).filter((f) => f.endsWith('.svg')) : []);
+const used = new Set();
+const out = {};
+const figma = {};
+
+for (const [name, icon] of Object.entries(mapping.icons ?? {})) {
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) problems.push(`"${name}": icon names are kebab-case`);
+  for (const key of ['source', 'group', 'description']) if (!icon[key]) problems.push(`"${name}" has no ${key}`);
+  if (!icon.source) continue;
+  const file = `${icon.source}.svg`;
+  used.add(file);
+  if (!files.has(file)) { problems.push(`"${name}": sets/${mapping.set}/svg/${file} is missing (run pnpm icons:sync)`); continue; }
+  const svg = fs.readFileSync(path.join(svgDir, file), 'utf8');
+  const drawn = parse(`sets/${mapping.set}/svg/${file}`, svg);
+  if (!drawn) continue;
+  out[name] = { group: icon.group, description: icon.description, source: icon.source, ...drawn };
+  figma[name] = { group: icon.group, description: icon.description, source: icon.source, svg: svg.trim() };
+}
+for (const file of files) if (!used.has(file)) problems.push(`sets/${mapping.set}/svg/${file} is not used by icons.json (run pnpm icons:sync)`);
+
+if (problems.length) {
+  console.error(`Icon check failed with ${problems.length} problem(s):\n${problems.map((p) => `  - ${p}`).join('\n')}`);
+  process.exit(1);
+}
+
+const info = { name: set.name, version: set.version, url: set.url, license: set.license, viewBox: set.viewBox };
+const ts = `// Generated by \`pnpm icons\` from icons.json and sets/${mapping.set}. Do not edit.
+export const iconSet = ${JSON.stringify(info)} as const;
+
+export type IconShape = { tag: 'path' | 'circle' | 'rect' | 'line' | 'polyline' | 'polygon'; props: Record<string, string> };
+export type IconData = {
+  group: string;
+  description: string;
+  /** The icon's name in ${set.name}. */
+  source: string;
+  /** Drawing style from the set's SVG root: fill icons or stroke icons. */
+  style: Record<string, string>;
+  shapes: readonly IconShape[];
+};
+
+export const icons = {
+${Object.entries(out).map(([name, d]) => `  ${JSON.stringify(name)}: ${JSON.stringify(d)},`).join('\n')}
+} as const satisfies Record<string, IconData>;
+
+export type IconName = keyof typeof icons;
+`;
+const tsPath = path.join(root, 'src/generated/icons.ts');
+fs.mkdirSync(path.dirname(tsPath), { recursive: true });
+if (!fs.existsSync(tsPath) || fs.readFileSync(tsPath, 'utf8') !== ts) fs.writeFileSync(tsPath, ts);
+
+fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
+fs.writeFileSync(path.join(root, 'dist/icons.json'), JSON.stringify({ set: info, icons: figma }, null, 2) + '\n');
+console.log(`${Object.keys(out).length} icons valid (${set.name} ${set.version}). Wrote src/generated/icons.ts and dist/icons.json`);

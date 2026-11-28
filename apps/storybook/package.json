@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@updown/contracts": "workspace:*",
+    "@updown/icons": "workspace:*",
     "@updown/react": "workspace:*",
     "@updown/tokens": "workspace:*",
     "react": "^19.0.0",

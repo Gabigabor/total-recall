@@ -5,6 +5,9 @@
   "description": "Turns one option on or off, or shows that some of a group is selected (indeterminate). Hovered, Pressed and Focused come from React Aria.",
   "category": "inputs",
   "anatomy": ["container", "box", "mark", "label", "state-overlay", "focus-ring"],
+  "icons": {
+    "mark": ["check", "remove"]
+  },
   "props": {
     "size": {
       "values": ["small", "medium", "large"],

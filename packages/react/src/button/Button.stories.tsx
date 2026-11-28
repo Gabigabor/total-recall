@@ -2,14 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ComponentProps } from 'react';
 import { Button } from './Button.tsx';
 import contract from './Button.contract.json';
+import { Icon } from '@updown/icons';
 
 const { appearance, variant, size } = contract.props;
 
-const Plus = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
-    <path d="M12 5v14M5 12h14" />
-  </svg>
-);
+const Plus = () => <Icon name="add" />;
 
 /** Story-only switches: the icons themselves are fixed, the controls just turn them on or off. */
 type ButtonStoryArgs = ComponentProps<typeof Button> & {

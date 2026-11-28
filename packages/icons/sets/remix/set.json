@@ -1,0 +1,10 @@
+{
+  "name": "Remix Icon",
+  "package": "remixicon",
+  "version": "4.9.1",
+  "url": "https://remixicon.com",
+  "license": "Remix Icon License v1.0",
+  "licenseFile": "LICENSE",
+  "viewBox": "0 0 24 24",
+  "iconsDir": "icons"
+}

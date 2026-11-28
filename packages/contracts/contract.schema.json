@@ -313,6 +313,18 @@
         "type": "string",
         "pattern": "^[A-Z][A-Za-z0-9]*$"
       }
+    },
+    "icons": {
+      "type": "object",
+      "description": "Icons a part always draws, by semantic name from packages/icons/icons.json, e.g. { \"icon\": [\"chevron-down\"] }. List every icon the part can show (e.g. check and remove for a checkbox mark). Slots the user fills (a Button's leading icon) are not listed.",
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        }
+      }
     }
   }
 }
