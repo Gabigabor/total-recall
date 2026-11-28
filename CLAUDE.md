@@ -47,6 +47,24 @@ to open a pull request**. Don't open one, and don't push to an existing PR's bra
 say yes. Ask in the user's language (they currently write in Hungarian), e.g.
 "Elkészült, a checkek zöldek. Nyissak PR-t?"
 
+## Always give the exact local update commands
+
+Whenever a change is pushed, a PR is opened or the user needs to see something locally, end the
+reply with the exact commands to type in the repo folder, in a code block, in order. Say whether
+Storybook must be stopped first (Ctrl+C) and restarted, and include `pnpm install` whenever a
+package or dependency changed. For example:
+
+```sh
+# stop Storybook first (Ctrl+C)
+git fetch
+git checkout <branch>
+git pull
+pnpm install        # only if dependencies changed
+pnpm storybook
+```
+
+After a PR is merged: `git checkout main` and `git pull` (plus `pnpm install` if needed).
+
 ## Commands
 
 ```sh
