@@ -14,6 +14,11 @@
     "state-overlay",
     "focus-ring"
   ],
+  "components": {
+    "label": "FormLabel",
+    "description": "FormHelperText",
+    "error-message": "FormHelperText"
+  },
   "props": {
     "size": {
       "values": ["small", "medium", "large"],
@@ -43,11 +48,6 @@
   },
   "tokens": [
     {"part": "container", "property": "gap", "token": "size/label-gap"},
-    {"part": "label", "property": "color", "token": "color/form/label", "when": {"state": ["default", "hovered", "focused"]}},
-    {"part": "label", "property": "color", "token": "color/disabled/label", "when": {"state": ["disabled"]}},
-    {"part": "label", "property": "textStyle", "token": "Label/Small", "when": {"size": ["small"]}},
-    {"part": "label", "property": "textStyle", "token": "Label/Medium", "when": {"size": ["medium"]}},
-    {"part": "label", "property": "textStyle", "token": "Label/Large", "when": {"size": ["large"]}},
     {"part": "field", "property": "height", "token": "size/{size}/height"},
     {"part": "field", "property": "padding-x", "token": "size/{size}/padding-x"},
     {"part": "field", "property": "corner-radius", "token": "size/border-radius"},
@@ -63,11 +63,6 @@
     {"part": "value", "property": "textStyle", "token": "Body/Small", "when": {"size": ["small"]}},
     {"part": "value", "property": "textStyle", "token": "Body/Medium", "when": {"size": ["medium"]}},
     {"part": "value", "property": "textStyle", "token": "Body/Large", "when": {"size": ["large"]}},
-    {"part": "description", "property": "color", "token": "color/form/description", "when": {"invalid": ["false"], "state": ["default", "hovered", "focused"]}},
-    {"part": "description", "property": "color", "token": "color/disabled/label", "when": {"invalid": ["false"], "state": ["disabled"]}},
-    {"part": "description", "property": "textStyle", "token": "Body/Small", "when": {"invalid": ["false"]}},
-    {"part": "error-message", "property": "color", "token": "color/invalid/text", "when": {"invalid": ["true"]}},
-    {"part": "error-message", "property": "textStyle", "token": "Body/Small", "when": {"invalid": ["true"]}},
     {"part": "state-overlay", "property": "fill", "token": "color/state/hover", "when": {"state": ["hovered"]}},
     {"part": "focus-ring", "property": "stroke", "token": "colors/focus-ring", "when": {"state": ["focused"]}},
     {"part": "focus-ring", "property": "stroke-width", "token": "sizes/focus-ring/width", "when": {"state": ["focused"]}},

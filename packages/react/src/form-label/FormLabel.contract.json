@@ -1,0 +1,65 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "FormLabel",
+  "status": "beta",
+  "description": "The label of a form control. A building block: Text Field and Select use it, and so can any new field.",
+  "category": "inputs",
+  "anatomy": ["container"],
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Matches the field it labels: Label/Small, Label/Medium or Label/Large."
+    }
+  },
+  "states": ["default", "disabled"],
+  "tokens": [
+    {"part": "container", "property": "color", "token": "color/form/label", "when": {"state": ["default"]}},
+    {"part": "container", "property": "color", "token": "color/disabled/label", "when": {"state": ["disabled"]}},
+    {"part": "container", "property": "textStyle", "token": "Label/Small", "when": {"size": ["small"]}},
+    {"part": "container", "property": "textStyle", "token": "Label/Medium", "when": {"size": ["medium"]}},
+    {"part": "container", "property": "textStyle", "token": "Label/Large", "when": {"size": ["large"]}}
+  ],
+  "a11y": {
+    "role": "label",
+    "requires": ["Inside a field it is linked automatically; on its own, point it at the control with htmlFor"],
+    "keyboard": []
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Name what to enter in one or two words, in sentence case.",
+        "example": [
+          {"children": "Email address"}
+        ]
+      },
+      {
+        "text": "Use the size of the field it labels.",
+        "example": [
+          {"size": "small", "children": "Small"},
+          {"size": "medium", "children": "Medium"},
+          {"size": "large", "children": "Large"}
+        ]
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t end a label with a colon or write it in capitals.",
+        "example": [
+          {"children": "EMAIL ADDRESS:"}
+        ]
+      },
+      {
+        "text": "Don’t replace the label with a placeholder; the label stays visible while the user types."
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Form Label",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Inputs/Form Label"
+  }
+}

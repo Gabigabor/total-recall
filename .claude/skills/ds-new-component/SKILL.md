@@ -44,7 +44,9 @@ fits. Missing ones go through the `ds-add-token` skill. Show the plan and wait f
    drawn live on the Docs page (a rule may have no example; `"background": "surface"` keeps a
    locked combination, e.g. inverse, off its dark background for a Don't). Run `pnpm contracts`:
    it validates the file and generates `<Name>.contract.d.json.ts` (commit it, never edit it).
-2. **`<Name>.tsx`**: wraps the React Aria component. Prop types and defaults come from the
+2. **`<Name>.tsx`**: wraps the React Aria component. Labels, hints and validation messages
+   are the `FormLabel` and `FormHelperText` building blocks (list them in the contract's
+   `components` and pass `data-part="<part>"`), never new markup. Prop types and defaults come from the
    contract (`import contract from './<Name>.contract.json'`,
    `PropValue<typeof contract, 'size'>`, `contract.props.size.default`). Props
    reach CSS as `data-*` attributes; React Aria adds `data-hovered`, `data-pressed`,

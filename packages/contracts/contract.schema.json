@@ -305,6 +305,14 @@
           "type": "string"
         }
       }
+    },
+    "components": {
+      "type": "object",
+      "description": "Parts that are other components (building blocks), e.g. { \"label\": \"FormLabel\" }. Their tokens live in that component's contract; in Figma they are nested instances. Pass data-part=\"<part>\" to the nested component.",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Za-z0-9]*$"
+      }
     }
   }
 }

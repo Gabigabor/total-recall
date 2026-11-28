@@ -16,3 +16,9 @@ export { default as textFieldContract } from './text-field/TextField.contract.js
 export { Select, SelectOption } from './select/Select.tsx';
 export type { SelectProps, SelectSize } from './select/Select.tsx';
 export { default as selectContract } from './select/Select.contract.json';
+export { FormLabel } from './form-label/FormLabel.tsx';
+export type { FormLabelProps, FormLabelSize } from './form-label/FormLabel.tsx';
+export { default as formLabelContract } from './form-label/FormLabel.contract.json';
+export { FormHelperText } from './form-helper-text/FormHelperText.tsx';
+export type { FormHelperTextProps } from './form-helper-text/FormHelperText.tsx';
+export { default as formHelperTextContract } from './form-helper-text/FormHelperText.contract.json';

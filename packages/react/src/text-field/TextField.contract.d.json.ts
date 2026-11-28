@@ -6,6 +6,11 @@ declare const contract: {
   readonly "description": "A single line of text input with its label, helper text and error message. Hovered and Focused come from React Aria.";
   readonly "category": "inputs";
   readonly "anatomy": readonly ["container", "label", "field", "value", "description", "error-message", "state-overlay", "focus-ring"];
+  readonly "components": {
+    readonly "label": "FormLabel";
+    readonly "description": "FormHelperText";
+    readonly "error-message": "FormHelperText";
+  };
   readonly "props": {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
@@ -37,41 +42,6 @@ declare const contract: {
     readonly "part": "container";
     readonly "property": "gap";
     readonly "token": "size/label-gap";
-  }, {
-    readonly "part": "label";
-    readonly "property": "color";
-    readonly "token": "color/form/label";
-    readonly "when": {
-      readonly "state": readonly ["default", "hovered", "focused"];
-    };
-  }, {
-    readonly "part": "label";
-    readonly "property": "color";
-    readonly "token": "color/disabled/label";
-    readonly "when": {
-      readonly "state": readonly ["disabled"];
-    };
-  }, {
-    readonly "part": "label";
-    readonly "property": "textStyle";
-    readonly "token": "Label/Small";
-    readonly "when": {
-      readonly "size": readonly ["small"];
-    };
-  }, {
-    readonly "part": "label";
-    readonly "property": "textStyle";
-    readonly "token": "Label/Medium";
-    readonly "when": {
-      readonly "size": readonly ["medium"];
-    };
-  }, {
-    readonly "part": "label";
-    readonly "property": "textStyle";
-    readonly "token": "Label/Large";
-    readonly "when": {
-      readonly "size": readonly ["large"];
-    };
   }, {
     readonly "part": "field";
     readonly "property": "height";
@@ -163,43 +133,6 @@ declare const contract: {
     readonly "token": "Body/Large";
     readonly "when": {
       readonly "size": readonly ["large"];
-    };
-  }, {
-    readonly "part": "description";
-    readonly "property": "color";
-    readonly "token": "color/form/description";
-    readonly "when": {
-      readonly "invalid": readonly ["false"];
-      readonly "state": readonly ["default", "hovered", "focused"];
-    };
-  }, {
-    readonly "part": "description";
-    readonly "property": "color";
-    readonly "token": "color/disabled/label";
-    readonly "when": {
-      readonly "invalid": readonly ["false"];
-      readonly "state": readonly ["disabled"];
-    };
-  }, {
-    readonly "part": "description";
-    readonly "property": "textStyle";
-    readonly "token": "Body/Small";
-    readonly "when": {
-      readonly "invalid": readonly ["false"];
-    };
-  }, {
-    readonly "part": "error-message";
-    readonly "property": "color";
-    readonly "token": "color/invalid/text";
-    readonly "when": {
-      readonly "invalid": readonly ["true"];
-    };
-  }, {
-    readonly "part": "error-message";
-    readonly "property": "textStyle";
-    readonly "token": "Body/Small";
-    readonly "when": {
-      readonly "invalid": readonly ["true"];
     };
   }, {
     readonly "part": "state-overlay";

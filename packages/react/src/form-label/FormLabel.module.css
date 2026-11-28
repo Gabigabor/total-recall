@@ -1,0 +1,13 @@
+/*
+ * Form Label. Every value comes from a token listed in FormLabel.contract.json; the contract
+ * check fails if this file uses a token the contract doesn't list, or misses one it does.
+ * The text style (Label/Small … Large) is a class set by the component.
+ */
+
+.label {
+  color: var(--ingrid-input-form-label);
+}
+
+.label[data-disabled] {
+  color: var(--ingrid-input-disabled-label);
+}

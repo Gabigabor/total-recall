@@ -70,6 +70,11 @@ export interface Contract {
   category: string;
   /** Named layers. These become Figma layer names; each is marked with data-part in the component. */
   anatomy: readonly string[];
+  /**
+   * Parts that are other components (building blocks), e.g. { label: 'FormLabel' }. Their tokens
+   * live in that component's contract; in Figma they are nested instances.
+   */
+  components?: Readonly<Record<string, string>>;
   props: Readonly<Record<string, VariantProp>>;
   /** Interaction states. 'default' first. In Figma they become the State property. */
   states: readonly string[];

@@ -54,6 +54,9 @@ export function isLockedLight(c: Contract, props: Record<string, unknown>) {
   return Object.entries(lock).every(([key, vals]) => vals.includes(String(props[key] ?? c.props[key]?.default)));
 }
 
+/** Storybook Docs URL for a story title, e.g. "Inputs/Form Label" -> /?path=/docs/inputs-form-label--docs. */
+export const docsHref = (title: string) => `/?path=/docs/${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}--docs`;
+
 /** Number of prop × state combinations the contract covers. */
 export const combinationCount = (c: Contract) =>
   Object.values(c.props).reduce((n, p) => n * p.values.length, 1) * c.states.length;

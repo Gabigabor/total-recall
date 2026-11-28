@@ -31,6 +31,10 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   - Example props must use valid values **(checked)**.
   - Locked combinations (inverse) sit on `surface/inverse` automatically; use
     `"background": "surface"` to show one on the wrong surface in a don't.
+- **Building blocks**: a part that is another component is listed in `components`
+  (`{"label": "FormLabel"}`). It has no token bindings in this contract (they live in the
+  building block's contract) **(checked)**, and the component passes `data-part="<part>"` to it.
+  In Figma it is a nested instance. The Docs page links to it.
 - `storybook.title` is `<Category>/<Name>`, e.g. `Inputs/Button`.
 
 ## 2. Component and CSS
@@ -58,6 +62,17 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   disabled must be one of these tokens **(checked)**.
 - CSS uses only `var(--ingrid-…)` category tokens, text-style classes and the focus-ring tokens;
   no raw values **(checked by `pnpm lint:css`)**. Sizes come out of the tokens as rem.
+
+### Building blocks to reuse
+
+| Building block | Use it for | Notes |
+| --- | --- | --- |
+| `FormLabel` | the label of every form control | `size` matches the field; `isDisabled` from the field |
+| `FormHelperText` | the hint under a field **and** its validation message | `isInvalid` switches to the error colour and the field's errorMessage slot; show the hint while valid, the message while invalid |
+
+New fields (Text Area, Combo Box, Radio Group…) use these instead of their own label or helper
+markup. Read `isInvalid`, `isDisabled` and `validation` from React Aria's render props so
+built-in validation (`isRequired`, `validate`) shows up too.
 
 ## 3. Stories (`<Name>.stories.tsx`)
 

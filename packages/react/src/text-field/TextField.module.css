@@ -7,17 +7,15 @@
  */
 
 .textField {
-  --_label: var(--ingrid-input-form-label);
   --_border: var(--ingrid-input-field-border);
   --_value: var(--ingrid-input-field-text);
   --_placeholder: var(--ingrid-input-field-placeholder);
-  --_description: var(--ingrid-input-form-description);
   --_overlay: transparent;
 
+  /* Label, field and helper text: FormLabel and FormHelperText bring their own colours. */
   display: inline-flex;
   flex-direction: column;
   gap: var(--ingrid-input-label-gap);
-  color: var(--_label);
 }
 
 .field {
@@ -58,17 +56,6 @@
   opacity: 1;
 }
 
-.description {
-  color: var(--_description);
-}
-.error {
-  color: var(--ingrid-input-invalid-text);
-}
-/* The error message replaces the helper text while the field is invalid. */
-.textField[data-invalid] .description {
-  display: none;
-}
-
 /* Focus ring: its own layer outside the field, shown while the field has focus. */
 .focusRing {
   position: absolute;
@@ -106,10 +93,8 @@
 
 /* Disabled: two attributes, so it outranks the rules above. */
 .textField[data-disabled][data-size] {
-  --_label: var(--ingrid-input-disabled-label);
   --_value: var(--ingrid-input-disabled-label);
   --_placeholder: var(--ingrid-input-disabled-label);
-  --_description: var(--ingrid-input-disabled-label);
   --_border: var(--ingrid-input-disabled-border);
 }
 .textField[data-disabled] .field {
