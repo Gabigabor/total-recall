@@ -2,6 +2,7 @@
 // Everything visual is the real component, rendered live, so the page can't fall out of date.
 import { createElement, useLayoutEffect, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
 import { useOf } from '@storybook/addon-docs/blocks';
+import { Icon, icons, type IconName } from '@updown/icons';
 import contractsData from '../../../../packages/contracts/dist/contracts.json';
 import { argsFor, axisName, combinationCount, docsHref, isLockedLight, whenText, type Contract, type ContractParameters, type ContractRule } from './shared';
 
@@ -178,8 +179,19 @@ export function ContractSection() {
       <span>{label}</span>
     );
   };
-  const nested = (part: string) =>
-    components[part] ? <span style={{ fontSize: 12, color: quiet }}>↳ {componentLink(components[part])}</span> : null;
+  const partIcons = contract.icons ?? {};
+  // A part that is a building block links to it; a part that draws icons shows them by name.
+  const nested = (part: string) => (
+    <>
+      {components[part] && <span style={{ fontSize: 12, color: quiet }}>↳ {componentLink(components[part])}</span>}
+      {partIcons[part]?.map((name) => (
+        <span key={name} title={name in icons ? icons[name as IconName].description : undefined} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12, color: quiet }}>
+          {name in icons && <Icon name={name as IconName} style={{ fontSize: 16, color: ink }} />}
+          <a href="/?path=/story/icons--all-icons" target="_top" style={{ color: 'inherit' }}>{name}</a>
+        </span>
+      ))}
+    </>
+  );
   const tokenCount = built ? Object.keys(built.resolvedTokens).length : undefined;
   const anatomyNumber = (part: string) => contract.anatomy.indexOf(part) + 1;
 

@@ -35,6 +35,11 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   (`{"label": "FormLabel"}`). It has no token bindings in this contract (they live in the
   building block's contract) **(checked)**, and the component passes `data-part="<part>"` to it.
   In Figma it is a nested instance. The Docs page links to it.
+- **Icons**: a part that always draws an icon lists it by semantic name under `icons`
+  (`{"icon": ["chevron-down"]}`, `{"mark": ["check", "remove"]}`). Every name exists in
+  `packages/icons/icons.json` and `<Name>.tsx` draws it with `<Icon name="…">` **(checked)**.
+  Icon slots the user fills (a Button's leading icon) are not listed. The Docs page shows the
+  icons next to their part in the anatomy.
 - `storybook.title` is `<Category>/<Name>`, e.g. `Inputs/Button`.
 
 ## 2. Component and CSS
@@ -63,12 +68,23 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
 - CSS uses only `var(--ingrid-…)` category tokens, text-style classes and the focus-ring tokens;
   no raw values **(checked by `pnpm lint:css`)**. Sizes come out of the tokens as rem.
 
+- **Icons** come from `@updown/icons` only: `<Icon name="chevron-down" />`, by semantic name,
+  never by the icon set's own name. A component never draws its own `<svg>` **(checked)**.
+  Put the icon in a part span (`data-part="icon"`) whose CSS sets the size from the
+  component's icon-size token (`width`/`height` on the span, `.icon > svg { width: 100%;
+  height: 100% }`); the colour follows the label through `currentColor`, and disabled sets
+  `color/disabled/icon`. Decorative icons need nothing else (they are `aria-hidden`); an icon
+  that is the only content gets an accessible name on its control (Icon Button's `aria-label`)
+  or `label` on the Icon. A missing name is added to `icons.json` (ask first, like a token),
+  then `pnpm icons:sync`.
+
 ### Building blocks to reuse
 
 | Building block | Use it for | Notes |
 | --- | --- | --- |
 | `FormLabel` | the label of every form control | `size` matches the field; `isDisabled` from the field |
 | `FormHelperText` | the hint under a field **and** its validation message | `isInvalid` switches to the error colour and the field's errorMessage slot; show the hint while valid, the message while invalid |
+| `Icon` (`@updown/icons`) | every icon, by semantic name | 1em square, `currentColor`; the slot sets the size |
 
 New fields (Text Area, Combo Box, Radio Group…) use these instead of their own label or helper
 markup. Read `isInvalid` and `isDisabled` from React Aria's render props; while invalid, render
@@ -148,9 +164,9 @@ Use the shared pieces, never a local copy: `aliasRefs` and `rawValue` from
 ## 7. Before you hand off
 
 ```sh
-pnpm check       # tokens, taxonomy, contracts, component CSS
+pnpm check       # icons, tokens, taxonomy, contracts, component CSS
 pnpm typecheck
-pnpm storybook   # Docs page in Light and Dark; each story; Tokens and Contract tabs
+pnpm storybook   # Docs page in Light and Dark; each story; Tokens and Contract tabs; Icons page
 ```
 
 Then commit on a branch and ask whether to open a pull request.

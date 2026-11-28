@@ -16,6 +16,8 @@
 //      color/(inverse/)disabled/background | border | label | icon;
 //   9. every part listed in "components" is an anatomy part, has no token bindings of its own
 //      (they belong to the nested component), and names a component that has a contract.
+//  10. every part listed in "icons" is an anatomy part, every icon name exists in
+//      packages/icons/icons.json, and <Name>.tsx draws it with <Icon name=…>.
 //
 // It also writes <Name>.contract.d.json.ts: the contract's exact literal types, so that
 // `import contract from './Button.contract.json'` gives 'filled' | 'outlined' | 'text'
@@ -77,6 +79,7 @@ const fill = (template, combo, contract) =>
     return k === 'state' ? (contract.stateTokenNames?.[v] ?? v) : v;
   });
 
+const ICONS = new Set(Object.keys(JSON.parse(fs.readFileSync(path.resolve(repo, 'packages/icons/icons.json'), 'utf8')).icons));
 const KNOWN = new Set(Object.keys(JSON.parse(fs.readFileSync(path.resolve(here, '../contract.schema.json'), 'utf8')).properties));
 
 // Literal TypeScript type of a JSON value, readonly all the way down.
@@ -183,9 +186,11 @@ for (const file of files.sort()) {
 
   // 7. anatomy marked in the component; rule examples valid
   const tsxFile = path.join(dir, `${name}.tsx`);
+  let tsxSource;
   if (!fs.existsSync(tsxFile)) err(`missing ${name}.tsx`);
   else {
     const tsx = fs.readFileSync(tsxFile, 'utf8');
+    tsxSource = tsx;
     for (const part of contract.anatomy) {
       if (!tsx.includes(`data-part="${part}"`)) err(`anatomy part "${part}" is not marked with data-part="${part}" in ${name}.tsx`);
     }
@@ -207,6 +212,16 @@ for (const file of files.sort()) {
     if (!contract.anatomy.includes(part)) err(`components.${part}: "${part}" is not an anatomy part`);
     if (contract.tokens.some((b) => b.part === part)) err(`components.${part}: part "${part}" is ${component}; its tokens belong in ${component}.contract.json`);
   }
+
+  // 10. icons by semantic name
+  for (const [part, names] of Object.entries(contract.icons ?? {})) {
+    if (!contract.anatomy.includes(part)) err(`icons.${part}: "${part}" is not an anatomy part`);
+    for (const icon of names) {
+      if (!ICONS.has(icon)) err(`icons.${part}: "${icon}" is not in packages/icons/icons.json`);
+      else if (tsxSource !== undefined && !new RegExp(`['"]${icon}['"]`).test(tsxSource)) err(`icons.${part}: ${name}.tsx never draws "${icon}"`);
+    }
+  }
+  if (tsxSource !== undefined && /<svg\b/.test(tsxSource)) err(`${name}.tsx draws its own <svg>; use <Icon name="…"> from @updown/icons and list it under "icons"`);
 
   // 6. stories
   const storyFile = path.join(dir, `${name}.stories.tsx`);

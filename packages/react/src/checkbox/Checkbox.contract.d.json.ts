@@ -6,6 +6,9 @@ declare const contract: {
   readonly "description": "Turns one option on or off, or shows that some of a group is selected (indeterminate). Hovered, Pressed and Focused come from React Aria.";
   readonly "category": "inputs";
   readonly "anatomy": readonly ["container", "box", "mark", "label", "state-overlay", "focus-ring"];
+  readonly "icons": {
+    readonly "mark": readonly ["check", "remove"];
+  };
   readonly "props": {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];

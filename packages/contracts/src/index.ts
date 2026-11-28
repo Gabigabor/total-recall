@@ -75,6 +75,11 @@ export interface Contract {
    * live in that component's contract; in Figma they are nested instances.
    */
   components?: Readonly<Record<string, string>>;
+  /**
+   * Icons a part always draws, by semantic name from packages/icons/icons.json, e.g.
+   * { icon: ['chevron-down'] }. Slots the user fills (a Button's leading icon) are not listed.
+   */
+  icons?: Readonly<Record<string, readonly string[]>>;
   props: Readonly<Record<string, VariantProp>>;
   /** Interaction states. 'default' first. In Figma they become the State property. */
   states: readonly string[];

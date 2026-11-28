@@ -22,6 +22,9 @@
     "description": "FormHelperText",
     "error-message": "FormHelperText"
   },
+  "icons": {
+    "icon": ["chevron-down"]
+  },
   "props": {
     "size": {
       "values": ["small", "medium", "large"],

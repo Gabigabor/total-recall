@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Checkbox as AriaCheckbox, type CheckboxProps as AriaCheckboxProps } from 'react-aria-components';
 import { textStyles } from '@updown/tokens';
 import type { PropValue } from '@updown/contracts';
+import { Icon } from '@updown/icons';
 import contract from './Checkbox.contract.json';
 import styles from './Checkbox.module.css';
 
@@ -29,9 +30,9 @@ export function Checkbox({ size = contract.props.size.default, children, classNa
         <>
           <span className={styles.box} data-part="box" aria-hidden="true">
             <span className={styles.overlay} data-part="state-overlay" />
-            <svg className={styles.mark} data-part="mark" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
-              {isIndeterminate ? <path d="M4.5 9h9" /> : isSelected ? <path d="M4 9.5l3.2 3.2L14 5.5" /> : null}
-            </svg>
+            <span className={styles.mark} data-part="mark">
+              {isIndeterminate ? <Icon name="remove" /> : isSelected ? <Icon name="check" /> : null}
+            </span>
             <span className={styles.focusRing} data-part="focus-ring" />
           </span>
           {children != null && (

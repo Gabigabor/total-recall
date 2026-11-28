@@ -11,6 +11,9 @@ declare const contract: {
     readonly "description": "FormHelperText";
     readonly "error-message": "FormHelperText";
   };
+  readonly "icons": {
+    readonly "icon": readonly ["chevron-down"];
+  };
   readonly "props": {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
