@@ -4,6 +4,8 @@ const config: StorybookConfig = {
   // Stories live next to what they show: components in packages/react, token pages in
   // packages/tokens, icon pages in packages/icons. Storybook's own pages (About) are MDX here.
   stories: ['../src/**/*.mdx', '../../../packages/*/src/**/*.stories.@(ts|tsx)'],
+  // The Ingrid logo (sidebar) and favicon.
+  staticDirs: ['../public'],
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y'],
   framework: { name: '@storybook/react-vite', options: {} },
   // GitHub Pages serves the site from /updown/.

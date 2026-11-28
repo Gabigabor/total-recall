@@ -1,10 +1,24 @@
 import React from 'react';
 import { addons, types } from 'storybook/manager-api';
+import { create } from 'storybook/theming';
 import { AddonPanel } from 'storybook/internal/components';
 import { TokensPanel } from './token-inspector/Panel';
 import { ADDON_ID, PANEL_ID, isTokenInspectorOff } from './token-inspector/shared';
 import { ContractPanel } from './contract/Panel';
 import { ADDON_ID as CONTRACT_ADDON_ID, PANEL_ID as CONTRACT_PANEL_ID } from './contract/shared';
+
+// Ingrid branding: the logo in the sidebar. The UI follows the OS colour scheme, and so does the
+// logo (its SVG switches ink with prefers-color-scheme). Paths are relative for GitHub Pages.
+const dark = window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+addons.setConfig({
+  theme: create({
+    base: dark ? 'dark' : 'light',
+    brandTitle: 'Ingrid design system',
+    brandUrl: './',
+    brandTarget: '_self',
+    brandImage: './ingrid-logo.svg',
+  }),
+});
 
 // "Tokens" tab next to Controls. Shown only on stories that set parameters.tokenInspector.selector.
 addons.register(ADDON_ID, () => {
