@@ -10,14 +10,12 @@
   --_track-bg: var(--ingrid-input-control-background);
   --_track-border: var(--ingrid-input-control-border);
   --_thumb: var(--ingrid-input-control-border);
-  --_label: var(--ingrid-input-form-label);
   --_overlay: transparent;
   --_shift: 0;
 
   display: inline-flex;
   align-items: center;
   gap: var(--_gap);
-  color: var(--_label);
   cursor: pointer;
   outline: none;
   -webkit-tap-highlight-color: transparent;
@@ -104,7 +102,6 @@
 /* Disabled: two attributes, so it outranks the rules above. */
 .switch[data-disabled][data-size] {
   --_overlay: transparent;
-  --_label: var(--ingrid-input-disabled-label);
   --_track-border: var(--ingrid-input-disabled-border);
   --_thumb: var(--ingrid-input-disabled-icon);
   cursor: not-allowed;

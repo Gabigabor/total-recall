@@ -9,14 +9,12 @@
 .checkbox {
   --_bg: var(--ingrid-input-control-background);
   --_border: var(--ingrid-input-control-border);
-  --_label: var(--ingrid-input-form-label);
   --_mark: var(--ingrid-input-control-selected-mark);
   --_overlay: transparent;
 
   display: inline-flex;
   align-items: center;
   gap: var(--_gap);
-  color: var(--_label);
   cursor: pointer;
   outline: none;
   -webkit-tap-highlight-color: transparent;
@@ -101,7 +99,6 @@
 /* Disabled: two attributes, so it outranks the rules above. */
 .checkbox[data-disabled][data-size] {
   --_overlay: transparent;
-  --_label: var(--ingrid-input-disabled-label);
   --_border: var(--ingrid-input-disabled-border);
   cursor: not-allowed;
 }

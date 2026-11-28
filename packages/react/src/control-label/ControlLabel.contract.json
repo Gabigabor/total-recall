@@ -1,0 +1,65 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "ControlLabel",
+  "status": "beta",
+  "description": "The text next to a selection control, which names the option or setting. A building block: Checkbox and Switch use it, and so can Radio and any new control.",
+  "category": "inputs",
+  "anatomy": ["container"],
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Matches the control it names: Body/Small, Body/Medium or Body/Large."
+    }
+  },
+  "states": ["default", "disabled"],
+  "tokens": [
+    {"part": "container", "property": "color", "token": "color/form/label", "when": {"state": ["default"]}},
+    {"part": "container", "property": "color", "token": "color/disabled/label", "when": {"state": ["disabled"]}},
+    {"part": "container", "property": "textStyle", "token": "Body/Small", "when": {"size": ["small"]}},
+    {"part": "container", "property": "textStyle", "token": "Body/Medium", "when": {"size": ["medium"]}},
+    {"part": "container", "property": "textStyle", "token": "Body/Large", "when": {"size": ["large"]}}
+  ],
+  "a11y": {
+    "role": "none",
+    "requires": ["Sits inside the control’s own label element, so the text becomes the control’s accessible name"],
+    "keyboard": []
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Name the option or setting in a few words, in sentence case: what is true when it is on.",
+        "example": [
+          {"children": "Remember me"}
+        ]
+      },
+      {
+        "text": "Use the size of the control it names.",
+        "example": [
+          {"size": "small", "children": "Small"},
+          {"size": "medium", "children": "Medium"},
+          {"size": "large", "children": "Large"}
+        ]
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t phrase it as a question or a negative (“Don’t send emails?”).",
+        "example": [
+          {"children": "Don’t send me emails?"}
+        ]
+      },
+      {
+        "text": "Don’t use it for a field’s label above the input; that is the Form Label."
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Control Label",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Inputs/Control Label"
+  }
+}

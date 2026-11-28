@@ -92,11 +92,12 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
 | Building block | Use it for | Notes |
 | --- | --- | --- |
 | `FormLabel` | the label of every form control | `size` matches the field; `isDisabled` from the field |
+| `ControlLabel` | the text next to a selection control (Checkbox, Switch, Radio) | `size` matches the control; `isDisabled` from the control's render props; Body/* text style (Form Label is Label/*) |
 | `FormHelperText` | the hint under a field **and** its validation message | `isInvalid` switches to the error colour and the field's errorMessage slot; show the hint while valid, the message while invalid |
 | `Icon` (`@updown/icons`) | every icon, by semantic name | 1em square, `currentColor`; the slot sets the size |
 
-New fields (Text Area, Combo Box, Radio Group…) use these instead of their own label or helper
-markup. Read `isInvalid` and `isDisabled` from React Aria's render props; while invalid, render
+New fields (Text Area, Combo Box, Radio Group…) and selection controls (Radio) use these instead
+of their own label or helper markup. Read `isInvalid` and `isDisabled` from React Aria's render props; while invalid, render
 `FormValidationMessage` (a FormHelperText that reads the field's validation result), so
 built-in validation (`isRequired`, `validate`) shows its messages when no `errorMessage` is given.
 

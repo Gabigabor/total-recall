@@ -22,3 +22,6 @@ export { default as formLabelContract } from './form-label/FormLabel.contract.js
 export { FormHelperText, FormValidationMessage } from './form-helper-text/FormHelperText.tsx';
 export type { FormHelperTextProps, FormValidationMessageProps } from './form-helper-text/FormHelperText.tsx';
 export { default as formHelperTextContract } from './form-helper-text/FormHelperText.contract.json';
+export { ControlLabel } from './control-label/ControlLabel.tsx';
+export type { ControlLabelProps, ControlLabelSize } from './control-label/ControlLabel.tsx';
+export { default as controlLabelContract } from './control-label/ControlLabel.contract.json';

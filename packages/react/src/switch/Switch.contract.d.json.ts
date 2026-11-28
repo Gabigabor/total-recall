@@ -6,6 +6,9 @@ declare const contract: {
   readonly "description": "Turns a setting on or off at once, with no save step. Hovered, Pressed and Focused come from React Aria.";
   readonly "category": "inputs";
   readonly "anatomy": readonly ["container", "track", "thumb", "label", "state-overlay", "focus-ring"];
+  readonly "components": {
+    readonly "label": "ControlLabel";
+  };
   readonly "props": {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
@@ -147,41 +150,6 @@ declare const contract: {
     readonly "token": "color/disabled/icon";
     readonly "when": {
       readonly "state": readonly ["disabled"];
-    };
-  }, {
-    readonly "part": "label";
-    readonly "property": "color";
-    readonly "token": "color/form/label";
-    readonly "when": {
-      readonly "state": readonly ["default", "hovered", "pressed", "focused"];
-    };
-  }, {
-    readonly "part": "label";
-    readonly "property": "color";
-    readonly "token": "color/disabled/label";
-    readonly "when": {
-      readonly "state": readonly ["disabled"];
-    };
-  }, {
-    readonly "part": "label";
-    readonly "property": "textStyle";
-    readonly "token": "Body/Small";
-    readonly "when": {
-      readonly "size": readonly ["small"];
-    };
-  }, {
-    readonly "part": "label";
-    readonly "property": "textStyle";
-    readonly "token": "Body/Medium";
-    readonly "when": {
-      readonly "size": readonly ["medium"];
-    };
-  }, {
-    readonly "part": "label";
-    readonly "property": "textStyle";
-    readonly "token": "Body/Large";
-    readonly "when": {
-      readonly "size": readonly ["large"];
     };
   }, {
     readonly "part": "state-overlay";

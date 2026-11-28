@@ -45,7 +45,7 @@ fits. Missing ones go through the `ds-add-token` skill. Show the plan and wait f
    locked combination, e.g. inverse, off its dark background for a Don't). Run `pnpm contracts`:
    it validates the file and generates `<Name>.contract.d.json.ts` (commit it, never edit it).
 2. **`<Name>.tsx`**: wraps the React Aria component. Labels, hints and validation messages
-   are the `FormLabel` and `FormHelperText` building blocks (list them in the contract's
+   are the `FormLabel`, `FormHelperText` and `ControlLabel` (text next to a checkbox, switch or radio) building blocks (list them in the contract's
    `components` and pass `data-part="<part>"`), never new markup. Icons are `<Icon name="…">` from `@updown/icons` by semantic name (list the ones a part always draws in the contract's `icons`), never an inline `<svg>`; if a name is missing from `packages/icons/icons.json`, ask before adding it. An icon the user can swap (it depends on the use, like a Button's leading icon) is an `IconSlot` prop listed under the contract's `iconSlots`, rendered with `renderIconSlot()`, and its story controls come from `iconSlotArgs(contract)`. Prop types and defaults come from the
    contract (`import contract from './<Name>.contract.json'`,
    `PropValue<typeof contract, 'size'>`, `contract.props.size.default`). Props
