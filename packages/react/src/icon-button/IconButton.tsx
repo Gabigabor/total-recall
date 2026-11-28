@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
 import { Button as AriaButton, type ButtonProps as AriaButtonProps } from 'react-aria-components';
 import type { PropValue } from '@updown/contracts';
+import { renderIconSlot, type IconSlot } from '@updown/icons';
 import contract from './IconButton.contract.json';
 import styles from './IconButton.module.css';
 
@@ -12,8 +12,11 @@ export type IconButtonSize = PropValue<typeof contract, 'size'>;
 export interface IconButtonProps extends Omit<AriaButtonProps, 'className' | 'style' | 'children'> {
   /** The action in words. Required: the button shows no text. */
   'aria-label': string;
-  /** Any SVG; sized by the button and coloured with the label colour. */
-  icon: ReactNode;
+  /**
+   * A name from icons.json (e.g. 'add'), or a React element as an escape hatch. Sized by the
+   * button and coloured with the label colour.
+   */
+  icon: IconSlot;
   appearance?: IconButtonAppearance;
   /** Colour role. Use inverse only on surface/inverse backgrounds. */
   variant?: IconButtonVariant;
@@ -40,7 +43,7 @@ export function IconButton({
       data-part="container"
     >
       <span className={styles.overlay} data-part="state-overlay" aria-hidden="true" />
-      <span className={styles.icon} data-part="icon" aria-hidden="true">{icon}</span>
+      <span className={styles.icon} data-part="icon" aria-hidden="true">{renderIconSlot(icon)}</span>
       <span className={styles.focusRing} data-part="focus-ring" aria-hidden="true" />
     </AriaButton>
   );

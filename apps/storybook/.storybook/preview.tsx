@@ -6,7 +6,22 @@ import { ContractSection } from './contract/ContractSection';
 import '@updown/tokens/tokens.css';
 import '@updown/tokens/text-styles.css';
 
+// Controls and the property table follow parameters.controls.include. Without this, Storybook
+// lists the props it reads from the component's types first, in their source order
+// (e.g. Disabled before Label), whatever order the story's argTypes use.
+type ArgTypesEnhancer = NonNullable<Preview['argTypesEnhancers']>[number];
+const orderByInclude: ArgTypesEnhancer = ({ argTypes, parameters }) => {
+  const include: unknown = parameters.controls?.include;
+  if (!Array.isArray(include)) return argTypes;
+  const rank = (key: string) => {
+    const i = include.indexOf(argTypes[key]?.name ?? key);
+    return i === -1 ? include.length : i;
+  };
+  return Object.fromEntries(Object.keys(argTypes).sort((a, b) => rank(a) - rank(b)).map((k) => [k, argTypes[k]])) as typeof argTypes;
+};
+
 const preview: Preview = {
+  argTypesEnhancers: [orderByInclude],
   globalTypes: {
     theme: {
       description: 'Colour mode (Colors collection)',

@@ -62,6 +62,18 @@ export interface ContractRule {
   background?: 'auto' | 'surface' | 'inverse';
 }
 
+export interface IconSlotSpec {
+  /** The component prop that takes the icon, e.g. 'leadingIcon'. */
+  prop: string;
+  /** Figma instance-swap property name; also the Storybook control name. */
+  figma: string;
+  /** Optional slots only: the Figma boolean (and Storybook control) that shows the icon. */
+  toggle?: string;
+  /** The icon shown by default, a name from packages/icons/icons.json. */
+  default: string;
+  description: string;
+}
+
 export interface Contract {
   name: string;
   status: ContractStatus;
@@ -80,6 +92,11 @@ export interface Contract {
    * { icon: ['chevron-down'] }. Slots the user fills (a Button's leading icon) are not listed.
    */
   icons?: Readonly<Record<string, readonly string[]>>;
+  /**
+   * Icon slots the user can swap (an instance swap in Figma), keyed by anatomy part. The prop
+   * takes a semantic icon name; `toggle` is set only for optional slots.
+   */
+  iconSlots?: Readonly<Record<string, IconSlotSpec>>;
   props: Readonly<Record<string, VariantProp>>;
   /** Interaction states. 'default' first. In Figma they become the State property. */
   states: readonly string[];

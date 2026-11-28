@@ -5,6 +5,14 @@
   "description": "A square button that shows only an icon. It always needs an aria-label, because there is no visible text.",
   "category": "inputs",
   "anatomy": ["container", "icon", "state-overlay", "focus-ring"],
+  "iconSlots": {
+    "icon": {
+      "prop": "icon",
+      "figma": "Icon",
+      "default": "add",
+      "description": "The only content, by name from the Icons page. Pick an icon that says the action; the aria-label says it in words."
+    }
+  },
   "props": {
     "appearance": {
       "values": ["filled", "outlined", "text"],

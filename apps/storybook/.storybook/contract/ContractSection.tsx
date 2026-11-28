@@ -98,7 +98,7 @@ function Anatomy({ contract, theme, nested, children }: { contract: Contract; th
   }, [contract, theme]);
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 220px', gap: 24, alignItems: 'center' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 280px', gap: 24, alignItems: 'center' }}>
       <div ref={stage} data-theme={theme} style={{ position: 'relative', height, borderRadius: 12, background: 'var(--ingrid-color-surface-muted)' }}>
         <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <div style={{ transform: 'scale(1.5)' }}>{children}</div>
@@ -119,7 +119,7 @@ function Anatomy({ contract, theme, nested, children }: { contract: Contract; th
         {contract.anatomy.map((part, i) => (
           <li key={part} style={{ display: 'flex', gap: 10, alignItems: 'center', fontSize: 13, color: ink }}>
             {badge(i + 1)}
-            <code style={chip}>{part}</code>
+            <code style={{ ...chip, whiteSpace: 'nowrap' }}>{part}</code>
             {nested(part)}
             {!callouts.some((c) => c.part === part) && <span style={{ fontSize: 12, color: quiet }}>not shown in this example</span>}
           </li>
@@ -188,8 +188,11 @@ export function ContractSection() {
     );
   };
   const partIcons = contract.icons ?? {};
+  const slots = contract.iconSlots ?? {};
   // A part that is a building block links to it; a part that draws icons shows them by name.
-  const nested = (part: string) => (
+  const nested = (part: string) => {
+    const slot = slots[part];
+    return (
     <>
       {components[part] && <span style={{ fontSize: 12, color: quiet }}>↳ {componentLink(components[part])}</span>}
       {partIcons[part]?.map((name) => (
@@ -198,8 +201,16 @@ export function ContractSection() {
           <a href="/?path=/story/icons--all-icons" target="_top" style={{ color: 'inherit' }}>{name}</a>
         </span>
       ))}
+      {slot && (
+        <span title={slot.description} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12, color: quiet, whiteSpace: 'nowrap' }}>
+          swappable, default
+          {slot.default in icons && <Icon name={slot.default as IconName} style={{ fontSize: 16, color: ink }} />}
+          <a href="/?path=/story/icons--all-icons" target="_top" style={{ color: 'inherit' }}>{slot.default}</a>
+        </span>
+      )}
     </>
-  );
+    );
+  };
   const tokenCount = built ? Object.keys(built.resolvedTokens).length : undefined;
   const anatomyNumber = (part: string) => contract.anatomy.indexOf(part) + 1;
 

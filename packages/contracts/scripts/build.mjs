@@ -18,6 +18,9 @@
 //      (they belong to the nested component), and names a component that has a contract.
 //  10. every part listed in "icons" is an anatomy part, every icon name exists in
 //      packages/icons/icons.json, and <Name>.tsx draws it with <Icon name=…>.
+//  11. every part listed in "iconSlots" is an anatomy part not also under "icons" (fixed),
+//      its default is in icons.json, <Name>.tsx has its prop, its Figma names don't clash with
+//      the variant props, and <Name>.stories.tsx builds its controls with iconSlotArgs.
 //
 // It also writes <Name>.contract.d.json.ts: the contract's exact literal types, so that
 // `import contract from './Button.contract.json'` gives 'filled' | 'outlined' | 'text'
@@ -220,6 +223,24 @@ for (const file of files.sort()) {
       if (!ICONS.has(icon)) err(`icons.${part}: "${icon}" is not in packages/icons/icons.json`);
       else if (tsxSource !== undefined && !new RegExp(`['"]${icon}['"]`).test(tsxSource)) err(`icons.${part}: ${name}.tsx never draws "${icon}"`);
     }
+  }
+  // 11. swappable icon slots
+  const figmaNames = new Set(Object.values(contract.props).map((p) => p.figma));
+  for (const [part, slot] of Object.entries(contract.iconSlots ?? {})) {
+    if (!contract.anatomy.includes(part)) err(`iconSlots.${part}: "${part}" is not an anatomy part`);
+    for (const key of ['prop', 'figma', 'default', 'description']) if (typeof slot[key] !== 'string' || !slot[key]) err(`iconSlots.${part} needs "${key}"`);
+    for (const key of Object.keys(slot)) if (!['prop', 'figma', 'toggle', 'default', 'description'].includes(key)) err(`iconSlots.${part}: unknown field "${key}"`);
+    if (contract.icons?.[part]) err(`iconSlots.${part}: "${part}" is also under "icons"; a part is either fixed or swappable`);
+    if (!ICONS.has(slot.default)) err(`iconSlots.${part}.default: "${slot.default}" is not in packages/icons/icons.json`);
+    if (tsxSource !== undefined && !new RegExp(`\\b${slot.prop}\\b`).test(tsxSource)) err(`iconSlots.${part}.prop: ${name}.tsx has no prop "${slot.prop}"`);
+    for (const n of [slot.figma, slot.toggle].filter(Boolean)) {
+      if (figmaNames.has(n)) err(`iconSlots.${part}: Figma name "${n}" is already used`);
+      figmaNames.add(n);
+    }
+  }
+  if (contract.iconSlots && Object.keys(contract.iconSlots).length) {
+    const storyFile = path.join(dir, `${name}.stories.tsx`);
+    if (fs.existsSync(storyFile) && !fs.readFileSync(storyFile, 'utf8').includes('iconSlotArgs(')) err(`${name}.stories.tsx must build its icon controls with iconSlotArgs(contract)`);
   }
   if (tsxSource !== undefined && /<svg\b/.test(tsxSource)) err(`${name}.tsx draws its own <svg>; use <Icon name="…"> from @updown/icons and list it under "icons"`);
 
