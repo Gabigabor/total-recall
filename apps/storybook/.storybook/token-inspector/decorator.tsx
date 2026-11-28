@@ -42,8 +42,11 @@ const LABELS: Record<string, string> = {
 // --_hover / --_pressed / --_focus is active), so it carries no token of its own.
 const SKIP = new Set(['--_overlay']);
 
-const label = (prop: string) =>
-  LABELS[prop] ?? prop.replace(/^--_/, '').replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
+const label = (prop: string): string => {
+  const [name = '', pseudo] = prop.split('::');
+  const base = LABELS[name] ?? name.replace(/^--_/, '').replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
+  return pseudo ? `${base} (${pseudo})` : base;
+};
 
 /** (ids, classes/attributes/pseudo-classes, types) packed into one comparable number. */
 function specificity(selector: string) {
@@ -70,12 +73,19 @@ export function winningDeclarations(el: Element) {
     for (const rule of Array.from(rules)) {
       if (rule instanceof CSSStyleRule) {
         order++;
-        const matching = rule.selectorText.split(',').map((s) => s.trim()).filter((s) => matchesSelector(el, s));
+        // A rule for a pseudo-element (.value::placeholder) applies to the element itself; its
+        // properties are kept apart as "color::placeholder".
+        const selectors = rule.selectorText.split(',').map((s) => s.trim());
+        const matching = selectors.filter((s) => matchesSelector(el, s.replace(/::[\w-]+/g, '')));
         if (!matching.length) continue;
+        const pseudo = matching.every((s) => /::[\w-]+/.test(s)) ? (matching[0]?.match(/::[\w-]+/)?.[0] ?? '') : '';
         const spec = Math.max(...matching.map(specificity));
-        for (const [, prop = '', raw = ''] of rule.style.cssText.matchAll(/([\w-]+)\s*:\s*([^;]+)/g)) {
+        for (const [, name = '', raw = ''] of rule.style.cssText.matchAll(/([\w-]+)\s*:\s*([^;]+)/g)) {
           const value = raw.replace(/\s*!important\s*$/, '').trim();
-          if (SKIP.has(prop) || (!prop.startsWith('--_') && !value.includes('var(--ingrid-'))) continue;
+          const prop = name + pseudo;
+          // Kept: private properties, token uses, and uses of a private property (var(--_x)),
+          // which tell which part a private property ends up on.
+          if (SKIP.has(name) || (!name.startsWith('--_') && !value.includes('var(--ingrid-') && !value.includes('var(--_'))) continue;
           const current = winners.get(prop);
           if (!current || spec > current.specificity || (spec === current.specificity && order >= current.order)) {
             winners.set(prop, { prop, value, selector: matching.join(', '), specificity: spec, order });
@@ -137,8 +147,10 @@ function inspect(root: Element, theme: Theme): TokenResult {
       const part = d.prop.startsWith('--_') ? (consumer.get(d.prop) ?? ownPart) : ownPart;
       const key = `${part}|${d.prop}`;
       if (seen.has(key)) continue;
-      seen.add(key);
       const names = [...d.value.matchAll(/var\((--ingrid-[\w-]+)\)/g)].map((m) => m[1] ?? '');
+      // A plain use of a private property (color: var(--_value)) is shown through that property.
+      if (!d.prop.startsWith('--_') && !names.length) continue;
+      seen.add(key);
       const resolved = d.prop.startsWith('--_')
         ? style.getPropertyValue(d.prop).trim()
         : names.length === 1
