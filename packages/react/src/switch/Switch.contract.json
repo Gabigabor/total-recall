@@ -5,6 +5,9 @@
   "description": "Turns a setting on or off at once, with no save step. Hovered, Pressed and Focused come from React Aria.",
   "category": "inputs",
   "anatomy": ["container", "track", "thumb", "label", "state-overlay", "focus-ring"],
+  "components": {
+    "label": "ControlLabel"
+  },
   "props": {
     "size": {
       "values": ["small", "medium", "large"],
@@ -53,11 +56,6 @@
     {"part": "thumb", "property": "fill", "token": "color/control/border", "when": {"selected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
     {"part": "thumb", "property": "fill", "token": "color/control/selected/mark", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
     {"part": "thumb", "property": "fill", "token": "color/disabled/icon", "when": {"state": ["disabled"]}},
-    {"part": "label", "property": "color", "token": "color/form/label", "when": {"state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "label", "property": "color", "token": "color/disabled/label", "when": {"state": ["disabled"]}},
-    {"part": "label", "property": "textStyle", "token": "Body/Small", "when": {"size": ["small"]}},
-    {"part": "label", "property": "textStyle", "token": "Body/Medium", "when": {"size": ["medium"]}},
-    {"part": "label", "property": "textStyle", "token": "Body/Large", "when": {"size": ["large"]}},
     {"part": "state-overlay", "property": "fill", "token": "color/state/{state}", "when": {"state": ["hovered", "pressed", "focused"]}},
     {"part": "focus-ring", "property": "stroke", "token": "colors/focus-ring", "when": {"state": ["focused"]}},
     {"part": "focus-ring", "property": "stroke-width", "token": "sizes/focus-ring/width", "when": {"state": ["focused"]}},
