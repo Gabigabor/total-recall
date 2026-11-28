@@ -6,6 +6,14 @@ declare const contract: {
   readonly "description": "A square button that shows only an icon. It always needs an aria-label, because there is no visible text.";
   readonly "category": "inputs";
   readonly "anatomy": readonly ["container", "icon", "state-overlay", "focus-ring"];
+  readonly "iconSlots": {
+    readonly "icon": {
+      readonly "prop": "icon";
+      readonly "figma": "Icon";
+      readonly "default": "add";
+      readonly "description": "The only content, by name from the Icons page. Pick an icon that says the action; the aria-label says it in words.";
+    };
+  };
   readonly "props": {
     readonly "appearance": {
       readonly "values": readonly ["filled", "outlined", "text"];

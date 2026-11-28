@@ -2,13 +2,15 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ComponentProps } from 'react';
 import { Button } from './Button.tsx';
 import contract from './Button.contract.json';
-import { Icon } from '@updown/icons';
+import { iconSlotArgs } from '../_stories/icon-slots.ts';
 
 const { appearance, variant, size } = contract.props;
 
-const Plus = () => <Icon name="add" />;
+// Icon controls from the contract's iconSlots: "Show leading icon" + "Leading icon" (which icon),
+// the same for the trailing icon.
+const slots = iconSlotArgs(contract);
 
-/** Story-only switches: the icons themselves are fixed, the controls just turn them on or off. */
+/** Story-only switches that show or hide the optional icons. */
 type ButtonStoryArgs = ComponentProps<typeof Button> & {
   showLeadingIcon?: boolean;
   showTrailingIcon?: boolean;
@@ -38,8 +40,7 @@ const meta = {
     appearance: appearance.default,
     variant: variant.default,
     size: size.default,
-    showLeadingIcon: false,
-    showTrailingIcon: false,
+    ...(slots.args as Partial<ButtonStoryArgs>),
     isDisabled: false,
   },
   // Controls and the property table are listed in this order. Names are the Figma component
@@ -72,26 +73,13 @@ const meta = {
       description: `${size.description} Prop: \`size\`.`,
       table: { type: { summary: union(size.values) }, defaultValue: { summary: size.default } },
     },
-    showLeadingIcon: {
-      name: 'Leading icon',
-      control: 'boolean',
-      description: 'Icon before the label. Prop: `leadingIcon` (any SVG, sized by the button).',
-      table: { type: { summary: 'ReactNode' } },
-    },
-    showTrailingIcon: {
-      name: 'Trailing icon',
-      control: 'boolean',
-      description: 'Icon after the label. Prop: `trailingIcon` (any SVG, sized by the button).',
-      table: { type: { summary: 'ReactNode' } },
-    },
+    ...slots.argTypes,
     isDisabled: {
       name: 'Disabled',
       control: 'boolean',
       description: 'Uses the shared 25% disabled colours and ignores presses. Prop: `isDisabled`.',
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
-    leadingIcon: { table: { disable: true } },
-    trailingIcon: { table: { disable: true } },
   },
   parameters: {
     docs: {
@@ -105,19 +93,13 @@ const meta = {
     contract,
     contractDocs: {
       selector: 'button[data-appearance]',
-      anatomy: { children: 'Button', showLeadingIcon: true, showTrailingIcon: true },
+      anatomy: { children: 'Button', ...slots.allOn },
     },
     controls: {
-      include: ['Label', appearance.figma, variant.figma, size.figma, 'Leading icon', 'Trailing icon', 'Disabled'],
+      include: ['Label', appearance.figma, variant.figma, size.figma, ...slots.include, 'Disabled'],
     },
   },
-  render: ({ showLeadingIcon, showTrailingIcon, leadingIcon, trailingIcon, ...args }) => (
-    <Button
-      {...args}
-      leadingIcon={showLeadingIcon ? <Plus /> : leadingIcon}
-      trailingIcon={showTrailingIcon ? <Plus /> : trailingIcon}
-    />
-  ),
+  render: (args) => <Button {...slots.apply(args)} />,
 } satisfies Meta<ButtonStoryArgs>;
 
 export default meta;
@@ -154,7 +136,7 @@ export const AllVariants: Story = {
               }}
             >
               {size.values.map((s) => (
-                <Button key={s} appearance={a} variant={v} size={s} leadingIcon={<Plus />} trailingIcon={<Plus />}>
+                <Button key={s} appearance={a} variant={v} size={s} leadingIcon={contract.iconSlots['leading-icon'].default} trailingIcon={contract.iconSlots['trailing-icon'].default}>
                   Button
                 </Button>
               ))}

@@ -5,6 +5,22 @@
   "description": "Starts an action. Hovered, Pressed and Focused come from React Aria, so they are states, not props.",
   "category": "inputs",
   "anatomy": ["container", "leading-icon", "label", "trailing-icon", "state-overlay", "focus-ring"],
+  "iconSlots": {
+    "leading-icon": {
+      "prop": "leadingIcon",
+      "figma": "Leading icon",
+      "toggle": "Show leading icon",
+      "default": "add",
+      "description": "Icon before the label, by name from the Icons page. Use it to make the action easier to recognise, e.g. add or download."
+    },
+    "trailing-icon": {
+      "prop": "trailingIcon",
+      "figma": "Trailing icon",
+      "toggle": "Show trailing icon",
+      "default": "chevron-down",
+      "description": "Icon after the label, by name from the Icons page. Use it for what happens next, e.g. chevron-down for a menu or external-link."
+    }
+  },
   "props": {
     "appearance": {
       "values": ["filled", "outlined", "text"],

@@ -188,8 +188,11 @@ export function ContractSection() {
     );
   };
   const partIcons = contract.icons ?? {};
+  const slots = contract.iconSlots ?? {};
   // A part that is a building block links to it; a part that draws icons shows them by name.
-  const nested = (part: string) => (
+  const nested = (part: string) => {
+    const slot = slots[part];
+    return (
     <>
       {components[part] && <span style={{ fontSize: 12, color: quiet }}>↳ {componentLink(components[part])}</span>}
       {partIcons[part]?.map((name) => (
@@ -198,8 +201,16 @@ export function ContractSection() {
           <a href="/?path=/story/icons--all-icons" target="_top" style={{ color: 'inherit' }}>{name}</a>
         </span>
       ))}
+      {slot && (
+        <span title={slot.description} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12, color: quiet }}>
+          swappable ·
+          {slot.default in icons && <Icon name={slot.default as IconName} style={{ fontSize: 16, color: ink }} />}
+          <a href="/?path=/story/icons--all-icons" target="_top" style={{ color: 'inherit' }}>{slot.default}</a>
+        </span>
+      )}
     </>
-  );
+    );
+  };
   const tokenCount = built ? Object.keys(built.resolvedTokens).length : undefined;
   const anatomyNumber = (part: string) => contract.anatomy.indexOf(part) + 1;
 

@@ -6,6 +6,22 @@ declare const contract: {
   readonly "description": "Starts an action. Hovered, Pressed and Focused come from React Aria, so they are states, not props.";
   readonly "category": "inputs";
   readonly "anatomy": readonly ["container", "leading-icon", "label", "trailing-icon", "state-overlay", "focus-ring"];
+  readonly "iconSlots": {
+    readonly "leading-icon": {
+      readonly "prop": "leadingIcon";
+      readonly "figma": "Leading icon";
+      readonly "toggle": "Show leading icon";
+      readonly "default": "add";
+      readonly "description": "Icon before the label, by name from the Icons page. Use it to make the action easier to recognise, e.g. add or download.";
+    };
+    readonly "trailing-icon": {
+      readonly "prop": "trailingIcon";
+      readonly "figma": "Trailing icon";
+      readonly "toggle": "Show trailing icon";
+      readonly "default": "chevron-down";
+      readonly "description": "Icon after the label, by name from the Icons page. Use it for what happens next, e.g. chevron-down for a menu or external-link.";
+    };
+  };
   readonly "props": {
     readonly "appearance": {
       readonly "values": readonly ["filled", "outlined", "text"];

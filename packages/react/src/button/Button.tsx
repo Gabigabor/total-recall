@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Button as AriaButton, type ButtonProps as AriaButtonProps } from 'react-aria-components';
 import { textStyles } from '@updown/tokens';
 import type { PropValue } from '@updown/contracts';
+import { renderIconSlot, type IconSlot } from '@updown/icons';
 import contract from './Button.contract.json';
 import styles from './Button.module.css';
 
@@ -16,10 +17,13 @@ export interface ButtonProps extends Omit<AriaButtonProps, 'className' | 'style'
   /** Colour role. Use inverse only on surface/inverse backgrounds. */
   variant?: ButtonVariant;
   size?: ButtonSize;
-  /** Icon before the label. Decorative: it is hidden from assistive technology. */
-  leadingIcon?: ReactNode;
-  /** Icon after the label. Decorative: it is hidden from assistive technology. */
-  trailingIcon?: ReactNode;
+  /**
+   * Icon before the label: a name from icons.json (e.g. 'add'), or a React element as an escape
+   * hatch. Decorative: it is hidden from assistive technology.
+   */
+  leadingIcon?: IconSlot;
+  /** Icon after the label, like leadingIcon (e.g. 'chevron-down' for a menu). Decorative. */
+  trailingIcon?: IconSlot;
   children?: ReactNode;
   className?: string;
 }
@@ -53,9 +57,9 @@ export function Button({
       data-part="container"
     >
       <span className={styles.overlay} data-part="state-overlay" aria-hidden="true" />
-      {leadingIcon != null && <span className={styles.icon} data-part="leading-icon" aria-hidden="true">{leadingIcon}</span>}
+      {leadingIcon != null && <span className={styles.icon} data-part="leading-icon" aria-hidden="true">{renderIconSlot(leadingIcon)}</span>}
       {children != null && <span className={styles.label} data-part="label">{children}</span>}
-      {trailingIcon != null && <span className={styles.icon} data-part="trailing-icon" aria-hidden="true">{trailingIcon}</span>}
+      {trailingIcon != null && <span className={styles.icon} data-part="trailing-icon" aria-hidden="true">{renderIconSlot(trailingIcon)}</span>}
       <span className={styles.focusRing} data-part="focus-ring" aria-hidden="true" />
     </AriaButton>
   );

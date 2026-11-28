@@ -2,13 +2,15 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ComponentProps, ComponentType } from 'react';
 import { IconButton } from './IconButton.tsx';
 import contract from './IconButton.contract.json';
-import { Icon } from '@updown/icons';
+import { iconSlotArgs } from '../_stories/icon-slots.ts';
 
 const { appearance, variant, size } = contract.props;
 
-const Plus = () => <Icon name="add" />;
+// The "Icon" control (which icon) from the contract's iconSlots.
+const slots = iconSlotArgs(contract);
+const defaultIcon = contract.iconSlots.icon.default;
 
-/** The icon is fixed in the stories; examples and controls only set the other props. */
+/** Rule examples and other stories may leave the icon out; the default icon is used then. */
 type IconButtonStoryArgs = Omit<ComponentProps<typeof IconButton>, 'icon'> & { icon?: ComponentProps<typeof IconButton>['icon'] };
 
 const union = (values: readonly string[]) => values.map((v) => `'${v}'`).join(' | ');
@@ -31,6 +33,7 @@ const meta = {
   ],
   args: {
     'aria-label': 'Add',
+    ...(slots.args as Partial<IconButtonStoryArgs>),
     appearance: appearance.default,
     variant: variant.default,
     size: size.default,
@@ -64,13 +67,13 @@ const meta = {
       description: `${size.description} Prop: \`size\`.`,
       table: { type: { summary: union(size.values) }, defaultValue: { summary: size.default } },
     },
+    ...slots.argTypes,
     isDisabled: {
       name: 'Disabled',
       control: 'boolean',
       description: 'Uses the shared 25% disabled colours and ignores presses. Prop: `isDisabled`.',
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
-    icon: { table: { disable: true } },
   },
   parameters: {
     docs: {
@@ -81,9 +84,9 @@ const meta = {
     tokenInspector: { selector: 'button[data-appearance]' },
     contract,
     contractDocs: { selector: 'button[data-appearance]', anatomy: {} },
-    controls: { include: ['Label', appearance.figma, variant.figma, size.figma, 'Disabled'] },
+    controls: { include: ['Label', appearance.figma, variant.figma, size.figma, ...slots.include, 'Disabled'] },
   },
-  render: ({ icon, ...args }) => <IconButton {...args} icon={icon ?? <Plus />} />,
+  render: ({ icon, ...args }) => <IconButton {...args} icon={icon ?? defaultIcon} />,
 } satisfies Meta<IconButtonStoryArgs>;
 
 export default meta;
@@ -116,10 +119,10 @@ export const AllVariants: Story = {
               style={{ display: 'flex', gap: 12, alignItems: 'center', padding: 8, background: v === 'inverse' ? 'var(--ingrid-color-surface-inverse)' : undefined }}
             >
               {size.values.map((s) => (
-                <IconButton key={s} aria-label="Add" icon={<Plus />} appearance={a} variant={v} size={s} />
+                <IconButton key={s} aria-label="Add" icon={defaultIcon} appearance={a} variant={v} size={s} />
               ))}
               {size.values.map((s) => (
-                <IconButton key={`d-${s}`} aria-label="Add" icon={<Plus />} appearance={a} variant={v} size={s} isDisabled />
+                <IconButton key={`d-${s}`} aria-label="Add" icon={defaultIcon} appearance={a} variant={v} size={s} isDisabled />
               ))}
             </div>
           ))}

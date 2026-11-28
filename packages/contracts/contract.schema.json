@@ -325,6 +325,42 @@
           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
         }
       }
+    },
+    "iconSlots": {
+      "type": "object",
+      "description": "Icon slots the user can swap (an instance swap in Figma), keyed by anatomy part, e.g. { \"leading-icon\": { \"prop\": \"leadingIcon\", \"figma\": \"Leading icon\", \"toggle\": \"Show leading icon\", \"default\": \"add\" } }. The prop takes a semantic icon name (IconSlot from @updown/icons). Fixed icons go under \"icons\" instead.",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "prop",
+          "figma",
+          "default",
+          "description"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "prop": {
+            "type": "string",
+            "description": "The component prop that takes the icon, e.g. leadingIcon."
+          },
+          "figma": {
+            "type": "string",
+            "description": "The Figma instance-swap property name; also the Storybook control name."
+          },
+          "toggle": {
+            "type": "string",
+            "description": "Only for optional slots: the Figma boolean property (and Storybook control) that shows or hides the icon, e.g. \"Show leading icon\"."
+          },
+          "default": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "The icon shown by default (Figma's default instance), a name from packages/icons/icons.json."
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
     }
   }
 }

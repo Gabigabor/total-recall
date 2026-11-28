@@ -35,6 +35,15 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   (`{"label": "FormLabel"}`). It has no token bindings in this contract (they live in the
   building block's contract) **(checked)**, and the component passes `data-part="<part>"` to it.
   In Figma it is a nested instance. The Docs page links to it.
+- **Icon slots**: an icon the user can swap (an instance swap in Figma) is listed under
+  `iconSlots`, keyed by its part: `prop` (e.g. `leadingIcon`), `figma` (the instance-swap
+  property, e.g. **Leading icon**), `toggle` for optional slots (the boolean, e.g. **Show
+  leading icon**), `default` (an icon name) and `description`. The prop's type is `IconSlot`
+  from `@updown/icons`: an icon name, or a React element as an escape hatch; render it with
+  `renderIconSlot()`. The default must exist, the prop must be in `<Name>.tsx`, and a part is
+  either fixed (`icons`) or swappable (`iconSlots`), not both **(checked)**. Swappable: icons
+  that depend on the use (Button, Icon Button). Fixed: icons that are part of what the
+  component means (Select chevron, Checkbox mark).
 - **Icons**: a part that always draws an icon lists it by semantic name under `icons`
   (`{"icon": ["chevron-down"]}`, `{"mark": ["check", "remove"]}`). Every name exists in
   `packages/icons/icons.json` and `<Name>.tsx` draws it with `<Icon name="…">` **(checked)**.
@@ -101,7 +110,7 @@ Lay the file out like `Button.stories.tsx`:
   - `args`: the contract defaults (`appearance.default` …), the label, and every optional part
     (icons) and `isDisabled` switched off.
   - `argTypes` and `parameters.controls.include`, in this order: **Label**, the contract props
-    by their Figma names, optional parts (**Leading icon**, **Trailing icon**), **Disabled**.
+    by their Figma names, the icon slots (**Show leading icon**, **Leading icon**, …), **Disabled**.
     Each description is the contract's description followed by ``Prop: `name`.``; each
     `table` gives the type union and the default.
   - `parameters.tokenInspector.selector`: the component root, e.g. `button[data-appearance]`.
@@ -109,7 +118,12 @@ Lay the file out like `Button.stories.tsx`:
   - `parameters.contractDocs`: `selector` (the root) and `anatomy` (props for the anatomy
     drawing, every optional part switched on).
   - A decorator that puts inverse variants on `surface/inverse` with `data-theme="light"`.
-  - A `render` that maps the story-only switches (`showLeadingIcon`) to real props.
+  - **Icon slots** come from `iconSlotArgs(contract)` (`packages/react/src/_stories/icon-slots.ts`)
+    **(checked)**: spread its `args` and `argTypes` into the meta, `include` into
+    `controls.include`, `allOn` into `contractDocs.anatomy`, and render with
+    `slots.apply(args)`. Each slot gets a select of every icon name on its real prop (so
+    "Show code" prints `leadingIcon="add"`), and an optional slot also a **Show …** switch; the
+    select only shows while the switch is on.
 - **Stories**
   - `Playground` with `tags: ['!dev']`: shown at the top of the Docs page only (it must exist
     **(checked)**).
