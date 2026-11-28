@@ -168,7 +168,7 @@ What each tab covers:
 
 - **Tokens tab**: every token the rendered component uses right now, on the root and on each
   part, grouped by part. A private property set on the root (`--_border`) is listed under the
-  part that uses it (the field).
+  part that uses it (the field). Properties no token sets (`transparent`, `0`) are not listed.
 - **Contract tab**: every binding the contract lists for the current combination, each checked
   against the CSS, followed by the tokens of its building blocks (Form Label, Form Helper
   Text), read from their own contracts for the combination their element is in.

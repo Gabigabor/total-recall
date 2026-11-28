@@ -148,8 +148,9 @@ function inspect(root: Element, theme: Theme): TokenResult {
       const key = `${part}|${d.prop}`;
       if (seen.has(key)) continue;
       const names = [...d.value.matchAll(/var\((--ingrid-[\w-]+)\)/g)].map((m) => m[1] ?? '');
-      // A plain use of a private property (color: var(--_value)) is shown through that property.
-      if (!d.prop.startsWith('--_') && !names.length) continue;
+      // Only properties a token sets are listed: a value without a token (transparent, 0) and a
+      // plain use of a private property (color: var(--_value), shown through that property) are not.
+      if (!names.length) continue;
       seen.add(key);
       const resolved = d.prop.startsWith('--_')
         ? style.getPropertyValue(d.prop).trim()
