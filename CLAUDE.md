@@ -17,6 +17,8 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
 - `apps/storybook/.storybook`: Storybook 10 config; the Tokens tab (`token-inspector/`); the
   Contract section of Docs pages and the Contract tab (`contract/`), both drawn from contracts.
 - `packages/tokens/src/Tokens.stories.tsx`: the Foundation/Tokens pages (one per collection).
+- `packages/tokens/src/Typography.stories.tsx`: the Foundation/Typography page, read from the
+  text styles, the token CSS and the contracts.
 - `apps/storybook/src/About.mdx`: the About page (what the design system is). Keep it current
   when a package, component group or principle is added.
 - `docs/storybook-conventions.md`: the rulebook for every contract, story file and Docs page,

@@ -3,6 +3,9 @@ import { Controls, Description, Primary, Stories, Subtitle, Title } from '@story
 import { withTokenInspector } from './token-inspector/decorator';
 import { withContract } from './contract/decorator';
 import { ContractSection } from './contract/ContractSection';
+// The Ingrid typeface (the Typography tokens name Source Sans Pro), in the two weights it uses.
+import '@fontsource/source-sans-pro/400.css';
+import '@fontsource/source-sans-pro/600.css';
 import '@updown/tokens/tokens.css';
 import '@updown/tokens/text-styles.css';
 
@@ -64,7 +67,7 @@ const preview: Preview = {
   ],
   parameters: {
     // Sidebar: About first, then Foundation (tokens, icons), then the component groups.
-    options: { storySort: { order: ['About', 'Foundation', ['Tokens', 'Icons'], 'Inputs'] } },
+    options: { storySort: { order: ['About', 'Foundation', ['Tokens', 'Typography', 'Icons'], 'Inputs'] } },
     // Docs page: the default blocks, plus the component's contract under the property table.
     docs: {
       page: () => (
