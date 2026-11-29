@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "ToggleButton",
+  "status": "beta",
+  "description": "A button that stays on or off, e.g. Bold, or a view in a Toggle Button Group. Off it looks like an outlined neutral button; on it gets the selected background, border and label. Hovered, Pressed and Focused come from React Aria.",
+  "category": "inputs",
+  "anatomy": ["container", "state-overlay", "icon", "label", "focus-ring"],
+  "iconSlots": {
+    "icon": {
+      "prop": "icon",
+      "figma": "Icon",
+      "toggle": "Show icon",
+      "default": "edit",
+      "description": "Icon before the label, by name from the Icons page. Without a label the button shows only the icon and needs an aria-label."
+    }
+  },
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Height: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px). In a Toggle Button Group it follows the group."
+    },
+    "selected": {
+      "values": ["false", "true"],
+      "default": "false",
+      "figma": "Selected",
+      "description": "On: the selected background, border and label.",
+      "args": {
+        "false": {
+          "isSelected": false
+        },
+        "true": {
+          "isSelected": true
+        }
+      }
+    }
+  },
+  "states": ["default", "hovered", "pressed", "focused", "disabled"],
+  "stateTokenNames": {
+    "hovered": "hover",
+    "pressed": "pressed",
+    "focused": "focus"
+  },
+  "tokens": [
+    {"part": "container", "property": "height", "token": "size/{size}/height"},
+    {"part": "container", "property": "padding-x", "token": "size/{size}/padding-x"},
+    {"part": "container", "property": "gap", "token": "size/{size}/gap"},
+    {"part": "container", "property": "corner-radius", "token": "size/border-radius"},
+    {"part": "container", "property": "border-width", "token": "size/border-width"},
+    {"part": "container", "property": "background", "token": "color/selected/background", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "container", "property": "background", "token": "color/disabled/background", "when": {"selected": ["true"], "state": ["disabled"]}},
+    {"part": "container", "property": "border", "token": "color/neutral/outlined/border", "when": {"selected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "container", "property": "border", "token": "color/selected/border", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "container", "property": "border", "token": "color/disabled/border", "when": {"state": ["disabled"]}},
+    {"part": "state-overlay", "property": "fill", "token": "color/state/{state}", "when": {"state": ["hovered", "pressed", "focused"]}},
+    {"part": "icon", "property": "size", "token": "size/{size}/icon-size"},
+    {"part": "icon", "property": "color", "token": "color/neutral/outlined/label", "when": {"selected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "icon", "property": "color", "token": "color/selected/label", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "icon", "property": "color", "token": "color/disabled/icon", "when": {"state": ["disabled"]}},
+    {"part": "label", "property": "color", "token": "color/neutral/outlined/label", "when": {"selected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "label", "property": "color", "token": "color/selected/label", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "label", "property": "color", "token": "color/disabled/label", "when": {"state": ["disabled"]}},
+    {"part": "label", "property": "textStyle", "token": "Label/Small", "when": {"size": ["small"]}},
+    {"part": "label", "property": "textStyle", "token": "Label/Medium", "when": {"size": ["medium"]}},
+    {"part": "label", "property": "textStyle", "token": "Label/Large", "when": {"size": ["large"]}},
+    {"part": "focus-ring", "property": "stroke", "token": "colors/focus-ring", "when": {"state": ["focused"]}},
+    {"part": "focus-ring", "property": "stroke-width", "token": "sizes/focus-ring/width", "when": {"state": ["focused"]}},
+    {"part": "focus-ring", "property": "offset", "token": "sizes/focus-ring/offset", "when": {"state": ["focused"]}}
+  ],
+  "a11y": {
+    "role": "button with aria-pressed (or radio / checkbox inside a Toggle Button Group)",
+    "requires": ["A label, or aria-label when it shows only an icon"],
+    "keyboard": ["Space / Enter"]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Use a toggle button for a state that stays on, like a text format or a view mode.",
+        "example": [
+          {"selected": "true", "children": "Bold", "showIcon": false}
+        ]
+      },
+      {
+        "text": "Give an icon-only toggle an aria-label that names the state it turns on.",
+        "example": [
+          {"selected": "false", "children": "", "showIcon": true, "icon": "filter", "aria-label": "Show filters"}
+        ]
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t use a toggle button to run an action once (Save, Delete); use a button.",
+        "example": [
+          {"selected": "true", "children": "Save"}
+        ]
+      },
+      {
+        "text": "Don’t change the label when it is toggled; the selected look already shows the state."
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Toggle Button",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Buttons/Toggle Button"
+  }
+}

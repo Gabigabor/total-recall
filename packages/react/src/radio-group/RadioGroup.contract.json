@@ -1,0 +1,90 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "RadioGroup",
+  "status": "beta",
+  "description": "A labelled set of radios: the user picks exactly one option. Holds Radio items, the Form Label and the Form Helper Text (hint or error message).",
+  "category": "inputs",
+  "anatomy": ["container", "label", "items", "description", "error-message"],
+  "components": {
+    "label": "FormLabel",
+    "description": "FormHelperText",
+    "error-message": "FormHelperText"
+  },
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Size of the label, the radioes and the gaps: the radioes take it from the group."
+    },
+    "orientation": {
+      "values": ["vertical", "horizontal"],
+      "default": "vertical",
+      "figma": "Orientation",
+      "description": "Vertical (a list, the default) or Horizontal (a row, only for two or three short options).",
+      "args": {
+        "vertical": {
+          "orientation": "vertical"
+        },
+        "horizontal": {
+          "orientation": "horizontal"
+        }
+      }
+    },
+    "invalid": {
+      "values": ["false", "true"],
+      "default": "false",
+      "figma": "Invalid",
+      "description": "Shows the error message instead of the helper text, and the error border on every option.",
+      "args": {
+        "false": {
+          "isInvalid": false
+        },
+        "true": {
+          "isInvalid": true
+        }
+      }
+    }
+  },
+  "states": ["default", "disabled"],
+  "tokens": [
+    {"part": "container", "property": "gap", "token": "size/label-gap"},
+    {"part": "items", "property": "gap", "token": "size/{size}/group-gap"}
+  ],
+  "a11y": {
+    "role": "radiogroup",
+    "requires": ["A visible label (the group’s label), or aria-label"],
+    "keyboard": ["Tab moves into the group, to the selected radio", "Arrow keys move and select"]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Use a radio group for two to about seven options when the user must pick one, and all options should be visible.",
+        "example": [
+          {"label": "Delivery"}
+        ]
+      },
+      {
+        "text": "Preselect the most common option when there is a safe default."
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t use radios for options that can be combined; use a checkbox group."
+      },
+      {
+        "text": "Don’t lay out more than three options horizontally.",
+        "example": [
+          {"label": "Delivery", "orientation": "horizontal"}
+        ]
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Radio Group",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Inputs/Radio Group"
+  }
+}

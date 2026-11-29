@@ -4,11 +4,13 @@ import type { PropValue } from '@updown/contracts';
 import { Icon } from '@updown/icons';
 import contract from './Checkbox.contract.json';
 import { ControlLabel } from '../control-label/ControlLabel.tsx';
+import { useCheckboxGroupContext } from '../checkbox-group/CheckboxGroup.tsx';
 import styles from './Checkbox.module.css';
 
 export type CheckboxSize = PropValue<typeof contract, 'size'>;
 
 export interface CheckboxProps extends Omit<AriaCheckboxProps, 'className' | 'style' | 'children'> {
+  /** Inside a Checkbox Group it follows the group’s size; set it only for a different one. */
   size?: CheckboxSize;
   /** The label. Without one, give the checkbox an aria-label. */
   children?: ReactNode;
@@ -18,7 +20,9 @@ export interface CheckboxProps extends Omit<AriaCheckboxProps, 'className' | 'st
 // Checked, Indeterminate and Invalid are React Aria props (isSelected, isIndeterminate,
 // isInvalid); React Aria reflects them as data-selected, data-indeterminate and data-invalid.
 // The label is the ControlLabel building block.
-export function Checkbox({ size = contract.props.size.default, children, className, ...rest }: CheckboxProps) {
+export function Checkbox({ size: sizeProp, children, className, ...rest }: CheckboxProps) {
+  const group = useCheckboxGroupContext();
+  const size = sizeProp ?? group?.size ?? contract.props.size.default;
   return (
     <AriaCheckbox {...rest} className={[styles.checkbox, className].filter(Boolean).join(' ')} data-size={size} data-part="container">
       {({ isSelected, isIndeterminate, isDisabled }) => (

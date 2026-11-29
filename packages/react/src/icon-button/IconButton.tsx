@@ -1,6 +1,7 @@
 import { Button as AriaButton, type ButtonProps as AriaButtonProps } from 'react-aria-components';
 import type { PropValue } from '@updown/contracts';
 import { renderIconSlot, type IconSlot } from '@updown/icons';
+import { useButtonGroupContext } from '../button-group/ButtonGroup.tsx';
 import contract from './IconButton.contract.json';
 import styles from './IconButton.module.css';
 
@@ -26,21 +27,27 @@ export interface IconButtonProps extends Omit<AriaButtonProps, 'className' | 'st
 
 export function IconButton({
   icon,
-  appearance = contract.props.appearance.default,
-  variant = contract.props.variant.default,
-  size = contract.props.size.default,
+  appearance: appearanceProp,
+  variant: variantProp,
+  size: sizeProp,
   className,
   ...rest
 }: IconButtonProps) {
+  // In a Button Group the group gives the defaults; the button's own props win.
+  const group = useButtonGroupContext();
+  const appearance = appearanceProp ?? group?.appearance ?? contract.props.appearance.default;
+  const variant = variantProp ?? group?.variant ?? contract.props.variant.default;
+  const size = sizeProp ?? group?.size ?? contract.props.size.default;
   return (
     <AriaButton
+      data-part="container"
+      {...group?.itemProps}
       {...rest}
       className={[styles.button, className].filter(Boolean).join(' ')}
       data-appearance={appearance}
       data-variant={variant}
       data-size={size}
       data-theme={variant === 'inverse' ? 'light' : undefined}
-      data-part="container"
     >
       <span className={styles.overlay} data-part="state-overlay" aria-hidden="true" />
       <span className={styles.icon} data-part="icon" aria-hidden="true">{renderIconSlot(icon)}</span>

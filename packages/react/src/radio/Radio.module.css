@@ -1,0 +1,96 @@
+/*
+ * Radio. Every value comes from a token listed in Radio.contract.json; the contract check fails
+ * if this file uses a token the contract doesn't list, or misses one it does.
+ *
+ * Selected: the circle's border becomes the heavy ring in the selection colour, and what is left
+ * of its background is the dot (8 / 12 / 16px for Small / Medium / Large).
+ * Props arrive as data-size. React Aria adds data-selected, data-invalid, data-hovered,
+ * data-pressed, data-focus-visible and data-disabled.
+ */
+
+.radio {
+  --_bg: var(--ingrid-input-control-background);
+  --_border: var(--ingrid-input-control-border);
+  --_bw: var(--ingrid-input-border-width);
+  --_overlay: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--_gap);
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.circle {
+  position: relative;
+  box-sizing: border-box;
+  flex: none;
+  width: var(--_size);
+  height: var(--_size);
+  border: var(--_bw) solid var(--_border);
+  border-radius: var(--ingrid-input-border-radius-full);
+  background: var(--_bg);
+}
+
+/* State overlay: its own layer over the circle (border included). */
+.overlay {
+  position: absolute;
+  inset: calc(var(--_bw) * -1);
+  border-radius: inherit;
+  background: var(--_overlay);
+  pointer-events: none;
+}
+
+/* Focus ring: its own layer outside the circle, shown only on keyboard focus. */
+.focusRing {
+  position: absolute;
+  inset: calc((var(--_bw) + var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width)) * -1);
+  border: var(--ingrid-focus-ring-width) solid var(--ingrid-color-focus-ring);
+  border-radius: var(--ingrid-input-border-radius-full);
+  pointer-events: none;
+  display: none;
+}
+.radio[data-focus-visible] .focusRing {
+  display: block;
+}
+
+/* ---- Size ----------------------------------------------------------------------------- */
+.radio[data-size='small'] {
+  --_size: var(--ingrid-input-small-control-size);
+  --_gap: var(--ingrid-input-small-gap);
+}
+.radio[data-size='medium'] {
+  --_size: var(--ingrid-input-medium-control-size);
+  --_gap: var(--ingrid-input-medium-gap);
+}
+.radio[data-size='large'] {
+  --_size: var(--ingrid-input-large-control-size);
+  --_gap: var(--ingrid-input-large-gap);
+}
+
+/* ---- Selected, invalid ------------------------------------------------------------------ */
+.radio[data-selected] {
+  --_bg: var(--ingrid-input-control-selected-mark);
+  --_border: var(--ingrid-input-control-selected-background);
+  --_bw: var(--ingrid-input-border-width-heavy);
+}
+.radio[data-invalid] {
+  --_border: var(--ingrid-input-invalid-border);
+}
+
+/* ---- States (later rules win: focus < hover < pressed) ---------------------------------- */
+.radio[data-focus-visible] { --_overlay: var(--ingrid-input-state-focus); }
+.radio[data-hovered] { --_overlay: var(--ingrid-input-state-hover); }
+.radio[data-pressed] { --_overlay: var(--ingrid-input-state-pressed); }
+
+/* Disabled: two attributes, so it outranks the rules above. */
+.radio[data-disabled][data-size] {
+  --_overlay: transparent;
+  --_border: var(--ingrid-input-disabled-border);
+  cursor: not-allowed;
+}
+.radio[data-disabled][data-selected] {
+  --_bg: var(--ingrid-input-disabled-icon);
+  --_border: var(--ingrid-input-disabled-background);
+}

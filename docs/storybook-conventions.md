@@ -51,8 +51,10 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   icons next to their part in the anatomy.
 - `storybook.title` is `<Group>/<Name>`, e.g. `Buttons/Button`. The group is the navigation
   group (Storybook sidebar, later Figma pages), not the token collection (`category`):
-  - **Buttons**: actions (Button, Icon Button).
-  - **Inputs**: form controls and their building blocks (Text Field, Select, Checkbox, Switch,
+  - **Buttons**: actions and toggles (Button, Icon Button, Toggle Button, Button Group,
+    Toggle Button Group, Split Button).
+  - **Inputs**: form controls and their building blocks (Text Field, Select, Checkbox, Checkbox
+    Group, Radio, Radio Group, Switch,
     Form Label, Form Helper Text, Control Label, Menu Item).
   - **Containers**: elements that hold other content (Menu; later Card, Dialog…).
   A new group also goes into `storySort` in `.storybook/preview.tsx`.
@@ -100,6 +102,7 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
 | `FormLabel` | the label of every form control | `size` matches the field; `isDisabled` from the field |
 | `ControlLabel` | the text next to a selection control (Checkbox, Switch, Radio) | `size` matches the control; `isDisabled` from the control's render props; Body/* text style (Form Label is Label/*) |
 | `Menu` + `MenuItem` | any list that opens over the page: action menus (`MenuTrigger`, `MenuPopover`, `Menu`, `MenuItem`) and option lists (`MenuListBox`, `MenuOption`, as in Select) | the surface is the Menu element itself (renders in place too); `MenuPopover` only positions it; items take their size from the Menu; sections and separators via `MenuSection`, `MenuSeparator` |
+| Group context | items that sit in a group (Radio in Radio Group, Checkbox in Checkbox Group, Toggle Button in Toggle Button Group, Button / Icon Button in Button Group) | the group gives `size` (and Button Group appearance and variant) through React context; the item's own prop wins; a group marks its items `'data-part': 'item'` when they are its anatomy part |
 | `FormHelperText` | the hint under a field **and** its validation message | `isInvalid` switches to the error colour and the field's errorMessage slot; show the hint while valid, the message while invalid |
 | `Icon` (`@updown/icons`) | every icon, by semantic name | 1em square, `currentColor`; the slot sets the size |
 

@@ -1,0 +1,54 @@
+/*
+ * Button Group. Every value comes from a token listed in ButtonGroup.contract.json; the contract
+ * check fails if this file uses a token the contract doesn't list, or misses one it does.
+ * The buttons draw themselves; the group lays them out and, when attached, joins them: each
+ * button overlaps the previous one by the border width (outlined and text) or leaves a
+ * border-width gap (filled, so the bar shows a thin divider), and only the ends keep their
+ * rounded corners. Props arrive as data-size, data-appearance, data-attached, data-orientation.
+ */
+
+.group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--_gap);
+}
+.group[data-orientation='vertical'] {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* ---- Size (spaced) --------------------------------------------------------------------- */
+.group[data-size='small'] { --_gap: var(--ingrid-input-small-group-gap); }
+.group[data-size='medium'] { --_gap: var(--ingrid-input-medium-group-gap); }
+.group[data-size='large'] { --_gap: var(--ingrid-input-large-group-gap); }
+
+/* ---- Attached --------------------------------------------------------------------------- */
+.group[data-attached] { --_gap: 0; }
+.group[data-attached][data-appearance='filled'] { --_gap: var(--ingrid-input-border-width); }
+.group[data-attached] > * { position: relative; }
+.group[data-attached] > [data-hovered],
+.group[data-attached] > [data-focus-visible] { z-index: 1; }
+
+.group[data-attached][data-orientation='horizontal']:not([data-appearance='filled']) > * + * {
+  margin-inline-start: calc(var(--ingrid-input-border-width) * -1);
+}
+.group[data-attached][data-orientation='horizontal'] > :not(:first-child) {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.group[data-attached][data-orientation='horizontal'] > :not(:last-child) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.group[data-attached][data-orientation='vertical']:not([data-appearance='filled']) > * + * {
+  margin-block-start: calc(var(--ingrid-input-border-width) * -1);
+}
+.group[data-attached][data-orientation='vertical'] > :not(:first-child) {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+.group[data-attached][data-orientation='vertical'] > :not(:last-child) {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}

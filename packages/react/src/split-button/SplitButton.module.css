@@ -1,0 +1,35 @@
+/*
+ * Split Button. Every value comes from a token listed in SplitButton.contract.json; the contract
+ * check fails if this file uses a token the contract doesn't list, or misses one it does.
+ * Button and Icon Button draw themselves; this joins them. Filled: a border-width gap shows a
+ * thin divider. Outlined: the trigger overlaps the action by the border width, so they share
+ * one border. Only the outer corners stay rounded. Props arrive as data-appearance.
+ */
+
+.split {
+  display: inline-flex;
+  align-items: center;
+}
+.split > * {
+  position: relative;
+}
+.split > [data-hovered],
+.split > [data-focus-visible] {
+  z-index: 1;
+}
+
+.split[data-appearance='filled'] {
+  gap: var(--ingrid-input-border-width);
+}
+.split[data-appearance='outlined'] > * + * {
+  margin-inline-start: calc(var(--ingrid-input-border-width) * -1);
+}
+
+.split > :first-child {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.split > :last-child {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}

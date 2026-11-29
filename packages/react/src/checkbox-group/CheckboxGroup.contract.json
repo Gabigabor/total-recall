@@ -1,0 +1,90 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "CheckboxGroup",
+  "status": "beta",
+  "description": "A labelled set of checkboxes: the user picks any number of options. Holds Checkbox items, the Form Label and the Form Helper Text (hint or error message).",
+  "category": "inputs",
+  "anatomy": ["container", "label", "items", "description", "error-message"],
+  "components": {
+    "label": "FormLabel",
+    "description": "FormHelperText",
+    "error-message": "FormHelperText"
+  },
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Size of the label, the checkboxes and the gaps: the checkboxes take it from the group."
+    },
+    "orientation": {
+      "values": ["vertical", "horizontal"],
+      "default": "vertical",
+      "figma": "Orientation",
+      "description": "Vertical (a list, the default) or Horizontal (a row, only for two or three short options).",
+      "args": {
+        "vertical": {
+          "orientation": "vertical"
+        },
+        "horizontal": {
+          "orientation": "horizontal"
+        }
+      }
+    },
+    "invalid": {
+      "values": ["false", "true"],
+      "default": "false",
+      "figma": "Invalid",
+      "description": "Shows the error message instead of the helper text, and the error border on every option.",
+      "args": {
+        "false": {
+          "isInvalid": false
+        },
+        "true": {
+          "isInvalid": true
+        }
+      }
+    }
+  },
+  "states": ["default", "disabled"],
+  "tokens": [
+    {"part": "container", "property": "gap", "token": "size/label-gap"},
+    {"part": "items", "property": "gap", "token": "size/{size}/group-gap"}
+  ],
+  "a11y": {
+    "role": "group",
+    "requires": ["A visible label (the group’s label), or aria-label"],
+    "keyboard": ["Tab moves between the checkboxes", "Space toggles"]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Use a checkbox group when any combination of the options is valid, including none.",
+        "example": [
+          {"label": "Notifications"}
+        ]
+      },
+      {
+        "text": "Say in the helper text if at least one option is required."
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t use it when only one option may be chosen; use a radio group."
+      },
+      {
+        "text": "Don’t lay out more than three options horizontally.",
+        "example": [
+          {"label": "Notifications", "orientation": "horizontal"}
+        ]
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Checkbox Group",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Inputs/Checkbox Group"
+  }
+}
