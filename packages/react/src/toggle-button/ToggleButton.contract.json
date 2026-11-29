@@ -84,7 +84,7 @@
       {
         "text": "Give an icon-only toggle an aria-label that names the state it turns on.",
         "example": [
-          {"selected": "false", "children": null, "showIcon": true, "icon": "filter", "aria-label": "Show filters"}
+          {"selected": "false", "children": "", "showIcon": true, "icon": "filter", "aria-label": "Show filters"}
         ]
       }
     ],

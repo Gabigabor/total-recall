@@ -219,7 +219,7 @@ declare const contract: {
       readonly "text": "Give an icon-only toggle an aria-label that names the state it turns on.";
       readonly "example": readonly [{
         readonly "selected": "false";
-        readonly "children": null;
+        readonly "children": "";
         readonly "showIcon": true;
         readonly "icon": "filter";
         readonly "aria-label": "Show filters";

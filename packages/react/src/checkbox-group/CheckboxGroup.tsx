@@ -21,13 +21,15 @@ export interface CheckboxGroupProps extends Omit<AriaCheckboxGroupProps, 'classN
   description?: ReactNode;
   /** Shown under the options while the group is invalid: say how to fix it. */
   errorMessage?: ReactNode | ((validation: ValidationResult) => ReactNode);
+  /** A list (vertical, the default) or a row (horizontal). */
+  orientation?: 'vertical' | 'horizontal';
   /** The Checkbox items. */
   children?: ReactNode;
   className?: string;
 }
 
-// Orientation, Invalid and Disabled are React Aria props; React Aria reflects them as
-// data-orientation, data-invalid and data-disabled, and passes Invalid and Disabled to every
+// Invalid and Disabled are React Aria props; React Aria reflects them as data-invalid and
+// data-disabled, and passes them to every
 // Checkbox. Label, hint and validation message are the FormLabel and FormHelperText building blocks.
 export function CheckboxGroup({
   size = contract.props.size.default,
@@ -42,7 +44,6 @@ export function CheckboxGroup({
   return (
     <AriaCheckboxGroup
       {...rest}
-      orientation={orientation}
       className={[styles.group, className].filter(Boolean).join(' ')}
       data-size={size}
       data-part="container"

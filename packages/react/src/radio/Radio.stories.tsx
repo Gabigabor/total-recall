@@ -16,7 +16,7 @@ const meta = {
   title: 'Inputs/Radio',
   component: Radio,
   tags: ['autodocs'],
-  args: { children: 'Standard delivery', size: size.default, isSelected: false, isInvalid: false, isDisabled: false },
+  args: { value: 'radio', children: 'Standard delivery', size: size.default, isSelected: false, isInvalid: false, isDisabled: false },
   argTypes: {
     children: {
       name: 'Label',
@@ -64,7 +64,7 @@ const meta = {
   // A radio lives in a group; Selected starts it chosen (clicking still works).
   render: ({ isSelected, isInvalid, size: s, ...args }) => (
     <RadioGroup key={String(isSelected)} aria-label="Example" size={s} defaultValue={isSelected ? 'radio' : null} isInvalid={isInvalid}>
-      <Radio {...args} value="radio" />
+      <Radio {...args} />
     </RadioGroup>
   ),
 } satisfies Meta<RadioStoryArgs>;
