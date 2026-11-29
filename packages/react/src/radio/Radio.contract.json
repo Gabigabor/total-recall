@@ -1,0 +1,104 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "Radio",
+  "status": "beta",
+  "description": "One option in a Radio Group. Selected shows a heavy ring around a dot. Hovered, Pressed and Focused come from React Aria; Size and Invalid come from the group.",
+  "category": "inputs",
+  "anatomy": ["container", "circle", "label", "state-overlay", "focus-ring"],
+  "components": {
+    "label": "ControlLabel"
+  },
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Circle: Small 1rem (16px), Medium 1.25rem (20px), Large 1.5rem (24px). Set on the Radio Group."
+    },
+    "selected": {
+      "values": ["false", "true"],
+      "default": "false",
+      "figma": "Selected",
+      "description": "The chosen option: a heavy ring in the selection colour around the dot. Set by the group’s value.",
+      "args": {
+        "false": {
+          "isSelected": false
+        },
+        "true": {
+          "isSelected": true
+        }
+      }
+    },
+    "invalid": {
+      "values": ["false", "true"],
+      "default": "false",
+      "figma": "Invalid",
+      "description": "Shows the error colour on the ring; set on the Radio Group.",
+      "args": {
+        "false": {
+          "isInvalid": false
+        },
+        "true": {
+          "isInvalid": true
+        }
+      }
+    }
+  },
+  "states": ["default", "hovered", "pressed", "focused", "disabled"],
+  "stateTokenNames": {
+    "hovered": "hover",
+    "pressed": "pressed",
+    "focused": "focus"
+  },
+  "tokens": [
+    {"part": "container", "property": "gap", "token": "size/{size}/gap"},
+    {"part": "circle", "property": "width", "token": "size/{size}/control-size"},
+    {"part": "circle", "property": "height", "token": "size/{size}/control-size"},
+    {"part": "circle", "property": "corner-radius", "token": "size/border-radius-full"},
+    {"part": "circle", "property": "border-width", "token": "size/border-width", "when": {"selected": ["false"]}},
+    {"part": "circle", "property": "border-width", "token": "size/border-width-heavy", "when": {"selected": ["true"]}},
+    {"part": "circle", "property": "background", "token": "color/control/background", "when": {"selected": ["false"]}},
+    {"part": "circle", "property": "background", "token": "color/control/selected/mark", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "circle", "property": "background", "token": "color/disabled/icon", "when": {"selected": ["true"], "state": ["disabled"]}},
+    {"part": "circle", "property": "border", "token": "color/control/border", "when": {"selected": ["false"], "invalid": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "circle", "property": "border", "token": "color/control/selected/background", "when": {"selected": ["true"], "invalid": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "circle", "property": "border", "token": "color/invalid/border", "when": {"invalid": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "circle", "property": "border", "token": "color/disabled/border", "when": {"selected": ["false"], "state": ["disabled"]}},
+    {"part": "circle", "property": "border", "token": "color/disabled/background", "when": {"selected": ["true"], "state": ["disabled"]}},
+    {"part": "state-overlay", "property": "fill", "token": "color/state/{state}", "when": {"state": ["hovered", "pressed", "focused"]}},
+    {"part": "focus-ring", "property": "stroke", "token": "colors/focus-ring", "when": {"state": ["focused"]}},
+    {"part": "focus-ring", "property": "stroke-width", "token": "sizes/focus-ring/width", "when": {"state": ["focused"]}},
+    {"part": "focus-ring", "property": "offset", "token": "sizes/focus-ring/offset", "when": {"state": ["focused"]}}
+  ],
+  "a11y": {
+    "role": "radio",
+    "requires": ["Inside a Radio Group", "A visible label, or aria-label"],
+    "keyboard": ["Arrow keys (within the group)", "Space"]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Label each option with a few words that are easy to tell apart.",
+        "example": [
+          {"selected": "true", "children": "Standard delivery"},
+          {"selected": "false", "children": "Express delivery"}
+        ]
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t use a single radio on its own; use a checkbox.",
+        "example": [
+          {"selected": "false", "children": "I agree"}
+        ]
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Radio",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Inputs/Radio"
+  }
+}

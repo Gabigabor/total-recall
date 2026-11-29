@@ -1,0 +1,29 @@
+/*
+ * CheckboxGroup. Every value comes from a token listed in CheckboxGroup.contract.json; the contract check fails
+ * if this file uses a token the contract doesn't list, or misses one it does.
+ * The Checkboxes draw themselves; the group only lays them out. Props arrive as data-size and
+ * data-orientation.
+ */
+
+.group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ingrid-input-label-gap);
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--_gap);
+}
+.items[data-orientation='horizontal'] {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+/* ---- Size ----------------------------------------------------------------------------- */
+.group[data-size='small'] { --_gap: var(--ingrid-input-small-group-gap); }
+.group[data-size='medium'] { --_gap: var(--ingrid-input-medium-group-gap); }
+.group[data-size='large'] { --_gap: var(--ingrid-input-large-group-gap); }

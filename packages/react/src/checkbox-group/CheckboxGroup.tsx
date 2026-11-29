@@ -1,0 +1,73 @@
+import { createContext, useContext, type ReactNode } from 'react';
+import { CheckboxGroup as AriaCheckboxGroup, type CheckboxGroupProps as AriaCheckboxGroupProps, type ValidationResult } from 'react-aria-components';
+import type { PropValue } from '@updown/contracts';
+import contract from './CheckboxGroup.contract.json';
+import { FormLabel } from '../form-label/FormLabel.tsx';
+import { FormHelperText, FormValidationMessage } from '../form-helper-text/FormHelperText.tsx';
+import styles from './CheckboxGroup.module.css';
+
+export type CheckboxGroupSize = PropValue<typeof contract, 'size'>;
+
+/** The group's size, read by the Checkboxes inside it. */
+export const CheckboxGroupContext = createContext<{ size: CheckboxGroupSize } | null>(null);
+export const useCheckboxGroupContext = () => useContext(CheckboxGroupContext);
+
+export interface CheckboxGroupProps extends Omit<AriaCheckboxGroupProps, 'className' | 'style' | 'children'> {
+  /** Size of the label, the Checkboxes and the gaps. */
+  size?: CheckboxGroupSize;
+  /** Visible label above the options. Without one, give the group an aria-label. */
+  label?: ReactNode;
+  /** Helper text under the options; replaced by the error message while the group is invalid. */
+  description?: ReactNode;
+  /** Shown under the options while the group is invalid: say how to fix it. */
+  errorMessage?: ReactNode | ((validation: ValidationResult) => ReactNode);
+  /** The Checkbox items. */
+  children?: ReactNode;
+  className?: string;
+}
+
+// Orientation, Invalid and Disabled are React Aria props; React Aria reflects them as
+// data-orientation, data-invalid and data-disabled, and passes Invalid and Disabled to every
+// Checkbox. Label, hint and validation message are the FormLabel and FormHelperText building blocks.
+export function CheckboxGroup({
+  size = contract.props.size.default,
+  orientation = contract.props.orientation.default,
+  label,
+  description,
+  errorMessage,
+  children,
+  className,
+  ...rest
+}: CheckboxGroupProps) {
+  return (
+    <AriaCheckboxGroup
+      {...rest}
+      orientation={orientation}
+      className={[styles.group, className].filter(Boolean).join(' ')}
+      data-size={size}
+      data-part="container"
+    >
+      {({ isInvalid, isDisabled }) => (
+        <CheckboxGroupContext.Provider value={{ size }}>
+          {label != null && label !== '' && (
+            <FormLabel size={size} isDisabled={isDisabled} data-part="label">
+              {label}
+            </FormLabel>
+          )}
+          <div className={styles.items} data-orientation={orientation} data-part="items">
+            {children}
+          </div>
+          {isInvalid ? (
+            <FormValidationMessage errorMessage={errorMessage} isDisabled={isDisabled} data-part="error-message" />
+          ) : (
+            description != null && (
+              <FormHelperText isDisabled={isDisabled} data-part="description">
+                {description}
+              </FormHelperText>
+            )
+          )}
+        </CheckboxGroupContext.Provider>
+      )}
+    </AriaCheckboxGroup>
+  );
+}

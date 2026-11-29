@@ -1,0 +1,93 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "ToggleButtonGroup",
+  "status": "beta",
+  "description": "A set of Toggle Buttons for one choice (single, like a segmented control) or several (multiple, like text formats). Attached by default.",
+  "category": "inputs",
+  "anatomy": ["container", "item"],
+  "components": {
+    "item": "ToggleButton"
+  },
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Size of every button in the group."
+    },
+    "attached": {
+      "values": ["false", "true"],
+      "default": "true",
+      "figma": "Attached",
+      "description": "Attached: the buttons touch and share their borders, with rounded corners only at the ends. Spaced: the group gap between them.",
+      "args": {
+        "false": {
+          "isAttached": false
+        },
+        "true": {
+          "isAttached": true
+        }
+      }
+    },
+    "orientation": {
+      "values": ["horizontal", "vertical"],
+      "default": "horizontal",
+      "figma": "Orientation",
+      "description": "A row (the default) or a column.",
+      "args": {
+        "horizontal": {
+          "orientation": "horizontal"
+        },
+        "vertical": {
+          "orientation": "vertical"
+        }
+      }
+    },
+    "selection": {
+      "values": ["single", "multiple"],
+      "default": "single",
+      "figma": "Selection",
+      "description": "Single: one button is on at a time (a segmented choice). Multiple: any combination.",
+      "args": {
+        "single": {
+          "selectionMode": "single"
+        },
+        "multiple": {
+          "selectionMode": "multiple"
+        }
+      }
+    }
+  },
+  "states": ["default", "disabled"],
+  "tokens": [
+    {"part": "container", "property": "gap", "token": "size/{size}/group-gap", "when": {"attached": ["false"]}},
+    {"part": "container", "property": "overlap", "token": "size/border-width", "when": {"attached": ["true"]}}
+  ],
+  "a11y": {
+    "role": "radiogroup (single) or toolbar-like group (multiple)",
+    "requires": ["aria-label on the group when its purpose isn’t clear from the buttons"],
+    "keyboard": ["Arrow keys move between the buttons", "Space / Enter"]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Use a single-selection group for two to five mutually exclusive views, like List / Grid.",
+        "example": [
+          {"selection": "single", "attached": "true"}
+        ]
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t mix toggle buttons and ordinary buttons in one group."
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Toggle Button Group",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Buttons/Toggle Button Group"
+  }
+}

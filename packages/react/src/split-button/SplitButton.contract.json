@@ -1,0 +1,87 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "SplitButton",
+  "status": "beta",
+  "description": "A main action and a menu of related actions in one control: a Button for the main action, joined to an Icon Button (chevron-down) that opens a Menu.",
+  "category": "inputs",
+  "anatomy": ["container", "action", "trigger", "menu"],
+  "components": {
+    "action": "Button",
+    "trigger": "IconButton",
+    "menu": "Menu"
+  },
+  "props": {
+    "appearance": {
+      "values": ["filled", "outlined"],
+      "default": "filled",
+      "figma": "Appearance",
+      "description": "Filled for the main action of a view (the two halves are divided by a thin gap), Outlined for secondary ones (they share one border).",
+      "args": {
+        "filled": {
+          "appearance": "filled"
+        },
+        "outlined": {
+          "appearance": "outlined"
+        }
+      }
+    },
+    "variant": {
+      "values": ["primary", "neutral"],
+      "default": "primary",
+      "figma": "Variant",
+      "description": "Primary for the main action, Neutral for secondary ones.",
+      "args": {
+        "primary": {
+          "variant": "primary"
+        },
+        "neutral": {
+          "variant": "neutral"
+        }
+      }
+    },
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Height of both halves: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px)."
+    }
+  },
+  "states": ["default", "disabled"],
+  "tokens": [
+    {"part": "container", "property": "gap", "token": "size/border-width", "when": {"appearance": ["filled"]}},
+    {"part": "container", "property": "overlap", "token": "size/border-width", "when": {"appearance": ["outlined"]}}
+  ],
+  "a11y": {
+    "role": "group: a button, and a menu button (aria-haspopup) that opens a menu",
+    "requires": ["A label on the action", "menuLabel on the trigger, e.g. “More save options”"],
+    "keyboard": ["Tab moves between the two halves", "Enter / Space / Arrow Down opens the menu"]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Use it when one action is the most common and a few close variants exist, like Save and Save as.",
+        "example": [
+          {"appearance": "filled", "variant": "primary", "children": "Save"}
+        ]
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t use it when the actions are equally important; use a menu button or separate buttons."
+      },
+      {
+        "text": "Don’t put unrelated actions in its menu.",
+        "example": [
+          {"appearance": "outlined", "variant": "neutral", "children": "Export"}
+        ]
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Split Button",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Buttons/Split Button"
+  }
+}

@@ -3,6 +3,7 @@ import { Button as AriaButton, type ButtonProps as AriaButtonProps } from 'react
 import { textStyles } from '@updown/tokens';
 import type { PropValue } from '@updown/contracts';
 import { renderIconSlot, type IconSlot } from '@updown/icons';
+import { useButtonGroupContext } from '../button-group/ButtonGroup.tsx';
 import contract from './Button.contract.json';
 import styles from './Button.module.css';
 
@@ -35,17 +36,24 @@ const LABEL_STYLE: Record<ButtonSize, string> = {
 };
 
 export function Button({
-  appearance = contract.props.appearance.default,
-  variant = contract.props.variant.default,
-  size = contract.props.size.default,
+  appearance: appearanceProp,
+  variant: variantProp,
+  size: sizeProp,
   leadingIcon,
   trailingIcon,
   children,
   className,
   ...rest
 }: ButtonProps) {
+  // In a Button Group the group gives the defaults; the button's own props win.
+  const group = useButtonGroupContext();
+  const appearance = appearanceProp ?? group?.appearance ?? contract.props.appearance.default;
+  const variant = variantProp ?? group?.variant ?? contract.props.variant.default;
+  const size = sizeProp ?? group?.size ?? contract.props.size.default;
   return (
     <AriaButton
+      data-part="container"
+      {...group?.itemProps}
       {...rest}
       className={[styles.button, LABEL_STYLE[size], className].filter(Boolean).join(' ')}
       data-appearance={appearance}
@@ -53,8 +61,6 @@ export function Button({
       data-size={size}
       // Inverse sits on a background that stays dark in both themes, so it keeps Light mode.
       data-theme={variant === 'inverse' ? 'light' : undefined}
-      // Every layer carries data-part with its contract anatomy name (the Figma layer name too).
-      data-part="container"
     >
       <span className={styles.overlay} data-part="state-overlay" aria-hidden="true" />
       {leadingIcon != null && <span className={styles.icon} data-part="leading-icon" aria-hidden="true">{renderIconSlot(leadingIcon)}</span>}

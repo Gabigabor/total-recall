@@ -1,0 +1,113 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "ButtonGroup",
+  "status": "beta",
+  "description": "Lays out related Buttons and Icon Buttons together and gives them one Size, Appearance and Variant. Spaced by default; Attached joins them into one bar.",
+  "category": "inputs",
+  "anatomy": ["container", "item"],
+  "components": {
+    "item": "Button"
+  },
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Size of every button in the group."
+    },
+    "attached": {
+      "values": ["false", "true"],
+      "default": "false",
+      "figma": "Attached",
+      "description": "Attached: the buttons touch and share their borders, with rounded corners only at the ends. Spaced: the group gap between them.",
+      "args": {
+        "false": {
+          "isAttached": false
+        },
+        "true": {
+          "isAttached": true
+        }
+      }
+    },
+    "orientation": {
+      "values": ["horizontal", "vertical"],
+      "default": "horizontal",
+      "figma": "Orientation",
+      "description": "A row (the default) or a column.",
+      "args": {
+        "horizontal": {
+          "orientation": "horizontal"
+        },
+        "vertical": {
+          "orientation": "vertical"
+        }
+      }
+    },
+    "appearance": {
+      "values": ["filled", "outlined", "text"],
+      "default": "outlined",
+      "figma": "Appearance",
+      "description": "Appearance of every button in the group (a button can still set its own).",
+      "args": {
+        "filled": {
+          "appearance": "filled"
+        },
+        "outlined": {
+          "appearance": "outlined"
+        },
+        "text": {
+          "appearance": "text"
+        }
+      }
+    },
+    "variant": {
+      "values": ["primary", "neutral"],
+      "default": "neutral",
+      "figma": "Variant",
+      "description": "Variant of every button in the group: Neutral for most groups, Primary for the main actions.",
+      "args": {
+        "primary": {
+          "variant": "primary"
+        },
+        "neutral": {
+          "variant": "neutral"
+        }
+      }
+    }
+  },
+  "states": ["default", "disabled"],
+  "tokens": [
+    {"part": "container", "property": "gap", "token": "size/{size}/group-gap", "when": {"attached": ["false"]}},
+    {"part": "container", "property": "overlap", "token": "size/border-width", "when": {"attached": ["true"]}}
+  ],
+  "a11y": {
+    "role": "group",
+    "requires": ["aria-label on the group when its purpose isn’t clear from the buttons"],
+    "keyboard": ["Tab moves between the buttons", "Space / Enter"]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Group buttons that act on the same thing, like Undo and Redo.",
+        "example": [
+          {"attached": "true"}
+        ]
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t put more than one primary action in a group.",
+        "example": [
+          {"appearance": "filled", "variant": "primary"}
+        ]
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Button Group",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Buttons/Button Group"
+  }
+}
