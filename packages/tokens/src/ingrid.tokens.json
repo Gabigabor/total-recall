@@ -11774,6 +11774,67 @@
             }
           }
         }
+      },
+      "selected": {
+        "background": {
+          "$type": "color",
+          "$value": "{colors.state.selected}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Background of a selected toggle (toggle buttons, segmented choices). Pair with color/selected/border and color/selected/label.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-selected-background)"
+              },
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.state.selected}"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{colors.primary.default}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Border of a selected toggle. Pair with color/selected/background.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-selected-border)"
+              },
+              "scopes": [
+                "STROKE_COLOR"
+              ],
+              "modes": {
+                "Value": "{colors.primary.default}"
+              }
+            }
+          }
+        },
+        "label": {
+          "$type": "color",
+          "$value": "{colors.surface.on-surface.brand}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Label and icon of a selected toggle, on color/selected/background.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-selected-label)"
+              },
+              "scopes": [
+                "TEXT_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.surface.on-surface.brand}"
+              }
+            }
+          }
+        }
       }
     },
     "size": {
@@ -11811,6 +11872,25 @@
             ],
             "modes": {
               "Value": "{sizes.border.default}"
+            }
+          }
+        }
+      },
+      "border-width-heavy": {
+        "$type": "number",
+        "$value": "{sizes.border.heavy}",
+        "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Heavy border width, 0.25rem (4px): the thick ring of a selected indicator (the selected radio’s border around its dot).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Inputs",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-input-border-width-heavy)"
+            },
+            "scopes": [
+              "STROKE_FLOAT"
+            ],
+            "modes": {
+              "Value": "{sizes.border.heavy}"
             }
           }
         }
@@ -11945,6 +12025,25 @@
               ],
               "modes": {
                 "Value": "{sizes.dimension.lg}"
+              }
+            }
+          }
+        },
+        "group-gap": {
+          "$type": "number",
+          "$value": "{sizes.spacing.xs}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Gap between the items of a group in small inputs (radio and checkbox groups, spaced button groups): 0.5rem (8px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-small-group-gap)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.xs}"
               }
             }
           }
@@ -12083,6 +12182,25 @@
               }
             }
           }
+        },
+        "group-gap": {
+          "$type": "number",
+          "$value": "{sizes.spacing.sm}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Gap between the items of a group in medium inputs (radio and checkbox groups, spaced button groups): 0.75rem (12px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-medium-group-gap)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.sm}"
+              }
+            }
+          }
         }
       },
       "large": {
@@ -12215,6 +12333,25 @@
               ],
               "modes": {
                 "Value": "{sizes.dimension.4xl}"
+              }
+            }
+          }
+        },
+        "group-gap": {
+          "$type": "number",
+          "$value": "{sizes.spacing.md}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Gap between the items of a group in large inputs (radio and checkbox groups, spaced button groups): 1rem (16px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-large-group-gap)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.md}"
               }
             }
           }
