@@ -50,7 +50,7 @@ const meta = {
     },
     tokenInspector: { selector: '[role="dialog"][data-part="container"], [role="alertdialog"][data-part="container"]' },
     contract,
-    contractDocs: { selector: '[data-part="container"]', anatomy: {} },
+    contractDocs: { selector: '[data-part="container"]', anatomy: {}, stackVariants: true },
     controls: { include: ['Title', size.figma, dismissable.figma] },
   },
   // Shown in place, without the overlay, so it can be inspected on the page.

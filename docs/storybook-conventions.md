@@ -136,7 +136,9 @@ Lay the file out like `Button.stories.tsx`:
     (and an open menu), so never point it at an inner part.
   - `parameters.contract`: the imported contract JSON.
   - `parameters.contractDocs`: `selector` (the root) and `anatomy` (props for the anatomy
-    drawing, every optional part switched on).
+    drawing, every optional part switched on). The anatomy is drawn at 1.5× when it fits and
+    at its real size otherwise. For large components whose sizes don't fit side by side (a
+    modal), add `stackVariants: true`: the Variants show one under the other.
   - A decorator that puts inverse variants on `surface/inverse` with `data-theme="light"`.
   - **Icon slots** come from `iconSlotArgs(contract)` (`packages/react/src/_stories/icon-slots.ts`)
     **(checked)**: spread its `args` and `argTypes` into the meta, `include` into
