@@ -1,0 +1,218 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as TokensStories from './Tokens.stories';
+import { TierDiagram, CollectionTable, GroupTable, SharedTokenTable, CssSyntaxTable, ScopeTable } from './Taxonomy';
+
+<Meta of={TokensStories} name="Taxonomy" />
+
+# Token taxonomy
+
+How Ingrid's tokens are structured, named and changed. The tokens live in
+`packages/tokens/src/ingrid.tokens.json`, in the Figma variable format, and Figma is rebuilt
+from that file alone. The tables on this page are read from the same file, so counts, groups
+and examples are always current. `pnpm tokens:validate` checks the rules that can be checked
+mechanically.
+
+The full reference (with the Figma side) is the
+[Ingrid variable taxonomy](https://github.com/Gabigabor/InGrid/blob/main/docs/variable-taxonomy.md).
+
+## At a glance
+
+<TierDiagram />
+
+- **Each tier aliases only the tier directly above it:** semantic → primitives,
+  category → semantic. Only primitives hold raw values.
+- **Components use** their category collection, text styles, and the **shared semantic tokens**
+  (focus ring, state overlays, disabled colours). Nothing else: no primitives, no other
+  semantic tokens, no raw values.
+- **Only Colors has modes** (Light, Dark). Category tokens and components still switch,
+  because their aliases resolve through Colors.
+
+## Collections
+
+<CollectionTable />
+
+## 1 · Primitives
+
+Raw values only, named by value. Never used by components; every semantic token aliases one.
+
+| Group | Contents | Naming rule |
+| --- | --- | --- |
+| `color/<palette>/<step>` | 26 Tailwind v4 palettes, converted to sRGB hex | Steps 50, 100–900, 950; 500 is the base |
+| `color/brand/<step>` | The brand colour; replace this ramp to rebrand | Steps 50–900 (no 950) |
+| `color/black`, `white`, `transparent` | Single values | No steps |
+| `size/<step>` | One scale for every dimension: spacing, radius, border, font size, line height, icon and control size | Step = px × 25 (4px = `size/100`, 16px = `size/400`); `size/full` for pills |
+| `opacity/<n>` | 0 to 100 in steps of 5 | Name = the percentage |
+| `typography/font-family/sans`, `font-weight/<name>`, `letter-spacing/<step>` | Source Sans Pro, weights 200–900, −0.8 … 1.6px | Tailwind weight names; letter spacing 500 = normal |
+
+- **No transparency in colours.** Translucent colours are built at the semantic tier from a
+  solid colour plus an opacity primitive.
+- **One size scale.** A missing value is a new `size` step following the × 25 rule.
+- **Scopes are always empty,** so primitives never appear in Figma's pickers.
+
+## 2 · Semantic
+
+### Colors
+
+<GroupTable collection="colors" />
+
+**The 6-shade pattern.** Every colour group (`primary`, `accent/*`, `semantic/*`) has the
+same shades:
+
+| Token | Light | Dark | Role |
+| --- | --- | --- | --- |
+| `default` | 500 | 500 | The main colour |
+| `lighter` | 400 | 600 | Softer variant |
+| `darker` | 600 | 400 | Stronger variant |
+| `subtle` | 200 | 800 | Faint tint: selected containers |
+| `subtler` | 100 | 900 | Fainter tint: banners, alerts, tags |
+| `subtlest` | 50 | 950 | Faintest tint: large tinted areas |
+
+**On-colour pairing.** Every background has exactly one family of text and icon tokens:
+
+| Background | Text and icons on it |
+| --- | --- |
+| `surface/*` | `surface/on-surface/*` (only `surface/on-surface/inverse` on `surface/inverse`) |
+| `<group>/default`, `lighter`, `darker` | `<group>/on-<group>` |
+| `<group>/subtle`, `subtler`, `subtlest` | `<group>/on-<group>-subtle` |
+
+**Translucent colours** combine a solid primitive with an opacity primitive (for example
+`state/hover` = black + 5% in Light, white + 5% in Dark). State overlays sit on top of any
+background. **Every disabled colour is 25% black (Light) or white (Dark)**, so a disabled
+element reads the same on any background; change them together.
+
+### Sizes
+
+<GroupTable collection="sizes" />
+
+Spacing and dimension use t-shirt sizes from small to large. Radius names describe the shape,
+not the component.
+
+### Opacity
+
+<GroupTable collection="opacity" />
+
+For layer opacity (dimming, the scrim behind an overlay). Translucent colours use opacity
+primitives directly.
+
+### Typography
+
+Material 3 structure: 5 roles (`display`, `headline`, `title`, `body`, `label`) × 3 sizes,
+each with font family, size, line height, weight and letter spacing. Components apply the
+**text styles** (`Display/Large` … `Label/Small`), never the variables one by one. See
+Foundation / Typography.
+
+## 3 · Category collections
+
+A category collection holds the tokens one family of components shares. Its values alias
+semantic tokens, never primitives. Each has two groups by type: `color/` and `size/` (plus
+`opacity/` where needed).
+
+**Names describe a role inside any component of the category, never a component.**
+
+| Pattern | Used for | Example |
+| --- | --- | --- |
+| `color/<variant>/<appearance>/<part>` | Variant colours of buttons and toggles | `color/primary/filled/background` |
+| `color/content/<role>` | Text and icons | `color/content/default`, `content/error` |
+| `color/surface/<role>` | Backgrounds | `color/surface/default` |
+| `color/border/<role>` | Outlines | `color/border/error` |
+| `color/checked/<part>`, `color/selected/<part>` | Checked indicators; selected items and toggles | `color/checked/background` |
+| `size/<property>` | Sizes that don't change with size | `size/border-radius`, `size/stack-gap` |
+| `size/{size}/<property>` | Per size: `small`, `medium`, `large` | `size/medium/height` |
+
+Never `field`, `form`, `control`, `menu`, `button` or any other component name in a category
+token: `pnpm tokens:validate` fails on it.
+
+### Inputs
+
+Shared by every input-type component: buttons, icon, toggle and split buttons, text fields,
+selects, checkboxes, radios, switches and menu items. CSS prefix `--ingrid-input-`.
+
+<GroupTable collection="inputs" />
+
+- Variant is the colour (primary, neutral, destructive, inverse), appearance the emphasis
+  (filled, outlined, text), part what it colours (background, border, label).
+- **Inverse is only for dark backgrounds** and is locked to Light mode: the component sets
+  `data-theme="light"` on itself, and so does the dark container behind it.
+
+### Containers
+
+Shared by components that hold other content: Card, Accordion, Side Sheet and Menu. CSS prefix
+`--ingrid-container-`.
+
+<GroupTable collection="containers" />
+
+### Adding a category
+
+A new family of components gets its own collection (prefix `--ingrid-<category>-`) instead of
+growing an existing one. Buttons stay in Inputs for now.
+
+## Shared semantic tokens
+
+The only semantic tokens a component may use directly, from any category. No category
+collection repeats them. The list lives in the token JSON
+(`$extensions["io.updown"].sharedTokens`).
+
+<SharedTokenTable />
+
+- A colour that applies only in the disabled state is one of the four disabled tokens:
+  fills `state/disabled`, outlines `border/disabled`, text and icons
+  `surface/on-surface/disabled`, anything on inverse `state/inverse/disabled`. Never opacity.
+- The focus ring is its own layer, `focus-ring/offset` outside the component, so it never
+  replaces the component's border.
+- `state/selected` is not shared: a category aliases it where it has a selected role.
+
+## Naming
+
+- Lowercase, slash-separated groups, hyphens inside words: `surface/on-surface/subtle`.
+- Primitives are named by value (`size/400`, `color/blue/500`); semantic and category tokens by
+  role (`primary/default`, `spacing/md`, `content/error`), never by value or component.
+- Scales go from small to large: numeric steps for primitives, t-shirt sizes (`4xs` … `6xl`)
+  or ordered words (`subtle` → `bold`) above them.
+
+## CSS names
+
+Every token has a WEB code syntax `var(--ingrid-<name>)`: the Figma name with slashes turned
+into hyphens and the collection's prefix rule applied. Every CSS name is unique.
+
+<CssSyntaxTable />
+
+Sizes are px in the JSON (Figma works in px) and rem in CSS (16px = 1rem); Storybook shows
+both, as `1.5rem (24px)`.
+
+## Scopes
+
+Scopes decide where Figma offers a variable. Every token sets them explicitly; never
+"All scopes".
+
+<ScopeTable />
+
+## Descriptions
+
+Every token has a description: where to use it and what it pairs with, for example
+"Border of an invalid field or selection indicator. Pair with color/content/error." Sizes are
+written as rem with px. Figma shows the description in its variable picker.
+
+## Changing tokens
+
+The JSON is the source of truth: change it, then run `pnpm check`. Figma follows from it.
+
+**Adding.** Reuse a token whenever its role fits. Otherwise pick the lowest tier that needs
+it, alias one tier up only, name it by role, and give it scopes, a CSS name and a
+description (in Colors, both Light and Dark). A new primitive or semantic token, or a new
+category collection, is agreed first.
+
+**Changing a value.** Change the alias, not a raw value, unless it is a primitive. A primitive
+change reaches every token that aliases it; re-check contrast for colours.
+
+**Renaming or deleting** is a breaking change for code: agree it first, update every
+component's CSS and contract, and every description that mentions the old name.
+
+## Known exceptions
+
+- **Typography primitives' CSS names omit the group:** `--ingrid-font-weight-semibold`.
+- **Border width CSS names differ from the group:** `border/default` is
+  `--ingrid-border-width-default`.
+- **The brand ramp has no 950,** so its faint tints in Dark use 700/800/900.
+- **Error is built on 600, not 500,** so white text on it reaches 4.5:1.
+- **`focus-ring/offset` has no scopes:** Figma can't bind position; it exists for CSS
+  `outline-offset`.
