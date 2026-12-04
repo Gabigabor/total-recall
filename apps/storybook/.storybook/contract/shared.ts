@@ -16,7 +16,7 @@ export const REQUEST_EVENT = `${ADDON_ID}/request`;
  * Story parameters (set in the stories file's meta):
  *   contract: the component's <Name>.contract.json
  *   contractDocs: { anatomy: props for the anatomy drawing, selector: the component root,
- *                   stackVariants: true to show the variants one under the other (large components) }
+ *                   stackVariants: true to show every variant prop one under the other, not only size }
  */
 export type ContractDocsParameter = { anatomy?: Record<string, unknown>; selector?: string; stackVariants?: boolean };
 export type ContractParameters = { contract?: Contract; contractDocs?: ContractDocsParameter };

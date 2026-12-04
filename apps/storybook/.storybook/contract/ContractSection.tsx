@@ -42,24 +42,15 @@ function Anatomy({ contract, theme, nested, children }: { contract: Contract; th
   const stage = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const [callouts, setCallouts] = useState<Callout[]>([]);
-  // Small components are drawn at 1.5×, so their parts are easy to point at. A component that
-  // wouldn't fit at 1.5× (a modal, a card, a tab list) is drawn at its real size, and the stage
-  // grows to its height, leaving room for the badge rows above and below.
-  const [fit, setFit] = useState({ scale: 1.5, height: 220 });
-  const { scale, height } = fit;
+  // The component is drawn at its real size, never scaled; the stage grows to its height,
+  // leaving room for the badge rows above and below.
+  const [height, setHeight] = useState(220);
 
   useLayoutEffect(() => {
     const root = stage.current;
     const el = content.current;
     if (!root || !el) return;
-    const size = () => {
-      const w = el.offsetWidth;
-      const h = el.offsetHeight;
-      const room = root.clientWidth - 48;
-      const next = w * 1.5 <= room && h * 1.5 <= 220 - 88 ? 1.5 : 1;
-      const nextHeight = Math.max(220, Math.ceil(h * next) + 88);
-      setFit((f) => (f.scale === next && f.height === nextHeight ? f : { scale: next, height: nextHeight }));
-    };
+    const size = () => setHeight(Math.max(180, Math.ceil(el.offsetHeight) + 88));
     size();
     const ro = new ResizeObserver(size);
     ro.observe(root);
@@ -119,13 +110,13 @@ function Anatomy({ contract, theme, nested, children }: { contract: Contract; th
     const ro = new ResizeObserver(measure);
     ro.observe(root);
     return () => ro.disconnect();
-  }, [contract, theme, scale, height]);
+  }, [contract, theme, height]);
 
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 280px', gap: 24, alignItems: 'center' }}>
       <div ref={stage} data-theme={theme} style={{ position: 'relative', height, borderRadius: 12, background: 'var(--ingrid-color-surface-muted)' }}>
         <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div ref={content} style={{ transform: `scale(${scale})` }}>{children}</div>
+          <div ref={content}>{children}</div>
         </div>
         <svg width="100%" height={height} style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'visible' }} aria-hidden="true">
           {callouts.map((c) => (
@@ -193,8 +184,10 @@ export function ContractSection() {
   if (!contract) return null;
 
   const base = meta.args ?? {};
-  // Large components (a modal) show their variants one under the other instead of side by side.
+  // Sizes always show one under the other, so each is seen at its real width; other variant
+  // props too when contractDocs.stackVariants is set (large components such as a modal).
   const stackVariants = meta.parameters?.contractDocs?.stackVariants === true;
+  const stacked = (key: string) => key === 'size' || stackVariants;
   const render: Render = (props) => {
     const args = { ...base, ...props };
     if (meta.render) return meta.render(args, {});
@@ -310,7 +303,7 @@ export function ContractSection() {
               <code style={{ fontSize: 12, color: quiet }}>{key}</code>
               {def.description && <span style={{ fontSize: 12, color: quiet }}>{def.description}</span>}
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: stackVariants ? 'minmax(0, 1fr)' : `repeat(${def.values.length}, minmax(0, 1fr))` }}>
+            <div style={{ display: 'grid', gridTemplateColumns: stacked(key) ? 'minmax(0, 1fr)' : `repeat(${def.values.length}, minmax(0, 1fr))` }}>
               {def.values.map((value) => (
                 <div key={value} style={{ display: 'grid', gridTemplateRows: '1fr auto' }}>
                   <Stage theme={theme} inverse={isLockedLight(contract, { [key]: value })} height={96}>

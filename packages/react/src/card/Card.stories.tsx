@@ -72,7 +72,7 @@ export const AllVariants: Story = {
   tags: ['!autodocs'],
   parameters: { tokenInspector: { disable: true } },
   render: () => (
-    <div style={{ display: 'flex', gap: 24, alignItems: 'flex-start', flexWrap: 'wrap' }}>
+    <div style={{ display: 'grid', gap: 24 }}>
       {size.values.map((s) => (
         <div key={s} style={{ width: 300 }}>
           <Card size={s} title="Monthly report" description="Updated 2 hours ago" footer={actions}>

@@ -111,7 +111,7 @@ export const AllVariants: Story = {
   tags: ['!autodocs'],
   parameters: { tokenInspector: { disable: true } },
   render: () => (
-    <div style={{ display: 'flex', gap: 24, alignItems: 'flex-start' }}>
+    <div style={{ display: 'grid', gap: 24 }}>
       {size.values.map((s) => (
         <div key={s} style={{ width: 240 }}>
           <Menu size={s} aria-label={`${s} menu`}>

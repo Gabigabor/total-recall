@@ -116,13 +116,13 @@ export const AllVariants: Story = {
             <div
               key={v}
               data-theme={v === 'inverse' ? 'light' : undefined}
-              style={{ display: 'flex', gap: 12, alignItems: 'center', padding: 8, background: v === 'inverse' ? 'var(--ingrid-color-surface-inverse)' : undefined }}
+              style={{ display: 'grid', gap: 8, justifyItems: 'start', padding: 8, background: v === 'inverse' ? 'var(--ingrid-color-surface-inverse)' : undefined }}
             >
               {size.values.map((s) => (
-                <IconButton key={s} aria-label="Add" icon={defaultIcon} appearance={a} variant={v} size={s} />
-              ))}
-              {size.values.map((s) => (
-                <IconButton key={`d-${s}`} aria-label="Add" icon={defaultIcon} appearance={a} variant={v} size={s} isDisabled />
+                <div key={s} style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+                  <IconButton aria-label="Add" icon={defaultIcon} appearance={a} variant={v} size={s} />
+                  <IconButton aria-label="Add" icon={defaultIcon} appearance={a} variant={v} size={s} isDisabled />
+                </div>
               ))}
             </div>
           ))}

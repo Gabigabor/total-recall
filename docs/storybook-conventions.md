@@ -136,9 +136,10 @@ Lay the file out like `Button.stories.tsx`:
     (and an open menu), so never point it at an inner part.
   - `parameters.contract`: the imported contract JSON.
   - `parameters.contractDocs`: `selector` (the root) and `anatomy` (props for the anatomy
-    drawing, every optional part switched on). The anatomy is drawn at 1.5× when it fits and
-    at its real size otherwise. For large components whose sizes don't fit side by side (a
-    modal), add `stackVariants: true`: the Variants show one under the other.
+    drawing, every optional part switched on). The anatomy always shows the component at its
+    real size (never scaled). In Variants, the sizes always show one under the other; for
+    large components whose other variants don't fit side by side either (a modal), add
+    `stackVariants: true`.
   - A decorator that puts inverse variants on `surface/inverse` with `data-theme="light"`.
   - **Icon slots** come from `iconSlotArgs(contract)` (`packages/react/src/_stories/icon-slots.ts`)
     **(checked)**: spread its `args` and `argTypes` into the meta, `include` into
@@ -154,7 +155,8 @@ Lay the file out like `Button.stories.tsx`:
     works with Controls.
   - `AllVariants`: every combination of the variant props plus disabled, laid out like the
     Figma component set, inverse rows on `surface/inverse`; `tags: ['!autodocs']`, token
-    inspector disabled.
+    inspector disabled. **Sizes go one under the other**, one row per size (never side by side),
+    so every size shows at its real width.
   - No `AllStates` story: states are shown live (hover, press, tab) and in the Contract tab.
 
 ## 4. Docs page
