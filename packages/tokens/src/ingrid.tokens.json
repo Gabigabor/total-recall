@@ -11551,8 +11551,8 @@
         },
         "label": {
           "$type": "color",
-          "$value": "{colors.surface.on-surface.brand}",
-          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Label and icon of a selected toggle, on color/selected/background.",
+          "$value": "{colors.surface.on-surface.default}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Label and icon of a selected toggle, on color/selected/background: the main text colour, so it stays readable; the selected border and background show the state.",
           "$extensions": {
             "com.figma": {
               "collection": "Inputs",
@@ -11564,7 +11564,7 @@
                 "SHAPE_FILL"
               ],
               "modes": {
-                "Value": "{colors.surface.on-surface.brand}"
+                "Value": "{colors.surface.on-surface.default}"
               }
             }
           }
