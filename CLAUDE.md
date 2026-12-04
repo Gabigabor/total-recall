@@ -24,9 +24,9 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
 - `docs/storybook-conventions.md`: the rulebook for every contract, story file and Docs page,
   and for how token values are shown in Storybook.
 - `.claude/skills/`: `ds-add-token`, `ds-new-component`.
-- `docs/proposals/`: open proposals. `token-collections-and-names.md`: Containers collection and
-  shared state/disabled tokens are done; the role-based renaming of the Inputs tokens (and a
-  Buttons collection) is still open: raise it before larger Inputs token work.
+- `docs/proposals/`: proposals and their decisions. `token-collections-and-names.md` is done:
+  role-based Inputs names, a Containers collection, shared state/disabled tokens; Buttons stay
+  in Inputs for now.
 
 ## Rules
 
@@ -43,6 +43,9 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
   in components. Ask before adding or renaming an icon name.
 - Sizes are px in the token JSON (Figma works in px) and rem in CSS (16px = 1rem); Storybook
   shows them as `1.5rem (24px)`. Write new size values in px in the JSON.
+- Category tokens are named by role (`content/default`, `surface/default`, `border/error`,
+  `checked/background`, `size/{size}/indicator-size`), never by component (`field`, `menu`,
+  `button`…); `pnpm tokens:validate` checks it.
 - Each token tier aliases only the tier above it. Every token carries scopes, WEB code
   syntax and a description, because Figma is rebuilt from the JSON alone.
 - Every contract, story file and Docs page follows `docs/storybook-conventions.md` (Button is

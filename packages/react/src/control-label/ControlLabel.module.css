@@ -5,7 +5,7 @@
  */
 
 .label {
-  color: var(--ingrid-input-form-label);
+  color: var(--ingrid-input-content-default);
 }
 
 .label[data-disabled] {

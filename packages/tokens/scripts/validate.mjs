@@ -11,6 +11,8 @@
 //      Primitives hold raw values only.
 //   5. Text styles bind all five properties to Typography tokens.
 //   6. Contrast: text/background pairs in Inputs reach 4.5:1 in Light and Dark.
+//   7. Category tokens are named by role: no segment is a component name (a folder in
+//      packages/react/src) or a component word (field, form, control, menu, …).
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -50,6 +52,18 @@ const refsIn = (v) => {
   if (v && typeof v === 'object') return [v.color, v.opacity].map(refOf).filter(Boolean);
   return [];
 };
+
+// ---- rule 7: role names, never component names --------------------------------------------
+const componentsDir = new URL('../../react/src/', import.meta.url);
+const componentNames = new Set(
+  fs.existsSync(componentsDir) ? fs.readdirSync(componentsDir, { withFileTypes: true }).filter((e) => e.isDirectory() && !e.name.startsWith('_')).map((e) => e.name) : [],
+);
+const COMPONENT_WORDS = new Set(['field', 'form', 'control', 'menu', 'card', 'dialog', 'sheet', 'accordion', 'button', 'checkbox', 'radio', 'switch', 'select', 'toggle', 'label-gap']);
+for (const [p, t] of tokens) {
+  if (tierOf(t.path[0]) !== 3) continue;
+  const bad = t.path.slice(1).find((seg) => componentNames.has(seg) || COMPONENT_WORDS.has(seg));
+  if (bad) errors.push(`${p}: "${bad}" names a component; category tokens are named by role (content, surface, border, checked…)`);
+}
 
 // ---- rules 1–4 ------------------------------------------------------------------------------
 for (const [p, t] of tokens) {

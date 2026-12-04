@@ -66,11 +66,11 @@ declare const contract: {
   }, {
     readonly "part": "box";
     readonly "property": "width";
-    readonly "token": "size/{size}/control-size";
+    readonly "token": "size/{size}/indicator-size";
   }, {
     readonly "part": "box";
     readonly "property": "height";
-    readonly "token": "size/{size}/control-size";
+    readonly "token": "size/{size}/indicator-size";
   }, {
     readonly "part": "box";
     readonly "property": "corner-radius";
@@ -82,14 +82,14 @@ declare const contract: {
   }, {
     readonly "part": "box";
     readonly "property": "background";
-    readonly "token": "color/control/background";
+    readonly "token": "color/surface/default";
     readonly "when": {
       readonly "checked": readonly ["unchecked"];
     };
   }, {
     readonly "part": "box";
     readonly "property": "background";
-    readonly "token": "color/control/selected/background";
+    readonly "token": "color/checked/background";
     readonly "when": {
       readonly "checked": readonly ["checked", "indeterminate"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
@@ -105,7 +105,7 @@ declare const contract: {
   }, {
     readonly "part": "box";
     readonly "property": "border";
-    readonly "token": "color/control/border";
+    readonly "token": "color/border/default";
     readonly "when": {
       readonly "checked": readonly ["unchecked"];
       readonly "invalid": readonly ["false"];
@@ -114,7 +114,7 @@ declare const contract: {
   }, {
     readonly "part": "box";
     readonly "property": "border";
-    readonly "token": "color/control/selected/background";
+    readonly "token": "color/checked/background";
     readonly "when": {
       readonly "checked": readonly ["checked", "indeterminate"];
       readonly "invalid": readonly ["false"];
@@ -123,7 +123,7 @@ declare const contract: {
   }, {
     readonly "part": "box";
     readonly "property": "border";
-    readonly "token": "color/invalid/border";
+    readonly "token": "color/border/error";
     readonly "when": {
       readonly "invalid": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
@@ -147,7 +147,7 @@ declare const contract: {
   }, {
     readonly "part": "mark";
     readonly "property": "color";
-    readonly "token": "color/control/selected/mark";
+    readonly "token": "color/checked/content";
     readonly "when": {
       readonly "checked": readonly ["checked", "indeterminate"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];

@@ -48,7 +48,7 @@
   },
   "states": ["default", "disabled"],
   "tokens": [
-    {"part": "container", "property": "gap", "token": "size/label-gap"},
+    {"part": "container", "property": "gap", "token": "size/stack-gap"},
     {"part": "items", "property": "gap", "token": "size/{size}/group-gap"}
   ],
   "a11y": {

@@ -15,7 +15,9 @@ The rules are the Ingrid taxonomy: https://github.com/Gabigabor/InGrid/blob/main
 
 - Read the category collection (e.g. `inputs`) and the semantic collections in the JSON.
 - Reuse an existing token whenever its **role** fits, even if the name isn't perfect.
-- Never add a token for a single component (`button/…`). Names describe a role inside any
+- Never add a token for a single component (`button/…`), and never use a component word in a
+  category token name (`field`, `form`, `control`, `menu`…): `pnpm tokens:validate` fails on it.
+  Name the role: `content/*`, `surface/*`, `border/*`, `checked/*`, `selected/*`. Names describe a role inside any
   component of the category: `color/<variant>/<appearance>/<part>`, `size/<size>/<property>`.
 - If the need is a one-off, say so and stop.
 - Never add a state overlay, disabled or focus-ring token to a category collection: components

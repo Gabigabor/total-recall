@@ -51,7 +51,7 @@ declare const contract: {
   readonly "tokens": readonly [{
     readonly "part": "container";
     readonly "property": "gap";
-    readonly "token": "size/label-gap";
+    readonly "token": "size/stack-gap";
   }, {
     readonly "part": "items";
     readonly "property": "gap";

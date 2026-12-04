@@ -7,9 +7,9 @@
  */
 
 .switch {
-  --_track-bg: var(--ingrid-input-control-background);
-  --_track-border: var(--ingrid-input-control-border);
-  --_thumb: var(--ingrid-input-control-border);
+  --_track-bg: var(--ingrid-input-surface-default);
+  --_track-border: var(--ingrid-input-border-default);
+  --_thumb: var(--ingrid-input-border-default);
   --_overlay: transparent;
   --_shift: 0;
 
@@ -41,11 +41,11 @@
   pointer-events: none;
 }
 
-/* Thumb: control-inset from the track's outer edge; slides to the other end when on. */
+/* Thumb: indicator-inset from the track's outer edge; slides to the other end when on. */
 .thumb {
   position: absolute;
-  top: calc(var(--ingrid-input-control-inset) - var(--ingrid-input-border-width));
-  left: calc(var(--ingrid-input-control-inset) - var(--ingrid-input-border-width));
+  top: calc(var(--ingrid-input-indicator-inset) - var(--ingrid-input-border-width));
+  left: calc(var(--ingrid-input-indicator-inset) - var(--ingrid-input-border-width));
   width: var(--_thumb-size);
   height: var(--_thumb-size);
   border-radius: var(--ingrid-input-border-radius-full);
@@ -68,30 +68,30 @@
 
 /* ---- Size ----------------------------------------------------------------------------- */
 .switch[data-size='small'] {
-  --_track-width: var(--ingrid-input-small-track-width);
-  --_track-height: var(--ingrid-input-small-control-size);
-  --_thumb-size: var(--ingrid-input-small-thumb-size);
+  --_track-width: var(--ingrid-input-small-indicator-width);
+  --_track-height: var(--ingrid-input-small-indicator-size);
+  --_thumb-size: var(--ingrid-input-small-knob-size);
   --_gap: var(--ingrid-input-small-gap);
 }
 .switch[data-size='medium'] {
-  --_track-width: var(--ingrid-input-medium-track-width);
-  --_track-height: var(--ingrid-input-medium-control-size);
-  --_thumb-size: var(--ingrid-input-medium-thumb-size);
+  --_track-width: var(--ingrid-input-medium-indicator-width);
+  --_track-height: var(--ingrid-input-medium-indicator-size);
+  --_thumb-size: var(--ingrid-input-medium-knob-size);
   --_gap: var(--ingrid-input-medium-gap);
 }
 .switch[data-size='large'] {
-  --_track-width: var(--ingrid-input-large-track-width);
-  --_track-height: var(--ingrid-input-large-control-size);
-  --_thumb-size: var(--ingrid-input-large-thumb-size);
+  --_track-width: var(--ingrid-input-large-indicator-width);
+  --_track-height: var(--ingrid-input-large-indicator-size);
+  --_thumb-size: var(--ingrid-input-large-knob-size);
   --_gap: var(--ingrid-input-large-gap);
 }
 
 /* ---- Selected ------------------------------------------------------------------------- */
 .switch[data-selected] {
-  --_track-bg: var(--ingrid-input-control-selected-background);
-  --_track-border: var(--ingrid-input-control-selected-background);
-  --_thumb: var(--ingrid-input-control-selected-mark);
-  --_shift: calc(var(--_track-width) - var(--_thumb-size) - var(--ingrid-input-control-inset) * 2);
+  --_track-bg: var(--ingrid-input-checked-background);
+  --_track-border: var(--ingrid-input-checked-background);
+  --_thumb: var(--ingrid-input-checked-content);
+  --_shift: calc(var(--_track-width) - var(--_thumb-size) - var(--ingrid-input-indicator-inset) * 2);
 }
 
 /* ---- States (later rules win: focus < hover < pressed) ---------------------------------- */

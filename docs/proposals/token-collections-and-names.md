@@ -1,9 +1,16 @@
 # Proposal: role-based Inputs token names and per-group token collections
 
-Status: **partly decided** (December 2026). Part 2 is done for Containers: a Containers
-collection (`--ingrid-container-…`, role-based names) holds Card, Accordion, Side Sheet and Menu;
-state overlays and disabled colours became shared semantic tokens. **Still open:** part 1, the
-role-based renaming of the Inputs tokens, and whether Buttons gets its own collection.
+Status: **decided and done** (December 2026).
+
+- Part 1 is done: the Inputs tokens are named by role (table below). Two changes to the table:
+  the checkbox/radio/switch "on" colours became `color/checked/background` and
+  `color/checked/content` (instead of `selection/*`, so they don't clash with the
+  `color/selected/*` toggle and menu highlight), and `color/menu/selected` merged into
+  `color/selected/background`. The three pairs were merged. `pnpm tokens:validate` (rule 7)
+  now fails on a category token named after a component.
+- Part 2 is done for Containers (`--ingrid-container-…`: Card, Accordion, Side Sheet, Menu).
+  Buttons stay in Inputs for now (decided). State overlays and disabled colours are shared
+  semantic tokens.
 
 ## 1. Role-based names (no component names in category tokens)
 
