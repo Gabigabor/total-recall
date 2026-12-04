@@ -177,7 +177,7 @@ export function GroupTable({ collection, aliases = tierOf(collection) === 3 }: {
 
 /** The shared semantic tokens, with their CSS names and descriptions. */
 export function SharedTokenTable() {
-  const all = new Map(collections.flatMap((c) => tokensOf(c.key).map((l) => [`${c.key}.${l.path.join('.')}`, l] as const)));
+  const all = new Map<string, Leaf>(collections.flatMap((c) => tokensOf(c.key).map((l) => [`${c.key}.${l.path.join('.')}`, l] as const)));
   return (
     <table>
       <thead>
