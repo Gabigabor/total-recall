@@ -12335,7 +12335,7 @@
         "border-radius": {
           "$type": "number",
           "$value": "{sizes.border-radius.soft}",
-          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Corner radius of containers that open over the page (menu): 0.5rem (8px).",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Corner radius of containers that open over the page (menu, modal): 0.5rem (8px).",
           "$extensions": {
             "com.figma": {
               "collection": "Containers",
@@ -12470,7 +12470,7 @@
         "panel-width": {
           "$type": "number",
           "$value": "{sizes.panel.sm}",
-          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Width of a small side panel (side sheet): 20rem (320px).",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Width of a small panel that opens over the page (side sheet, modal): 20rem (320px).",
           "$extensions": {
             "com.figma": {
               "collection": "Containers",
@@ -12586,7 +12586,7 @@
         "panel-width": {
           "$type": "number",
           "$value": "{sizes.panel.md}",
-          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Width of a medium side panel (side sheet): 24rem (384px).",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Width of a medium panel that opens over the page (side sheet, modal): 24rem (384px).",
           "$extensions": {
             "com.figma": {
               "collection": "Containers",
@@ -12702,7 +12702,7 @@
         "panel-width": {
           "$type": "number",
           "$value": "{sizes.panel.lg}",
-          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Width of a large side panel (side sheet): 30rem (480px).",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Width of a large panel that opens over the page (side sheet, modal): 30rem (480px).",
           "$extensions": {
             "com.figma": {
               "collection": "Containers",

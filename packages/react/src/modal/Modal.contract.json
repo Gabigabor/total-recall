@@ -1,0 +1,87 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "Modal",
+  "status": "beta",
+  "description": "A dialog in the middle of the screen, over a backdrop, for a short task or a decision that needs an answer before going on: a title, a close button, the content and a footer for actions. The page can’t be used until it closes.",
+  "category": "containers",
+  "anatomy": ["scrim", "container", "header", "title", "close", "content", "footer"],
+  "components": {
+    "close": "IconButton"
+  },
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Width: Small 20rem (320px), Medium 24rem (384px), Large 30rem (480px); never wider than the screen."
+    },
+    "dismissable": {
+      "values": ["true", "false"],
+      "default": "true",
+      "figma": "Dismissable",
+      "description": "Dismissable: the close button, Escape and a click on the backdrop close it. Not dismissable: no close button; only the footer actions close it, for a decision that needs an answer.",
+      "args": {
+        "true": {
+          "isDismissable": true
+        },
+        "false": {
+          "isDismissable": false
+        }
+      }
+    }
+  },
+  "states": ["default"],
+  "tokens": [
+    {"part": "scrim", "property": "fill", "token": "color/scrim"},
+    {"part": "scrim", "property": "opacity", "token": "opacity/scrim"},
+    {"part": "container", "property": "background", "token": "color/surface/overlay"},
+    {"part": "container", "property": "border", "token": "color/border/default"},
+    {"part": "container", "property": "border-width", "token": "size/border-width"},
+    {"part": "container", "property": "corner-radius", "token": "size/overlay/border-radius"},
+    {"part": "container", "property": "width", "token": "size/{size}/panel-width"},
+    {"part": "container", "property": "margin", "token": "size/large/padding"},
+    {"part": "header", "property": "padding", "token": "size/large/padding"},
+    {"part": "header", "property": "gap", "token": "size/large/gap"},
+    {"part": "title", "property": "color", "token": "color/content/default"},
+    {"part": "title", "property": "textStyle", "token": "Title/Large"},
+    {"part": "content", "property": "padding-x", "token": "size/large/padding"},
+    {"part": "content", "property": "color", "token": "color/content/default"},
+    {"part": "content", "property": "textStyle", "token": "Body/Medium"},
+    {"part": "footer", "property": "padding", "token": "size/large/padding"},
+    {"part": "footer", "property": "gap", "token": "size/medium/gap"}
+  ],
+  "a11y": {
+    "role": "dialog with aria-modal (or alertdialog for a decision), named by its title",
+    "requires": ["A title", "A way out: the close button and Escape, or a Cancel action when it isn’t dismissable"],
+    "keyboard": [
+      "Escape closes a dismissable modal",
+      "Tab stays inside the modal",
+      "Focus returns to the trigger on close"
+    ]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Use a modal for a short task or a decision that must be finished before going on, like confirming a delete."
+      },
+      {
+        "text": "Name the actions after what they do (Delete, Keep) and put the main one last in the footer."
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t open a modal from another modal."
+      },
+      {
+        "text": "Don’t use a modal for long forms or content people need to compare with the page; use a side sheet or a page."
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Modal",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Containers/Modal"
+  }
+}

@@ -61,7 +61,7 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
     Group, Radio, Radio Group, Switch,
     Form Label, Form Helper Text, Control Label, Menu Item).
   - **Containers**: elements that hold other content (Card, Accordion, Accordion Item, Side
-    Sheet, Menu). They use the Containers token collection (`category: containers`).
+    Sheet, Modal, Menu). They use the Containers token collection (`category: containers`).
   - **Navigation**: elements that move between views or places (Tabs, Tab). They use the
     Navigation token collection (`category: navigation`, `--ingrid-nav-…`).
   A new group also goes into `storySort` in `.storybook/preview.tsx`.
