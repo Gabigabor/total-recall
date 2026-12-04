@@ -1,0 +1,70 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "Accordion",
+  "status": "beta",
+  "description": "A stack of Accordion Items whose content the user shows and hides by section, to keep a long page short. One item open at a time, or several.",
+  "category": "containers",
+  "anatomy": ["container", "item"],
+  "components": {
+    "item": "AccordionItem"
+  },
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Size of every item: header height, padding and text styles."
+    },
+    "multiple": {
+      "values": ["false", "true"],
+      "default": "false",
+      "figma": "Multiple",
+      "description": "Allow several items open at once; otherwise opening one closes the others.",
+      "args": {
+        "false": {
+          "allowsMultipleExpanded": false
+        },
+        "true": {
+          "allowsMultipleExpanded": true
+        }
+      }
+    }
+  },
+  "states": ["default", "disabled"],
+  "tokens": [
+    {"part": "container", "property": "background", "token": "color/surface/default"},
+    {"part": "container", "property": "border", "token": "color/border/default"},
+    {"part": "container", "property": "border-width", "token": "size/border-width"},
+    {"part": "container", "property": "corner-radius", "token": "size/border-radius"}
+  ],
+  "a11y": {
+    "role": "a list of disclosures: each header is a button (aria-expanded) inside a heading, controlling its panel",
+    "requires": ["Short, distinct item titles", "Set headingLevel to fit the page outline"],
+    "keyboard": ["Tab moves between headers", "Enter / Space opens or closes"]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Use an accordion for long content that people scan by section, like FAQs or settings groups.",
+        "example": [
+          {"multiple": "false"}
+        ]
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t hide content everyone needs; put it on the page."
+      },
+      {
+        "text": "Don’t nest accordions."
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Accordion",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Containers/Accordion"
+  }
+}

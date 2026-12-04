@@ -4,7 +4,7 @@ declare const contract: {
   readonly "name": "Menu";
   readonly "status": "beta";
   readonly "description": "An overlay surface that lists items: actions to run (Menu) or options to choose from (MenuListBox, what a Select opens). It holds Menu Items, grouped by optional headed sections and separators.";
-  readonly "category": "inputs";
+  readonly "category": "containers";
   readonly "anatomy": readonly ["container", "item", "section-header", "separator"];
   readonly "components": {
     readonly "item": "MenuItem";
@@ -21,11 +21,11 @@ declare const contract: {
   readonly "tokens": readonly [{
     readonly "part": "container";
     readonly "property": "background";
-    readonly "token": "color/menu/background";
+    readonly "token": "color/surface/overlay";
   }, {
     readonly "part": "container";
     readonly "property": "border";
-    readonly "token": "color/menu/border";
+    readonly "token": "color/border/default";
   }, {
     readonly "part": "container";
     readonly "property": "border-width";
@@ -33,23 +33,23 @@ declare const contract: {
   }, {
     readonly "part": "container";
     readonly "property": "corner-radius";
-    readonly "token": "size/menu/border-radius";
+    readonly "token": "size/overlay/border-radius";
   }, {
     readonly "part": "container";
     readonly "property": "padding";
-    readonly "token": "size/menu/padding";
+    readonly "token": "size/overlay/padding";
   }, {
     readonly "part": "section-header";
     readonly "property": "height";
-    readonly "token": "size/{size}/height";
+    readonly "token": "size/{size}/row-height";
   }, {
     readonly "part": "section-header";
     readonly "property": "padding-x";
-    readonly "token": "size/{size}/padding-x";
+    readonly "token": "size/{size}/inset";
   }, {
     readonly "part": "section-header";
     readonly "property": "color";
-    readonly "token": "color/form/description";
+    readonly "token": "color/content/subtle";
   }, {
     readonly "part": "section-header";
     readonly "property": "textStyle";
@@ -57,7 +57,7 @@ declare const contract: {
   }, {
     readonly "part": "separator";
     readonly "property": "background";
-    readonly "token": "color/menu/border";
+    readonly "token": "color/border/default";
   }, {
     readonly "part": "separator";
     readonly "property": "height";
@@ -65,7 +65,7 @@ declare const contract: {
   }, {
     readonly "part": "separator";
     readonly "property": "margin-y";
-    readonly "token": "size/menu/padding";
+    readonly "token": "size/overlay/padding";
   }];
   readonly "a11y": {
     readonly "role": "menu (actions) or listbox (options)";

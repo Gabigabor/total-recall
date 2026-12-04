@@ -1,0 +1,102 @@
+/*
+ * Side Sheet. Every value comes from a token listed in SideSheet.contract.json; the contract
+ * check fails if this file uses a token the contract doesn't list, or misses one it does.
+ *
+ * Modal: a full-screen overlay holds the scrim (color/scrim at opacity/scrim) and the sheet.
+ * Non-modal: the sheet alone, fixed to the edge. Props arrive as data-size, data-side and
+ * data-modal.
+ */
+
+.nonModal {
+  display: contents;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--ingrid-container-scrim);
+  opacity: var(--ingrid-container-opacity-scrim);
+}
+
+.modal {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: flex;
+  outline: none;
+}
+.modal[data-side='start'] {
+  inset-inline-end: auto;
+  inset-inline-start: 0;
+}
+
+.sheet {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: min(100vw, var(--_width));
+  height: 100%;
+  border: 0 solid var(--ingrid-container-border-default);
+  border-inline-start-width: var(--ingrid-container-border-width);
+  background: var(--ingrid-container-surface-overlay);
+  color: var(--ingrid-container-content-default);
+  outline: none;
+}
+.sheet[data-side='start'] {
+  border-inline-start-width: 0;
+  border-inline-end-width: var(--ingrid-container-border-width);
+}
+/* Non-modal: fixed to the edge of the viewport (or of a transformed preview box). */
+.sheet:not([data-modal]) {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-end: 0;
+  z-index: 100;
+}
+.sheet:not([data-modal])[data-side='start'] {
+  inset-inline-end: auto;
+  inset-inline-start: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--ingrid-container-large-gap);
+  padding: var(--ingrid-container-large-padding);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--ingrid-container-content-default);
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 var(--ingrid-container-large-padding);
+  color: var(--ingrid-container-content-default);
+}
+.content > :first-child { margin-top: 0; }
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ingrid-container-medium-gap);
+  padding: var(--ingrid-container-large-padding);
+  border-top: var(--ingrid-container-border-width) solid var(--ingrid-container-border-default);
+}
+
+/* ---- Size ----------------------------------------------------------------------------- */
+.sheet[data-size='small'] { --_width: var(--ingrid-container-small-panel-width); }
+.sheet[data-size='medium'] { --_width: var(--ingrid-container-medium-panel-width); }
+.sheet[data-size='large'] { --_width: var(--ingrid-container-large-panel-width); }

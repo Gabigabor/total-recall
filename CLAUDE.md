@@ -24,13 +24,14 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
 - `docs/storybook-conventions.md`: the rulebook for every contract, story file and Docs page,
   and for how token values are shown in Storybook.
 - `.claude/skills/`: `ds-add-token`, `ds-new-component`.
-- `docs/proposals/`: open proposals. `token-collections-and-names.md` (role-based token names,
-  one token collection per group) must be raised again when the first container (Card,
-  Dialog…) is planned, before any token work for it.
+- `docs/proposals/`: open proposals. `token-collections-and-names.md`: Containers collection and
+  shared state/disabled tokens are done; the role-based renaming of the Inputs tokens (and a
+  Buttons collection) is still open: raise it before larger Inputs token work.
 
 ## Rules
 
-- Components use only their category tokens (e.g. `--ingrid-input-…`), text-style classes and
+- Components use only their category tokens (`--ingrid-input-…` for Inputs and Buttons,
+  `--ingrid-container-…` for Containers), text-style classes and
   the **shared semantic tokens** listed in the token JSON (`$extensions["io.updown"].sharedTokens`):
   the focus ring, the state overlays (`colors/state/hover|focus|pressed`, and `inverse/*`) and the
   disabled colours (`colors/state/disabled` fills, `colors/border/disabled` outlines,

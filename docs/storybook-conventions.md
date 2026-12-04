@@ -60,7 +60,8 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   - **Inputs**: form controls and their building blocks (Text Field, Select, Checkbox, Checkbox
     Group, Radio, Radio Group, Switch,
     Form Label, Form Helper Text, Control Label, Menu Item).
-  - **Containers**: elements that hold other content (Menu; later Card, Dialog…).
+  - **Containers**: elements that hold other content (Card, Accordion, Accordion Item, Side
+    Sheet, Menu). They use the Containers token collection (`category: containers`).
   A new group also goes into `storySort` in `.storybook/preview.tsx`.
 
 ## 2. Component and CSS

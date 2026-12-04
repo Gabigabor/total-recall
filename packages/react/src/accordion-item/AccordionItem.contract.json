@@ -1,0 +1,95 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "AccordionItem",
+  "status": "beta",
+  "description": "One section of an Accordion: a header button with the title and a chevron, and the panel it shows or hides. Hovered, Pressed and Focused come from React Aria.",
+  "category": "containers",
+  "anatomy": ["container", "header", "state-overlay", "title", "icon", "focus-ring", "panel"],
+  "icons": {
+    "icon": ["chevron-down"]
+  },
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Header at least Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px) high; padding Small 0.75rem (12px), Medium 1rem (16px), Large 1.5rem (24px). Set on the Accordion."
+    },
+    "expanded": {
+      "values": ["false", "true"],
+      "default": "false",
+      "figma": "Expanded",
+      "description": "Open: the panel shows and the chevron points up.",
+      "args": {
+        "false": {
+          "isExpanded": false
+        },
+        "true": {
+          "isExpanded": true
+        }
+      }
+    }
+  },
+  "states": ["default", "hovered", "pressed", "focused", "disabled"],
+  "stateTokenNames": {
+    "hovered": "hover",
+    "pressed": "pressed",
+    "focused": "focus"
+  },
+  "tokens": [
+    {"part": "container", "property": "divider", "token": "color/border/default"},
+    {"part": "container", "property": "divider-width", "token": "size/border-width"},
+    {"part": "header", "property": "min-height", "token": "size/{size}/row-height"},
+    {"part": "header", "property": "padding-x", "token": "size/{size}/padding"},
+    {"part": "header", "property": "padding-y", "token": "size/{size}/gap"},
+    {"part": "header", "property": "gap", "token": "size/{size}/gap"},
+    {"part": "state-overlay", "property": "fill", "token": "colors/state/{state}", "when": {"state": ["hovered", "pressed", "focused"]}},
+    {"part": "title", "property": "color", "token": "color/content/default", "when": {"state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "title", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
+    {"part": "title", "property": "textStyle", "token": "Title/Small", "when": {"size": ["small"]}},
+    {"part": "title", "property": "textStyle", "token": "Title/Medium", "when": {"size": ["medium"]}},
+    {"part": "title", "property": "textStyle", "token": "Title/Large", "when": {"size": ["large"]}},
+    {"part": "icon", "property": "size", "token": "size/{size}/icon-size"},
+    {"part": "icon", "property": "color", "token": "color/content/default", "when": {"state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "icon", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
+    {"part": "focus-ring", "property": "stroke", "token": "colors/focus-ring", "when": {"state": ["focused"]}},
+    {"part": "focus-ring", "property": "stroke-width", "token": "sizes/focus-ring/width", "when": {"state": ["focused"]}},
+    {"part": "focus-ring", "property": "offset", "token": "sizes/focus-ring/offset", "when": {"state": ["focused"]}},
+    {"part": "panel", "property": "padding-x", "token": "size/{size}/padding", "when": {"expanded": ["true"]}},
+    {"part": "panel", "property": "padding-bottom", "token": "size/{size}/padding", "when": {"expanded": ["true"]}},
+    {"part": "panel", "property": "color", "token": "color/content/default", "when": {"expanded": ["true"]}},
+    {"part": "panel", "property": "textStyle", "token": "Body/Small", "when": {"size": ["small"], "expanded": ["true"]}},
+    {"part": "panel", "property": "textStyle", "token": "Body/Medium", "when": {"size": ["medium"], "expanded": ["true"]}},
+    {"part": "panel", "property": "textStyle", "token": "Body/Large", "when": {"size": ["large"], "expanded": ["true"]}}
+  ],
+  "a11y": {
+    "role": "heading containing a button (aria-expanded, aria-controls) and a region panel",
+    "requires": ["A title in every item"],
+    "keyboard": ["Enter / Space opens or closes"]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Write titles that say what is inside, so people can find the right section without opening them all.",
+        "example": [
+          {"title": "Can I change my plan later?", "expanded": "true"}
+        ]
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t put actions people need often in a closed item.",
+        "example": [
+          {"title": "Actions", "expanded": "false"}
+        ]
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Accordion Item",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Containers/Accordion Item"
+  }
+}

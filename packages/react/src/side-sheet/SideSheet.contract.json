@@ -1,0 +1,96 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "SideSheet",
+  "status": "beta",
+  "description": "A panel that slides in from the side of the screen for a focused task or extra detail, without leaving the page: a title, a close button, the content and a footer for actions. Modal (with a backdrop, the page can’t be used) or not.",
+  "category": "containers",
+  "anatomy": ["scrim", "container", "header", "title", "close", "content", "footer"],
+  "components": {
+    "close": "IconButton"
+  },
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Width: Small 20rem (320px), Medium 24rem (384px), Large 30rem (480px); never wider than the screen."
+    },
+    "side": {
+      "values": ["end", "start"],
+      "default": "end",
+      "figma": "Side",
+      "description": "End (right in left-to-right languages, the default) or Start.",
+      "args": {
+        "end": {
+          "side": "end"
+        },
+        "start": {
+          "side": "start"
+        }
+      }
+    },
+    "modal": {
+      "values": ["true", "false"],
+      "default": "true",
+      "figma": "Modal",
+      "description": "Modal: a backdrop covers the page, which can’t be used until the sheet closes. Non-modal: the page stays usable.",
+      "args": {
+        "true": {
+          "isModal": true
+        },
+        "false": {
+          "isModal": false
+        }
+      }
+    }
+  },
+  "states": ["default"],
+  "tokens": [
+    {"part": "scrim", "property": "fill", "token": "color/scrim", "when": {"modal": ["true"]}},
+    {"part": "scrim", "property": "opacity", "token": "opacity/scrim", "when": {"modal": ["true"]}},
+    {"part": "container", "property": "background", "token": "color/surface/overlay"},
+    {"part": "container", "property": "border", "token": "color/border/default"},
+    {"part": "container", "property": "border-width", "token": "size/border-width"},
+    {"part": "container", "property": "width", "token": "size/{size}/panel-width"},
+    {"part": "header", "property": "padding", "token": "size/large/padding"},
+    {"part": "header", "property": "gap", "token": "size/large/gap"},
+    {"part": "title", "property": "color", "token": "color/content/default"},
+    {"part": "title", "property": "textStyle", "token": "Title/Large"},
+    {"part": "content", "property": "padding-x", "token": "size/large/padding"},
+    {"part": "content", "property": "color", "token": "color/content/default"},
+    {"part": "content", "property": "textStyle", "token": "Body/Medium"},
+    {"part": "footer", "property": "padding", "token": "size/large/padding"},
+    {"part": "footer", "property": "gap", "token": "size/medium/gap"},
+    {"part": "footer", "property": "divider", "token": "color/border/default"}
+  ],
+  "a11y": {
+    "role": "dialog (aria-modal when modal), named by its title",
+    "requires": ["A title", "A visible way to close it (the close button) and Escape"],
+    "keyboard": ["Escape closes", "Tab stays inside a modal sheet", "Focus returns to the trigger on close"]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Use a side sheet for a task or details that belong to the current page, like editing one item from a list."
+      },
+      {
+        "text": "Put the main action first in the footer, and keep it visible while the content scrolls."
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t open a side sheet from another side sheet."
+      },
+      {
+        "text": "Don’t use a modal sheet for information people need to compare with the page; use a non-modal one."
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Side Sheet",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Containers/Side Sheet"
+  }
+}

@@ -1,0 +1,124 @@
+/*
+ * Accordion Item. Every value comes from a token listed in AccordionItem.contract.json; the
+ * contract check fails if this file uses a token the contract doesn't list, or misses one it does.
+ *
+ * Props arrive as data-size. React Aria adds data-expanded and data-disabled on the item, and
+ * data-hovered, data-pressed, data-focus-visible on the header.
+ */
+
+.item {
+  --_overlay: transparent;
+  --_content: var(--ingrid-container-content-default);
+  color: var(--_content);
+}
+/* Dividers between items. */
+.item + .item {
+  border-top: var(--ingrid-container-border-width) solid var(--ingrid-container-border-default);
+}
+
+.heading {
+  margin: 0;
+}
+
+.header {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--_gap);
+  width: 100%;
+  min-height: var(--_row);
+  margin: 0;
+  padding: var(--_gap) var(--_padding);
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* State overlay: its own layer over the header. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--_overlay);
+  pointer-events: none;
+}
+
+.title {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.icon {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: var(--_icon);
+  height: var(--_icon);
+  color: var(--_content);
+  transition: transform 150ms ease;
+}
+.icon > svg {
+  width: 100%;
+  height: 100%;
+}
+.item[data-expanded] .icon {
+  transform: rotate(180deg);
+}
+
+/* Focus ring: its own layer, inside the header (rows fill the accordion edge to edge). */
+.focusRing {
+  position: absolute;
+  inset: var(--ingrid-focus-ring-offset);
+  border: var(--ingrid-focus-ring-width) solid var(--ingrid-color-focus-ring);
+  pointer-events: none;
+  display: none;
+}
+.header[data-focus-visible] .focusRing {
+  display: block;
+}
+
+.panel {
+  color: var(--ingrid-container-content-default);
+}
+.item[data-expanded] .panel {
+  padding: 0 var(--_padding) var(--_padding);
+}
+
+/* ---- Size ----------------------------------------------------------------------------- */
+.item[data-size='small'] {
+  --_row: var(--ingrid-container-small-row-height);
+  --_padding: var(--ingrid-container-small-padding);
+  --_gap: var(--ingrid-container-small-gap);
+  --_icon: var(--ingrid-container-small-icon-size);
+}
+.item[data-size='medium'] {
+  --_row: var(--ingrid-container-medium-row-height);
+  --_padding: var(--ingrid-container-medium-padding);
+  --_gap: var(--ingrid-container-medium-gap);
+  --_icon: var(--ingrid-container-medium-icon-size);
+}
+.item[data-size='large'] {
+  --_row: var(--ingrid-container-large-row-height);
+  --_padding: var(--ingrid-container-large-padding);
+  --_gap: var(--ingrid-container-large-gap);
+  --_icon: var(--ingrid-container-large-icon-size);
+}
+
+/* ---- States (later rules win: focus < hover < pressed) ---------------------------------- */
+.header[data-focus-visible] { --_overlay: var(--ingrid-color-state-focus); }
+.header[data-hovered] { --_overlay: var(--ingrid-color-state-hover); }
+.header[data-pressed] { --_overlay: var(--ingrid-color-state-pressed); }
+
+.item[data-disabled] {
+  --_content: var(--ingrid-color-surface-on-surface-disabled);
+}
+.item[data-disabled] .header {
+  --_overlay: transparent;
+  cursor: not-allowed;
+}
