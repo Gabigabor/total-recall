@@ -59,6 +59,14 @@
             "Value"
           ],
           "defaultMode": "Value"
+        },
+        {
+          "key": "navigation",
+          "name": "Navigation",
+          "modes": [
+            "Value"
+          ],
+          "defaultMode": "Value"
         }
       ],
       "textStyles": [
@@ -12706,6 +12714,465 @@
               ],
               "modes": {
                 "Value": "{sizes.panel.lg}"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "navigation": {
+    "color": {
+      "content": {
+        "default": {
+          "$type": "color",
+          "$value": "{colors.surface.on-surface.default}",
+          "$description": "Shared by all navigation components (tabs…). Label and icon of the selected (current) item, e.g. the selected tab.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Navigation",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-nav-content-default)"
+              },
+              "scopes": [
+                "TEXT_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.surface.on-surface.default}"
+              }
+            }
+          }
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{colors.surface.on-surface.subtle}",
+          "$description": "Shared by all navigation components (tabs…). Label and icon of items that aren’t selected, e.g. the other tabs.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Navigation",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-nav-content-subtle)"
+              },
+              "scopes": [
+                "TEXT_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.surface.on-surface.subtle}"
+              }
+            }
+          }
+        }
+      },
+      "selected": {
+        "indicator": {
+          "$type": "color",
+          "$value": "{colors.primary.default}",
+          "$description": "Shared by all navigation components (tabs…). The line that marks the selected item in the underline appearance. Pair with color/content/default.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Navigation",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-nav-selected-indicator)"
+              },
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.primary.default}"
+              }
+            }
+          }
+        },
+        "background": {
+          "$type": "color",
+          "$value": "{colors.state.selected}",
+          "$description": "Shared by all navigation components (tabs…). Background of the selected item in the contained appearance. Pair with color/content/default.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Navigation",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-nav-selected-background)"
+              },
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.state.selected}"
+              }
+            }
+          }
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{colors.border.subtle}",
+          "$description": "Shared by all navigation components (tabs…). The divider along a list of items, e.g. under a tab list in the underline appearance.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Navigation",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-nav-border-default)"
+              },
+              "scopes": [
+                "STROKE_COLOR"
+              ],
+              "modes": {
+                "Value": "{colors.border.subtle}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "size": {
+      "border-width": {
+        "$type": "number",
+        "$value": "{sizes.border.default}",
+        "$description": "Shared by all navigation components (tabs…). Width of the divider along a list of items: 0.0625rem (1px).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Navigation",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-nav-border-width)"
+            },
+            "scopes": [
+              "STROKE_FLOAT"
+            ],
+            "modes": {
+              "Value": "{sizes.border.default}"
+            }
+          }
+        }
+      },
+      "indicator-thickness": {
+        "$type": "number",
+        "$value": "{sizes.border.strong}",
+        "$description": "Shared by all navigation components (tabs…). Thickness of the selected-item indicator line: 0.125rem (2px).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Navigation",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-nav-indicator-thickness)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "modes": {
+              "Value": "{sizes.border.strong}"
+            }
+          }
+        }
+      },
+      "border-radius": {
+        "$type": "number",
+        "$value": "{sizes.border-radius.subtle}",
+        "$description": "Shared by all navigation components (tabs…). Corner radius of an item’s state overlay, contained background and focus ring: 0.25rem (4px).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Navigation",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-nav-border-radius)"
+            },
+            "scopes": [
+              "CORNER_RADIUS"
+            ],
+            "modes": {
+              "Value": "{sizes.border-radius.subtle}"
+            }
+          }
+        }
+      },
+      "small": {
+        "height": {
+          "$type": "number",
+          "$value": "{sizes.dimension.lg}",
+          "$description": "Shared by all navigation components (tabs…). Height of small items, e.g. tabs: 2rem (32px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Navigation",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-nav-small-height)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.lg}"
+              }
+            }
+          }
+        },
+        "padding-x": {
+          "$type": "number",
+          "$value": "{sizes.spacing.sm}",
+          "$description": "Shared by all navigation components (tabs…). Horizontal padding of small items: 0.75rem (12px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Navigation",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-nav-small-padding-x)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.sm}"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "number",
+          "$value": "{sizes.spacing.2xs}",
+          "$description": "Shared by all navigation components (tabs…). Gap between the icon and the label of small items: 0.25rem (4px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Navigation",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-nav-small-gap)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.2xs}"
+              }
+            }
+          }
+        },
+        "icon-size": {
+          "$type": "number",
+          "$value": "{sizes.dimension.xs}",
+          "$description": "Shared by all navigation components (tabs…). Icon size of small items: 1rem (16px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Navigation",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-nav-small-icon-size)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.xs}"
+              }
+            }
+          }
+        },
+        "content-gap": {
+          "$type": "number",
+          "$value": "{sizes.spacing.sm}",
+          "$description": "Shared by all navigation components (tabs…). Gap between a small list of items and the content it shows, e.g. a tab list and its panel: 0.75rem (12px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Navigation",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-nav-small-content-gap)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.sm}"
+              }
+            }
+          }
+        }
+      },
+      "medium": {
+        "height": {
+          "$type": "number",
+          "$value": "{sizes.dimension.2xl}",
+          "$description": "Shared by all navigation components (tabs…). Height of medium items, e.g. tabs: 2.5rem (40px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Navigation",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-nav-medium-height)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.2xl}"
+              }
+            }
+          }
+        },
+        "padding-x": {
+          "$type": "number",
+          "$value": "{sizes.spacing.md}",
+          "$description": "Shared by all navigation components (tabs…). Horizontal padding of medium items: 1rem (16px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Navigation",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-nav-medium-padding-x)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.md}"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "number",
+          "$value": "{sizes.spacing.xs}",
+          "$description": "Shared by all navigation components (tabs…). Gap between the icon and the label of medium items: 0.5rem (8px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Navigation",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-nav-medium-gap)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.xs}"
+              }
+            }
+          }
+        },
+        "icon-size": {
+          "$type": "number",
+          "$value": "{sizes.dimension.sm}",
+          "$description": "Shared by all navigation components (tabs…). Icon size of medium items: 1.25rem (20px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Navigation",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-nav-medium-icon-size)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.sm}"
+              }
+            }
+          }
+        },
+        "content-gap": {
+          "$type": "number",
+          "$value": "{sizes.spacing.md}",
+          "$description": "Shared by all navigation components (tabs…). Gap between a medium list of items and the content it shows, e.g. a tab list and its panel: 1rem (16px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Navigation",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-nav-medium-content-gap)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.md}"
+              }
+            }
+          }
+        }
+      },
+      "large": {
+        "height": {
+          "$type": "number",
+          "$value": "{sizes.dimension.4xl}",
+          "$description": "Shared by all navigation components (tabs…). Height of large items, e.g. tabs: 3rem (48px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Navigation",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-nav-large-height)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.4xl}"
+              }
+            }
+          }
+        },
+        "padding-x": {
+          "$type": "number",
+          "$value": "{sizes.spacing.lg}",
+          "$description": "Shared by all navigation components (tabs…). Horizontal padding of large items: 1.5rem (24px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Navigation",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-nav-large-padding-x)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.lg}"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "number",
+          "$value": "{sizes.spacing.xs}",
+          "$description": "Shared by all navigation components (tabs…). Gap between the icon and the label of large items: 0.5rem (8px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Navigation",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-nav-large-gap)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.xs}"
+              }
+            }
+          }
+        },
+        "icon-size": {
+          "$type": "number",
+          "$value": "{sizes.dimension.md}",
+          "$description": "Shared by all navigation components (tabs…). Icon size of large items: 1.5rem (24px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Navigation",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-nav-large-icon-size)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.md}"
+              }
+            }
+          }
+        },
+        "content-gap": {
+          "$type": "number",
+          "$value": "{sizes.spacing.lg}",
+          "$description": "Shared by all navigation components (tabs…). Gap between a large list of items and the content it shows, e.g. a tab list and its panel: 1.5rem (24px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Navigation",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-nav-large-content-gap)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.lg}"
               }
             }
           }

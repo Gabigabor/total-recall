@@ -28,12 +28,12 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
 - `.claude/skills/`: `ds-add-token`, `ds-new-component`.
 - `docs/proposals/`: proposals and their decisions. `token-collections-and-names.md` is done:
   role-based Inputs names, a Containers collection, shared state/disabled tokens; Buttons stay
-  in Inputs for now.
+  in Inputs for now. Navigation (Tabs) has its own collection.
 
 ## Rules
 
 - Components use only their category tokens (`--ingrid-input-…` for Inputs and Buttons,
-  `--ingrid-container-…` for Containers), text-style classes and
+  `--ingrid-container-…` for Containers, `--ingrid-nav-…` for Navigation), text-style classes and
   the **shared semantic tokens** listed in the token JSON (`$extensions["io.updown"].sharedTokens`):
   the focus ring, the state overlays (`colors/state/hover|focus|pressed`, and `inverse/*`) and the
   disabled colours (`colors/state/disabled` fills, `colors/border/disabled` outlines,
@@ -66,16 +66,18 @@ say yes. Ask in the user's language (they currently write in Hungarian), e.g.
 ## Always give the exact local update commands
 
 Whenever a change is pushed, a PR is opened or the user needs to see something locally, end the
-reply with the exact commands to type in the repo folder, in a code block, in order. Say whether
-Storybook must be stopped first (Ctrl+C) and restarted, and include `pnpm install` whenever a
-package or dependency changed. For example:
+reply with the exact commands to type in the repo folder, in a code block, in order. The code
+block holds only commands: no `#` comment lines and no trailing comments. Say in the text
+before it whether Storybook must be stopped first (Ctrl+C) and restarted. Include
+`pnpm install` whenever a package or dependency changed. For example:
+
+Stop Storybook first (Ctrl+C), then:
 
 ```sh
-# stop Storybook first (Ctrl+C)
+cd ~/Documents/updown
 git fetch
 git checkout <branch>
 git pull
-pnpm install        # only if dependencies changed
 pnpm storybook
 ```
 

@@ -115,7 +115,7 @@ semantic tokens, never primitives. Each has two groups by type: `color/` and `si
 | `color/content/<role>` | Text and icons | `color/content/default`, `content/error` |
 | `color/surface/<role>` | Backgrounds | `color/surface/default` |
 | `color/border/<role>` | Outlines | `color/border/error` |
-| `color/checked/<part>`, `color/selected/<part>` | Checked indicators; selected items and toggles | `color/checked/background` |
+| `color/checked/<part>`, `color/selected/<part>` | Checked indicators; selected items, toggles and tabs | `color/checked/background`, `color/selected/indicator` |
 | `size/<property>` | Sizes that don't change with size | `size/border-radius`, `size/stack-gap` |
 | `size/{size}/<property>` | Per size: `small`, `medium`, `large` | `size/medium/height` |
 
@@ -140,6 +140,17 @@ Shared by components that hold other content: Card, Accordion, Side Sheet and Me
 `--ingrid-container-`.
 
 <GroupTable collection="containers" />
+
+### Navigation
+
+Shared by components that move between views or places: Tabs today; breadcrumbs, pagination
+and navigation bars later. CSS prefix `--ingrid-nav-`.
+
+<GroupTable collection="navigation" />
+
+- Two appearances share the tokens: **underline** marks the selected item with
+  `color/selected/indicator` (`size/indicator-thickness`) over a `color/border/default`
+  divider; **contained** marks it with `color/selected/background`.
 
 ### Adding a category
 

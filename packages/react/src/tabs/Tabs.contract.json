@@ -1,0 +1,84 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "Tabs",
+  "status": "beta",
+  "description": "Switches between views of the same context without leaving the page: a tab list of Tabs, and one panel per tab, of which only the selected tab’s panel shows.",
+  "category": "navigation",
+  "anatomy": ["container", "list", "item", "panel", "focus-ring"],
+  "components": {
+    "item": "Tab"
+  },
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Size of every tab and the gap between the tab list and the panel."
+    },
+    "appearance": {
+      "values": ["underline", "contained"],
+      "default": "underline",
+      "figma": "Appearance",
+      "description": "Underline: a divider along the tab list and a primary line on the selected tab. Contained: no divider; the selected tab gets a tinted background."
+    },
+    "orientation": {
+      "values": ["horizontal", "vertical"],
+      "default": "horizontal",
+      "figma": "Orientation",
+      "description": "Horizontal: the tab list above the panel. Vertical: the tab list beside the panel, at its start."
+    }
+  },
+  "states": ["default", "focused"],
+  "tokens": [
+    {"part": "container", "property": "gap", "token": "size/{size}/content-gap"},
+    {"part": "list", "property": "border", "token": "color/border/default", "when": {"appearance": ["underline"]}},
+    {"part": "list", "property": "border-width", "token": "size/border-width", "when": {"appearance": ["underline"]}},
+    {"part": "focus-ring", "property": "stroke", "token": "colors/focus-ring", "when": {"state": ["focused"]}},
+    {"part": "focus-ring", "property": "stroke-width", "token": "sizes/focus-ring/width", "when": {"state": ["focused"]}},
+    {"part": "focus-ring", "property": "offset", "token": "sizes/focus-ring/offset", "when": {"state": ["focused"]}},
+    {"part": "focus-ring", "property": "corner-radius", "token": "size/border-radius", "when": {"state": ["focused"]}}
+  ],
+  "a11y": {
+    "role": "tablist of tabs, each controlling a tabpanel",
+    "requires": [
+      "An aria-label on the TabList that names what the tabs switch",
+      "One TabPanel per Tab, with the same id"
+    ],
+    "keyboard": [
+      "Tab moves to the selected tab, then into its panel",
+      "Arrow keys move between tabs and show their panels",
+      "Home / End: first / last tab"
+    ]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Use tabs to split related content into a few views at the same level, like the sections of a settings page.",
+        "example": [
+          {"appearance": "underline", "orientation": "horizontal"}
+        ]
+      },
+      {
+        "text": "Use the contained appearance where tabs sit inside a card or toolbar and a divider would add clutter.",
+        "example": [
+          {"appearance": "contained", "orientation": "horizontal"}
+        ]
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t use tabs for steps that must be done in order; use a stepper or separate pages."
+      },
+      {
+        "text": "Don’t nest tabs inside a tab panel."
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Tabs",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Navigation/Tabs"
+  }
+}

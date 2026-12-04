@@ -64,3 +64,9 @@ export { default as accordionItemContract } from './accordion-item/AccordionItem
 export { SideSheet, SideSheetTrigger } from './side-sheet/SideSheet.tsx';
 export type { SideSheetProps, SideSheetSize, SideSheetSide } from './side-sheet/SideSheet.tsx';
 export { default as sideSheetContract } from './side-sheet/SideSheet.contract.json';
+export { Tabs, TabList, TabPanel, TabsContext, useTabsContext } from './tabs/Tabs.tsx';
+export type { TabsProps, TabListProps, TabPanelProps, TabsSize, TabsAppearance, TabsOrientation } from './tabs/Tabs.tsx';
+export { default as tabsContract } from './tabs/Tabs.contract.json';
+export { Tab } from './tab/Tab.tsx';
+export type { TabProps, TabSize, TabAppearance } from './tab/Tab.tsx';
+export { default as tabContract } from './tab/Tab.contract.json';

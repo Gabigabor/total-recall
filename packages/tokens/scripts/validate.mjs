@@ -58,7 +58,7 @@ const componentsDir = new URL('../../react/src/', import.meta.url);
 const componentNames = new Set(
   fs.existsSync(componentsDir) ? fs.readdirSync(componentsDir, { withFileTypes: true }).filter((e) => e.isDirectory() && !e.name.startsWith('_')).map((e) => e.name) : [],
 );
-const COMPONENT_WORDS = new Set(['field', 'form', 'control', 'menu', 'card', 'dialog', 'sheet', 'accordion', 'button', 'checkbox', 'radio', 'switch', 'select', 'toggle', 'label-gap']);
+const COMPONENT_WORDS = new Set(['field', 'form', 'control', 'menu', 'card', 'dialog', 'sheet', 'accordion', 'button', 'checkbox', 'radio', 'switch', 'select', 'toggle', 'tab', 'tabs', 'label-gap']);
 for (const [p, t] of tokens) {
   if (tierOf(t.path[0]) !== 3) continue;
   const bad = t.path.slice(1).find((seg) => componentNames.has(seg) || COMPONENT_WORDS.has(seg));
