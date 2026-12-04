@@ -106,18 +106,18 @@
 }
 
 /* ---- States (later rules win: focus < hover < pressed) ---------------------------------- */
-.toggle[data-focus-visible] { --_overlay: var(--ingrid-input-state-focus); }
-.toggle[data-hovered] { --_overlay: var(--ingrid-input-state-hover); }
-.toggle[data-pressed] { --_overlay: var(--ingrid-input-state-pressed); }
+.toggle[data-focus-visible] { --_overlay: var(--ingrid-color-state-focus); }
+.toggle[data-hovered] { --_overlay: var(--ingrid-color-state-hover); }
+.toggle[data-pressed] { --_overlay: var(--ingrid-color-state-pressed); }
 
 /* Disabled: two attributes, so it outranks the rules above. */
 .toggle[data-disabled][data-size] {
   --_overlay: transparent;
-  --_border: var(--ingrid-input-disabled-border);
-  --_label: var(--ingrid-input-disabled-label);
-  --_icon-color: var(--ingrid-input-disabled-icon);
+  --_border: var(--ingrid-color-border-disabled);
+  --_label: var(--ingrid-color-surface-on-surface-disabled);
+  --_icon-color: var(--ingrid-color-surface-on-surface-disabled);
   cursor: not-allowed;
 }
 .toggle[data-disabled][data-selected] {
-  --_bg: var(--ingrid-input-disabled-background);
+  --_bg: var(--ingrid-color-state-disabled);
 }

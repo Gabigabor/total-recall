@@ -20,8 +20,12 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
 - **Anatomy**: every layer the Figma component will have, including `state-overlay` and
   `focus-ring`. Each one is a real element marked `data-part="<name>"` in `<Name>.tsx`
   **(checked)**; the root is `container`.
-- **Tokens**: only the category collection, text styles and the shared `colors/focus-ring`,
-  `sizes/focus-ring/width`, `sizes/focus-ring/offset` **(checked)**. Each binding says with
+- **Tokens**: only the category collection, text styles and the shared semantic tokens
+  **(checked)**: the focus ring (`colors/focus-ring`, `sizes/focus-ring/width`,
+  `sizes/focus-ring/offset`), the state overlays (`colors/state/{state}`,
+  `colors/state/inverse/{state}`) and the disabled colours (below). The list lives in the
+  token JSON under `$extensions["io.updown"].sharedTokens`; category collections never repeat
+  these roles. Each binding says with
   `when` which combinations it applies to; every combination resolves to one token per
   part/property **(checked)**, and the CSS Module uses exactly these tokens **(checked)**.
 - **Rules**: objects, `{"text": "…", "example": [{…props, "children": "Label"}]}`.
@@ -69,20 +73,20 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
 - The state overlay and the focus ring are their own layers (spans), as in Figma: the overlay
   covers the container, the focus ring sits outside the border and shows on
   `[data-focus-visible]`.
-- **Disabled** looks the same on every component, from four dedicated tokens (Button is the
-  reference), never from opacity:
+- **Disabled** looks the same on every component, from the shared disabled tokens (Button is
+  the reference), never from opacity:
 
   | What | Token | Examples |
   | --- | --- | --- |
-  | Fills | `color/disabled/background` | filled button, checked checkbox, on switch track |
-  | Outlines | `color/disabled/border` | outlined button, unchecked checkbox, off switch, field border |
-  | Text | `color/disabled/label` | labels, values, placeholders, helper text |
-  | Icons and marks | `color/disabled/icon` | button icons, check and dash, switch thumb, select chevron |
+  | Fills | `colors/state/disabled` | filled button, checked checkbox, on switch track |
+  | Outlines | `colors/border/disabled` | outlined button, unchecked checkbox, off switch, field border |
+  | Text, icons and marks | `colors/surface/on-surface/disabled` | labels, values, helper text, button icons, check and dash, switch thumb, select chevron |
 
-  Inverse variants use the same four under `color/inverse/disabled/`. Unfilled surfaces (an
+  Fills always use `colors/state/disabled` (never `colors/surface/disabled`). Inverse variants
+  use `colors/state/inverse/disabled` for all of them. Unfilled surfaces (an
   empty field, an unchecked box) keep their normal background. A colour that applies only when
   disabled must be one of these tokens **(checked)**.
-- CSS uses only `var(--ingrid-…)` category tokens, text-style classes and the focus-ring tokens;
+- CSS uses only `var(--ingrid-…)` category tokens, text-style classes and the shared tokens;
   no raw values **(checked by `pnpm lint:css`)**. Sizes come out of the tokens as rem.
 
 - **Icons** come from `@updown/icons` only: `<Icon name="chevron-down" />`, by semantic name,
@@ -90,7 +94,7 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   Put the icon in a part span (`data-part="icon"`) whose CSS sets the size from the
   component's icon-size token (`width`/`height` on the span, `.icon > svg { width: 100%;
   height: 100% }`); the colour follows the label through `currentColor`, and disabled sets
-  `color/disabled/icon`. Decorative icons need nothing else (they are `aria-hidden`); an icon
+  `colors/surface/on-surface/disabled`. Decorative icons need nothing else (they are `aria-hidden`); an icon
   that is the only content gets an accessible name on its control (Icon Button's `aria-label`)
   or `label` on the Icon. A missing name is added to `icons.json` (ask first, like a token),
   then `pnpm icons:sync`.

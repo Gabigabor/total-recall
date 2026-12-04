@@ -1,6 +1,7 @@
 // Checks every component stylesheet in packages/react/src:
 //   1. each var(--ingrid-…) exists in the token JSON;
-//   2. it is a category token (tier 3, e.g. Inputs) or one of the shared focus-ring tokens —
+//   2. it is a category token (tier 3, e.g. Inputs) or one of the shared tokens (focus ring,
+//      state overlays, disabled colours, listed in the token JSON) —
 //      never a primitive or another semantic token (Ingrid taxonomy);
 //   3. there are no raw design values (hex/rgb/hsl colours, px/rem/em sizes).
 // No dependencies: `node scripts/check-css-tokens.mjs`.
@@ -9,7 +10,8 @@ import path from 'node:path';
 
 const doc = JSON.parse(fs.readFileSync('packages/tokens/src/ingrid.tokens.json', 'utf8'));
 const SEMANTIC_OR_PRIMITIVE = new Set(['primitives', 'colors', 'opacity', 'sizes', 'typography']);
-const SHARED = new Set(['colors.focus-ring', 'sizes.focus-ring.width', 'sizes.focus-ring.offset']);
+// Shared semantic tokens (focus ring, state overlays, disabled colours), from the token JSON.
+const SHARED = new Set(doc.$extensions['io.updown'].sharedTokens);
 
 const tokenByCss = new Map();
 const walk = (node, trail) => {
@@ -40,7 +42,7 @@ for (const file of files) {
       const token = tokenByCss.get(name);
       if (!token) problems.push(`${where}  ${name} is not a token`);
       else if (SEMANTIC_OR_PRIMITIVE.has(token.split('.')[0]) && !SHARED.has(token)) {
-        problems.push(`${where}  ${name} is ${token}; components use category tokens (or the shared focus-ring tokens) only`);
+        problems.push(`${where}  ${name} is ${token}; components use category tokens (or the shared tokens) only`);
       }
     }
     if (/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(|oklch\(|\b\d*\.?\d+(px|rem|em)\b/i.test(line)) {
@@ -53,4 +55,4 @@ if (problems.length) {
   console.error(`Component CSS breaks the token rules:\n${problems.map((p) => '  ' + p).join('\n')}`);
   process.exit(1);
 }
-console.log(`${files.length} stylesheet(s) use only category and focus-ring tokens (${tokenByCss.size} tokens known).`);
+console.log(`${files.length} stylesheet(s) use only category and shared tokens (${tokenByCss.size} tokens known).`);

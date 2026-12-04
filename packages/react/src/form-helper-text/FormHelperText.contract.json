@@ -25,7 +25,7 @@
   "tokens": [
     {"part": "container", "property": "color", "token": "color/form/description", "when": {"invalid": ["false"], "state": ["default"]}},
     {"part": "container", "property": "color", "token": "color/invalid/text", "when": {"invalid": ["true"], "state": ["default"]}},
-    {"part": "container", "property": "color", "token": "color/disabled/label", "when": {"state": ["disabled"]}},
+    {"part": "container", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
     {"part": "container", "property": "textStyle", "token": "Body/Small"}
   ],
   "a11y": {

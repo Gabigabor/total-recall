@@ -80,17 +80,17 @@
 }
 
 /* ---- States (later rules win: focus < hover < pressed) ---------------------------------- */
-.radio[data-focus-visible] { --_overlay: var(--ingrid-input-state-focus); }
-.radio[data-hovered] { --_overlay: var(--ingrid-input-state-hover); }
-.radio[data-pressed] { --_overlay: var(--ingrid-input-state-pressed); }
+.radio[data-focus-visible] { --_overlay: var(--ingrid-color-state-focus); }
+.radio[data-hovered] { --_overlay: var(--ingrid-color-state-hover); }
+.radio[data-pressed] { --_overlay: var(--ingrid-color-state-pressed); }
 
 /* Disabled: two attributes, so it outranks the rules above. */
 .radio[data-disabled][data-size] {
   --_overlay: transparent;
-  --_border: var(--ingrid-input-disabled-border);
+  --_border: var(--ingrid-color-border-disabled);
   cursor: not-allowed;
 }
 .radio[data-disabled][data-selected] {
-  --_bg: var(--ingrid-input-disabled-icon);
-  --_border: var(--ingrid-input-disabled-background);
+  --_bg: var(--ingrid-color-surface-on-surface-disabled);
+  --_border: var(--ingrid-color-state-disabled);
 }

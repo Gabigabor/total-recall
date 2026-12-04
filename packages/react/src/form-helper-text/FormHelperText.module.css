@@ -15,5 +15,5 @@
 
 /* Disabled wins over invalid (later rule, same specificity). */
 .text[data-disabled] {
-  color: var(--ingrid-input-disabled-label);
+  color: var(--ingrid-color-surface-on-surface-disabled);
 }

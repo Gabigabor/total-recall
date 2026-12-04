@@ -138,7 +138,7 @@
           },
           "token": {
             "type": "string",
-            "description": "Token path with slashes, relative to the category collection ('color/{variant}/{appearance}/label'), absolute for the shared focus-ring tokens ('colors/focus-ring'), or a text style name when property is textStyle ('Label/Medium'). {prop} and {state} placeholders are filled per combination."
+            "description": "Token path with slashes, relative to the category collection ('color/{variant}/{appearance}/label'), absolute for the shared tokens: focus ring, state overlays and disabled colours ('colors/focus-ring', 'colors/state/{state}', 'colors/state/disabled'), or a text style name when property is textStyle ('Label/Medium'). {prop} and {state} placeholders are filled per combination."
           },
           "when": {
             "type": "object",

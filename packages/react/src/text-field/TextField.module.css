@@ -88,14 +88,14 @@
   --_border: var(--ingrid-input-invalid-border);
 }
 .field[data-hovered] {
-  --_overlay: var(--ingrid-input-state-hover);
+  --_overlay: var(--ingrid-color-state-hover);
 }
 
 /* Disabled: two attributes, so it outranks the rules above. */
 .textField[data-disabled][data-size] {
-  --_value: var(--ingrid-input-disabled-label);
-  --_placeholder: var(--ingrid-input-disabled-label);
-  --_border: var(--ingrid-input-disabled-border);
+  --_value: var(--ingrid-color-surface-on-surface-disabled);
+  --_placeholder: var(--ingrid-color-surface-on-surface-disabled);
+  --_border: var(--ingrid-color-border-disabled);
 }
 .textField[data-disabled] .field {
   --_overlay: transparent;

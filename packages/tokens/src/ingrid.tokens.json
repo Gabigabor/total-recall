@@ -190,6 +190,24 @@
           "letterSpacing": "{typography.label.small.letter-spacing}"
         }
       ]
+    },
+    "io.updown": {
+      "$description": "Semantic tokens every component may bind directly, from any category collection: the focus ring, the interaction-state overlays and the disabled colours. Everything else a component uses comes from its own category collection.",
+      "sharedTokens": [
+        "colors.focus-ring",
+        "sizes.focus-ring.width",
+        "sizes.focus-ring.offset",
+        "colors.state.hover",
+        "colors.state.focus",
+        "colors.state.pressed",
+        "colors.state.inverse.hover",
+        "colors.state.inverse.focus",
+        "colors.state.inverse.pressed",
+        "colors.state.disabled",
+        "colors.border.disabled",
+        "colors.surface.on-surface.disabled",
+        "colors.state.inverse.disabled"
+      ]
     }
   },
   "primitives": {
@@ -10863,210 +10881,6 @@
           }
         }
       },
-      "state": {
-        "hover": {
-          "$type": "color",
-          "$value": "{colors.state.hover}",
-          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Fill of the state layer while the input is hovered.",
-          "$extensions": {
-            "com.figma": {
-              "collection": "Inputs",
-              "codeSyntax": {
-                "WEB": "var(--ingrid-input-state-hover)"
-              },
-              "scopes": [
-                "FRAME_FILL",
-                "SHAPE_FILL"
-              ],
-              "modes": {
-                "Value": "{colors.state.hover}"
-              }
-            }
-          }
-        },
-        "focus": {
-          "$type": "color",
-          "$value": "{colors.state.focus}",
-          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Fill of the state layer while the input has keyboard focus.",
-          "$extensions": {
-            "com.figma": {
-              "collection": "Inputs",
-              "codeSyntax": {
-                "WEB": "var(--ingrid-input-state-focus)"
-              },
-              "scopes": [
-                "FRAME_FILL",
-                "SHAPE_FILL"
-              ],
-              "modes": {
-                "Value": "{colors.state.focus}"
-              }
-            }
-          }
-        },
-        "pressed": {
-          "$type": "color",
-          "$value": "{colors.state.pressed}",
-          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Fill of the state layer while the input is pressed.",
-          "$extensions": {
-            "com.figma": {
-              "collection": "Inputs",
-              "codeSyntax": {
-                "WEB": "var(--ingrid-input-state-pressed)"
-              },
-              "scopes": [
-                "FRAME_FILL",
-                "SHAPE_FILL"
-              ],
-              "modes": {
-                "Value": "{colors.state.pressed}"
-              }
-            }
-          }
-        },
-        "inverse": {
-          "hover": {
-            "$type": "color",
-            "$value": "{colors.state.inverse.hover}",
-            "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). State-layer fill of inputs on dark backgrounds (filled neutral, outlined and text inverse) while hovered.",
-            "$extensions": {
-              "com.figma": {
-                "collection": "Inputs",
-                "codeSyntax": {
-                  "WEB": "var(--ingrid-input-state-inverse-hover)"
-                },
-                "scopes": [
-                  "FRAME_FILL",
-                  "SHAPE_FILL"
-                ],
-                "modes": {
-                  "Value": "{colors.state.inverse.hover}"
-                }
-              }
-            }
-          },
-          "focus": {
-            "$type": "color",
-            "$value": "{colors.state.inverse.focus}",
-            "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). State-layer fill of inputs on dark backgrounds (filled neutral, outlined and text inverse) while focused.",
-            "$extensions": {
-              "com.figma": {
-                "collection": "Inputs",
-                "codeSyntax": {
-                  "WEB": "var(--ingrid-input-state-inverse-focus)"
-                },
-                "scopes": [
-                  "FRAME_FILL",
-                  "SHAPE_FILL"
-                ],
-                "modes": {
-                  "Value": "{colors.state.inverse.focus}"
-                }
-              }
-            }
-          },
-          "pressed": {
-            "$type": "color",
-            "$value": "{colors.state.inverse.pressed}",
-            "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). State-layer fill of inputs on dark backgrounds (filled neutral, outlined and text inverse) while pressed.",
-            "$extensions": {
-              "com.figma": {
-                "collection": "Inputs",
-                "codeSyntax": {
-                  "WEB": "var(--ingrid-input-state-inverse-pressed)"
-                },
-                "scopes": [
-                  "FRAME_FILL",
-                  "SHAPE_FILL"
-                ],
-                "modes": {
-                  "Value": "{colors.state.inverse.pressed}"
-                }
-              }
-            }
-          }
-        }
-      },
-      "disabled": {
-        "background": {
-          "$type": "color",
-          "$value": "{colors.state.disabled}",
-          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Background of disabled filled inputs.",
-          "$extensions": {
-            "com.figma": {
-              "collection": "Inputs",
-              "codeSyntax": {
-                "WEB": "var(--ingrid-input-disabled-background)"
-              },
-              "scopes": [
-                "FRAME_FILL"
-              ],
-              "modes": {
-                "Value": "{colors.state.disabled}"
-              }
-            }
-          }
-        },
-        "border": {
-          "$type": "color",
-          "$value": "{colors.border.disabled}",
-          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Border of disabled outlined inputs.",
-          "$extensions": {
-            "com.figma": {
-              "collection": "Inputs",
-              "codeSyntax": {
-                "WEB": "var(--ingrid-input-disabled-border)"
-              },
-              "scopes": [
-                "STROKE_COLOR"
-              ],
-              "modes": {
-                "Value": "{colors.border.disabled}"
-              }
-            }
-          }
-        },
-        "label": {
-          "$type": "color",
-          "$value": "{colors.surface.on-surface.disabled}",
-          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Text colour of disabled inputs (all styles): labels, values, placeholders and helper text. Icons use color/disabled/icon.",
-          "$extensions": {
-            "com.figma": {
-              "collection": "Inputs",
-              "codeSyntax": {
-                "WEB": "var(--ingrid-input-disabled-label)"
-              },
-              "scopes": [
-                "SHAPE_FILL",
-                "TEXT_FILL"
-              ],
-              "modes": {
-                "Value": "{colors.surface.on-surface.disabled}"
-              }
-            }
-          }
-        },
-        "icon": {
-          "$type": "color",
-          "$value": "{colors.surface.on-surface.disabled}",
-          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Icon colour of disabled inputs (all styles): button icons, check marks, switch thumbs, select chevrons. Pairs with color/disabled/label.",
-          "$extensions": {
-            "com.figma": {
-              "collection": "Inputs",
-              "codeSyntax": {
-                "WEB": "var(--ingrid-input-disabled-icon)"
-              },
-              "scopes": [
-                "SHAPE_FILL",
-                "STROKE_COLOR"
-              ],
-              "modes": {
-                "Value": "{colors.surface.on-surface.disabled}"
-              }
-            }
-          }
-        }
-      },
       "inverse": {
         "filled": {
           "background": {
@@ -11167,86 +10981,6 @@
                 ],
                 "modes": {
                   "Value": "{colors.surface.on-surface.inverse}"
-                }
-              }
-            }
-          }
-        },
-        "disabled": {
-          "background": {
-            "$type": "color",
-            "$value": "{colors.state.inverse.disabled}",
-            "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Background of disabled filled inverse inputs, on surface/inverse.",
-            "$extensions": {
-              "com.figma": {
-                "collection": "Inputs",
-                "codeSyntax": {
-                  "WEB": "var(--ingrid-input-inverse-disabled-background)"
-                },
-                "scopes": [
-                  "FRAME_FILL"
-                ],
-                "modes": {
-                  "Value": "{colors.state.inverse.disabled}"
-                }
-              }
-            }
-          },
-          "border": {
-            "$type": "color",
-            "$value": "{colors.state.inverse.disabled}",
-            "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Border of disabled outlined inverse inputs, on surface/inverse.",
-            "$extensions": {
-              "com.figma": {
-                "collection": "Inputs",
-                "codeSyntax": {
-                  "WEB": "var(--ingrid-input-inverse-disabled-border)"
-                },
-                "scopes": [
-                  "STROKE_COLOR"
-                ],
-                "modes": {
-                  "Value": "{colors.state.inverse.disabled}"
-                }
-              }
-            }
-          },
-          "label": {
-            "$type": "color",
-            "$value": "{colors.state.inverse.disabled}",
-            "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Text colour of disabled inverse inputs (on surface/inverse). Icons use color/inverse/disabled/icon.",
-            "$extensions": {
-              "com.figma": {
-                "collection": "Inputs",
-                "codeSyntax": {
-                  "WEB": "var(--ingrid-input-inverse-disabled-label)"
-                },
-                "scopes": [
-                  "SHAPE_FILL",
-                  "TEXT_FILL"
-                ],
-                "modes": {
-                  "Value": "{colors.state.inverse.disabled}"
-                }
-              }
-            }
-          },
-          "icon": {
-            "$type": "color",
-            "$value": "{colors.state.inverse.disabled}",
-            "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Icon colour of disabled inverse inputs (on surface/inverse). Pairs with color/inverse/disabled/label.",
-            "$extensions": {
-              "com.figma": {
-                "collection": "Inputs",
-                "codeSyntax": {
-                  "WEB": "var(--ingrid-input-inverse-disabled-icon)"
-                },
-                "scopes": [
-                  "SHAPE_FILL",
-                  "STROKE_COLOR"
-                ],
-                "modes": {
-                  "Value": "{colors.state.inverse.disabled}"
                 }
               }
             }
