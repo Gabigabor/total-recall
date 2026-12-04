@@ -66,16 +66,18 @@ say yes. Ask in the user's language (they currently write in Hungarian), e.g.
 ## Always give the exact local update commands
 
 Whenever a change is pushed, a PR is opened or the user needs to see something locally, end the
-reply with the exact commands to type in the repo folder, in a code block, in order. Say whether
-Storybook must be stopped first (Ctrl+C) and restarted, and include `pnpm install` whenever a
-package or dependency changed. For example:
+reply with the exact commands to type in the repo folder, in a code block, in order. The code
+block holds only commands: no `#` comment lines and no trailing comments. Say in the text
+before it whether Storybook must be stopped first (Ctrl+C) and restarted. Include
+`pnpm install` whenever a package or dependency changed. For example:
+
+Stop Storybook first (Ctrl+C), then:
 
 ```sh
-# stop Storybook first (Ctrl+C)
+cd ~/Documents/updown
 git fetch
 git checkout <branch>
 git pull
-pnpm install        # only if dependencies changed
 pnpm storybook
 ```
 
