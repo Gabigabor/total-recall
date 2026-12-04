@@ -2,7 +2,8 @@ import type { StorybookConfig } from '@storybook/react-vite';
 
 const config: StorybookConfig = {
   // Stories live next to what they show: components in packages/react, token pages in
-  // packages/tokens, icon pages in packages/icons. Storybook's own pages (About) are MDX here.
+  // packages/tokens, icon pages in packages/icons. Storybook's own pages (About) are MDX here, including the
+  // Foundation/Tokens › Taxonomy Docs page (attached to the Tokens stories with <Meta of>).
   stories: ['../src/**/*.mdx', '../../../packages/*/src/**/*.stories.@(ts|tsx)'],
   // The Ingrid logo (sidebar) and favicon.
   staticDirs: ['../public'],
