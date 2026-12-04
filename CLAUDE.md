@@ -30,8 +30,13 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
 
 ## Rules
 
-- Components use only category tokens (e.g. `--ingrid-input-…`), text-style classes and the
-  shared focus-ring tokens. No raw values, no primitives, no other semantic tokens.
+- Components use only their category tokens (e.g. `--ingrid-input-…`), text-style classes and
+  the **shared semantic tokens** listed in the token JSON (`$extensions["io.updown"].sharedTokens`):
+  the focus ring, the state overlays (`colors/state/hover|focus|pressed`, and `inverse/*`) and the
+  disabled colours (`colors/state/disabled` fills, `colors/border/disabled` outlines,
+  `colors/surface/on-surface/disabled` text and icons, `colors/state/inverse/disabled` on inverse).
+  No raw values, no primitives, no other semantic tokens. Category collections never repeat
+  the shared roles.
 - A component's CSS uses exactly the tokens its contract lists.
 - Icons only through `<Icon name="…">` with a semantic name from `icons.json`; no inline `<svg>`
   in components. Ask before adding or renaming an icon name.

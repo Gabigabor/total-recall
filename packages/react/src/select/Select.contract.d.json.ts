@@ -91,7 +91,7 @@ declare const contract: {
   }, {
     readonly "part": "field";
     readonly "property": "border";
-    readonly "token": "color/disabled/border";
+    readonly "token": "colors/border/disabled";
     readonly "when": {
       readonly "state": readonly ["disabled"];
     };
@@ -105,7 +105,7 @@ declare const contract: {
   }, {
     readonly "part": "value";
     readonly "property": "color";
-    readonly "token": "color/disabled/label";
+    readonly "token": "colors/surface/on-surface/disabled";
     readonly "when": {
       readonly "state": readonly ["disabled"];
     };
@@ -119,7 +119,7 @@ declare const contract: {
   }, {
     readonly "part": "value";
     readonly "property": "placeholder-color";
-    readonly "token": "color/disabled/label";
+    readonly "token": "colors/surface/on-surface/disabled";
     readonly "when": {
       readonly "state": readonly ["disabled"];
     };
@@ -158,14 +158,14 @@ declare const contract: {
   }, {
     readonly "part": "icon";
     readonly "property": "color";
-    readonly "token": "color/disabled/icon";
+    readonly "token": "colors/surface/on-surface/disabled";
     readonly "when": {
       readonly "state": readonly ["disabled"];
     };
   }, {
     readonly "part": "state-overlay";
     readonly "property": "fill";
-    readonly "token": "color/state/{state}";
+    readonly "token": "colors/state/{state}";
     readonly "when": {
       readonly "state": readonly ["hovered", "pressed", "focused"];
     };

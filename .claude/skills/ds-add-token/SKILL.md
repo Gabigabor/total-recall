@@ -18,6 +18,8 @@ The rules are the Ingrid taxonomy: https://github.com/Gabigabor/InGrid/blob/main
 - Never add a token for a single component (`button/…`). Names describe a role inside any
   component of the category: `color/<variant>/<appearance>/<part>`, `size/<size>/<property>`.
 - If the need is a one-off, say so and stop.
+- Never add a state overlay, disabled or focus-ring token to a category collection: components
+  use the shared semantic ones directly (`$extensions["io.updown"].sharedTokens` in the JSON).
 
 ## 2. Pick the tier
 

@@ -46,6 +46,7 @@ With the first container, consider collections per group:
 - **Containers** (`--ingrid-container-…`): surface/overlay, border, radius, padding (Menu moves
   here; Card and Dialog join). Matches the rule that surface tokens are for containers.
 
-Trade-off: shared roles (`state/*`, `disabled/*`, sizes) would repeat in several collections,
-or need a shared collection; the validator (rule 3) and `ds-new-component` step 1 change to
+Decided (December 2026): state overlays and disabled colours are **shared semantic tokens**,
+like the focus ring, so they don't repeat in any collection (the 14 Inputs aliases were removed).
+Remaining trade-off: shared sizes would still repeat, or need a shared collection; the validator (rule 3) and `ds-new-component` step 1 change to
 allow the component's own group collection.

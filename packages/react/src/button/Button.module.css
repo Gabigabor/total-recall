@@ -15,9 +15,9 @@
   --_border-width: 0;
   --_label: currentColor;
   --_overlay: transparent;
-  --_hover: var(--ingrid-input-state-hover);
-  --_focus: var(--ingrid-input-state-focus);
-  --_pressed: var(--ingrid-input-state-pressed);
+  --_hover: var(--ingrid-color-state-hover);
+  --_focus: var(--ingrid-color-state-focus);
+  --_pressed: var(--ingrid-color-state-pressed);
 
   position: relative;
   box-sizing: border-box;
@@ -151,9 +151,9 @@
 .button[data-appearance='filled'][data-variant='neutral'],
 .button[data-appearance='outlined'][data-variant='inverse'],
 .button[data-appearance='text'][data-variant='inverse'] {
-  --_hover: var(--ingrid-input-state-inverse-hover);
-  --_focus: var(--ingrid-input-state-inverse-focus);
-  --_pressed: var(--ingrid-input-state-inverse-pressed);
+  --_hover: var(--ingrid-color-state-inverse-hover);
+  --_focus: var(--ingrid-color-state-inverse-focus);
+  --_pressed: var(--ingrid-color-state-inverse-pressed);
 }
 
 /* ---- States (later rules win: focus < hover < pressed) --------------------------------- */
@@ -170,15 +170,15 @@
 /* Disabled: every selector includes [data-appearance][data-variant], so it outranks the colour rules. */
 .button[data-disabled][data-appearance][data-variant] {
   --_overlay: transparent;
-  --_label: var(--ingrid-input-disabled-label);
-  --_icon-color: var(--ingrid-input-disabled-icon);
+  --_label: var(--ingrid-color-surface-on-surface-disabled);
+  --_icon-color: var(--ingrid-color-surface-on-surface-disabled);
   cursor: not-allowed;
 }
-.button[data-disabled][data-appearance='filled'][data-variant] { --_bg: var(--ingrid-input-disabled-background); }
-.button[data-disabled][data-appearance='outlined'][data-variant] { --_border: var(--ingrid-input-disabled-border); }
+.button[data-disabled][data-appearance='filled'][data-variant] { --_bg: var(--ingrid-color-state-disabled); }
+.button[data-disabled][data-appearance='outlined'][data-variant] { --_border: var(--ingrid-color-border-disabled); }
 .button[data-disabled][data-appearance][data-variant='inverse'] {
-  --_label: var(--ingrid-input-inverse-disabled-label);
-  --_icon-color: var(--ingrid-input-inverse-disabled-icon);
+  --_label: var(--ingrid-color-state-inverse-disabled);
+  --_icon-color: var(--ingrid-color-state-inverse-disabled);
 }
-.button[data-disabled][data-appearance='filled'][data-variant='inverse'] { --_bg: var(--ingrid-input-inverse-disabled-background); }
-.button[data-disabled][data-appearance='outlined'][data-variant='inverse'] { --_border: var(--ingrid-input-inverse-disabled-border); }
+.button[data-disabled][data-appearance='filled'][data-variant='inverse'] { --_bg: var(--ingrid-color-state-inverse-disabled); }
+.button[data-disabled][data-appearance='outlined'][data-variant='inverse'] { --_border: var(--ingrid-color-state-inverse-disabled); }

@@ -6,15 +6,17 @@
 //      (contract.schema.json describes them), and each prop default is one of its values;
 //   2. for every combination of props × states, each token binding that applies resolves to
 //      a real token (or text style), and no part/property gets two different tokens;
-//   3. only the category collection, text styles and the shared focus-ring tokens are used;
+//   3. only the category collection, text styles and the shared tokens (focus ring, state
+//      overlays, disabled colours) are used;
 //   4. every binding applies to at least one combination (no dead bindings);
 //   5. <Name>.module.css uses exactly the --ingrid- tokens the contract lists, no more, no less;
 //   6. <Name>.stories.tsx exists, exports Playground and has the contract's title;
 //   7. every anatomy part is marked with data-part="<part>" in <Name>.tsx (or handed on as
 //      'data-part': '<part>'), and every rule
 //      example uses valid values for the contract's variant props;
-//   8. colours that apply only when disabled use the four disabled tokens:
-//      color/(inverse/)disabled/background | border | label | icon;
+//   8. colours that apply only when disabled use the shared disabled tokens: colors/state/disabled
+//      (fills), colors/border/disabled (outlines), colors/surface/on-surface/disabled (text and
+//      icons) or colors/state/inverse/disabled (anything on inverse);
 //   9. every part listed in "components" is an anatomy part, has no token bindings of its own
 //      (they belong to the nested component), and names a component that has a contract.
 //  10. every part listed in "icons" is an anatomy part, every icon name exists in
@@ -38,11 +40,13 @@ const COMPONENTS = path.join(repo, 'packages/react/src');
 const TOKENS = path.join(repo, 'packages/tokens/src/ingrid.tokens.json');
 const OUT = path.resolve(here, '../dist/contracts.json');
 
-// Shared semantic tokens every component may use directly (Ingrid taxonomy: focus ring).
-const SHARED = new Set(['colors.focus-ring', 'sizes.focus-ring.width', 'sizes.focus-ring.offset']);
-
 // ---- tokens ---------------------------------------------------------------------------------
 const doc = JSON.parse(fs.readFileSync(TOKENS, 'utf8'));
+// Shared semantic tokens every component may use directly (focus ring, state overlays, disabled
+// colours), listed in the token JSON under $extensions["io.updown"].sharedTokens.
+const SHARED = new Set(doc.$extensions['io.updown'].sharedTokens);
+// The four disabled roles: background, border, and text and icons (one token for both).
+const DISABLED = new Set(['colors.state.disabled', 'colors.border.disabled', 'colors.surface.on-surface.disabled', 'colors.state.inverse.disabled']);
 const meta = doc.$extensions['com.figma'];
 const collectionKeys = new Set(meta.collections.map((c) => c.key));
 const textStyles = new Set(meta.textStyles.map((s) => s.name));
@@ -161,7 +165,7 @@ for (const file of files.sort()) {
       }
       const segs = token.split('/');
       const dotted = collectionKeys.has(segs[0]) ? segs.join('.') : [contract.category, ...segs].join('.');
-      if (collectionKeys.has(segs[0]) && !SHARED.has(dotted)) err(`tokens[${i}]: ${token} is outside the "${contract.category}" collection; only the focus-ring tokens are shared`);
+      if (collectionKeys.has(segs[0]) && !SHARED.has(dotted)) err(`tokens[${i}]: ${token} is outside the "${contract.category}" collection; only the shared tokens (focus ring, state overlays, disabled colours) can be used from outside it`);
       const css = cssOf.get(dotted);
       if (!css) { err(`tokens[${i}]: ${dotted} does not exist (for ${JSON.stringify(combo)})`); return; }
       resolved.set(css, dotted);
@@ -173,8 +177,9 @@ for (const file of files.sort()) {
   // 8. disabled colours
   contract.tokens.forEach((b, i) => {
     const onlyDisabled = b.when?.state?.length === 1 && b.when.state[0] === 'disabled';
-    if (onlyDisabled && b.token.startsWith('color/') && !/^color\/(inverse\/)?disabled\/(background|border|label|icon)$/.test(b.token)) {
-      err(`tokens[${i}] (${b.part}.${b.property}) is disabled-only but uses ${b.token}; use color/disabled/background, border, label or icon`);
+    const colour = b.property !== 'textStyle' && /colou?r|background|border|fill|stroke/.test(b.property);
+    if (onlyDisabled && colour && !DISABLED.has(b.token.split('/').join('.'))) {
+      err(`tokens[${i}] (${b.part}.${b.property}) is disabled-only but uses ${b.token}; use colors/state/disabled (fills), colors/border/disabled (outlines), colors/surface/on-surface/disabled (text and icons) or colors/state/inverse/disabled (on inverse)`);
     }
   });
 

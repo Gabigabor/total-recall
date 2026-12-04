@@ -9,5 +9,5 @@
 }
 
 .label[data-disabled] {
-  color: var(--ingrid-input-disabled-label);
+  color: var(--ingrid-color-surface-on-surface-disabled);
 }

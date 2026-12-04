@@ -33,7 +33,8 @@ proposal to the user first and settle it before the token plan.
 
 Write a table: part · property · token template · exists? Cover every colour (background,
 border, label, icon), every size (height, padding, gap, icon size, radius, border width),
-the text style, state overlays, disabled and the focus ring. Reuse tokens wherever the role
+the text style, state overlays, disabled and the focus ring (these last three are the shared
+semantic tokens: never add them to a category collection). Reuse tokens wherever the role
 fits. Missing ones go through the `ds-add-token` skill. Show the plan and wait for approval.
 
 ## 3. Files (in this order)
@@ -43,8 +44,9 @@ fits. Missing ones go through the `ds-add-token` skill. Show the plan and wait f
 1. **`<Name>.contract.json`**: start with
    `"$schema": "../../../contracts/contract.schema.json"` so the editor checks it, and keep the
    layout of `Button.contract.json` (short lists and each token binding on one line). Every
-   binding uses `when` to say which combinations it applies to. Only category tokens, text styles and the shared `colors/focus-ring`,
-   `sizes/focus-ring/width` and `sizes/focus-ring/offset` are allowed. Write the usage rules
+   binding uses `when` to say which combinations it applies to. Only category tokens, text styles and the shared semantic tokens
+   are allowed: the focus ring, the state overlays (`colors/state/{state}`,
+   `colors/state/inverse/{state}`) and the disabled colours (see below). Write the usage rules
    as objects: `{"text": "…", "example": [{…props, "children": "Label"}]}`; the example is
    drawn live on the Docs page (a rule may have no example; `"background": "surface"` keeps a
    locked combination, e.g. inverse, off its dark background for a Don't). Run `pnpm contracts`:
@@ -61,9 +63,10 @@ fits. Missing ones go through the `ds-add-token` skill. Show the plan and wait f
    and focus ring are their own spans, like the Figma layers); `pnpm contracts` checks this.
 3. **`<Name>.module.css`**: only `var(--ingrid-…)` tokens that the contract lists, and every
    one of them. No raw values. The state overlay is a layer covering the container, the focus
-   ring a layer outside the border shown on `[data-focus-visible]`. Disabled uses exactly the
-   four disabled tokens, like Button: fills → `color/disabled/background`, outlines →
-   `…/border`, text → `…/label`, icons and marks → `…/icon` (never opacity; see section 2 of
+   ring a layer outside the border shown on `[data-focus-visible]`. Disabled uses the shared
+   disabled tokens, like Button: fills → `colors/state/disabled`, outlines →
+   `colors/border/disabled`, text, icons and marks → `colors/surface/on-surface/disabled`,
+   anything on inverse → `colors/state/inverse/disabled` (never opacity; see section 2 of
    `docs/storybook-conventions.md`).
 4. **`<Name>.stories.tsx`**, laid out like `Button.stories.tsx` and section 3 of
    `docs/storybook-conventions.md`:
