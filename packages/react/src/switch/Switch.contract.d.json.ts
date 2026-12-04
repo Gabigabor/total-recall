@@ -44,11 +44,11 @@ declare const contract: {
   }, {
     readonly "part": "track";
     readonly "property": "width";
-    readonly "token": "size/{size}/track-width";
+    readonly "token": "size/{size}/indicator-width";
   }, {
     readonly "part": "track";
     readonly "property": "height";
-    readonly "token": "size/{size}/control-size";
+    readonly "token": "size/{size}/indicator-size";
   }, {
     readonly "part": "track";
     readonly "property": "corner-radius";
@@ -60,14 +60,14 @@ declare const contract: {
   }, {
     readonly "part": "track";
     readonly "property": "background";
-    readonly "token": "color/control/background";
+    readonly "token": "color/surface/default";
     readonly "when": {
       readonly "selected": readonly ["false"];
     };
   }, {
     readonly "part": "track";
     readonly "property": "background";
-    readonly "token": "color/control/selected/background";
+    readonly "token": "color/checked/background";
     readonly "when": {
       readonly "selected": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
@@ -83,7 +83,7 @@ declare const contract: {
   }, {
     readonly "part": "track";
     readonly "property": "border";
-    readonly "token": "color/control/border";
+    readonly "token": "color/border/default";
     readonly "when": {
       readonly "selected": readonly ["false"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
@@ -91,7 +91,7 @@ declare const contract: {
   }, {
     readonly "part": "track";
     readonly "property": "border";
-    readonly "token": "color/control/selected/background";
+    readonly "token": "color/checked/background";
     readonly "when": {
       readonly "selected": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
@@ -115,11 +115,11 @@ declare const contract: {
   }, {
     readonly "part": "thumb";
     readonly "property": "width";
-    readonly "token": "size/{size}/thumb-size";
+    readonly "token": "size/{size}/knob-size";
   }, {
     readonly "part": "thumb";
     readonly "property": "height";
-    readonly "token": "size/{size}/thumb-size";
+    readonly "token": "size/{size}/knob-size";
   }, {
     readonly "part": "thumb";
     readonly "property": "corner-radius";
@@ -127,11 +127,11 @@ declare const contract: {
   }, {
     readonly "part": "thumb";
     readonly "property": "inset";
-    readonly "token": "size/control-inset";
+    readonly "token": "size/indicator-inset";
   }, {
     readonly "part": "thumb";
     readonly "property": "fill";
-    readonly "token": "color/control/border";
+    readonly "token": "color/border/default";
     readonly "when": {
       readonly "selected": readonly ["false"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
@@ -139,7 +139,7 @@ declare const contract: {
   }, {
     readonly "part": "thumb";
     readonly "property": "fill";
-    readonly "token": "color/control/selected/mark";
+    readonly "token": "color/checked/content";
     readonly "when": {
       readonly "selected": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];

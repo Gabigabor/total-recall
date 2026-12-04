@@ -7,9 +7,9 @@
  */
 
 .checkbox {
-  --_bg: var(--ingrid-input-control-background);
-  --_border: var(--ingrid-input-control-border);
-  --_mark: var(--ingrid-input-control-selected-mark);
+  --_bg: var(--ingrid-input-surface-default);
+  --_border: var(--ingrid-input-border-default);
+  --_mark: var(--ingrid-input-checked-content);
   --_overlay: transparent;
 
   display: inline-flex;
@@ -69,26 +69,26 @@
 
 /* ---- Size ----------------------------------------------------------------------------- */
 .checkbox[data-size='small'] {
-  --_box: var(--ingrid-input-small-control-size);
+  --_box: var(--ingrid-input-small-indicator-size);
   --_gap: var(--ingrid-input-small-gap);
 }
 .checkbox[data-size='medium'] {
-  --_box: var(--ingrid-input-medium-control-size);
+  --_box: var(--ingrid-input-medium-indicator-size);
   --_gap: var(--ingrid-input-medium-gap);
 }
 .checkbox[data-size='large'] {
-  --_box: var(--ingrid-input-large-control-size);
+  --_box: var(--ingrid-input-large-indicator-size);
   --_gap: var(--ingrid-input-large-gap);
 }
 
 /* ---- Checked, invalid ------------------------------------------------------------------ */
 .checkbox[data-selected],
 .checkbox[data-indeterminate] {
-  --_bg: var(--ingrid-input-control-selected-background);
-  --_border: var(--ingrid-input-control-selected-background);
+  --_bg: var(--ingrid-input-checked-background);
+  --_border: var(--ingrid-input-checked-background);
 }
 .checkbox[data-invalid] {
-  --_border: var(--ingrid-input-invalid-border);
+  --_border: var(--ingrid-input-border-error);
 }
 
 /* ---- States (later rules win: focus < hover < pressed) ---------------------------------- */

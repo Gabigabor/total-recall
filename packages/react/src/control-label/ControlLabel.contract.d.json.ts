@@ -18,7 +18,7 @@ declare const contract: {
   readonly "tokens": readonly [{
     readonly "part": "container";
     readonly "property": "color";
-    readonly "token": "color/form/label";
+    readonly "token": "color/content/default";
     readonly "when": {
       readonly "state": readonly ["default"];
     };

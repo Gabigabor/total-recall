@@ -7,7 +7,7 @@
  */
 
 .item {
-  --_label: var(--ingrid-input-field-text);
+  --_label: var(--ingrid-input-content-default);
   --_overlay: transparent;
 
   position: relative;
@@ -25,7 +25,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .item[data-selected] {
-  background: var(--ingrid-input-menu-selected);
+  background: var(--ingrid-input-selected-background);
 }
 
 /* State overlay: its own layer, so the selected background never changes. */

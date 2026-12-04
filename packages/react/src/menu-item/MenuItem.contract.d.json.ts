@@ -71,7 +71,7 @@ declare const contract: {
   }, {
     readonly "part": "container";
     readonly "property": "background";
-    readonly "token": "color/menu/selected";
+    readonly "token": "color/selected/background";
     readonly "when": {
       readonly "selected": readonly ["true"];
     };
@@ -89,7 +89,7 @@ declare const contract: {
   }, {
     readonly "part": "icon";
     readonly "property": "color";
-    readonly "token": "color/field/text";
+    readonly "token": "color/content/default";
     readonly "when": {
       readonly "variant": readonly ["neutral"];
       readonly "state": readonly ["default", "hovered", "focused", "pressed"];
@@ -112,7 +112,7 @@ declare const contract: {
   }, {
     readonly "part": "label";
     readonly "property": "color";
-    readonly "token": "color/field/text";
+    readonly "token": "color/content/default";
     readonly "when": {
       readonly "variant": readonly ["neutral"];
       readonly "state": readonly ["default", "hovered", "focused", "pressed"];
@@ -163,7 +163,7 @@ declare const contract: {
   }, {
     readonly "part": "check";
     readonly "property": "color";
-    readonly "token": "color/field/text";
+    readonly "token": "color/content/default";
     readonly "when": {
       readonly "selected": readonly ["true"];
       readonly "variant": readonly ["neutral"];

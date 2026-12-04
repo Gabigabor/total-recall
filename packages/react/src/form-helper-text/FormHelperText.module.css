@@ -6,11 +6,11 @@
 
 .text {
   margin: 0;
-  color: var(--ingrid-input-form-description);
+  color: var(--ingrid-input-content-subtle);
 }
 
 .text[data-invalid] {
-  color: var(--ingrid-input-invalid-text);
+  color: var(--ingrid-input-content-error);
 }
 
 /* Disabled wins over invalid (later rule, same specificity). */

@@ -23,8 +23,8 @@
   },
   "states": ["default", "disabled"],
   "tokens": [
-    {"part": "container", "property": "color", "token": "color/form/description", "when": {"invalid": ["false"], "state": ["default"]}},
-    {"part": "container", "property": "color", "token": "color/invalid/text", "when": {"invalid": ["true"], "state": ["default"]}},
+    {"part": "container", "property": "color", "token": "color/content/subtle", "when": {"invalid": ["false"], "state": ["default"]}},
+    {"part": "container", "property": "color", "token": "color/content/error", "when": {"invalid": ["true"], "state": ["default"]}},
     {"part": "container", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
     {"part": "container", "property": "textStyle", "token": "Body/Small"}
   ],

@@ -7,15 +7,15 @@
  */
 
 .textField {
-  --_border: var(--ingrid-input-field-border);
-  --_value: var(--ingrid-input-field-text);
-  --_placeholder: var(--ingrid-input-field-placeholder);
+  --_border: var(--ingrid-input-border-default);
+  --_value: var(--ingrid-input-content-default);
+  --_placeholder: var(--ingrid-input-content-placeholder);
   --_overlay: transparent;
 
   /* Label, field and helper text: FormLabel and FormHelperText bring their own colours. */
   display: inline-flex;
   flex-direction: column;
-  gap: var(--ingrid-input-label-gap);
+  gap: var(--ingrid-input-stack-gap);
 }
 
 .field {
@@ -27,7 +27,7 @@
   padding: 0 var(--_padding-x);
   border: var(--ingrid-input-border-width) solid var(--_border);
   border-radius: var(--ingrid-input-border-radius);
-  background: var(--ingrid-input-field-background);
+  background: var(--ingrid-input-surface-default);
   cursor: text;
 }
 
@@ -85,7 +85,7 @@
 
 /* ---- Invalid, hover ------------------------------------------------------------------- */
 .textField[data-invalid] {
-  --_border: var(--ingrid-input-invalid-border);
+  --_border: var(--ingrid-input-border-error);
 }
 .field[data-hovered] {
   --_overlay: var(--ingrid-color-state-hover);

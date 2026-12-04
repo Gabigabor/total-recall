@@ -9,8 +9,8 @@
  */
 
 .radio {
-  --_bg: var(--ingrid-input-control-background);
-  --_border: var(--ingrid-input-control-border);
+  --_bg: var(--ingrid-input-surface-default);
+  --_border: var(--ingrid-input-border-default);
   --_bw: var(--ingrid-input-border-width);
   --_overlay: transparent;
 
@@ -57,26 +57,26 @@
 
 /* ---- Size ----------------------------------------------------------------------------- */
 .radio[data-size='small'] {
-  --_size: var(--ingrid-input-small-control-size);
+  --_size: var(--ingrid-input-small-indicator-size);
   --_gap: var(--ingrid-input-small-gap);
 }
 .radio[data-size='medium'] {
-  --_size: var(--ingrid-input-medium-control-size);
+  --_size: var(--ingrid-input-medium-indicator-size);
   --_gap: var(--ingrid-input-medium-gap);
 }
 .radio[data-size='large'] {
-  --_size: var(--ingrid-input-large-control-size);
+  --_size: var(--ingrid-input-large-indicator-size);
   --_gap: var(--ingrid-input-large-gap);
 }
 
 /* ---- Selected, invalid ------------------------------------------------------------------ */
 .radio[data-selected] {
-  --_bg: var(--ingrid-input-control-selected-mark);
-  --_border: var(--ingrid-input-control-selected-background);
+  --_bg: var(--ingrid-input-checked-content);
+  --_border: var(--ingrid-input-checked-background);
   --_bw: var(--ingrid-input-border-width-heavy);
 }
 .radio[data-invalid] {
-  --_border: var(--ingrid-input-invalid-border);
+  --_border: var(--ingrid-input-border-error);
 }
 
 /* ---- States (later rules win: focus < hover < pressed) ---------------------------------- */
