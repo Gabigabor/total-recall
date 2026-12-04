@@ -62,7 +62,6 @@ export function SideSheet({
       data-side={side}
       data-modal={isModal || undefined}
       data-part="container"
-      onKeyDown={isModal ? undefined : (e) => e.key === 'Escape' && setOpen(false)}
     >
       {({ close }) => {
         const done = () => {
@@ -91,7 +90,15 @@ export function SideSheet({
     </Dialog>
   );
 
-  if (!isModal) return open ? panel : null;
+  if (!isModal) {
+    if (!open) return null;
+    // Non-modal: Escape closes it (a modal sheet gets that from React Aria's Modal).
+    return (
+      <div className={styles.nonModal} onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>
+        {panel}
+      </div>
+    );
+  }
   return (
     <ModalOverlay isOpen={open} onOpenChange={(v) => setOpen(v)} isDismissable className={styles.overlay}>
       <span className={styles.scrim} data-part="scrim" aria-hidden="true" />

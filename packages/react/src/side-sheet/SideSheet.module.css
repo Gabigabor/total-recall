@@ -7,6 +7,10 @@
  * data-modal.
  */
 
+.nonModal {
+  display: contents;
+}
+
 .overlay {
   position: fixed;
   inset: 0;
