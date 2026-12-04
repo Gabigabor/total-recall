@@ -1,0 +1,86 @@
+/*
+ * Modal. Every value comes from a token listed in Modal.contract.json; the contract check fails
+ * if this file uses a token the contract doesn't list, or misses one it does.
+ *
+ * A full-screen overlay holds the scrim (color/scrim at opacity/scrim) and, centred, the dialog.
+ * The dialog keeps size/large/padding from the screen edges and scrolls its content when it is
+ * taller than the screen. Props arrive as data-size.
+ */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--ingrid-container-scrim);
+  opacity: var(--ingrid-container-opacity-scrim);
+}
+
+.modal {
+  position: relative;
+  display: flex;
+  max-height: 100%;
+  outline: none;
+}
+
+.dialog {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: min(calc(100vw - var(--ingrid-container-large-padding) * 2), var(--_width));
+  max-height: calc(100vh - var(--ingrid-container-large-padding) * 2);
+  margin: var(--ingrid-container-large-padding);
+  border: var(--ingrid-container-border-width) solid var(--ingrid-container-border-default);
+  border-radius: var(--ingrid-container-overlay-border-radius);
+  background: var(--ingrid-container-surface-overlay);
+  color: var(--ingrid-container-content-default);
+  outline: none;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--ingrid-container-large-gap);
+  padding: var(--ingrid-container-large-padding);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--ingrid-container-content-default);
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 var(--ingrid-container-large-padding);
+  color: var(--ingrid-container-content-default);
+}
+.content > :first-child { margin-top: 0; }
+.content > :last-child { margin-bottom: 0; }
+/* Without a footer, the content still keeps the padding from the bottom edge. */
+.content:last-child { padding-bottom: var(--ingrid-container-large-padding); }
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ingrid-container-medium-gap);
+  padding: var(--ingrid-container-large-padding);
+}
+
+/* ---- Size ----------------------------------------------------------------------------- */
+.dialog[data-size='small'] { --_width: var(--ingrid-container-small-panel-width); }
+.dialog[data-size='medium'] { --_width: var(--ingrid-container-medium-panel-width); }
+.dialog[data-size='large'] { --_width: var(--ingrid-container-large-panel-width); }

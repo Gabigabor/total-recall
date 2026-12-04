@@ -70,3 +70,6 @@ export { default as tabsContract } from './tabs/Tabs.contract.json';
 export { Tab } from './tab/Tab.tsx';
 export type { TabProps, TabSize, TabAppearance } from './tab/Tab.tsx';
 export { default as tabContract } from './tab/Tab.contract.json';
+export { Modal, ModalPanel, ModalTrigger } from './modal/Modal.tsx';
+export type { ModalProps, ModalPanelProps, ModalSize } from './modal/Modal.tsx';
+export { default as modalContract } from './modal/Modal.contract.json';

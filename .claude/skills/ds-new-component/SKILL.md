@@ -80,7 +80,9 @@ fits. Missing ones go through the `ds-add-token` skill. Show the plan and wait f
    - one story per appearance (`Filled`, `Outlined`, `Text`), each a single component set
      only through `args`, so it uses the meta defaults (primary) and works with Controls;
    - `AllVariants` (every appearance × variant × size, plus disabled), `tags: ['!autodocs']`
-     with the token inspector disabled. The meta `title` must be a string literal equal to
+     with the token inspector disabled, one row per size (sizes one under the other, never side by
+     side). The Docs page draws the anatomy at real size and stacks the sizes in Variants by
+     itself; add `contractDocs.stackVariants: true` only for large components. The meta `title` must be a string literal equal to
    `contract.storybook.title` (Storybook can't read a variable there; `pnpm contracts` checks it).
 5. Export it from `packages/react/src/index.ts`.
 

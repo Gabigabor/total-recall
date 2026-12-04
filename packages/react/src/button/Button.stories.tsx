@@ -131,19 +131,19 @@ export const AllVariants: Story = {
               key={v}
               data-theme={v === 'inverse' ? 'light' : undefined}
               style={{
-                display: 'flex', gap: 12, alignItems: 'center', padding: 8,
+                display: 'grid', gap: 8, justifyItems: 'start', padding: 8,
                 background: v === 'inverse' ? 'var(--ingrid-color-surface-inverse)' : undefined,
               }}
             >
               {size.values.map((s) => (
-                <Button key={s} appearance={a} variant={v} size={s} leadingIcon={contract.iconSlots['leading-icon'].default} trailingIcon={contract.iconSlots['trailing-icon'].default}>
-                  Button
-                </Button>
-              ))}
-              {size.values.map((s) => (
-                <Button key={`d-${s}`} appearance={a} variant={v} size={s} isDisabled>
-                  Disabled
-                </Button>
+                <div key={s} style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+                  <Button appearance={a} variant={v} size={s} leadingIcon={contract.iconSlots['leading-icon'].default} trailingIcon={contract.iconSlots['trailing-icon'].default}>
+                    Button
+                  </Button>
+                  <Button appearance={a} variant={v} size={s} isDisabled>
+                    Disabled
+                  </Button>
+                </div>
               ))}
             </div>
           ))}

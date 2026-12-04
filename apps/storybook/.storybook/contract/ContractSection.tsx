@@ -40,8 +40,27 @@ type Callout = { n: number; part: string; bx: number; by: number; tx: number; ty
 
 function Anatomy({ contract, theme, nested, children }: { contract: Contract; theme: Theme; nested: (part: string) => ReactNode; children: ReactNode }) {
   const stage = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
   const [callouts, setCallouts] = useState<Callout[]>([]);
-  const height = 220;
+  // The component is drawn at its real size, never scaled; the stage grows to its height,
+  // leaving room for the badge rows above and below.
+  const [height, setHeight] = useState(220);
+  const [width, setWidth] = useState(0);
+
+  useLayoutEffect(() => {
+    const root = stage.current;
+    const el = content.current;
+    if (!root || !el) return;
+    const size = () => {
+      setHeight(Math.max(180, Math.ceil(el.offsetHeight) + 88));
+      setWidth(Math.ceil(el.offsetWidth));
+    };
+    size();
+    const ro = new ResizeObserver(size);
+    ro.observe(root);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   useLayoutEffect(() => {
     const root = stage.current;
@@ -95,13 +114,15 @@ function Anatomy({ contract, theme, nested, children }: { contract: Contract; th
     const ro = new ResizeObserver(measure);
     ro.observe(root);
     return () => ro.disconnect();
-  }, [contract, theme]);
+  }, [contract, theme, height]);
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 280px', gap: 24, alignItems: 'center' }}>
-      <div ref={stage} data-theme={theme} style={{ position: 'relative', height, borderRadius: 12, background: 'var(--ingrid-color-surface-muted)' }}>
+    // The stage is at least as wide as the component (plus room for the badges); when the parts
+    // list no longer fits beside it, the list wraps below.
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'center' }}>
+      <div ref={stage} data-theme={theme} style={{ position: 'relative', flex: `1 1 ${width + 64}px`, minWidth: `min(100%, ${width + 64}px)`, height, borderRadius: 12, background: 'var(--ingrid-color-surface-muted)' }}>
         <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ transform: 'scale(1.5)' }}>{children}</div>
+          <div ref={content}>{children}</div>
         </div>
         <svg width="100%" height={height} style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'visible' }} aria-hidden="true">
           {callouts.map((c) => (
@@ -115,7 +136,7 @@ function Anatomy({ contract, theme, nested, children }: { contract: Contract; th
           <span key={c.part} style={{ position: 'absolute', left: c.bx - 11, top: c.by - 11 }}>{badge(c.n)}</span>
         ))}
       </div>
-      <ol style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: 8 }}>
+      <ol style={{ flex: '0 0 280px', margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: 8 }}>
         {contract.anatomy.map((part, i) => (
           <li key={part} style={{ display: 'flex', gap: 10, alignItems: 'center', fontSize: 13, color: ink }}>
             {badge(i + 1)}
@@ -169,6 +190,10 @@ export function ContractSection() {
   if (!contract) return null;
 
   const base = meta.args ?? {};
+  // Sizes always show one under the other, so each is seen at its real width; other variant
+  // props too when contractDocs.stackVariants is set (large components such as a modal).
+  const stackVariants = meta.parameters?.contractDocs?.stackVariants === true;
+  const stacked = (key: string) => key === 'size' || stackVariants;
   const render: Render = (props) => {
     const args = { ...base, ...props };
     if (meta.render) return meta.render(args, {});
@@ -284,10 +309,10 @@ export function ContractSection() {
               <code style={{ fontSize: 12, color: quiet }}>{key}</code>
               {def.description && <span style={{ fontSize: 12, color: quiet }}>{def.description}</span>}
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: `repeat(${def.values.length}, minmax(0, 1fr))` }}>
+            <div style={{ display: 'grid', gridTemplateColumns: stacked(key) ? 'minmax(0, 1fr)' : `repeat(${def.values.length}, minmax(0, 1fr))` }}>
               {def.values.map((value) => (
                 <div key={value} style={{ display: 'grid', gridTemplateRows: '1fr auto' }}>
-                  <Stage theme={theme} inverse={isLockedLight(contract, { [key]: value })} height={96}>
+                  <Stage theme={theme} inverse={isLockedLight(contract, { [key]: value })} height={stacked(key) ? 72 : 96}>
                     {render(argsFor(contract, key, value))}
                   </Stage>
                   <div style={{ padding: '6px 10px', fontSize: 12, textAlign: 'center', color: value === def.default ? ink : quiet, fontWeight: value === def.default ? 600 : 400 }}>
