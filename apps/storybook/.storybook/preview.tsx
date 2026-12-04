@@ -46,15 +46,12 @@ const preview: Preview = {
     withContract,
     (Story, { globals, viewMode }) => {
       // On a story page the whole canvas takes the theme, so Dark mode is dark edge to edge.
-      // On Docs pages only the example boxes do, so the page text stays readable.
+      // On Docs pages only the example boxes are painted, so the page text stays readable.
+      // <html> always carries the theme, so overlays that open in a portal outside the example
+      // (menus, popovers) follow it too, instead of the operating system's colour scheme.
       const root = document.documentElement;
-      if (viewMode === 'story') {
-        root.setAttribute('data-theme', globals.theme);
-        document.body.style.background = 'var(--ingrid-color-surface-default)';
-      } else {
-        root.removeAttribute('data-theme');
-        document.body.style.background = '';
-      }
+      root.setAttribute('data-theme', globals.theme);
+      document.body.style.background = viewMode === 'story' ? 'var(--ingrid-color-surface-default)' : '';
       return (
         <div
           data-theme={globals.theme}
