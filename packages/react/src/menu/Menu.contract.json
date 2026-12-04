@@ -3,7 +3,7 @@
   "name": "Menu",
   "status": "beta",
   "description": "An overlay surface that lists items: actions to run (Menu) or options to choose from (MenuListBox, what a Select opens). It holds Menu Items, grouped by optional headed sections and separators.",
-  "category": "inputs",
+  "category": "containers",
   "anatomy": ["container", "item", "section-header", "separator"],
   "components": {
     "item": "MenuItem"
@@ -18,18 +18,18 @@
   },
   "states": ["default"],
   "tokens": [
-    {"part": "container", "property": "background", "token": "color/menu/background"},
-    {"part": "container", "property": "border", "token": "color/menu/border"},
+    {"part": "container", "property": "background", "token": "color/surface/overlay"},
+    {"part": "container", "property": "border", "token": "color/border/default"},
     {"part": "container", "property": "border-width", "token": "size/border-width"},
-    {"part": "container", "property": "corner-radius", "token": "size/menu/border-radius"},
-    {"part": "container", "property": "padding", "token": "size/menu/padding"},
-    {"part": "section-header", "property": "height", "token": "size/{size}/height"},
-    {"part": "section-header", "property": "padding-x", "token": "size/{size}/padding-x"},
-    {"part": "section-header", "property": "color", "token": "color/form/description"},
+    {"part": "container", "property": "corner-radius", "token": "size/overlay/border-radius"},
+    {"part": "container", "property": "padding", "token": "size/overlay/padding"},
+    {"part": "section-header", "property": "height", "token": "size/{size}/row-height"},
+    {"part": "section-header", "property": "padding-x", "token": "size/{size}/inset"},
+    {"part": "section-header", "property": "color", "token": "color/content/subtle"},
     {"part": "section-header", "property": "textStyle", "token": "Label/Small"},
-    {"part": "separator", "property": "background", "token": "color/menu/border"},
+    {"part": "separator", "property": "background", "token": "color/border/default"},
     {"part": "separator", "property": "height", "token": "size/border-width"},
-    {"part": "separator", "property": "margin-y", "token": "size/menu/padding"}
+    {"part": "separator", "property": "margin-y", "token": "size/overlay/padding"}
   ],
   "a11y": {
     "role": "menu (actions) or listbox (options)",

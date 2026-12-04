@@ -51,6 +51,14 @@
             "Value"
           ],
           "defaultMode": "Value"
+        },
+        {
+          "key": "containers",
+          "name": "Containers",
+          "modes": [
+            "Value"
+          ],
+          "defaultMode": "Value"
         }
       ],
       "textStyles": [
@@ -6048,6 +6056,23 @@
           }
         }
       },
+      "12000": {
+        "$type": "number",
+        "$value": 480,
+        "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-size-12000)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": 480
+            }
+          }
+        }
+      },
       "full": {
         "$type": "number",
         "$value": 9999,
@@ -8568,6 +8593,27 @@
           }
         }
       }
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": "{primitives.color.black}",
+      "$description": "Backdrop behind modal overlays (dialogs, modal side sheets): black in both modes, dimmed with the layer opacity opacity/overlay. Not for text or surfaces.",
+      "$extensions": {
+        "com.figma": {
+          "collection": "Colors",
+          "codeSyntax": {
+            "WEB": "var(--ingrid-color-scrim)"
+          },
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "modes": {
+            "Light": "{primitives.color.black}",
+            "Dark": "{primitives.color.black}"
+          }
+        }
+      }
     }
   },
   "opacity": {
@@ -9300,6 +9346,65 @@
             "scopes": [],
             "modes": {
               "Value": "{primitives.size.50}"
+            }
+          }
+        }
+      }
+    },
+    "panel": {
+      "sm": {
+        "$type": "number",
+        "$value": "{primitives.size.8000}",
+        "$description": "Fixed width 20rem (320px) — narrow side panels and sheets.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Sizes",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-panel-sm)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "modes": {
+              "Value": "{primitives.size.8000}"
+            }
+          }
+        }
+      },
+      "md": {
+        "$type": "number",
+        "$value": "{primitives.size.9600}",
+        "$description": "Fixed width 24rem (384px) — default side panels and sheets.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Sizes",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-panel-md)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "modes": {
+              "Value": "{primitives.size.9600}"
+            }
+          }
+        }
+      },
+      "lg": {
+        "$type": "number",
+        "$value": "{primitives.size.12000}",
+        "$description": "Fixed width 30rem (480px) — wide side panels and sheets.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Sizes",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-panel-lg)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "modes": {
+              "Value": "{primitives.size.12000}"
             }
           }
         }
@@ -11449,45 +11554,6 @@
         }
       },
       "menu": {
-        "background": {
-          "$type": "color",
-          "$value": "{colors.surface.overlay}",
-          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Background of the list that opens from a select. Pair with color/menu/border.",
-          "$extensions": {
-            "com.figma": {
-              "collection": "Inputs",
-              "codeSyntax": {
-                "WEB": "var(--ingrid-input-menu-background)"
-              },
-              "scopes": [
-                "FRAME_FILL",
-                "SHAPE_FILL"
-              ],
-              "modes": {
-                "Value": "{colors.surface.overlay}"
-              }
-            }
-          }
-        },
-        "border": {
-          "$type": "color",
-          "$value": "{colors.border.subtle}",
-          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Border of the list that opens from a select.",
-          "$extensions": {
-            "com.figma": {
-              "collection": "Inputs",
-              "codeSyntax": {
-                "WEB": "var(--ingrid-input-menu-border)"
-              },
-              "scopes": [
-                "STROKE_COLOR"
-              ],
-              "modes": {
-                "Value": "{colors.border.subtle}"
-              }
-            }
-          }
-        },
         "selected": {
           "$type": "color",
           "$value": "{colors.state.selected}",
@@ -12147,17 +12213,210 @@
             }
           }
         }
+      }
+    }
+  },
+  "containers": {
+    "color": {
+      "surface": {
+        "default": {
+          "$type": "color",
+          "$value": "{colors.surface.default}",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Background of containers on the page: cards, accordions. Pair with color/content/*.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Containers",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-container-surface-default)"
+              },
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.surface.default}"
+              }
+            }
+          }
+        },
+        "overlay": {
+          "$type": "color",
+          "$value": "{colors.surface.overlay}",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Background of containers that open over the page: menus, side sheets. Pair with color/content/*.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Containers",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-container-surface-overlay)"
+              },
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.surface.overlay}"
+              }
+            }
+          }
+        }
       },
-      "menu": {
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{colors.border.subtle}",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Borders of containers and the dividers inside them (card edge, accordion dividers, menu separators, side sheet edge).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Containers",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-container-border-default)"
+              },
+              "scopes": [
+                "STROKE_COLOR",
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.border.subtle}"
+              }
+            }
+          }
+        }
+      },
+      "content": {
+        "default": {
+          "$type": "color",
+          "$value": "{colors.surface.on-surface.default}",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Titles, headers and body text inside containers, on color/surface/*.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Containers",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-container-content-default)"
+              },
+              "scopes": [
+                "TEXT_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.surface.on-surface.default}"
+              }
+            }
+          }
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{colors.surface.on-surface.subtle}",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Secondary text inside containers: descriptions, section headings.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Containers",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-container-content-subtle)"
+              },
+              "scopes": [
+                "TEXT_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.surface.on-surface.subtle}"
+              }
+            }
+          }
+        }
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "{colors.scrim}",
+        "$description": "Shared by all container components (card, accordion, side sheet, menu…). Backdrop behind modal containers (modal side sheet), dimmed with opacity/scrim.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Containers",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-container-scrim)"
+            },
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "modes": {
+              "Value": "{colors.scrim}"
+            }
+          }
+        }
+      }
+    },
+    "opacity": {
+      "scrim": {
+        "$type": "number",
+        "$value": "{opacity.opacity.overlay}",
+        "$description": "Shared by all container components (card, accordion, side sheet, menu…). Layer opacity of the backdrop (color/scrim) behind modal containers: 50%.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Containers",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-container-opacity-scrim)"
+            },
+            "scopes": [
+              "OPACITY"
+            ],
+            "modes": {
+              "Value": "{opacity.opacity.overlay}"
+            }
+          }
+        }
+      }
+    },
+    "size": {
+      "border-width": {
+        "$type": "number",
+        "$value": "{sizes.border.default}",
+        "$description": "Shared by all container components (card, accordion, side sheet, menu…). Border width of containers and dividers: 0.0625rem (1px).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Containers",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-container-border-width)"
+            },
+            "scopes": [
+              "STROKE_FLOAT",
+              "WIDTH_HEIGHT"
+            ],
+            "modes": {
+              "Value": "{sizes.border.default}"
+            }
+          }
+        }
+      },
+      "border-radius": {
+        "$type": "number",
+        "$value": "{sizes.border-radius.soft}",
+        "$description": "Shared by all container components (card, accordion, side sheet, menu…). Corner radius of containers on the page (card, accordion): 0.5rem (8px).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Containers",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-container-border-radius)"
+            },
+            "scopes": [
+              "CORNER_RADIUS"
+            ],
+            "modes": {
+              "Value": "{sizes.border-radius.soft}"
+            }
+          }
+        }
+      },
+      "overlay": {
         "border-radius": {
           "$type": "number",
           "$value": "{sizes.border-radius.soft}",
-          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Corner radius (0.5rem, 8px) of the list that opens from a select.",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Corner radius of containers that open over the page (menu): 0.5rem (8px).",
           "$extensions": {
             "com.figma": {
-              "collection": "Inputs",
+              "collection": "Containers",
               "codeSyntax": {
-                "WEB": "var(--ingrid-input-menu-border-radius)"
+                "WEB": "var(--ingrid-container-overlay-border-radius)"
               },
               "scopes": [
                 "CORNER_RADIUS"
@@ -12171,18 +12430,366 @@
         "padding": {
           "$type": "number",
           "$value": "{sizes.spacing.2xs}",
-          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Inner padding (0.25rem, 4px) of the list that opens from a select.",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Padding of compact overlay containers (menu) around their rows: 0.25rem (4px).",
           "$extensions": {
             "com.figma": {
-              "collection": "Inputs",
+              "collection": "Containers",
               "codeSyntax": {
-                "WEB": "var(--ingrid-input-menu-padding)"
+                "WEB": "var(--ingrid-container-overlay-padding)"
               },
               "scopes": [
                 "GAP"
               ],
               "modes": {
                 "Value": "{sizes.spacing.2xs}"
+              }
+            }
+          }
+        }
+      },
+      "small": {
+        "padding": {
+          "$type": "number",
+          "$value": "{sizes.spacing.sm}",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Padding of small containers (card, accordion header and panel, side sheet): 0.75rem (12px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Containers",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-container-small-padding)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.sm}"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "number",
+          "$value": "{sizes.spacing.xs}",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Gap between the stacked parts of small containers (title, text, actions): 0.5rem (8px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Containers",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-container-small-gap)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.xs}"
+              }
+            }
+          }
+        },
+        "inset": {
+          "$type": "number",
+          "$value": "{sizes.spacing.xs}",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Horizontal inset of rows in small compact containers (menu section headings), in line with their items: 0.5rem (8px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Containers",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-container-small-inset)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.xs}"
+              }
+            }
+          }
+        },
+        "row-height": {
+          "$type": "number",
+          "$value": "{sizes.dimension.md}",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Minimum height of a header row in small containers (accordion header, menu section heading): 1.5rem (24px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Containers",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-container-small-row-height)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.md}"
+              }
+            }
+          }
+        },
+        "icon-size": {
+          "$type": "number",
+          "$value": "{sizes.dimension.xs}",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Icon size in small containers (accordion chevron): 1rem (16px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Containers",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-container-small-icon-size)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.xs}"
+              }
+            }
+          }
+        },
+        "panel-width": {
+          "$type": "number",
+          "$value": "{sizes.panel.sm}",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Width of a small side panel (side sheet): 20rem (320px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Containers",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-container-small-panel-width)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.panel.sm}"
+              }
+            }
+          }
+        }
+      },
+      "medium": {
+        "padding": {
+          "$type": "number",
+          "$value": "{sizes.spacing.md}",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Padding of medium containers (card, accordion header and panel, side sheet): 1rem (16px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Containers",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-container-medium-padding)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.md}"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "number",
+          "$value": "{sizes.spacing.sm}",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Gap between the stacked parts of medium containers (title, text, actions): 0.75rem (12px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Containers",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-container-medium-gap)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.sm}"
+              }
+            }
+          }
+        },
+        "inset": {
+          "$type": "number",
+          "$value": "{sizes.spacing.sm}",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Horizontal inset of rows in medium compact containers (menu section headings), in line with their items: 0.75rem (12px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Containers",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-container-medium-inset)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.sm}"
+              }
+            }
+          }
+        },
+        "row-height": {
+          "$type": "number",
+          "$value": "{sizes.dimension.lg}",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Minimum height of a header row in medium containers (accordion header, menu section heading): 2rem (32px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Containers",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-container-medium-row-height)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.lg}"
+              }
+            }
+          }
+        },
+        "icon-size": {
+          "$type": "number",
+          "$value": "{sizes.dimension.sm}",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Icon size in medium containers (accordion chevron): 1.25rem (20px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Containers",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-container-medium-icon-size)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.sm}"
+              }
+            }
+          }
+        },
+        "panel-width": {
+          "$type": "number",
+          "$value": "{sizes.panel.md}",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Width of a medium side panel (side sheet): 24rem (384px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Containers",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-container-medium-panel-width)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.panel.md}"
+              }
+            }
+          }
+        }
+      },
+      "large": {
+        "padding": {
+          "$type": "number",
+          "$value": "{sizes.spacing.lg}",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Padding of large containers (card, accordion header and panel, side sheet): 1.5rem (24px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Containers",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-container-large-padding)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.lg}"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "number",
+          "$value": "{sizes.spacing.md}",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Gap between the stacked parts of large containers (title, text, actions): 1rem (16px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Containers",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-container-large-gap)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.md}"
+              }
+            }
+          }
+        },
+        "inset": {
+          "$type": "number",
+          "$value": "{sizes.spacing.md}",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Horizontal inset of rows in large compact containers (menu section headings), in line with their items: 1rem (16px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Containers",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-container-large-inset)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.md}"
+              }
+            }
+          }
+        },
+        "row-height": {
+          "$type": "number",
+          "$value": "{sizes.dimension.3xl}",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Minimum height of a header row in large containers (accordion header, menu section heading): 2.75rem (44px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Containers",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-container-large-row-height)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.3xl}"
+              }
+            }
+          }
+        },
+        "icon-size": {
+          "$type": "number",
+          "$value": "{sizes.dimension.md}",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Icon size in large containers (accordion chevron): 1.5rem (24px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Containers",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-container-large-icon-size)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.md}"
+              }
+            }
+          }
+        },
+        "panel-width": {
+          "$type": "number",
+          "$value": "{sizes.panel.lg}",
+          "$description": "Shared by all container components (card, accordion, side sheet, menu…). Width of a large side panel (side sheet): 30rem (480px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Containers",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-container-large-panel-width)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.panel.lg}"
               }
             }
           }

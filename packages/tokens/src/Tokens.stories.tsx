@@ -242,3 +242,4 @@ export const Opacity: Story = table('opacity');
 export const Typography: Story = table('typography');
 export const TextStyles: Story = { name: 'Text styles', render: () => <TextStyleList /> };
 export const Inputs: Story = { name: 'Inputs', ...table('inputs', true) };
+export const Containers: Story = { name: 'Containers', ...table('containers', true) };
