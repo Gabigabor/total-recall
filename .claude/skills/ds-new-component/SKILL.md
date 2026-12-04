@@ -15,13 +15,9 @@ disagree, the file wins.
 
 ## 1. Agree the definition (ask, don't guess)
 
-**Containers:** if the component is a container (Card, Dialog, or anything that holds other
-content) and `docs/proposals/token-collections-and-names.md` is still open, present that
-proposal to the user first and settle it before the token plan.
-
 1. **Category collection.** List the category collections in `packages/tokens/src/ingrid.tokens.json`
-   (today: `inputs`) and ask which one the component belongs to, and which navigation group
-   (Buttons, Inputs, Containers) its `storybook.title` goes in, or whether it needs a new one.
+   (today: `inputs`, `containers`, `navigation`) and ask which one the component belongs to, and
+   which sidebar group (Buttons, Inputs, Containers, Navigation) its `storybook.title` goes in, or whether it needs a new one.
 2. **Anatomy:** named parts (container, label, icons, indicator, helper text, state overlay, focus ring…).
    These become Figma layer names, and each is a real element marked `data-part="<name>"`.
 3. **Variant props.** Reuse Ingrid's names where they fit: `appearance` (filled, outlined, text),

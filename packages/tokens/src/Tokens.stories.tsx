@@ -243,3 +243,4 @@ export const Typography: Story = table('typography');
 export const TextStyles: Story = { name: 'Text styles', render: () => <TextStyleList /> };
 export const Inputs: Story = { name: 'Inputs', ...table('inputs', true) };
 export const Containers: Story = { name: 'Containers', ...table('containers', true) };
+export const Navigation: Story = { name: 'Navigation', ...table('navigation', true) };

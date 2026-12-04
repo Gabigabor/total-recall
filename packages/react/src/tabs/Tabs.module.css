@@ -1,0 +1,57 @@
+/*
+ * Tabs, TabList and TabPanel. Every value comes from a token listed in Tabs.contract.json; the
+ * contract check fails if this file uses a token the contract doesn't list, or misses one it does.
+ * The Tabs draw their own labels, overlays and indicators.
+ *
+ * Props arrive as data-size, data-appearance and data-orientation on the container. React Aria
+ * adds data-focus-visible to a panel when it has keyboard focus.
+ */
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_content-gap);
+}
+.tabs[data-orientation='vertical'] {
+  flex-direction: row;
+}
+.tabs[data-size='small'] { --_content-gap: var(--ingrid-nav-small-content-gap); }
+.tabs[data-size='medium'] { --_content-gap: var(--ingrid-nav-medium-content-gap); }
+.tabs[data-size='large'] { --_content-gap: var(--ingrid-nav-large-content-gap); }
+
+.list {
+  display: flex;
+  flex: none;
+}
+.tabs[data-orientation='vertical'] .list {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Underline: a divider along the list (an inside stroke, so it doesn't change the size). */
+.tabs[data-appearance='underline'] .list {
+  box-shadow: inset 0 calc(var(--ingrid-nav-border-width) * -1) 0 0 var(--ingrid-nav-border-default);
+}
+.tabs[data-appearance='underline'][data-orientation='vertical'] .list {
+  box-shadow: inset calc(var(--ingrid-nav-border-width) * -1) 0 0 0 var(--ingrid-nav-border-default);
+}
+
+.panel {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  outline: none;
+}
+
+/* Focus ring: its own layer outside the panel, when the panel itself has keyboard focus. */
+.focusRing {
+  position: absolute;
+  inset: calc((var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width)) * -1);
+  border: var(--ingrid-focus-ring-width) solid var(--ingrid-color-focus-ring);
+  border-radius: calc(var(--ingrid-nav-border-radius) + var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width));
+  pointer-events: none;
+  display: none;
+}
+.panel[data-focus-visible] > .focusRing {
+  display: block;
+}

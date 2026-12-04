@@ -1,0 +1,142 @@
+/*
+ * Tab. Every value comes from a token listed in Tab.contract.json; the contract check fails if
+ * this file uses a token the contract doesn't list, or misses one it does.
+ *
+ * Props arrive as data-size, data-appearance and data-orientation (from Tabs). React Aria adds
+ * data-selected, data-hovered, data-pressed, data-focus-visible and data-disabled.
+ * Underline: the selected tab shows the indicator line along its outer edge (bottom, or the
+ * inline end when vertical). Contained: the selected tab gets the selected background.
+ */
+
+.tab {
+  --_bg: transparent;
+  --_content: var(--ingrid-nav-content-subtle);
+  --_overlay: transparent;
+  --_indicator: transparent;
+
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--_gap);
+  height: var(--_height);
+  margin: 0;
+  padding: 0 var(--_padding-x);
+  border-radius: var(--ingrid-nav-border-radius);
+  background: var(--_bg);
+  color: var(--_content);
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tab[data-orientation='vertical'] {
+  justify-content: flex-start;
+}
+
+/* State overlay: its own layer, so the base colour never changes. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--_overlay);
+  pointer-events: none;
+}
+
+.label,
+.icon {
+  position: relative;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  width: var(--_icon);
+  height: var(--_icon);
+}
+.icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Indicator: the selected tab's line, over the tab list's divider. */
+.indicator {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--ingrid-nav-indicator-thickness);
+  background: var(--_indicator);
+  pointer-events: none;
+}
+.tab[data-orientation='vertical'] .indicator {
+  left: auto;
+  top: 0;
+  right: 0;
+  width: var(--ingrid-nav-indicator-thickness);
+  height: auto;
+}
+.tab[data-appearance='contained'] .indicator {
+  display: none;
+}
+
+/* Focus ring: its own layer outside the tab, shown only on keyboard focus. */
+.focusRing {
+  position: absolute;
+  inset: calc((var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width)) * -1);
+  border: var(--ingrid-focus-ring-width) solid var(--ingrid-color-focus-ring);
+  border-radius: calc(var(--ingrid-nav-border-radius) + var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width));
+  pointer-events: none;
+  display: none;
+}
+.tab[data-focus-visible] .focusRing {
+  display: block;
+}
+
+/* ---- Size ----------------------------------------------------------------------------- */
+.tab[data-size='small'] {
+  --_height: var(--ingrid-nav-small-height);
+  --_padding-x: var(--ingrid-nav-small-padding-x);
+  --_gap: var(--ingrid-nav-small-gap);
+  --_icon: var(--ingrid-nav-small-icon-size);
+}
+.tab[data-size='medium'] {
+  --_height: var(--ingrid-nav-medium-height);
+  --_padding-x: var(--ingrid-nav-medium-padding-x);
+  --_gap: var(--ingrid-nav-medium-gap);
+  --_icon: var(--ingrid-nav-medium-icon-size);
+}
+.tab[data-size='large'] {
+  --_height: var(--ingrid-nav-large-height);
+  --_padding-x: var(--ingrid-nav-large-padding-x);
+  --_gap: var(--ingrid-nav-large-gap);
+  --_icon: var(--ingrid-nav-large-icon-size);
+}
+
+/* ---- Selected --------------------------------------------------------------------------- */
+.tab[data-selected] {
+  --_content: var(--ingrid-nav-content-default);
+  --_indicator: var(--ingrid-nav-selected-indicator);
+}
+.tab[data-selected][data-appearance='contained'] {
+  --_bg: var(--ingrid-nav-selected-background);
+}
+
+/* ---- States (later rules win: focus < hover < pressed) ---------------------------------- */
+.tab[data-focus-visible] { --_overlay: var(--ingrid-color-state-focus); }
+.tab[data-hovered] { --_overlay: var(--ingrid-color-state-hover); }
+.tab[data-pressed] { --_overlay: var(--ingrid-color-state-pressed); }
+
+/* Disabled: three attributes, so it outranks the rules above. */
+.tab[data-disabled][data-size][data-appearance] {
+  --_overlay: transparent;
+  --_content: var(--ingrid-color-surface-on-surface-disabled);
+  cursor: not-allowed;
+}
+.tab[data-disabled][data-selected][data-appearance] {
+  --_indicator: var(--ingrid-color-surface-on-surface-disabled);
+}
+.tab[data-disabled][data-selected][data-appearance='contained'] {
+  --_bg: var(--ingrid-color-state-disabled);
+}
