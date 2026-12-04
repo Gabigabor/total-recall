@@ -1,7 +1,9 @@
 # Proposal: role-based Inputs token names and per-group token collections
 
-Status: **open**. Bring this up again, before any token work, when the first real container
-component (Card, Dialog…) is planned. Decide both parts together, so tokens are renamed once.
+Status: **partly decided** (December 2026). Part 2 is done for Containers: a Containers
+collection (`--ingrid-container-…`, role-based names) holds Card, Accordion, Side Sheet and Menu;
+state overlays and disabled colours became shared semantic tokens. **Still open:** part 1, the
+role-based renaming of the Inputs tokens, and whether Buttons gets its own collection.
 
 ## 1. Role-based names (no component names in category tokens)
 

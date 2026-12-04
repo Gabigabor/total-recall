@@ -1,0 +1,74 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "Card",
+  "status": "beta",
+  "description": "A container that groups related content and actions about one subject on the page: an optional title and description, the content, and a footer for actions.",
+  "category": "containers",
+  "anatomy": ["container", "title", "description", "content", "footer"],
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Padding and gaps: Small 0.75rem (12px), Medium 1rem (16px), Large 1.5rem (24px) padding; the title and text styles follow."
+    }
+  },
+  "states": ["default"],
+  "tokens": [
+    {"part": "container", "property": "background", "token": "color/surface/default"},
+    {"part": "container", "property": "border", "token": "color/border/default"},
+    {"part": "container", "property": "border-width", "token": "size/border-width"},
+    {"part": "container", "property": "corner-radius", "token": "size/border-radius"},
+    {"part": "container", "property": "padding", "token": "size/{size}/padding"},
+    {"part": "container", "property": "gap", "token": "size/{size}/gap"},
+    {"part": "title", "property": "color", "token": "color/content/default"},
+    {"part": "title", "property": "textStyle", "token": "Title/Small", "when": {"size": ["small"]}},
+    {"part": "title", "property": "textStyle", "token": "Title/Medium", "when": {"size": ["medium"]}},
+    {"part": "title", "property": "textStyle", "token": "Title/Large", "when": {"size": ["large"]}},
+    {"part": "description", "property": "color", "token": "color/content/subtle"},
+    {"part": "description", "property": "textStyle", "token": "Body/Small", "when": {"size": ["small"]}},
+    {"part": "description", "property": "textStyle", "token": "Body/Medium", "when": {"size": ["medium"]}},
+    {"part": "description", "property": "textStyle", "token": "Body/Large", "when": {"size": ["large"]}},
+    {"part": "content", "property": "color", "token": "color/content/default"},
+    {"part": "content", "property": "textStyle", "token": "Body/Small", "when": {"size": ["small"]}},
+    {"part": "content", "property": "textStyle", "token": "Body/Medium", "when": {"size": ["medium"]}},
+    {"part": "content", "property": "textStyle", "token": "Body/Large", "when": {"size": ["large"]}},
+    {"part": "footer", "property": "gap", "token": "size/{size}/gap"}
+  ],
+  "a11y": {
+    "role": "none (an article or region only when the content needs a landmark)",
+    "requires": [
+      "The title is a heading (h3 by default; set headingLevel to fit the page outline)",
+      "Interactive content inside is focusable on its own; the card itself is not a button"
+    ],
+    "keyboard": []
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Use a card for one subject with a short summary and at most two actions.",
+        "example": [
+          {"title": "Monthly report", "description": "Updated 2 hours ago", "children": "Revenue grew 12% compared to last month."}
+        ]
+      },
+      {
+        "text": "Keep cards in a set the same size, so they line up in a grid."
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t put a card inside another card; use a divider or a section heading."
+      },
+      {
+        "text": "Don’t make the whole card a link and also put buttons in it."
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Card",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Containers/Card"
+  }
+}

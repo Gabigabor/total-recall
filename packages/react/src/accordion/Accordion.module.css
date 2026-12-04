@@ -1,0 +1,14 @@
+/*
+ * Accordion. Every value comes from a token listed in Accordion.contract.json; the contract check
+ * fails if this file uses a token the contract doesn't list, or misses one it does.
+ * The items draw their own headers, panels and the dividers between them.
+ */
+
+.accordion {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  border: var(--ingrid-container-border-width) solid var(--ingrid-container-border-default);
+  border-radius: var(--ingrid-container-border-radius);
+  background: var(--ingrid-container-surface-default);
+}

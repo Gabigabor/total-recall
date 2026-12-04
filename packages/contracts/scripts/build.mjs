@@ -164,8 +164,12 @@ for (const file of files.sort()) {
         return;
       }
       const segs = token.split('/');
-      const dotted = collectionKeys.has(segs[0]) ? segs.join('.') : [contract.category, ...segs].join('.');
-      if (collectionKeys.has(segs[0]) && !SHARED.has(dotted)) err(`tokens[${i}]: ${token} is outside the "${contract.category}" collection; only the shared tokens (focus ring, state overlays, disabled colours) can be used from outside it`);
+      // A path in the category collection wins (containers.opacity.scrim); otherwise a path that
+      // starts with a collection key is absolute (colors/focus-ring).
+      const inCategory = [contract.category, ...segs].join('.');
+      const absolute = !cssOf.has(inCategory) && collectionKeys.has(segs[0]);
+      const dotted = absolute ? segs.join('.') : inCategory;
+      if (absolute && !SHARED.has(dotted)) err(`tokens[${i}]: ${token} is outside the "${contract.category}" collection; only the shared tokens (focus ring, state overlays, disabled colours) can be used from outside it`);
       const css = cssOf.get(dotted);
       if (!css) { err(`tokens[${i}]: ${dotted} does not exist (for ${JSON.stringify(combo)})`); return; }
       resolved.set(css, dotted);

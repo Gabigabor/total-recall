@@ -1,0 +1,60 @@
+/*
+ * Card. Every value comes from a token listed in Card.contract.json; the contract check fails if
+ * this file uses a token the contract doesn't list, or misses one it does.
+ * Props arrive as data-size.
+ */
+
+.card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--_gap);
+  padding: var(--_padding);
+  border: var(--ingrid-container-border-width) solid var(--ingrid-container-border-default);
+  border-radius: var(--ingrid-container-border-radius);
+  background: var(--ingrid-container-surface-default);
+  color: var(--ingrid-container-content-default);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+}
+
+.title,
+.description {
+  margin: 0;
+}
+.title {
+  color: var(--ingrid-container-content-default);
+}
+.description {
+  color: var(--ingrid-container-content-subtle);
+}
+
+.content {
+  color: var(--ingrid-container-content-default);
+}
+.content > :first-child { margin-top: 0; }
+.content > :last-child { margin-bottom: 0; }
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--_gap);
+}
+
+/* ---- Size ----------------------------------------------------------------------------- */
+.card[data-size='small'] {
+  --_padding: var(--ingrid-container-small-padding);
+  --_gap: var(--ingrid-container-small-gap);
+}
+.card[data-size='medium'] {
+  --_padding: var(--ingrid-container-medium-padding);
+  --_gap: var(--ingrid-container-medium-gap);
+}
+.card[data-size='large'] {
+  --_padding: var(--ingrid-container-large-padding);
+  --_gap: var(--ingrid-container-large-gap);
+}
