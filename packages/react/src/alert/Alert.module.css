@@ -1,0 +1,73 @@
+/*
+ * Alert. Every value comes from a token listed in Alert.contract.json; the contract check fails
+ * if this file uses a token the contract doesn't list, or misses one it does.
+ * Props arrive as data-variant. The icon, title and description share the content colour.
+ */
+
+.alert {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ingrid-feedback-gap);
+  padding: var(--ingrid-feedback-padding);
+  border: var(--ingrid-feedback-border-width) solid var(--_border);
+  border-radius: var(--ingrid-feedback-border-radius);
+  background: var(--_bg);
+  color: var(--_content);
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  width: var(--ingrid-feedback-icon-size);
+  height: var(--ingrid-feedback-icon-size);
+  color: var(--_content);
+}
+.icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--ingrid-feedback-stack-gap);
+}
+
+.title,
+.description {
+  color: var(--_content);
+}
+
+.action {
+  flex: none;
+  align-self: center;
+}
+
+.alert[data-variant='neutral'] {
+  --_bg: var(--ingrid-feedback-neutral-subtle-background);
+  --_border: var(--ingrid-feedback-neutral-subtle-border);
+  --_content: var(--ingrid-feedback-neutral-subtle-content);
+}
+.alert[data-variant='info'] {
+  --_bg: var(--ingrid-feedback-info-subtle-background);
+  --_border: var(--ingrid-feedback-info-subtle-border);
+  --_content: var(--ingrid-feedback-info-subtle-content);
+}
+.alert[data-variant='success'] {
+  --_bg: var(--ingrid-feedback-success-subtle-background);
+  --_border: var(--ingrid-feedback-success-subtle-border);
+  --_content: var(--ingrid-feedback-success-subtle-content);
+}
+.alert[data-variant='warning'] {
+  --_bg: var(--ingrid-feedback-warning-subtle-background);
+  --_border: var(--ingrid-feedback-warning-subtle-border);
+  --_content: var(--ingrid-feedback-warning-subtle-content);
+}
+.alert[data-variant='error'] {
+  --_bg: var(--ingrid-feedback-error-subtle-background);
+  --_border: var(--ingrid-feedback-error-subtle-border);
+  --_content: var(--ingrid-feedback-error-subtle-content);
+}

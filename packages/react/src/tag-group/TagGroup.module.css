@@ -1,0 +1,22 @@
+/*
+ * Tag Group. Every value comes from a token listed in TagGroup.contract.json; the contract check
+ * fails if this file uses a token the contract doesn't list, or misses one it does.
+ * Label and helper text bring their own styles; the tags draw themselves. Props arrive as data-size.
+ */
+
+.tagGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ingrid-data-stack-gap);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--_gap);
+  outline: none;
+}
+
+.tagGroup[data-size='small'] { --_gap: var(--ingrid-data-small-group-gap); }
+.tagGroup[data-size='medium'] { --_gap: var(--ingrid-data-medium-group-gap); }
+.tagGroup[data-size='large'] { --_gap: var(--ingrid-data-large-group-gap); }

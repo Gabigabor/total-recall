@@ -67,6 +67,22 @@
             "Value"
           ],
           "defaultMode": "Value"
+        },
+        {
+          "key": "feedback",
+          "name": "Feedback",
+          "modes": [
+            "Value"
+          ],
+          "defaultMode": "Value"
+        },
+        {
+          "key": "data-display",
+          "name": "Data Display",
+          "modes": [
+            "Value"
+          ],
+          "defaultMode": "Value"
         }
       ],
       "textStyles": [
@@ -13230,6 +13246,1718 @@
               ],
               "modes": {
                 "Value": "{sizes.spacing.lg}"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "feedback": {
+    "color": {
+      "neutral": {
+        "subtle": {
+          "background": {
+            "$type": "color",
+            "$value": "{colors.surface.muted}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of neutral feedback in the subtle appearance (alerts). Pair with color/neutral/subtle/content.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-neutral-subtle-background)"
+                },
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.surface.muted}"
+                }
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{colors.border.subtle}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Border of neutral feedback in the subtle appearance (alerts). Pair with color/neutral/subtle/content.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-neutral-subtle-border)"
+                },
+                "scopes": [
+                  "STROKE_COLOR"
+                ],
+                "modes": {
+                  "Value": "{colors.border.subtle}"
+                }
+              }
+            }
+          },
+          "content": {
+            "$type": "color",
+            "$value": "{colors.surface.on-surface.default}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Content of neutral feedback in the subtle appearance (alerts). Text and icons; pair with color/neutral/subtle/background.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-neutral-subtle-content)"
+                },
+                "scopes": [
+                  "TEXT_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.surface.on-surface.default}"
+                }
+              }
+            }
+          }
+        },
+        "inverse": {
+          "background": {
+            "$type": "color",
+            "$value": "{colors.surface.on-surface.default}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of neutral feedback in the inverse appearance (toasts): the subtle content colour, so a toast is an alert turned inside out. Pair with color/neutral/inverse/content.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-neutral-inverse-background)"
+                },
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.surface.on-surface.default}"
+                }
+              }
+            }
+          },
+          "content": {
+            "$type": "color",
+            "$value": "{colors.surface.muted}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Text and icons of neutral feedback in the inverse appearance (toasts): the subtle background colour. Pair with color/neutral/inverse/background.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-neutral-inverse-content)"
+                },
+                "scopes": [
+                  "TEXT_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.surface.muted}"
+                }
+              }
+            }
+          }
+        },
+        "bold": {
+          "background": {
+            "$type": "color",
+            "$value": "{colors.surface.inverse}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of neutral feedback in the bold appearance (badges). Pair with color/neutral/bold/content.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-neutral-bold-background)"
+                },
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.surface.inverse}"
+                }
+              }
+            }
+          },
+          "content": {
+            "$type": "color",
+            "$value": "{colors.surface.on-surface.inverse}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Content of neutral feedback in the bold appearance (badges). Text and icons; pair with color/neutral/bold/background.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-neutral-bold-content)"
+                },
+                "scopes": [
+                  "TEXT_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.surface.on-surface.inverse}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "info": {
+        "subtle": {
+          "background": {
+            "$type": "color",
+            "$value": "{colors.semantic.info.subtler}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of info feedback in the subtle appearance (alerts). Pair with color/info/subtle/content.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-info-subtle-background)"
+                },
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.info.subtler}"
+                }
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{colors.semantic.info.subtle}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Border of info feedback in the subtle appearance (alerts). Pair with color/info/subtle/content.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-info-subtle-border)"
+                },
+                "scopes": [
+                  "STROKE_COLOR"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.info.subtle}"
+                }
+              }
+            }
+          },
+          "content": {
+            "$type": "color",
+            "$value": "{colors.semantic.info.on-info-subtle}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Content of info feedback in the subtle appearance (alerts). Text and icons; pair with color/info/subtle/background.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-info-subtle-content)"
+                },
+                "scopes": [
+                  "TEXT_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.info.on-info-subtle}"
+                }
+              }
+            }
+          }
+        },
+        "inverse": {
+          "background": {
+            "$type": "color",
+            "$value": "{colors.semantic.info.on-info-subtle}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of info feedback in the inverse appearance (toasts): the subtle content colour, so a toast is an alert turned inside out. Pair with color/info/inverse/content.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-info-inverse-background)"
+                },
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.info.on-info-subtle}"
+                }
+              }
+            }
+          },
+          "content": {
+            "$type": "color",
+            "$value": "{colors.semantic.info.subtler}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Text and icons of info feedback in the inverse appearance (toasts): the subtle background colour. Pair with color/info/inverse/background.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-info-inverse-content)"
+                },
+                "scopes": [
+                  "TEXT_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.info.subtler}"
+                }
+              }
+            }
+          }
+        },
+        "bold": {
+          "background": {
+            "$type": "color",
+            "$value": "{colors.semantic.info.default}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of info feedback in the bold appearance (badges). Pair with color/info/bold/content.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-info-bold-background)"
+                },
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.info.default}"
+                }
+              }
+            }
+          },
+          "content": {
+            "$type": "color",
+            "$value": "{colors.semantic.info.on-info}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Content of info feedback in the bold appearance (badges). Text and icons; pair with color/info/bold/background.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-info-bold-content)"
+                },
+                "scopes": [
+                  "TEXT_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.info.on-info}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "success": {
+        "subtle": {
+          "background": {
+            "$type": "color",
+            "$value": "{colors.semantic.success.subtler}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of success feedback in the subtle appearance (alerts). Pair with color/success/subtle/content.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-success-subtle-background)"
+                },
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.success.subtler}"
+                }
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{colors.semantic.success.subtle}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Border of success feedback in the subtle appearance (alerts). Pair with color/success/subtle/content.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-success-subtle-border)"
+                },
+                "scopes": [
+                  "STROKE_COLOR"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.success.subtle}"
+                }
+              }
+            }
+          },
+          "content": {
+            "$type": "color",
+            "$value": "{colors.semantic.success.on-success-subtle}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Content of success feedback in the subtle appearance (alerts). Text and icons; pair with color/success/subtle/background.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-success-subtle-content)"
+                },
+                "scopes": [
+                  "TEXT_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.success.on-success-subtle}"
+                }
+              }
+            }
+          }
+        },
+        "inverse": {
+          "background": {
+            "$type": "color",
+            "$value": "{colors.semantic.success.on-success-subtle}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of success feedback in the inverse appearance (toasts): the subtle content colour, so a toast is an alert turned inside out. Pair with color/success/inverse/content.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-success-inverse-background)"
+                },
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.success.on-success-subtle}"
+                }
+              }
+            }
+          },
+          "content": {
+            "$type": "color",
+            "$value": "{colors.semantic.success.subtler}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Text and icons of success feedback in the inverse appearance (toasts): the subtle background colour. Pair with color/success/inverse/background.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-success-inverse-content)"
+                },
+                "scopes": [
+                  "TEXT_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.success.subtler}"
+                }
+              }
+            }
+          }
+        },
+        "bold": {
+          "background": {
+            "$type": "color",
+            "$value": "{colors.semantic.success.default}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of success feedback in the bold appearance (badges). Pair with color/success/bold/content.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-success-bold-background)"
+                },
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.success.default}"
+                }
+              }
+            }
+          },
+          "content": {
+            "$type": "color",
+            "$value": "{colors.semantic.success.on-success}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Content of success feedback in the bold appearance (badges). Text and icons; pair with color/success/bold/background.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-success-bold-content)"
+                },
+                "scopes": [
+                  "TEXT_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.success.on-success}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "warning": {
+        "subtle": {
+          "background": {
+            "$type": "color",
+            "$value": "{colors.semantic.warning.subtler}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of warning feedback in the subtle appearance (alerts). Pair with color/warning/subtle/content.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-warning-subtle-background)"
+                },
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.warning.subtler}"
+                }
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{colors.semantic.warning.subtle}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Border of warning feedback in the subtle appearance (alerts). Pair with color/warning/subtle/content.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-warning-subtle-border)"
+                },
+                "scopes": [
+                  "STROKE_COLOR"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.warning.subtle}"
+                }
+              }
+            }
+          },
+          "content": {
+            "$type": "color",
+            "$value": "{colors.semantic.warning.on-warning-subtle}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Content of warning feedback in the subtle appearance (alerts). Text and icons; pair with color/warning/subtle/background.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-warning-subtle-content)"
+                },
+                "scopes": [
+                  "TEXT_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.warning.on-warning-subtle}"
+                }
+              }
+            }
+          }
+        },
+        "inverse": {
+          "background": {
+            "$type": "color",
+            "$value": "{colors.semantic.warning.on-warning-subtle}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of warning feedback in the inverse appearance (toasts): the subtle content colour, so a toast is an alert turned inside out. Pair with color/warning/inverse/content.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-warning-inverse-background)"
+                },
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.warning.on-warning-subtle}"
+                }
+              }
+            }
+          },
+          "content": {
+            "$type": "color",
+            "$value": "{colors.semantic.warning.subtler}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Text and icons of warning feedback in the inverse appearance (toasts): the subtle background colour. Pair with color/warning/inverse/background.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-warning-inverse-content)"
+                },
+                "scopes": [
+                  "TEXT_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.warning.subtler}"
+                }
+              }
+            }
+          }
+        },
+        "bold": {
+          "background": {
+            "$type": "color",
+            "$value": "{colors.semantic.warning.default}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of warning feedback in the bold appearance (badges). Pair with color/warning/bold/content.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-warning-bold-background)"
+                },
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.warning.default}"
+                }
+              }
+            }
+          },
+          "content": {
+            "$type": "color",
+            "$value": "{colors.semantic.warning.on-warning}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Content of warning feedback in the bold appearance (badges). Text and icons; pair with color/warning/bold/background.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-warning-bold-content)"
+                },
+                "scopes": [
+                  "TEXT_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.warning.on-warning}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "error": {
+        "subtle": {
+          "background": {
+            "$type": "color",
+            "$value": "{colors.semantic.error.subtler}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of error feedback in the subtle appearance (alerts). Pair with color/error/subtle/content.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-error-subtle-background)"
+                },
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.error.subtler}"
+                }
+              }
+            }
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{colors.semantic.error.subtle}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Border of error feedback in the subtle appearance (alerts). Pair with color/error/subtle/content.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-error-subtle-border)"
+                },
+                "scopes": [
+                  "STROKE_COLOR"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.error.subtle}"
+                }
+              }
+            }
+          },
+          "content": {
+            "$type": "color",
+            "$value": "{colors.semantic.error.on-error-subtle}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Content of error feedback in the subtle appearance (alerts). Text and icons; pair with color/error/subtle/background.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-error-subtle-content)"
+                },
+                "scopes": [
+                  "TEXT_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.error.on-error-subtle}"
+                }
+              }
+            }
+          }
+        },
+        "inverse": {
+          "background": {
+            "$type": "color",
+            "$value": "{colors.semantic.error.on-error-subtle}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of error feedback in the inverse appearance (toasts): the subtle content colour, so a toast is an alert turned inside out. Pair with color/error/inverse/content.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-error-inverse-background)"
+                },
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.error.on-error-subtle}"
+                }
+              }
+            }
+          },
+          "content": {
+            "$type": "color",
+            "$value": "{colors.semantic.error.subtler}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Text and icons of error feedback in the inverse appearance (toasts): the subtle background colour. Pair with color/error/inverse/background.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-error-inverse-content)"
+                },
+                "scopes": [
+                  "TEXT_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.error.subtler}"
+                }
+              }
+            }
+          }
+        },
+        "bold": {
+          "background": {
+            "$type": "color",
+            "$value": "{colors.semantic.error.default}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of error feedback in the bold appearance (badges). Pair with color/error/bold/content.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-error-bold-background)"
+                },
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.error.default}"
+                }
+              }
+            }
+          },
+          "content": {
+            "$type": "color",
+            "$value": "{colors.semantic.error.on-error}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Content of error feedback in the bold appearance (badges). Text and icons; pair with color/error/bold/background.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-error-bold-content)"
+                },
+                "scopes": [
+                  "TEXT_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.error.on-error}"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "size": {
+      "border-width": {
+        "$type": "number",
+        "$value": "{sizes.border.default}",
+        "$description": "Shared by all feedback components (badges, alerts, toasts…). Border width of subtle feedback (alerts): 0.0625rem (1px).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Feedback",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-feedback-border-width)"
+            },
+            "scopes": [
+              "STROKE_FLOAT"
+            ],
+            "modes": {
+              "Value": "{sizes.border.default}"
+            }
+          }
+        }
+      },
+      "border-radius": {
+        "$type": "number",
+        "$value": "{sizes.border-radius.soft}",
+        "$description": "Shared by all feedback components (badges, alerts, toasts…). Corner radius of messages (alerts, toasts): 0.5rem (8px).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Feedback",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-feedback-border-radius)"
+            },
+            "scopes": [
+              "CORNER_RADIUS"
+            ],
+            "modes": {
+              "Value": "{sizes.border-radius.soft}"
+            }
+          }
+        }
+      },
+      "indicator-radius": {
+        "$type": "number",
+        "$value": "{sizes.border-radius.pill}",
+        "$description": "Shared by all feedback components (badges, alerts, toasts…). Corner radius of indicators (badges, dots): fully rounded.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Feedback",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-feedback-indicator-radius)"
+            },
+            "scopes": [
+              "CORNER_RADIUS"
+            ],
+            "modes": {
+              "Value": "{sizes.border-radius.pill}"
+            }
+          }
+        }
+      },
+      "padding": {
+        "$type": "number",
+        "$value": "{sizes.spacing.md}",
+        "$description": "Shared by all feedback components (badges, alerts, toasts…). Padding inside messages (alerts, toasts): 1rem (16px).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Feedback",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-feedback-padding)"
+            },
+            "scopes": [
+              "GAP"
+            ],
+            "modes": {
+              "Value": "{sizes.spacing.md}"
+            }
+          }
+        }
+      },
+      "gap": {
+        "$type": "number",
+        "$value": "{sizes.spacing.sm}",
+        "$description": "Shared by all feedback components (badges, alerts, toasts…). Gap between the icon, the text, the action and the close button of a message: 0.75rem (12px).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Feedback",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-feedback-gap)"
+            },
+            "scopes": [
+              "GAP"
+            ],
+            "modes": {
+              "Value": "{sizes.spacing.sm}"
+            }
+          }
+        }
+      },
+      "stack-gap": {
+        "$type": "number",
+        "$value": "{sizes.spacing.2xs}",
+        "$description": "Shared by all feedback components (badges, alerts, toasts…). Gap between the title and the description of a message: 0.25rem (4px).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Feedback",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-feedback-stack-gap)"
+            },
+            "scopes": [
+              "GAP"
+            ],
+            "modes": {
+              "Value": "{sizes.spacing.2xs}"
+            }
+          }
+        }
+      },
+      "icon-size": {
+        "$type": "number",
+        "$value": "{sizes.dimension.sm}",
+        "$description": "Shared by all feedback components (badges, alerts, toasts…). Icon size in messages: 1.25rem (20px).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Feedback",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-feedback-icon-size)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "modes": {
+              "Value": "{sizes.dimension.sm}"
+            }
+          }
+        }
+      },
+      "message-width": {
+        "$type": "number",
+        "$value": "{sizes.panel.md}",
+        "$description": "Shared by all feedback components (badges, alerts, toasts…). Width of a message that floats over the page (toast): 24rem (384px).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Feedback",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-feedback-message-width)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "modes": {
+              "Value": "{sizes.panel.md}"
+            }
+          }
+        }
+      },
+      "dot-size": {
+        "$type": "number",
+        "$value": "{sizes.spacing.xs}",
+        "$description": "Shared by all feedback components (badges, alerts, toasts…). Size of a dot indicator (a badge without text): 0.5rem (8px).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Feedback",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-feedback-dot-size)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "modes": {
+              "Value": "{sizes.spacing.xs}"
+            }
+          }
+        }
+      },
+      "small": {
+        "indicator-height": {
+          "$type": "number",
+          "$value": "{sizes.dimension.xs}",
+          "$description": "Shared by all feedback components (badges, alerts, toasts…). Height (and minimum width) of small indicators (badges): 1rem (16px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Feedback",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-feedback-small-indicator-height)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.xs}"
+              }
+            }
+          }
+        },
+        "indicator-padding-x": {
+          "$type": "number",
+          "$value": "{sizes.spacing.2xs}",
+          "$description": "Shared by all feedback components (badges, alerts, toasts…). Horizontal padding of small indicators with text: 0.25rem (4px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Feedback",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-feedback-small-indicator-padding-x)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.2xs}"
+              }
+            }
+          }
+        }
+      },
+      "medium": {
+        "indicator-height": {
+          "$type": "number",
+          "$value": "{sizes.dimension.sm}",
+          "$description": "Shared by all feedback components (badges, alerts, toasts…). Height (and minimum width) of medium indicators (badges): 1.25rem (20px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Feedback",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-feedback-medium-indicator-height)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.sm}"
+              }
+            }
+          }
+        },
+        "indicator-padding-x": {
+          "$type": "number",
+          "$value": "{sizes.spacing.xs}",
+          "$description": "Shared by all feedback components (badges, alerts, toasts…). Horizontal padding of medium indicators with text: 0.5rem (8px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Feedback",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-feedback-medium-indicator-padding-x)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.xs}"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "data-display": {
+    "color": {
+      "neutral": {
+        "background": {
+          "$type": "color",
+          "$value": "{colors.surface.muted}",
+          "$description": "Shared by all data display components (tags…). Background of neutral items (tags). Pair with color/neutral/content.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-neutral-background)"
+              },
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.surface.muted}"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{colors.border.subtle}",
+          "$description": "Shared by all data display components (tags…). Border of neutral items (tags). Pair with color/neutral/content.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-neutral-border)"
+              },
+              "scopes": [
+                "STROKE_COLOR"
+              ],
+              "modes": {
+                "Value": "{colors.border.subtle}"
+              }
+            }
+          }
+        },
+        "content": {
+          "$type": "color",
+          "$value": "{colors.surface.on-surface.default}",
+          "$description": "Shared by all data display components (tags…). Content of neutral items (tags). Text and icons; pair with color/neutral/background.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-neutral-content)"
+              },
+              "scopes": [
+                "TEXT_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.surface.on-surface.default}"
+              }
+            }
+          }
+        }
+      },
+      "info": {
+        "background": {
+          "$type": "color",
+          "$value": "{colors.semantic.info.subtler}",
+          "$description": "Shared by all data display components (tags…). Background of info items (tags). Pair with color/info/content.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-info-background)"
+              },
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.semantic.info.subtler}"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{colors.semantic.info.subtle}",
+          "$description": "Shared by all data display components (tags…). Border of info items (tags). Pair with color/info/content.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-info-border)"
+              },
+              "scopes": [
+                "STROKE_COLOR"
+              ],
+              "modes": {
+                "Value": "{colors.semantic.info.subtle}"
+              }
+            }
+          }
+        },
+        "content": {
+          "$type": "color",
+          "$value": "{colors.semantic.info.on-info-subtle}",
+          "$description": "Shared by all data display components (tags…). Content of info items (tags). Text and icons; pair with color/info/background.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-info-content)"
+              },
+              "scopes": [
+                "TEXT_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.semantic.info.on-info-subtle}"
+              }
+            }
+          }
+        }
+      },
+      "success": {
+        "background": {
+          "$type": "color",
+          "$value": "{colors.semantic.success.subtler}",
+          "$description": "Shared by all data display components (tags…). Background of success items (tags). Pair with color/success/content.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-success-background)"
+              },
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.semantic.success.subtler}"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{colors.semantic.success.subtle}",
+          "$description": "Shared by all data display components (tags…). Border of success items (tags). Pair with color/success/content.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-success-border)"
+              },
+              "scopes": [
+                "STROKE_COLOR"
+              ],
+              "modes": {
+                "Value": "{colors.semantic.success.subtle}"
+              }
+            }
+          }
+        },
+        "content": {
+          "$type": "color",
+          "$value": "{colors.semantic.success.on-success-subtle}",
+          "$description": "Shared by all data display components (tags…). Content of success items (tags). Text and icons; pair with color/success/background.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-success-content)"
+              },
+              "scopes": [
+                "TEXT_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.semantic.success.on-success-subtle}"
+              }
+            }
+          }
+        }
+      },
+      "warning": {
+        "background": {
+          "$type": "color",
+          "$value": "{colors.semantic.warning.subtler}",
+          "$description": "Shared by all data display components (tags…). Background of warning items (tags). Pair with color/warning/content.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-warning-background)"
+              },
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.semantic.warning.subtler}"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{colors.semantic.warning.subtle}",
+          "$description": "Shared by all data display components (tags…). Border of warning items (tags). Pair with color/warning/content.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-warning-border)"
+              },
+              "scopes": [
+                "STROKE_COLOR"
+              ],
+              "modes": {
+                "Value": "{colors.semantic.warning.subtle}"
+              }
+            }
+          }
+        },
+        "content": {
+          "$type": "color",
+          "$value": "{colors.semantic.warning.on-warning-subtle}",
+          "$description": "Shared by all data display components (tags…). Content of warning items (tags). Text and icons; pair with color/warning/background.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-warning-content)"
+              },
+              "scopes": [
+                "TEXT_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.semantic.warning.on-warning-subtle}"
+              }
+            }
+          }
+        }
+      },
+      "error": {
+        "background": {
+          "$type": "color",
+          "$value": "{colors.semantic.error.subtler}",
+          "$description": "Shared by all data display components (tags…). Background of error items (tags). Pair with color/error/content.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-error-background)"
+              },
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.semantic.error.subtler}"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{colors.semantic.error.subtle}",
+          "$description": "Shared by all data display components (tags…). Border of error items (tags). Pair with color/error/content.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-error-border)"
+              },
+              "scopes": [
+                "STROKE_COLOR"
+              ],
+              "modes": {
+                "Value": "{colors.semantic.error.subtle}"
+              }
+            }
+          }
+        },
+        "content": {
+          "$type": "color",
+          "$value": "{colors.semantic.error.on-error-subtle}",
+          "$description": "Shared by all data display components (tags…). Content of error items (tags). Text and icons; pair with color/error/background.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-error-content)"
+              },
+              "scopes": [
+                "TEXT_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.semantic.error.on-error-subtle}"
+              }
+            }
+          }
+        }
+      },
+      "selected": {
+        "background": {
+          "$type": "color",
+          "$value": "{colors.primary.default}",
+          "$description": "Shared by all data display components (tags…). Background of a selected item (a selected tag). Pair with color/selected/content.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-selected-background)"
+              },
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.primary.default}"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{colors.primary.default}",
+          "$description": "Shared by all data display components (tags…). Border of a selected item (a selected tag).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-selected-border)"
+              },
+              "scopes": [
+                "STROKE_COLOR"
+              ],
+              "modes": {
+                "Value": "{colors.primary.default}"
+              }
+            }
+          }
+        },
+        "content": {
+          "$type": "color",
+          "$value": "{colors.primary.on-primary}",
+          "$description": "Shared by all data display components (tags…). Text and icons of a selected item (a selected tag). Pair with color/selected/background.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-selected-content)"
+              },
+              "scopes": [
+                "TEXT_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.primary.on-primary}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "size": {
+      "border-width": {
+        "$type": "number",
+        "$value": "{sizes.border.default}",
+        "$description": "Shared by all data display components (tags…). Border width of items (tags): 0.0625rem (1px).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Data Display",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-data-border-width)"
+            },
+            "scopes": [
+              "STROKE_FLOAT"
+            ],
+            "modes": {
+              "Value": "{sizes.border.default}"
+            }
+          }
+        }
+      },
+      "border-radius": {
+        "$type": "number",
+        "$value": "{sizes.border-radius.pill}",
+        "$description": "Shared by all data display components (tags…). Corner radius of items (tags), their state overlay and focus ring: fully rounded.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Data Display",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-data-border-radius)"
+            },
+            "scopes": [
+              "CORNER_RADIUS"
+            ],
+            "modes": {
+              "Value": "{sizes.border-radius.pill}"
+            }
+          }
+        }
+      },
+      "stack-gap": {
+        "$type": "number",
+        "$value": "{sizes.spacing.2xs}",
+        "$description": "Shared by all data display components (tags…). Gap between a group’s label, its items and its helper text: 0.25rem (4px).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Data Display",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-data-stack-gap)"
+            },
+            "scopes": [
+              "GAP"
+            ],
+            "modes": {
+              "Value": "{sizes.spacing.2xs}"
+            }
+          }
+        }
+      },
+      "small": {
+        "height": {
+          "$type": "number",
+          "$value": "{sizes.dimension.sm}",
+          "$description": "Shared by all data display components (tags…). Height of small items (tags): 1.25rem (20px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-small-height)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.sm}"
+              }
+            }
+          }
+        },
+        "padding-x": {
+          "$type": "number",
+          "$value": "{sizes.spacing.xs}",
+          "$description": "Shared by all data display components (tags…). Horizontal padding of small items: 0.5rem (8px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-small-padding-x)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.xs}"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "number",
+          "$value": "{sizes.spacing.2xs}",
+          "$description": "Shared by all data display components (tags…). Gap between the icon, the label and the remove button of small items: 0.25rem (4px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-small-gap)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.2xs}"
+              }
+            }
+          }
+        },
+        "icon-size": {
+          "$type": "number",
+          "$value": "{sizes.dimension.2xs}",
+          "$description": "Shared by all data display components (tags…). Icon size of small items, also the remove button: 0.75rem (12px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-small-icon-size)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.2xs}"
+              }
+            }
+          }
+        },
+        "group-gap": {
+          "$type": "number",
+          "$value": "{sizes.spacing.2xs}",
+          "$description": "Shared by all data display components (tags…). Gap between small items in a group: 0.25rem (4px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-small-group-gap)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.2xs}"
+              }
+            }
+          }
+        }
+      },
+      "medium": {
+        "height": {
+          "$type": "number",
+          "$value": "{sizes.dimension.md}",
+          "$description": "Shared by all data display components (tags…). Height of medium items (tags): 1.5rem (24px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-medium-height)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.md}"
+              }
+            }
+          }
+        },
+        "padding-x": {
+          "$type": "number",
+          "$value": "{sizes.spacing.xs}",
+          "$description": "Shared by all data display components (tags…). Horizontal padding of medium items: 0.5rem (8px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-medium-padding-x)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.xs}"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "number",
+          "$value": "{sizes.spacing.2xs}",
+          "$description": "Shared by all data display components (tags…). Gap between the icon, the label and the remove button of medium items: 0.25rem (4px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-medium-gap)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.2xs}"
+              }
+            }
+          }
+        },
+        "icon-size": {
+          "$type": "number",
+          "$value": "{sizes.dimension.xs}",
+          "$description": "Shared by all data display components (tags…). Icon size of medium items, also the remove button: 1rem (16px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-medium-icon-size)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.xs}"
+              }
+            }
+          }
+        },
+        "group-gap": {
+          "$type": "number",
+          "$value": "{sizes.spacing.xs}",
+          "$description": "Shared by all data display components (tags…). Gap between medium items in a group: 0.5rem (8px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-medium-group-gap)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.xs}"
+              }
+            }
+          }
+        }
+      },
+      "large": {
+        "height": {
+          "$type": "number",
+          "$value": "{sizes.dimension.lg}",
+          "$description": "Shared by all data display components (tags…). Height of large items (tags): 2rem (32px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-large-height)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.lg}"
+              }
+            }
+          }
+        },
+        "padding-x": {
+          "$type": "number",
+          "$value": "{sizes.spacing.sm}",
+          "$description": "Shared by all data display components (tags…). Horizontal padding of large items: 0.75rem (12px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-large-padding-x)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.sm}"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "number",
+          "$value": "{sizes.spacing.xs}",
+          "$description": "Shared by all data display components (tags…). Gap between the icon, the label and the remove button of large items: 0.5rem (8px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-large-gap)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.xs}"
+              }
+            }
+          }
+        },
+        "icon-size": {
+          "$type": "number",
+          "$value": "{sizes.dimension.sm}",
+          "$description": "Shared by all data display components (tags…). Icon size of large items, also the remove button: 1.25rem (20px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-large-icon-size)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.sm}"
+              }
+            }
+          }
+        },
+        "group-gap": {
+          "$type": "number",
+          "$value": "{sizes.spacing.xs}",
+          "$description": "Shared by all data display components (tags…). Gap between large items in a group: 0.5rem (8px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-large-group-gap)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.xs}"
               }
             }
           }
