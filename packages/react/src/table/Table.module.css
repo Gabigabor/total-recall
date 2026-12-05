@@ -90,11 +90,14 @@
   background-size: var(--ingrid-focus-ring-width) 100%;
 }
 
-.selectionColumn,
-.selectionCell {
+/* The selection column: one row height wide, the Checkbox centred. Two classes, so it outranks
+   the column and cell padding defined below. */
+.column.selectionColumn,
+.cell.selectionCell {
   width: var(--_row-height);
   padding: 0;
   text-align: center;
+  vertical-align: middle;
 }
 
 /* ---- Rows and cells -------------------------------------------------------------------- */
