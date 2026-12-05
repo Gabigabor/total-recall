@@ -89,6 +89,9 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   use `colors/state/inverse/disabled` for all of them. Unfilled surfaces (an
   empty field, an unchecked box) keep their normal background. A colour that applies only when
   disabled must be one of these tokens **(checked)**.
+  Disabled text is low contrast on purpose; WCAG exempts it. Storybook's accessibility check
+  skips the contrast rule on anything with `data-disabled` or inside it, so a disabled
+  component, and its label and helper text building blocks, must carry `data-disabled`.
 - CSS uses only `var(--ingrid-…)` category tokens, text-style classes and the shared tokens;
   no raw values **(checked by `pnpm lint:css`)**. Sizes come out of the tokens as rem.
 

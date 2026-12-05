@@ -82,7 +82,14 @@ const preview: Preview = {
       ),
     },
     // Accessibility violations fail story tests (when the Vitest addon is added).
-    a11y: { test: 'error' },
+    // WCAG 1.4.3 exempts the text of disabled controls from the contrast minimum, but axe can't
+    // tell that a label or helper text belongs to one. Every disabled component (and its label
+    // and helper text building blocks) carries data-disabled, so the contrast check skips
+    // anything with it or inside it; every other a11y rule still runs there.
+    a11y: {
+      test: 'error',
+      config: { rules: [{ id: 'color-contrast', selector: '*:not([data-disabled]):not([data-disabled] *)' }] },
+    },
   },
 };
 
