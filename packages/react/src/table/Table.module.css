@@ -79,7 +79,7 @@
   bottom: 0;
   inset-inline-end: 0;
   width: var(--ingrid-data-handle-width);
-  background: linear-gradient(var(--ingrid-data-border-default), var(--ingrid-data-border-default)) center / var(--ingrid-data-border-width) 100% no-repeat;
+  background: linear-gradient(var(--ingrid-data-border-default), var(--ingrid-data-border-default)) center / var(--ingrid-data-border-width) 60% no-repeat;
   cursor: col-resize;
   touch-action: none;
   outline: none;

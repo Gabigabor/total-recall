@@ -121,7 +121,8 @@ export function Column({ children, allowsResizing, resizeLabel = 'Resize column'
       {({ allowsSorting, sortDirection }) => (
         <div className={styles.columnInner}>
           <span className={styles.columnLabel}>{children}</span>
-          {allowsSorting && (
+          {/* Only the column the table is sorted by shows the direction (aria-sort says it too). */}
+          {allowsSorting && sortDirection && (
             <span className={styles.sortIcon} data-part="sort-icon" data-direction={sortDirection} aria-hidden="true">
               <Icon name={sortDirection === 'descending' ? 'chevron-down' : 'chevron-up'} />
             </span>
