@@ -94,3 +94,6 @@ export { default as tagContract } from './tag/Tag.contract.json';
 export { TagGroup, TagGroupContext, useTagGroupContext } from './tag-group/TagGroup.tsx';
 export type { TagGroupProps, TagGroupSize } from './tag-group/TagGroup.tsx';
 export { default as tagGroupContract } from './tag-group/TagGroup.contract.json';
+export { Table, TableHeader, Column, TableBody, Row, Cell, TableLoadMoreItem } from './table/Table.tsx';
+export type { TableProps, TableHeaderProps, ColumnProps, TableBodyProps, RowProps, CellProps, TableLoadMoreItemProps, TableSize } from './table/Table.tsx';
+export { default as tableContract } from './table/Table.contract.json';

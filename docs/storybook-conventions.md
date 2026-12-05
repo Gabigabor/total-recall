@@ -69,7 +69,7 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
     `--ingrid-feedback-…`): `color/{variant}/subtle/*` (alerts), `color/{variant}/inverse/*`
     (toasts: an alert turned inside out, locked to Light mode so the inverse text Button and
     Icon Button read on it) and `color/{variant}/bold/*` (badges).
-  - **Data Display**: components that show data (Tag, Tag Group; later Avatar, Table). They
+  - **Data Display**: components that show data (Tag, Tag Group, Table; later Avatar). They
     use the Data Display collection (`category: data-display`, `--ingrid-data-…`).
   A new group also goes into `storySort` in `.storybook/preview.tsx`.
 

@@ -1,0 +1,178 @@
+/*
+ * Table. Every value comes from a token listed in Table.contract.json; the contract check fails
+ * if this file uses a token the contract doesn't list, or misses one it does.
+ *
+ * Props arrive as data-size and data-striped on the table. React Aria adds data-hovered,
+ * data-focus-visible, data-selected and data-disabled to rows, data-sort-direction to columns
+ * and data-resizing to the resizer. A row's state overlay and selected tint are background layers
+ * over its cells (a table row can't hold a layer of its own).
+ */
+
+.container {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow: auto;
+  border: var(--ingrid-data-border-width) solid var(--ingrid-data-border-default);
+  border-radius: var(--ingrid-data-container-radius);
+  background: var(--ingrid-data-surface-default);
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  outline: none;
+}
+
+/* ---- Header ---------------------------------------------------------------------------- */
+.header {
+  background: var(--ingrid-data-surface-header);
+}
+
+.column {
+  position: relative;
+  box-sizing: border-box;
+  height: var(--_row-height);
+  padding: 0 var(--_padding-x);
+  border-bottom: var(--ingrid-data-border-width) solid var(--ingrid-data-border-default);
+  color: var(--ingrid-data-content-subtle);
+  text-align: start;
+  white-space: nowrap;
+  outline: none;
+}
+.column[data-allows-sorting] {
+  cursor: pointer;
+}
+.column[data-focus-visible] {
+  outline: var(--ingrid-focus-ring-width) solid var(--ingrid-color-focus-ring);
+  outline-offset: calc(var(--ingrid-focus-ring-width) * -1);
+}
+
+.columnInner {
+  display: flex;
+  align-items: center;
+}
+
+.columnLabel {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sortIcon {
+  display: inline-flex;
+  flex: none;
+  width: var(--_icon);
+  height: var(--_icon);
+  color: var(--ingrid-data-content-subtle);
+}
+.sortIcon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Resizer: a hit area on the end edge of the column with a line in the middle. */
+.resizer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-end: 0;
+  width: var(--ingrid-data-handle-width);
+  background: linear-gradient(var(--ingrid-data-border-default), var(--ingrid-data-border-default)) center / var(--ingrid-data-border-width) 60% no-repeat;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+.resizer[data-focus-visible],
+.resizer[data-resizing] {
+  background-image: linear-gradient(var(--ingrid-color-focus-ring), var(--ingrid-color-focus-ring));
+  background-size: var(--ingrid-focus-ring-width) 100%;
+}
+
+/* The selection column: one row height wide, the Checkbox centred. Two classes, so it outranks
+   the column and cell padding defined below. */
+.column.selectionColumn,
+.cell.selectionCell {
+  width: var(--_row-height);
+  padding: 0;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* ---- Rows and cells -------------------------------------------------------------------- */
+.row {
+  --_row-bg: var(--ingrid-data-surface-default);
+  --_overlay: transparent;
+  --_highlight: transparent;
+  --_content: var(--ingrid-data-content-default);
+  outline: none;
+}
+.table[data-striped] .row:nth-child(even) {
+  --_row-bg: var(--ingrid-data-surface-striped);
+}
+.row[data-href],
+.row[data-selection-mode],
+.row[data-action] {
+  cursor: pointer;
+}
+
+.cell {
+  box-sizing: border-box;
+  height: var(--_row-height);
+  padding: 0 var(--_padding-x);
+  border-bottom: var(--ingrid-data-border-width) solid var(--ingrid-data-border-default);
+  background-color: var(--_row-bg);
+  background-image: linear-gradient(var(--_overlay), var(--_overlay)), linear-gradient(var(--_highlight), var(--_highlight));
+  color: var(--_content);
+  outline: none;
+}
+.row:last-child > .cell {
+  border-bottom: 0;
+}
+
+.row[data-selected] { --_highlight: var(--ingrid-data-highlight-background); }
+.row[data-focus-visible] { --_overlay: var(--ingrid-color-state-focus); }
+.row[data-hovered] { --_overlay: var(--ingrid-color-state-hover); }
+
+/* Focus ring: inside the row (or cell), so it isn't cut off by the scroll container. */
+.row[data-focus-visible],
+.cell[data-focus-visible] {
+  outline: var(--ingrid-focus-ring-width) solid var(--ingrid-color-focus-ring);
+  outline-offset: calc(var(--ingrid-focus-ring-width) * -1);
+}
+
+.row[data-disabled] {
+  --_overlay: transparent;
+  --_content: var(--ingrid-color-surface-on-surface-disabled);
+  cursor: not-allowed;
+}
+
+/* ---- Empty and loading ----------------------------------------------------------------- */
+.emptyState,
+.loader {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--_row-height);
+  padding: 0 var(--_padding-x);
+  color: var(--ingrid-data-content-subtle);
+}
+
+/* ---- Size ----------------------------------------------------------------------------- */
+.container[data-size='small'] {
+  --_row-height: var(--ingrid-data-small-row-height);
+  --_padding-x: var(--ingrid-data-small-cell-padding-x);
+  --_icon: var(--ingrid-data-small-icon-size);
+}
+.container[data-size='medium'] {
+  --_row-height: var(--ingrid-data-medium-row-height);
+  --_padding-x: var(--ingrid-data-medium-cell-padding-x);
+  --_icon: var(--ingrid-data-medium-icon-size);
+}
+.container[data-size='large'] {
+  --_row-height: var(--ingrid-data-large-row-height);
+  --_padding-x: var(--ingrid-data-large-cell-padding-x);
+  --_icon: var(--ingrid-data-large-icon-size);
+}

@@ -29,7 +29,7 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
 - `docs/proposals/`: proposals and their decisions. `token-collections-and-names.md` is done:
   role-based Inputs names, a Containers collection, shared state/disabled tokens; Buttons stay
   in Inputs for now. Navigation (Tabs), Feedback (Badge, Alert,
-  Toast) and Data Display (Tag, Tag Group) have their own collections.
+  Toast) and Data Display (Tag, Tag Group, Table) have their own collections.
 
 ## Rules
 
