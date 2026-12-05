@@ -11658,6 +11658,25 @@
             }
           }
         },
+        "padding-y": {
+          "$type": "number",
+          "$value": "{sizes.spacing.2xs}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Vertical padding of small multi-line fields (textarea): 0.25rem (4px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-small-padding-y)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.2xs}"
+              }
+            }
+          }
+        },
         "gap": {
           "$type": "number",
           "$value": "{sizes.spacing.2xs}",
@@ -11812,6 +11831,25 @@
             }
           }
         },
+        "padding-y": {
+          "$type": "number",
+          "$value": "{sizes.spacing.xs}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Vertical padding of medium multi-line fields (textarea): 0.5rem (8px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-medium-padding-y)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.xs}"
+              }
+            }
+          }
+        },
         "gap": {
           "$type": "number",
           "$value": "{sizes.spacing.xs}",
@@ -11962,6 +12000,25 @@
               ],
               "modes": {
                 "Value": "{sizes.spacing.md}"
+              }
+            }
+          }
+        },
+        "padding-y": {
+          "$type": "number",
+          "$value": "{sizes.spacing.sm}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Vertical padding of large multi-line fields (textarea): 0.75rem (12px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-large-padding-y)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.sm}"
               }
             }
           }

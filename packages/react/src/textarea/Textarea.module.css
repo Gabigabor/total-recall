@@ -1,0 +1,105 @@
+/*
+ * Textarea. Every value comes from a token listed in Textarea.contract.json; the contract
+ * check fails if this file uses a token the contract doesn't list, or misses one it does.
+ *
+ * Props arrive as data attributes: data-size. React Aria adds data-invalid and data-disabled on
+ * the root, and data-hovered and data-focus-within on the field.
+ */
+
+.textarea {
+  --_border: var(--ingrid-input-border-default);
+  --_value: var(--ingrid-input-content-default);
+  --_placeholder: var(--ingrid-input-content-placeholder);
+  --_overlay: transparent;
+
+  /* Label, field and helper text: FormLabel and FormHelperText bring their own colours. */
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--ingrid-input-stack-gap);
+}
+
+.field {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  padding: var(--_padding-y) var(--_padding-x);
+  border: var(--ingrid-input-border-width) solid var(--_border);
+  border-radius: var(--ingrid-input-border-radius);
+  background: var(--ingrid-input-surface-default);
+  cursor: text;
+}
+
+/* State overlay: its own layer over the field (border included). */
+.overlay {
+  position: absolute;
+  inset: calc(var(--ingrid-input-border-width) * -1);
+  border-radius: inherit;
+  background: var(--_overlay);
+  pointer-events: none;
+}
+
+.value {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--_value);
+  outline: none;
+  resize: vertical;
+}
+.value::placeholder {
+  color: var(--_placeholder);
+  opacity: 1;
+}
+
+/* Focus ring: its own layer outside the field, shown while the field has focus. */
+.focusRing {
+  position: absolute;
+  inset: calc((var(--ingrid-input-border-width) + var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width)) * -1);
+  border: var(--ingrid-focus-ring-width) solid var(--ingrid-color-focus-ring);
+  border-radius: calc(var(--ingrid-input-border-radius) + var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width));
+  pointer-events: none;
+  display: none;
+}
+.field[data-focus-within] .focusRing {
+  display: block;
+}
+
+/* ---- Size ----------------------------------------------------------------------------- */
+.textarea[data-size='small'] {
+  --_padding-y: var(--ingrid-input-small-padding-y);
+  --_padding-x: var(--ingrid-input-small-padding-x);
+}
+.textarea[data-size='medium'] {
+  --_padding-y: var(--ingrid-input-medium-padding-y);
+  --_padding-x: var(--ingrid-input-medium-padding-x);
+}
+.textarea[data-size='large'] {
+  --_padding-y: var(--ingrid-input-large-padding-y);
+  --_padding-x: var(--ingrid-input-large-padding-x);
+}
+
+/* ---- Invalid, hover ------------------------------------------------------------------- */
+.textarea[data-invalid] {
+  --_border: var(--ingrid-input-border-error);
+}
+.field[data-hovered] {
+  --_overlay: var(--ingrid-color-state-hover);
+}
+
+/* Disabled: two attributes, so it outranks the rules above. */
+.textarea[data-disabled][data-size] {
+  --_value: var(--ingrid-color-surface-on-surface-disabled);
+  --_placeholder: var(--ingrid-color-surface-on-surface-disabled);
+  --_border: var(--ingrid-color-border-disabled);
+}
+.textarea[data-disabled] .field {
+  --_overlay: transparent;
+  cursor: not-allowed;
+}
+.textarea[data-disabled] .value {
+  resize: none;
+}
