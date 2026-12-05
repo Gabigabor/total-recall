@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Group, TextArea, TextField as AriaTextField, type TextareaProps as AriaTextareaProps, type ValidationResult } from 'react-aria-components';
+import { Group, TextArea, TextField as AriaTextField, type TextFieldProps as AriaTextFieldProps, type ValidationResult } from 'react-aria-components';
 import { textStyles } from '@updown/tokens';
 import type { PropValue } from '@updown/contracts';
 import contract from './Textarea.contract.json';
@@ -9,7 +9,7 @@ import styles from './Textarea.module.css';
 
 export type TextareaSize = PropValue<typeof contract, 'size'>;
 
-export interface TextareaProps extends Omit<AriaTextareaProps, 'className' | 'style' | 'children'> {
+export interface TextareaProps extends Omit<AriaTextFieldProps, 'className' | 'style' | 'children'> {
   size?: TextareaSize;
   /** Visible label above the field. Without one, give the field an aria-label. */
   label?: ReactNode;
