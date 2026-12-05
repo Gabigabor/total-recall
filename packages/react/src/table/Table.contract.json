@@ -1,0 +1,127 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "Table",
+  "status": "beta",
+  "description": "Rows of data in columns, built on React Aria’s Table: sort by a column, select rows (a selection column with the Checkbox component), open a row, move with the keyboard, resize columns and load more rows as you scroll. The parts are Table, TableHeader, Column, TableBody, Row, Cell and TableLoadMoreItem.",
+  "category": "data-display",
+  "anatomy": [
+    "container",
+    "header",
+    "column",
+    "sort-icon",
+    "resizer",
+    "body",
+    "row",
+    "cell",
+    "selection",
+    "empty-state",
+    "loader"
+  ],
+  "icons": {
+    "sort-icon": ["chevron-up", "chevron-down"]
+  },
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Row height and text size: Small 2rem (32px) with Body/Small, Medium 2.5rem (40px) with Body/Medium, Large 3rem (48px) with Body/Large."
+    },
+    "striped": {
+      "values": ["false", "true"],
+      "default": "false",
+      "figma": "Striped",
+      "description": "Off: rows are separated by lines. On: every second row is tinted too, for wide tables that are hard to follow across.",
+      "args": {
+        "false": {
+          "isStriped": false
+        },
+        "true": {
+          "isStriped": true
+        }
+      }
+    }
+  },
+  "states": ["default", "hovered", "focused", "selected", "disabled"],
+  "stateTokenNames": {
+    "hovered": "hover",
+    "focused": "focus"
+  },
+  "tokens": [
+    {"part": "container", "property": "background", "token": "color/surface/default"},
+    {"part": "container", "property": "border", "token": "color/border/default"},
+    {"part": "container", "property": "border-width", "token": "size/border-width"},
+    {"part": "container", "property": "corner-radius", "token": "size/container-radius"},
+    {"part": "header", "property": "background", "token": "color/surface/header"},
+    {"part": "column", "property": "height", "token": "size/{size}/row-height"},
+    {"part": "column", "property": "padding-x", "token": "size/{size}/cell-padding-x"},
+    {"part": "column", "property": "color", "token": "color/content/subtle"},
+    {"part": "column", "property": "border", "token": "color/border/default"},
+    {"part": "column", "property": "textStyle", "token": "Label/Small", "when": {"size": ["small"]}},
+    {"part": "column", "property": "textStyle", "token": "Label/Medium", "when": {"size": ["medium"]}},
+    {"part": "column", "property": "textStyle", "token": "Label/Large", "when": {"size": ["large"]}},
+    {"part": "sort-icon", "property": "size", "token": "size/{size}/icon-size"},
+    {"part": "sort-icon", "property": "color", "token": "color/content/subtle"},
+    {"part": "resizer", "property": "width", "token": "size/handle-width"},
+    {"part": "resizer", "property": "line", "token": "color/border/default"},
+    {"part": "row", "property": "background", "token": "color/surface/default", "when": {"striped": ["false"]}},
+    {"part": "row", "property": "background", "token": "color/surface/striped", "when": {"striped": ["true"]}},
+    {"part": "row", "property": "highlight", "token": "color/highlight/background", "when": {"state": ["selected"]}},
+    {"part": "row", "property": "overlay", "token": "colors/state/{state}", "when": {"state": ["hovered", "focused"]}},
+    {"part": "row", "property": "border", "token": "color/border/default"},
+    {"part": "cell", "property": "height", "token": "size/{size}/row-height"},
+    {"part": "cell", "property": "padding-x", "token": "size/{size}/cell-padding-x"},
+    {"part": "cell", "property": "color", "token": "color/content/default", "when": {"state": ["default", "hovered", "focused", "selected"]}},
+    {"part": "cell", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
+    {"part": "cell", "property": "textStyle", "token": "Body/Small", "when": {"size": ["small"]}},
+    {"part": "cell", "property": "textStyle", "token": "Body/Medium", "when": {"size": ["medium"]}},
+    {"part": "cell", "property": "textStyle", "token": "Body/Large", "when": {"size": ["large"]}},
+    {"part": "selection", "property": "width", "token": "size/{size}/row-height"},
+    {"part": "empty-state", "property": "color", "token": "color/content/subtle"},
+    {"part": "loader", "property": "color", "token": "color/content/subtle"},
+    {"part": "row", "property": "focus-ring", "token": "colors/focus-ring", "when": {"state": ["focused"]}},
+    {"part": "row", "property": "focus-ring-width", "token": "sizes/focus-ring/width", "when": {"state": ["focused"]}}
+  ],
+  "a11y": {
+    "role": "grid (React Aria Table): column headers, rows and cells; sortable columns have aria-sort",
+    "requires": [
+      "An aria-label (or aria-labelledby) that names the table",
+      "One column with isRowHeader, whose cell names each row",
+      "A label for each column resizer (resizeLabel)"
+    ],
+    "keyboard": [
+      "Arrow keys move between rows and cells",
+      "Home / End, Page Up / Page Down",
+      "Space selects a row; Enter opens it (onRowAction)",
+      "Enter on a sortable column header sorts"
+    ]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Name each row with one row-header column (isRowHeader), usually the first, like the name of a file or person."
+      },
+      {
+        "text": "Turn on the stripes only for wide tables with many columns, where the eye loses the row."
+      },
+      {
+        "text": "Right-align numbers, so their digits line up."
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t use a table for layout, or for a single list of items; use a list or cards."
+      },
+      {
+        "text": "Don’t make every column sortable; sort by the columns people compare."
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Table",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Data Display/Table"
+  }
+}

@@ -14612,6 +14612,153 @@
             }
           }
         }
+      },
+      "surface": {
+        "default": {
+          "$type": "color",
+          "$value": "{colors.surface.default}",
+          "$description": "Shared by all data display components (tags, tables…). Background of rows and of the data area (table). Pair with color/content/default.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-surface-default)"
+              },
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.surface.default}"
+              }
+            }
+          }
+        },
+        "header": {
+          "$type": "color",
+          "$value": "{colors.surface.muted}",
+          "$description": "Shared by all data display components (tags, tables…). Background of the header row of a table. Pair with color/content/subtle.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-surface-header)"
+              },
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.surface.muted}"
+              }
+            }
+          }
+        },
+        "striped": {
+          "$type": "color",
+          "$value": "{colors.surface.subtle}",
+          "$description": "Shared by all data display components (tags, tables…). Background of every second row in the striped appearance (table).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-surface-striped)"
+              },
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.surface.subtle}"
+              }
+            }
+          }
+        }
+      },
+      "content": {
+        "default": {
+          "$type": "color",
+          "$value": "{colors.surface.on-surface.default}",
+          "$description": "Shared by all data display components (tags, tables…). Text of rows and cells (table).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-content-default)"
+              },
+              "scopes": [
+                "TEXT_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.surface.on-surface.default}"
+              }
+            }
+          }
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{colors.surface.on-surface.subtle}",
+          "$description": "Shared by all data display components (tags, tables…). Header labels, sort icons and empty or loading messages (table).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-content-subtle)"
+              },
+              "scopes": [
+                "TEXT_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.surface.on-surface.subtle}"
+              }
+            }
+          }
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{colors.border.subtle}",
+          "$description": "Shared by all data display components (tags, tables…). Lines between rows and around the data area (table).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-border-default)"
+              },
+              "scopes": [
+                "STROKE_COLOR"
+              ],
+              "modes": {
+                "Value": "{colors.border.subtle}"
+              }
+            }
+          }
+        }
+      },
+      "highlight": {
+        "background": {
+          "$type": "color",
+          "$value": "{colors.state.selected}",
+          "$description": "Shared by all data display components (tags, tables…). Background of a selected row (table): a translucent tint over the row. Pair with color/content/default.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-highlight-background)"
+              },
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.state.selected}"
+              }
+            }
+          }
+        }
       }
     },
     "size": {
@@ -14668,6 +14815,44 @@
             ],
             "modes": {
               "Value": "{sizes.spacing.2xs}"
+            }
+          }
+        }
+      },
+      "container-radius": {
+        "$type": "number",
+        "$value": "{sizes.border-radius.soft}",
+        "$description": "Shared by all data display components (tags, tables…). Corner radius of the data area (table): 0.5rem (8px).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Data Display",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-data-container-radius)"
+            },
+            "scopes": [
+              "CORNER_RADIUS"
+            ],
+            "modes": {
+              "Value": "{sizes.border-radius.soft}"
+            }
+          }
+        }
+      },
+      "handle-width": {
+        "$type": "number",
+        "$value": "{sizes.spacing.xs}",
+        "$description": "Shared by all data display components (tags, tables…). Width of a drag handle, e.g. the column resizer’s hit area: 0.5rem (8px).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Data Display",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-data-handle-width)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "modes": {
+              "Value": "{sizes.spacing.xs}"
             }
           }
         }
@@ -14764,6 +14949,44 @@
               ],
               "modes": {
                 "Value": "{sizes.spacing.2xs}"
+              }
+            }
+          }
+        },
+        "row-height": {
+          "$type": "number",
+          "$value": "{sizes.dimension.lg}",
+          "$description": "Shared by all data display components (tags, tables…). Minimum height of small rows, the header row included (table): 2rem (32px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-small-row-height)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.lg}"
+              }
+            }
+          }
+        },
+        "cell-padding-x": {
+          "$type": "number",
+          "$value": "{sizes.spacing.xs}",
+          "$description": "Shared by all data display components (tags, tables…). Horizontal padding of small cells: 0.5rem (8px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-small-cell-padding-x)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.xs}"
               }
             }
           }
@@ -14864,6 +15087,44 @@
               }
             }
           }
+        },
+        "row-height": {
+          "$type": "number",
+          "$value": "{sizes.dimension.2xl}",
+          "$description": "Shared by all data display components (tags, tables…). Minimum height of medium rows, the header row included (table): 2.5rem (40px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-medium-row-height)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.2xl}"
+              }
+            }
+          }
+        },
+        "cell-padding-x": {
+          "$type": "number",
+          "$value": "{sizes.spacing.sm}",
+          "$description": "Shared by all data display components (tags, tables…). Horizontal padding of medium cells: 0.75rem (12px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-medium-cell-padding-x)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.sm}"
+              }
+            }
+          }
         }
       },
       "large": {
@@ -14958,6 +15219,44 @@
               ],
               "modes": {
                 "Value": "{sizes.spacing.xs}"
+              }
+            }
+          }
+        },
+        "row-height": {
+          "$type": "number",
+          "$value": "{sizes.dimension.4xl}",
+          "$description": "Shared by all data display components (tags, tables…). Minimum height of large rows, the header row included (table): 3rem (48px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-large-row-height)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.4xl}"
+              }
+            }
+          }
+        },
+        "cell-padding-x": {
+          "$type": "number",
+          "$value": "{sizes.spacing.md}",
+          "$description": "Shared by all data display components (tags, tables…). Horizontal padding of large cells: 1rem (16px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Data Display",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-data-large-cell-padding-x)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.md}"
               }
             }
           }
