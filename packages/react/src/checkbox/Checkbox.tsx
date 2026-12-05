@@ -19,12 +19,13 @@ export interface CheckboxProps extends Omit<AriaCheckboxProps, 'className' | 'st
 
 // Checked, Indeterminate and Invalid are React Aria props (isSelected, isIndeterminate,
 // isInvalid); React Aria reflects them as data-selected, data-indeterminate and data-invalid.
-// The label is the ControlLabel building block.
+// The label is the ControlLabel building block. A parent can pass data-part with its own
+// anatomy name (e.g. "checkbox" in a Table).
 export function Checkbox({ size: sizeProp, children, className, ...rest }: CheckboxProps) {
   const group = useCheckboxGroupContext();
   const size = sizeProp ?? group?.size ?? contract.props.size.default;
   return (
-    <AriaCheckbox {...rest} className={[styles.checkbox, className].filter(Boolean).join(' ')} data-size={size} data-part="container">
+    <AriaCheckbox data-part="container" {...rest} className={[styles.checkbox, className].filter(Boolean).join(' ')} data-size={size}>
       {({ isSelected, isIndeterminate, isDisabled }) => (
         <>
           <span className={styles.box} data-part="box" aria-hidden="true">

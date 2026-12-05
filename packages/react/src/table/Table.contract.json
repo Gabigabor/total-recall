@@ -2,7 +2,7 @@
   "$schema": "../../../contracts/contract.schema.json",
   "name": "Table",
   "status": "beta",
-  "description": "Rows of data in columns, built on React Aria’s Table: sort by a column, select rows (a selection column with the Checkbox component), open a row, move with the keyboard, resize columns and load more rows as you scroll. The parts are Table, TableHeader, Column, TableBody, Row, Cell and TableLoadMoreItem.",
+  "description": "Rows of data in columns, built on React Aria’s Table: sort by a column, select rows (a selection column with a Checkbox), open a row, move with the keyboard, resize columns and load more rows as you scroll. The parts are Table, TableHeader, Column, TableBody, Row, Cell and TableLoadMoreItem.",
   "category": "data-display",
   "anatomy": [
     "container",
@@ -14,6 +14,7 @@
     "row",
     "cell",
     "selection",
+    "checkbox",
     "empty-state",
     "loader"
   ],
@@ -123,5 +124,8 @@
   },
   "storybook": {
     "title": "Data Display/Table"
+  },
+  "components": {
+    "checkbox": "Checkbox"
   }
 }

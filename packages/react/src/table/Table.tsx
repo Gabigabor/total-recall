@@ -95,7 +95,7 @@ export function TableHeader<T extends object>({ columns, children, className, ..
     <AriaTableHeader {...rest} className={cx(styles.header, className)} data-part="header">
       {selectionBehavior === 'toggle' && selectionMode !== 'none' && (
         <AriaColumn className={cx(styles.column, styles.selectionColumn)} width={selectionWidth} minWidth={selectionWidth} data-part="selection">
-          {selectionMode === 'multiple' && <Checkbox slot="selection" size={size} />}
+          {selectionMode === 'multiple' && <Checkbox slot="selection" size={size} data-part="checkbox" />}
         </AriaColumn>
       )}
       <Collection items={columns}>{children}</Collection>
@@ -169,7 +169,7 @@ export function Row<T extends object>({ id, columns, children, className, ...res
     <AriaRow id={id} {...rest} className={cx(styles.row, className)} data-part="row">
       {selectionBehavior === 'toggle' && selectionMode !== 'none' && (
         <AriaCell className={cx(styles.cell, styles.selectionCell)} data-part="selection">
-          <Checkbox slot="selection" size={size} />
+          <Checkbox slot="selection" size={size} data-part="checkbox" />
         </AriaCell>
       )}
       <Collection items={columns}>{children}</Collection>

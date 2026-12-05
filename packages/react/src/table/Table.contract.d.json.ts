@@ -3,9 +3,9 @@
 declare const contract: {
   readonly "name": "Table";
   readonly "status": "beta";
-  readonly "description": "Rows of data in columns, built on React Aria’s Table: sort by a column, select rows (a selection column with the Checkbox component), open a row, move with the keyboard, resize columns and load more rows as you scroll. The parts are Table, TableHeader, Column, TableBody, Row, Cell and TableLoadMoreItem.";
+  readonly "description": "Rows of data in columns, built on React Aria’s Table: sort by a column, select rows (a selection column with a Checkbox), open a row, move with the keyboard, resize columns and load more rows as you scroll. The parts are Table, TableHeader, Column, TableBody, Row, Cell and TableLoadMoreItem.";
   readonly "category": "data-display";
-  readonly "anatomy": readonly ["container", "header", "column", "sort-icon", "resizer", "body", "row", "cell", "selection", "empty-state", "loader"];
+  readonly "anatomy": readonly ["container", "header", "column", "sort-icon", "resizer", "body", "row", "cell", "selection", "checkbox", "empty-state", "loader"];
   readonly "icons": {
     readonly "sort-icon": readonly ["chevron-up", "chevron-down"];
   };
@@ -236,6 +236,9 @@ declare const contract: {
   };
   readonly "storybook": {
     readonly "title": "Data Display/Table";
+  };
+  readonly "components": {
+    readonly "checkbox": "Checkbox";
   };
 };
 export default contract;
