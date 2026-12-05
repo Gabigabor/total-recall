@@ -11,7 +11,7 @@ const meta = {
   title: 'Inputs/Control Label',
   component: ControlLabel,
   tags: ['autodocs'],
-  args: { children: 'Remember me', size: size.default, isDisabled: false },
+  args: { children: 'Remember me', size: size.default, isRequired: false, isDisabled: false },
   argTypes: {
     children: {
       name: 'Label',
@@ -25,6 +25,12 @@ const meta = {
       options: size.values,
       description: `${size.description} Prop: \`size\`.`,
       table: { type: { summary: union(size.values) }, defaultValue: { summary: size.default } },
+    },
+    isRequired: {
+      name: contract.props.required.figma,
+      control: 'boolean',
+      description: `${contract.props.required.description} Prop: \`isRequired\`.`,
+      table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     isDisabled: {
       name: 'Disabled',
@@ -41,8 +47,8 @@ const meta = {
     },
     tokenInspector: { selector: '[data-part="container"]' },
     contract,
-    contractDocs: { selector: '[data-part="container"]', anatomy: { children: 'Label' } },
-    controls: { include: ['Label', size.figma, 'Disabled'] },
+    contractDocs: { selector: '[data-part="container"]', anatomy: { children: 'Label', isRequired: true } },
+    controls: { include: ['Label', size.figma, contract.props.required.figma, 'Disabled'] },
   },
 } satisfies Meta<typeof ControlLabel>;
 

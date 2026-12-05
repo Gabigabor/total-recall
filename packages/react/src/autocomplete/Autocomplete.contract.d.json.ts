@@ -34,6 +34,20 @@ declare const contract: {
         };
       };
     };
+    readonly "required": {
+      readonly "values": readonly ["false", "true"];
+      readonly "default": "false";
+      readonly "figma": "Required";
+      readonly "description": "It must be filled in: an asterisk after the label, and a required check on submit (the error message then says what is missing).";
+      readonly "args": {
+        readonly "false": {
+          readonly "isRequired": false;
+        };
+        readonly "true": {
+          readonly "isRequired": true;
+        };
+      };
+    };
   };
   readonly "states": readonly ["default", "hovered", "focused", "disabled"];
   readonly "stateTokenNames": {

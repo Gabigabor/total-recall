@@ -22,7 +22,7 @@ const meta = {
     rows: 3,
     size: size.default,
     isInvalid: false,
-    isDisabled: false,
+    isRequired: false, isDisabled: false,
   },
   argTypes: {
     label: {
@@ -68,6 +68,12 @@ const meta = {
       description: `${invalid.description} Prop: \`isInvalid\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
+    isRequired: {
+      name: contract.props.required.figma,
+      control: 'boolean',
+      description: `${contract.props.required.description} Prop: \`isRequired\`.`,
+      table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
+    },
     isDisabled: {
       name: 'Disabled',
       control: 'boolean',
@@ -84,7 +90,7 @@ const meta = {
     tokenInspector: { selector: 'div[data-part="container"]' },
     contract,
     contractDocs: { selector: 'div[data-part="container"]', anatomy: { defaultValue: 'The parcel arrived open.' } },
-    controls: { include: ['Label', 'Placeholder', 'Description', 'Error message', 'Rows', size.figma, invalid.figma, 'Disabled'] },
+    controls: { include: ['Label', 'Placeholder', 'Description', 'Error message', 'Rows', size.figma, invalid.figma, contract.props.required.figma, 'Disabled'] },
   },
   render: ({ invalid: _invalid, ...args }) => <Textarea {...args} />,
 } satisfies Meta<TextareaStoryArgs>;

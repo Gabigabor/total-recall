@@ -5,13 +5,27 @@ declare const contract: {
   readonly "status": "beta";
   readonly "description": "The text next to a selection control, which names the option or setting. A building block: Checkbox and Switch use it, and so can Radio and any new control.";
   readonly "category": "inputs";
-  readonly "anatomy": readonly ["container"];
+  readonly "anatomy": readonly ["container", "required-indicator"];
   readonly "props": {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
       readonly "figma": "Size";
       readonly "description": "Matches the control it names: Body/Small, Body/Medium or Body/Large.";
+    };
+    readonly "required": {
+      readonly "values": readonly ["false", "true"];
+      readonly "default": "false";
+      readonly "figma": "Required";
+      readonly "description": "Adds an asterisk after the text, in the label’s colour, when the control must be filled in. The control itself is marked required for assistive technology; the asterisk is hidden from it.";
+      readonly "args": {
+        readonly "false": {
+          readonly "isRequired": false;
+        };
+        readonly "true": {
+          readonly "isRequired": true;
+        };
+      };
     };
   };
   readonly "states": readonly ["default", "disabled"];
@@ -49,6 +63,46 @@ declare const contract: {
     readonly "token": "Body/Large";
     readonly "when": {
       readonly "size": readonly ["large"];
+    };
+  }, {
+    readonly "part": "required-indicator";
+    readonly "property": "color";
+    readonly "token": "color/content/default";
+    readonly "when": {
+      readonly "state": readonly ["default"];
+      readonly "required": readonly ["true"];
+    };
+  }, {
+    readonly "part": "required-indicator";
+    readonly "property": "color";
+    readonly "token": "colors/surface/on-surface/disabled";
+    readonly "when": {
+      readonly "state": readonly ["disabled"];
+      readonly "required": readonly ["true"];
+    };
+  }, {
+    readonly "part": "required-indicator";
+    readonly "property": "textStyle";
+    readonly "token": "Body/Small";
+    readonly "when": {
+      readonly "size": readonly ["small"];
+      readonly "required": readonly ["true"];
+    };
+  }, {
+    readonly "part": "required-indicator";
+    readonly "property": "textStyle";
+    readonly "token": "Body/Medium";
+    readonly "when": {
+      readonly "size": readonly ["medium"];
+      readonly "required": readonly ["true"];
+    };
+  }, {
+    readonly "part": "required-indicator";
+    readonly "property": "textStyle";
+    readonly "token": "Body/Large";
+    readonly "when": {
+      readonly "size": readonly ["large"];
+      readonly "required": readonly ["true"];
     };
   }];
   readonly "a11y": {

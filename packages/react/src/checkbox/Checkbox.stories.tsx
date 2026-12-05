@@ -21,7 +21,7 @@ const meta = {
     size: size.default,
     checked: checked.default,
     isInvalid: false,
-    isDisabled: false,
+    isRequired: false, isDisabled: false,
   },
   argTypes: {
     children: {
@@ -50,6 +50,12 @@ const meta = {
       description: `${invalid.description} Prop: \`isInvalid\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
+    isRequired: {
+      name: contract.props.required.figma,
+      control: 'boolean',
+      description: `${contract.props.required.description} Prop: \`isRequired\`.`,
+      table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
+    },
     isDisabled: {
       name: 'Disabled',
       control: 'boolean',
@@ -66,7 +72,7 @@ const meta = {
     tokenInspector: { selector: 'label[data-part="container"]' },
     contract,
     contractDocs: { selector: 'label[data-part="container"]', anatomy: { checked: 'checked', children: 'Label' } },
-    controls: { include: ['Label', size.figma, checked.figma, invalid.figma, 'Disabled'] },
+    controls: { include: ['Label', size.figma, checked.figma, invalid.figma, contract.props.required.figma, 'Disabled'] },
   },
   // Checked starts the box in that state; clicking still toggles it. Changing the control remounts it.
   render: ({ checked: value = 'unchecked', invalid: _invalid, ...args }) => {

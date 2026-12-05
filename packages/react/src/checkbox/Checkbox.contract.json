@@ -50,6 +50,20 @@
           "isInvalid": true
         }
       }
+    },
+    "required": {
+      "values": ["false", "true"],
+      "default": "false",
+      "figma": "Required",
+      "description": "It must be checked to go on (e.g. accepting the terms): an asterisk after the label, and a native required check on submit.",
+      "args": {
+        "false": {
+          "isRequired": false
+        },
+        "true": {
+          "isRequired": true
+        }
+      }
     }
   },
   "states": ["default", "hovered", "pressed", "focused", "disabled"],

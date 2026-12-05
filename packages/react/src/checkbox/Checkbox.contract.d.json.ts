@@ -52,6 +52,20 @@ declare const contract: {
         };
       };
     };
+    readonly "required": {
+      readonly "values": readonly ["false", "true"];
+      readonly "default": "false";
+      readonly "figma": "Required";
+      readonly "description": "It must be checked to go on (e.g. accepting the terms): an asterisk after the label, and a native required check on submit.";
+      readonly "args": {
+        readonly "false": {
+          readonly "isRequired": false;
+        };
+        readonly "true": {
+          readonly "isRequired": true;
+        };
+      };
+    };
   };
   readonly "states": readonly ["default", "hovered", "pressed", "focused", "disabled"];
   readonly "stateTokenNames": {

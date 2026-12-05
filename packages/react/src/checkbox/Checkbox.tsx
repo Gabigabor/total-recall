@@ -35,7 +35,7 @@ export function Checkbox({ size: sizeProp, children, className, ...rest }: Check
             <span className={styles.focusRing} data-part="focus-ring" />
           </span>
           {children != null && (
-            <ControlLabel size={size} isDisabled={isDisabled} data-part="label">
+            <ControlLabel size={size} isDisabled={isDisabled} isRequired={rest.isRequired} data-part="label">
               {children}
             </ControlLabel>
           )}

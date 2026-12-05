@@ -61,7 +61,7 @@ export function Select<T extends object>({
       {({ isInvalid, isDisabled }) => (
         <>
           {label != null && label !== '' && (
-            <FormLabel size={size} isDisabled={isDisabled} data-part="label">
+            <FormLabel size={size} isDisabled={isDisabled} isRequired={rest.isRequired} data-part="label">
               {label}
             </FormLabel>
           )}
