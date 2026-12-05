@@ -11,6 +11,8 @@ export interface ControlLabelProps extends Omit<HTMLAttributes<HTMLSpanElement>,
   size?: ControlLabelSize;
   /** Shows the disabled colour, when the control it names is disabled. */
   isDisabled?: boolean;
+  /** Adds the required asterisk after the text (hidden from assistive technology, which reads the control’s own required state). */
+  isRequired?: boolean;
   children?: ReactNode;
   className?: string;
 }
@@ -26,7 +28,7 @@ const STYLE: Record<ControlLabelSize, string> = {
  * Radio), so its text names the control. A parent component passes data-part with its own
  * anatomy name (e.g. "label").
  */
-export function ControlLabel({ size = contract.props.size.default, isDisabled, children, className, ...rest }: ControlLabelProps) {
+export function ControlLabel({ size = contract.props.size.default, isDisabled, isRequired, children, className, ...rest }: ControlLabelProps) {
   return (
     <span
       data-part="container"
@@ -36,6 +38,11 @@ export function ControlLabel({ size = contract.props.size.default, isDisabled, c
       data-disabled={isDisabled || undefined}
     >
       {children}
+      {isRequired && (
+        <span className={styles.required} data-part="required-indicator" aria-hidden="true">
+          {'\u00a0*'}
+        </span>
+      )}
     </span>
   );
 }

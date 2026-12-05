@@ -51,7 +51,7 @@ export function CheckboxGroup({
       {({ isInvalid, isDisabled }) => (
         <CheckboxGroupContext.Provider value={{ size }}>
           {label != null && label !== '' && (
-            <FormLabel size={size} isDisabled={isDisabled} data-part="label">
+            <FormLabel size={size} isDisabled={isDisabled} isRequired={rest.isRequired} data-part="label">
               {label}
             </FormLabel>
           )}

@@ -57,7 +57,7 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   group (Storybook sidebar, later Figma pages), not the token collection (`category`):
   - **Buttons**: actions and toggles (Button, Icon Button, Toggle Button, Button Group,
     Toggle Button Group, Split Button).
-  - **Inputs**: form controls and their building blocks (Text Field, Select, Checkbox, Checkbox
+  - **Inputs**: form controls and their building blocks (Text Field, Textarea, Select, Autocomplete, Checkbox, Checkbox
     Group, Radio, Radio Group, Switch,
     Form Label, Form Helper Text, Control Label, Menu Item).
   - **Containers**: elements that hold other content (Card, Accordion, Accordion Item, Side
@@ -89,6 +89,15 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   use `colors/state/inverse/disabled` for all of them. Unfilled surfaces (an
   empty field, an unchecked box) keep their normal background. A colour that applies only when
   disabled must be one of these tokens **(checked)**.
+  Disabled text is low contrast on purpose; WCAG exempts it. Storybook's accessibility check
+  skips the contrast rule on anything with `data-disabled` or inside it, so a disabled
+  component, and its label and helper text building blocks, must carry `data-disabled`.
+- **Required**: every control that takes a value people may have to give (fields, selects,
+  autocompletes, a single checkbox, checkbox and radio groups) has a `required` prop in its
+  contract (Figma property **Required**, React `isRequired`) and a Required control in its
+  stories. The component passes `isRequired` to React Aria (required state and validation) and
+  to its FormLabel or ControlLabel, which adds an asterisk in the label’s colour, hidden from
+  assistive technology. Switches, toggles, buttons and single radios have no Required setting.
 - CSS uses only `var(--ingrid-…)` category tokens, text-style classes and the shared tokens;
   no raw values **(checked by `pnpm lint:css`)**. Sizes come out of the tokens as rem.
 

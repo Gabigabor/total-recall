@@ -1,0 +1,139 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "Autocomplete",
+  "status": "beta",
+  "description": "A text field that suggests matching options as you type, in a list that opens under it; pick one with the mouse or the arrow keys and Enter. Hovered and Focused come from React Aria.",
+  "category": "inputs",
+  "anatomy": [
+    "container",
+    "label",
+    "field",
+    "value",
+    "button",
+    "icon",
+    "description",
+    "error-message",
+    "state-overlay",
+    "focus-ring",
+    "menu",
+    "option"
+  ],
+  "components": {
+    "label": "FormLabel",
+    "description": "FormHelperText",
+    "error-message": "FormHelperText",
+    "menu": "Menu",
+    "option": "MenuItem"
+  },
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Field and option height: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px)."
+    },
+    "invalid": {
+      "values": ["false", "true"],
+      "default": "false",
+      "figma": "Invalid",
+      "description": "Shows the error border and the error message instead of the helper text.",
+      "args": {
+        "false": {
+          "isInvalid": false
+        },
+        "true": {
+          "isInvalid": true
+        }
+      }
+    },
+    "required": {
+      "values": ["false", "true"],
+      "default": "false",
+      "figma": "Required",
+      "description": "It must be filled in: an asterisk after the label, and a required check on submit (the error message then says what is missing).",
+      "args": {
+        "false": {
+          "isRequired": false
+        },
+        "true": {
+          "isRequired": true
+        }
+      }
+    }
+  },
+  "states": ["default", "hovered", "focused", "disabled"],
+  "stateTokenNames": {
+    "hovered": "hover",
+    "focused": "focus"
+  },
+  "tokens": [
+    {"part": "container", "property": "gap", "token": "size/stack-gap"},
+    {"part": "field", "property": "height", "token": "size/{size}/height"},
+    {"part": "field", "property": "padding-x", "token": "size/{size}/padding-x"},
+    {"part": "field", "property": "corner-radius", "token": "size/border-radius"},
+    {"part": "field", "property": "border-width", "token": "size/border-width"},
+    {"part": "field", "property": "background", "token": "color/surface/default"},
+    {"part": "field", "property": "border", "token": "color/border/default", "when": {"invalid": ["false"], "state": ["default", "hovered", "focused"]}},
+    {"part": "field", "property": "border", "token": "color/border/error", "when": {"invalid": ["true"], "state": ["default", "hovered", "focused"]}},
+    {"part": "field", "property": "border", "token": "colors/border/disabled", "when": {"state": ["disabled"]}},
+    {"part": "value", "property": "color", "token": "color/content/default", "when": {"state": ["default", "hovered", "focused"]}},
+    {"part": "value", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
+    {"part": "value", "property": "placeholder-color", "token": "color/content/placeholder", "when": {"state": ["default", "hovered", "focused"]}},
+    {"part": "value", "property": "placeholder-color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
+    {"part": "value", "property": "textStyle", "token": "Body/Small", "when": {"size": ["small"]}},
+    {"part": "value", "property": "textStyle", "token": "Body/Medium", "when": {"size": ["medium"]}},
+    {"part": "value", "property": "textStyle", "token": "Body/Large", "when": {"size": ["large"]}},
+    {"part": "state-overlay", "property": "fill", "token": "colors/state/hover", "when": {"state": ["hovered"]}},
+    {"part": "field", "property": "gap", "token": "size/{size}/gap"},
+    {"part": "icon", "property": "size", "token": "size/{size}/icon-size"},
+    {"part": "icon", "property": "color", "token": "color/content/default", "when": {"state": ["default", "hovered", "focused"]}},
+    {"part": "icon", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
+    {"part": "focus-ring", "property": "stroke", "token": "colors/focus-ring", "when": {"state": ["focused"]}},
+    {"part": "focus-ring", "property": "stroke-width", "token": "sizes/focus-ring/width", "when": {"state": ["focused"]}},
+    {"part": "focus-ring", "property": "offset", "token": "sizes/focus-ring/offset", "when": {"state": ["focused"]}}
+  ],
+  "a11y": {
+    "role": "combobox with a listbox of options",
+    "requires": ["A visible label", "Options with short, distinct text"],
+    "keyboard": [
+      "Typing filters the options",
+      "Down / Up: open the list and move through it",
+      "Enter: pick the option",
+      "Escape: close the list, then clear the text"
+    ]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Use it for long lists people know the answer to, like countries or cities; for a few options, use a select or radios.",
+        "example": [
+          {"label": "Country", "placeholder": "Start typing a country"}
+        ]
+      },
+      {
+        "text": "Say in the placeholder or helper text that typing narrows the list."
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t use it for free text that doesn’t come from a list; use a text field."
+      },
+      {
+        "text": "Don’t write an error that only says something is wrong; say what to pick.",
+        "example": [
+          {"label": "Country", "invalid": "true", "isInvalid": true, "errorMessage": "Invalid input."}
+        ]
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Autocomplete",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Inputs/Autocomplete"
+  },
+  "icons": {
+    "icon": ["chevron-down"]
+  }
+}

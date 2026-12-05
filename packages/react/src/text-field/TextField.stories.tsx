@@ -21,7 +21,7 @@ const meta = {
     errorMessage: 'Add the part after @, e.g. name@example.com.',
     size: size.default,
     isInvalid: false,
-    isDisabled: false,
+    isRequired: false, isDisabled: false,
   },
   argTypes: {
     label: {
@@ -61,6 +61,12 @@ const meta = {
       description: `${invalid.description} Prop: \`isInvalid\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
+    isRequired: {
+      name: contract.props.required.figma,
+      control: 'boolean',
+      description: `${contract.props.required.description} Prop: \`isRequired\`.`,
+      table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
+    },
     isDisabled: {
       name: 'Disabled',
       control: 'boolean',
@@ -77,7 +83,7 @@ const meta = {
     tokenInspector: { selector: 'div[data-part="container"]' },
     contract,
     contractDocs: { selector: 'div[data-part="container"]', anatomy: { defaultValue: 'name@example.com' } },
-    controls: { include: ['Label', 'Placeholder', 'Description', 'Error message', size.figma, invalid.figma, 'Disabled'] },
+    controls: { include: ['Label', 'Placeholder', 'Description', 'Error message', size.figma, invalid.figma, contract.props.required.figma, 'Disabled'] },
   },
   render: ({ invalid: _invalid, ...args }) => <TextField {...args} />,
 } satisfies Meta<TextFieldStoryArgs>;

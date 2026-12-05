@@ -44,6 +44,20 @@
           "isInvalid": true
         }
       }
+    },
+    "required": {
+      "values": ["false", "true"],
+      "default": "false",
+      "figma": "Required",
+      "description": "An option must be chosen: an asterisk after the group label, and a required check on submit.",
+      "args": {
+        "false": {
+          "isRequired": false
+        },
+        "true": {
+          "isRequired": true
+        }
+      }
     }
   },
   "states": ["default", "disabled"],

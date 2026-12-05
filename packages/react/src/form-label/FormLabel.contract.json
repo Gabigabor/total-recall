@@ -4,13 +4,27 @@
   "status": "beta",
   "description": "The label of a form control. A building block: Text Field and Select use it, and so can any new field.",
   "category": "inputs",
-  "anatomy": ["container"],
+  "anatomy": ["container", "required-indicator"],
   "props": {
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
       "figma": "Size",
       "description": "Matches the field it labels: Label/Small, Label/Medium or Label/Large."
+    },
+    "required": {
+      "values": ["false", "true"],
+      "default": "false",
+      "figma": "Required",
+      "description": "Adds an asterisk after the text, in the label’s colour, when the control must be filled in. The control itself is marked required for assistive technology; the asterisk is hidden from it.",
+      "args": {
+        "false": {
+          "isRequired": false
+        },
+        "true": {
+          "isRequired": true
+        }
+      }
     }
   },
   "states": ["default", "disabled"],
@@ -19,7 +33,12 @@
     {"part": "container", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
     {"part": "container", "property": "textStyle", "token": "Label/Small", "when": {"size": ["small"]}},
     {"part": "container", "property": "textStyle", "token": "Label/Medium", "when": {"size": ["medium"]}},
-    {"part": "container", "property": "textStyle", "token": "Label/Large", "when": {"size": ["large"]}}
+    {"part": "container", "property": "textStyle", "token": "Label/Large", "when": {"size": ["large"]}},
+    {"part": "required-indicator", "property": "color", "token": "color/content/default", "when": {"state": ["default"], "required": ["true"]}},
+    {"part": "required-indicator", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"], "required": ["true"]}},
+    {"part": "required-indicator", "property": "textStyle", "token": "Label/Small", "when": {"size": ["small"], "required": ["true"]}},
+    {"part": "required-indicator", "property": "textStyle", "token": "Label/Medium", "when": {"size": ["medium"], "required": ["true"]}},
+    {"part": "required-indicator", "property": "textStyle", "token": "Label/Large", "when": {"size": ["large"], "required": ["true"]}}
   ],
   "a11y": {
     "role": "label",
