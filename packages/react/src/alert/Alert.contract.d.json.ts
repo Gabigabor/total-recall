@@ -7,6 +7,7 @@ declare const contract: {
   readonly "category": "feedback";
   readonly "anatomy": readonly ["container", "icon", "title", "description", "action", "close"];
   readonly "components": {
+    readonly "action": "Button";
     readonly "close": "IconButton";
   };
   readonly "icons": {

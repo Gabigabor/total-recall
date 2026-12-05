@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Alert } from './Alert.tsx';
 import contract from './Alert.contract.json';
-import { Button } from '../button/Button.tsx';
 
 const { variant, dismissable } = contract.props;
 
@@ -42,7 +41,7 @@ const meta = {
       description: `${dismissable.description} Prop: \`isDismissable\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
-    action: { table: { disable: true } },
+    action: { name: 'Action', control: 'object', description: 'One action, `{ label, onAction }`, drawn as a text Button. Prop: `action`.', table: { type: { summary: '{ label: string; onAction?: () => void }' } } },
   },
   parameters: {
     docs: {
@@ -54,10 +53,10 @@ const meta = {
     contract,
     contractDocs: {
       selector: 'div[data-part="container"]',
-      anatomy: { isDismissable: true, action: <Button appearance="text" variant="neutral" size="small">Reload</Button> },
+      anatomy: { isDismissable: true, action: { label: 'Reload' } },
       stackVariants: true,
     },
-    controls: { include: ['Title', 'Description', variant.figma, dismissable.figma] },
+    controls: { include: ['Title', 'Description', variant.figma, dismissable.figma, 'Action'] },
   },
   render: (args) => (
     <div style={{ maxWidth: 560 }}>
@@ -89,7 +88,7 @@ export const ErrorAlert: Story = {
     title: examples.error.heading,
     children: examples.error.text,
     isDismissable: true,
-    action: <Button appearance="text" variant="neutral" size="small">Try again</Button>,
+    action: { label: 'Try again' },
   },
 };
 

@@ -6,6 +6,7 @@
   "category": "feedback",
   "anatomy": ["container", "icon", "title", "description", "action", "close"],
   "components": {
+    "action": "Button",
     "close": "IconButton"
   },
   "icons": {

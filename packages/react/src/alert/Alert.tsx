@@ -3,6 +3,7 @@ import { textStyles } from '@updown/tokens';
 import type { PropValue } from '@updown/contracts';
 import { Icon } from '@updown/icons';
 import contract from './Alert.contract.json';
+import { Button } from '../button/Button.tsx';
 import { IconButton } from '../icon-button/IconButton.tsx';
 import styles from './Alert.module.css';
 
@@ -23,8 +24,8 @@ export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'classN
   title: ReactNode;
   /** More detail, and what to do next. */
   children?: ReactNode;
-  /** An action, e.g. a text Button (“Try again”). */
-  action?: ReactNode;
+  /** One action, e.g. { label: 'Try again', onAction }: drawn as a text Button. */
+  action?: { label: string; onAction?: () => void };
   /** Shows a close button; onDismiss is called when it is pressed. */
   isDismissable?: boolean;
   onDismiss?: () => void;
@@ -62,9 +63,9 @@ export function Alert({
         )}
       </div>
       {action != null && (
-        <div className={styles.action} data-part="action">
-          {action}
-        </div>
+        <Button appearance="text" variant="neutral" size="small" onPress={action.onAction} className={styles.action} data-part="action">
+          {action.label}
+        </Button>
       )}
       {isDismissable && (
         <IconButton appearance="text" variant="neutral" size="small" icon="close" aria-label={closeLabel} onPress={onDismiss} data-part="close" />

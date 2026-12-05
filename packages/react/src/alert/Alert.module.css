@@ -42,7 +42,6 @@
 }
 
 .action {
-  display: flex;
   flex: none;
   align-self: center;
 }
