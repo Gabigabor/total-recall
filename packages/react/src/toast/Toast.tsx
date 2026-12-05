@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import {
-  Button,
   Text,
   UNSTABLE_Toast as AriaToast,
   UNSTABLE_ToastContent as AriaToastContent,
@@ -12,6 +11,8 @@ import { textStyles } from '@updown/tokens';
 import type { PropValue } from '@updown/contracts';
 import { Icon } from '@updown/icons';
 import contract from './Toast.contract.json';
+import { Button } from '../button/Button.tsx';
+import { IconButton } from '../icon-button/IconButton.tsx';
 import styles from './Toast.module.css';
 
 export type ToastVariant = PropValue<typeof contract, 'variant'>;
@@ -53,6 +54,9 @@ interface PartsProps extends ToastContent {
   live: boolean;
 }
 
+// A toast is an Alert turned inside out (the alert's content colour is its background) and is
+// locked to Light mode (data-theme="light"), so it stays dark and the inverse text Button and
+// Icon Button read on every variant.
 // The parts inside a toast; inside a real toast, title and description name and describe it.
 function ToastParts({ variant = contract.props.variant.default, title, description, action, closeLabel, onClose, live }: PartsProps) {
   const TitleTag = live ? Text : 'div';
@@ -75,25 +79,28 @@ function ToastParts({ variant = contract.props.variant.default, title, descripti
         <Button
           // Inside a live toast, React Aria reserves Button slots for close; slot={null} opts out.
           slot={null}
-          className={[styles.action, textStyles['Label/Large']].join(' ')}
+          appearance="text"
+          variant="inverse"
+          size="small"
           onPress={() => {
             action.onAction?.();
             onClose?.();
           }}
           data-part="action"
         >
-          <span className={styles.overlay} data-part="state-overlay" aria-hidden="true" />
-          <span className={styles.actionLabel}>{action.label}</span>
-          <span className={styles.focusRing} data-part="focus-ring" aria-hidden="true" />
+          {action.label}
         </Button>
       )}
-      <Button className={styles.close} aria-label={closeLabel} onPress={onClose} {...(live ? { slot: 'close' } : {})} data-part="close">
-        <span className={styles.overlay} aria-hidden="true" />
-        <span className={styles.closeIcon} aria-hidden="true">
-          <Icon name="close" />
-        </span>
-        <span className={styles.focusRing} aria-hidden="true" />
-      </Button>
+      <IconButton
+        appearance="text"
+        variant="inverse"
+        size="small"
+        icon="close"
+        aria-label={closeLabel}
+        onPress={onClose}
+        {...(live ? { slot: 'close' } : {})}
+        data-part="close"
+      />
     </>
   );
 }
@@ -107,7 +114,7 @@ export interface ToastPanelProps extends ToastContent {
 /** One toast drawn in place, without the queue: for previews and documentation. */
 export function ToastPanel({ variant = contract.props.variant.default, closeLabel = 'Close', className, ...content }: ToastPanelProps) {
   return (
-    <div className={[styles.toast, className].filter(Boolean).join(' ')} data-variant={variant} data-part="container">
+    <div className={[styles.toast, className].filter(Boolean).join(' ')} data-variant={variant} data-theme="light" data-part="container">
       <ToastParts {...content} variant={variant} closeLabel={closeLabel} live={false} />
     </div>
   );
@@ -128,7 +135,7 @@ export function ToastRegion({ queue = toastQueue, closeLabel = 'Close', classNam
       {({ toast }: { toast: QueuedToast<ToastContent> }) => {
         const variant = toast.content.variant ?? contract.props.variant.default;
         return (
-          <AriaToast toast={toast} className={styles.toast} data-variant={variant} data-part="container">
+          <AriaToast toast={toast} className={styles.toast} data-variant={variant} data-theme="light" data-part="container">
             <AriaToastContent className={styles.content}>
               <ToastParts {...toast.content} variant={variant} closeLabel={closeLabel} onClose={() => queue.close(toast.key)} live />
             </AriaToastContent>

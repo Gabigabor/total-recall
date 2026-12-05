@@ -3,12 +3,11 @@
 declare const contract: {
   readonly "name": "Toast";
   readonly "status": "beta";
-  readonly "description": "A short message that floats over the page after something happened (Saved, Message sent), with an optional action such as Undo. It closes by itself after a few seconds, or with its close button. Toasts stack in the toast region at the bottom of the screen.";
+  readonly "description": "A short message that floats over the page after something happened (Saved, Message sent), with an optional action such as Undo. It closes by itself after a few seconds, or with its close button. Toasts stack in the toast region at the bottom of the screen. It is an Alert turned inside out (the alert’s content colour is its background) and always uses the Light mode colours, so it stands out on any page.";
   readonly "category": "feedback";
-  readonly "anatomy": readonly ["region", "container", "icon", "title", "description", "action", "close", "state-overlay", "focus-ring"];
+  readonly "anatomy": readonly ["region", "container", "icon", "title", "description", "action", "close"];
   readonly "icons": {
     readonly "icon": readonly ["info", "success", "warning", "error"];
-    readonly "close": readonly ["close"];
   };
   readonly "props": {
     readonly "variant": {
@@ -18,12 +17,7 @@ declare const contract: {
       readonly "description": "Neutral for plain confirmations (Saved); Info, Success, Warning and Error when the toast reports a status, with a matching icon.";
     };
   };
-  readonly "states": readonly ["default", "hovered", "pressed", "focused"];
-  readonly "stateTokenNames": {
-    readonly "hovered": "hover";
-    readonly "pressed": "pressed";
-    readonly "focused": "focus";
-  };
+  readonly "states": readonly ["default"];
   readonly "tokens": readonly [{
     readonly "part": "region";
     readonly "property": "inset";
@@ -35,7 +29,7 @@ declare const contract: {
   }, {
     readonly "part": "container";
     readonly "property": "background";
-    readonly "token": "color/{variant}/bold/background";
+    readonly "token": "color/{variant}/inverse/background";
   }, {
     readonly "part": "container";
     readonly "property": "corner-radius";
@@ -55,7 +49,7 @@ declare const contract: {
   }, {
     readonly "part": "icon";
     readonly "property": "color";
-    readonly "token": "color/{variant}/bold/content";
+    readonly "token": "color/{variant}/inverse/content";
   }, {
     readonly "part": "icon";
     readonly "property": "size";
@@ -63,7 +57,7 @@ declare const contract: {
   }, {
     readonly "part": "title";
     readonly "property": "color";
-    readonly "token": "color/{variant}/bold/content";
+    readonly "token": "color/{variant}/inverse/content";
   }, {
     readonly "part": "title";
     readonly "property": "textStyle";
@@ -71,7 +65,7 @@ declare const contract: {
   }, {
     readonly "part": "description";
     readonly "property": "color";
-    readonly "token": "color/{variant}/bold/content";
+    readonly "token": "color/{variant}/inverse/content";
   }, {
     readonly "part": "description";
     readonly "property": "textStyle";
@@ -80,54 +74,6 @@ declare const contract: {
     readonly "part": "description";
     readonly "property": "gap";
     readonly "token": "size/stack-gap";
-  }, {
-    readonly "part": "action";
-    readonly "property": "color";
-    readonly "token": "color/{variant}/bold/content";
-  }, {
-    readonly "part": "action";
-    readonly "property": "textStyle";
-    readonly "token": "Label/Large";
-  }, {
-    readonly "part": "action";
-    readonly "property": "corner-radius";
-    readonly "token": "size/border-radius";
-  }, {
-    readonly "part": "close";
-    readonly "property": "color";
-    readonly "token": "color/{variant}/bold/content";
-  }, {
-    readonly "part": "close";
-    readonly "property": "size";
-    readonly "token": "size/icon-size";
-  }, {
-    readonly "part": "state-overlay";
-    readonly "property": "fill";
-    readonly "token": "colors/state/{state}";
-    readonly "when": {
-      readonly "state": readonly ["hovered", "pressed", "focused"];
-    };
-  }, {
-    readonly "part": "focus-ring";
-    readonly "property": "stroke";
-    readonly "token": "colors/focus-ring";
-    readonly "when": {
-      readonly "state": readonly ["focused"];
-    };
-  }, {
-    readonly "part": "focus-ring";
-    readonly "property": "stroke-width";
-    readonly "token": "sizes/focus-ring/width";
-    readonly "when": {
-      readonly "state": readonly ["focused"];
-    };
-  }, {
-    readonly "part": "focus-ring";
-    readonly "property": "offset";
-    readonly "token": "sizes/focus-ring/offset";
-    readonly "when": {
-      readonly "state": readonly ["focused"];
-    };
   }];
   readonly "a11y": {
     readonly "role": "alertdialog in a region landmark (React Aria’s toast region), announced when it appears";
@@ -164,6 +110,10 @@ declare const contract: {
   };
   readonly "storybook": {
     readonly "title": "Feedback/Toast";
+  };
+  readonly "components": {
+    readonly "action": "Button";
+    readonly "close": "IconButton";
   };
 };
 export default contract;

@@ -13317,11 +13317,53 @@
             }
           }
         },
+        "inverse": {
+          "background": {
+            "$type": "color",
+            "$value": "{colors.surface.on-surface.default}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of neutral feedback in the inverse appearance (toasts): the subtle content colour, so a toast is an alert turned inside out. Pair with color/neutral/inverse/content.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-neutral-inverse-background)"
+                },
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.surface.on-surface.default}"
+                }
+              }
+            }
+          },
+          "content": {
+            "$type": "color",
+            "$value": "{colors.surface.muted}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Text and icons of neutral feedback in the inverse appearance (toasts): the subtle background colour. Pair with color/neutral/inverse/background.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-neutral-inverse-content)"
+                },
+                "scopes": [
+                  "TEXT_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.surface.muted}"
+                }
+              }
+            }
+          }
+        },
         "bold": {
           "background": {
             "$type": "color",
             "$value": "{colors.surface.inverse}",
-            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of neutral feedback in the bold appearance (badges, toasts). Pair with color/neutral/bold/content.",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of neutral feedback in the bold appearance (badges). Pair with color/neutral/bold/content.",
             "$extensions": {
               "com.figma": {
                 "collection": "Feedback",
@@ -13341,7 +13383,7 @@
           "content": {
             "$type": "color",
             "$value": "{colors.surface.on-surface.inverse}",
-            "$description": "Shared by all feedback components (badges, alerts, toasts…). Content of neutral feedback in the bold appearance (badges, toasts). Text and icons; pair with color/neutral/bold/background.",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Content of neutral feedback in the bold appearance (badges). Text and icons; pair with color/neutral/bold/background.",
             "$extensions": {
               "com.figma": {
                 "collection": "Feedback",
@@ -13422,11 +13464,53 @@
             }
           }
         },
+        "inverse": {
+          "background": {
+            "$type": "color",
+            "$value": "{colors.semantic.info.on-info-subtle}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of info feedback in the inverse appearance (toasts): the subtle content colour, so a toast is an alert turned inside out. Pair with color/info/inverse/content.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-info-inverse-background)"
+                },
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.info.on-info-subtle}"
+                }
+              }
+            }
+          },
+          "content": {
+            "$type": "color",
+            "$value": "{colors.semantic.info.subtler}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Text and icons of info feedback in the inverse appearance (toasts): the subtle background colour. Pair with color/info/inverse/background.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-info-inverse-content)"
+                },
+                "scopes": [
+                  "TEXT_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.info.subtler}"
+                }
+              }
+            }
+          }
+        },
         "bold": {
           "background": {
             "$type": "color",
             "$value": "{colors.semantic.info.default}",
-            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of info feedback in the bold appearance (badges, toasts). Pair with color/info/bold/content.",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of info feedback in the bold appearance (badges). Pair with color/info/bold/content.",
             "$extensions": {
               "com.figma": {
                 "collection": "Feedback",
@@ -13446,7 +13530,7 @@
           "content": {
             "$type": "color",
             "$value": "{colors.semantic.info.on-info}",
-            "$description": "Shared by all feedback components (badges, alerts, toasts…). Content of info feedback in the bold appearance (badges, toasts). Text and icons; pair with color/info/bold/background.",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Content of info feedback in the bold appearance (badges). Text and icons; pair with color/info/bold/background.",
             "$extensions": {
               "com.figma": {
                 "collection": "Feedback",
@@ -13527,11 +13611,53 @@
             }
           }
         },
+        "inverse": {
+          "background": {
+            "$type": "color",
+            "$value": "{colors.semantic.success.on-success-subtle}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of success feedback in the inverse appearance (toasts): the subtle content colour, so a toast is an alert turned inside out. Pair with color/success/inverse/content.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-success-inverse-background)"
+                },
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.success.on-success-subtle}"
+                }
+              }
+            }
+          },
+          "content": {
+            "$type": "color",
+            "$value": "{colors.semantic.success.subtler}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Text and icons of success feedback in the inverse appearance (toasts): the subtle background colour. Pair with color/success/inverse/background.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-success-inverse-content)"
+                },
+                "scopes": [
+                  "TEXT_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.success.subtler}"
+                }
+              }
+            }
+          }
+        },
         "bold": {
           "background": {
             "$type": "color",
             "$value": "{colors.semantic.success.default}",
-            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of success feedback in the bold appearance (badges, toasts). Pair with color/success/bold/content.",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of success feedback in the bold appearance (badges). Pair with color/success/bold/content.",
             "$extensions": {
               "com.figma": {
                 "collection": "Feedback",
@@ -13551,7 +13677,7 @@
           "content": {
             "$type": "color",
             "$value": "{colors.semantic.success.on-success}",
-            "$description": "Shared by all feedback components (badges, alerts, toasts…). Content of success feedback in the bold appearance (badges, toasts). Text and icons; pair with color/success/bold/background.",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Content of success feedback in the bold appearance (badges). Text and icons; pair with color/success/bold/background.",
             "$extensions": {
               "com.figma": {
                 "collection": "Feedback",
@@ -13632,11 +13758,53 @@
             }
           }
         },
+        "inverse": {
+          "background": {
+            "$type": "color",
+            "$value": "{colors.semantic.warning.on-warning-subtle}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of warning feedback in the inverse appearance (toasts): the subtle content colour, so a toast is an alert turned inside out. Pair with color/warning/inverse/content.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-warning-inverse-background)"
+                },
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.warning.on-warning-subtle}"
+                }
+              }
+            }
+          },
+          "content": {
+            "$type": "color",
+            "$value": "{colors.semantic.warning.subtler}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Text and icons of warning feedback in the inverse appearance (toasts): the subtle background colour. Pair with color/warning/inverse/background.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-warning-inverse-content)"
+                },
+                "scopes": [
+                  "TEXT_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.warning.subtler}"
+                }
+              }
+            }
+          }
+        },
         "bold": {
           "background": {
             "$type": "color",
             "$value": "{colors.semantic.warning.default}",
-            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of warning feedback in the bold appearance (badges, toasts). Pair with color/warning/bold/content.",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of warning feedback in the bold appearance (badges). Pair with color/warning/bold/content.",
             "$extensions": {
               "com.figma": {
                 "collection": "Feedback",
@@ -13656,7 +13824,7 @@
           "content": {
             "$type": "color",
             "$value": "{colors.semantic.warning.on-warning}",
-            "$description": "Shared by all feedback components (badges, alerts, toasts…). Content of warning feedback in the bold appearance (badges, toasts). Text and icons; pair with color/warning/bold/background.",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Content of warning feedback in the bold appearance (badges). Text and icons; pair with color/warning/bold/background.",
             "$extensions": {
               "com.figma": {
                 "collection": "Feedback",
@@ -13737,11 +13905,53 @@
             }
           }
         },
+        "inverse": {
+          "background": {
+            "$type": "color",
+            "$value": "{colors.semantic.error.on-error-subtle}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of error feedback in the inverse appearance (toasts): the subtle content colour, so a toast is an alert turned inside out. Pair with color/error/inverse/content.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-error-inverse-background)"
+                },
+                "scopes": [
+                  "FRAME_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.error.on-error-subtle}"
+                }
+              }
+            }
+          },
+          "content": {
+            "$type": "color",
+            "$value": "{colors.semantic.error.subtler}",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Text and icons of error feedback in the inverse appearance (toasts): the subtle background colour. Pair with color/error/inverse/background.",
+            "$extensions": {
+              "com.figma": {
+                "collection": "Feedback",
+                "codeSyntax": {
+                  "WEB": "var(--ingrid-feedback-error-inverse-content)"
+                },
+                "scopes": [
+                  "TEXT_FILL",
+                  "SHAPE_FILL"
+                ],
+                "modes": {
+                  "Value": "{colors.semantic.error.subtler}"
+                }
+              }
+            }
+          }
+        },
         "bold": {
           "background": {
             "$type": "color",
             "$value": "{colors.semantic.error.default}",
-            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of error feedback in the bold appearance (badges, toasts). Pair with color/error/bold/content.",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Background of error feedback in the bold appearance (badges). Pair with color/error/bold/content.",
             "$extensions": {
               "com.figma": {
                 "collection": "Feedback",
@@ -13761,7 +13971,7 @@
           "content": {
             "$type": "color",
             "$value": "{colors.semantic.error.on-error}",
-            "$description": "Shared by all feedback components (badges, alerts, toasts…). Content of error feedback in the bold appearance (badges, toasts). Text and icons; pair with color/error/bold/background.",
+            "$description": "Shared by all feedback components (badges, alerts, toasts…). Content of error feedback in the bold appearance (badges). Text and icons; pair with color/error/bold/background.",
             "$extensions": {
               "com.figma": {
                 "collection": "Feedback",

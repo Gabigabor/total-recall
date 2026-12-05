@@ -1,8 +1,8 @@
 /*
  * Toast. Every value comes from a token listed in Toast.contract.json; the contract check fails
  * if this file uses a token the contract doesn't list, or misses one it does.
- * Props arrive as data-variant. React Aria adds data-hovered, data-pressed and
- * data-focus-visible to the action and close buttons.
+ * Props arrive as data-variant. The toast is locked to Light mode (data-theme="light"); the
+ * action and close are the inverse text Button and Icon Button, which bring their own styles.
  */
 
 /* The region: fixed at the bottom end of the screen; toasts stack upwards. */
@@ -35,16 +35,14 @@
   display: contents;
 }
 
-.icon,
-.closeIcon {
+.icon {
   display: inline-flex;
   flex: none;
   width: var(--ingrid-feedback-icon-size);
   height: var(--ingrid-feedback-icon-size);
   color: var(--_content);
 }
-.icon > svg,
-.closeIcon > svg {
+.icon > svg {
   width: 100%;
   height: 100%;
 }
@@ -62,76 +60,23 @@
   color: var(--_content);
 }
 
-/* Action and close: no box of their own; a state overlay and a focus ring as layers. */
-.action,
-.close {
-  --_overlay: transparent;
-  position: relative;
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: var(--ingrid-feedback-border-radius);
-  background: transparent;
-  color: var(--_content);
-  cursor: pointer;
-  outline: none;
-}
-.action {
-  align-self: center;
-}
-
-.actionLabel {
-  position: relative;
-}
-
-.overlay {
-  position: absolute;
-  inset: calc(var(--ingrid-focus-ring-offset) * -1);
-  border-radius: inherit;
-  background: var(--_overlay);
-  pointer-events: none;
-}
-
-.focusRing {
-  position: absolute;
-  inset: calc((var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width)) * -1);
-  border: var(--ingrid-focus-ring-width) solid var(--ingrid-color-focus-ring);
-  border-radius: calc(var(--ingrid-feedback-border-radius) + var(--ingrid-focus-ring-width));
-  pointer-events: none;
-  display: none;
-}
-.action[data-focus-visible] .focusRing,
-.close[data-focus-visible] .focusRing {
-  display: block;
-}
-
-.action[data-focus-visible],
-.close[data-focus-visible] { --_overlay: var(--ingrid-color-state-focus); }
-.action[data-hovered],
-.close[data-hovered] { --_overlay: var(--ingrid-color-state-hover); }
-.action[data-pressed],
-.close[data-pressed] { --_overlay: var(--ingrid-color-state-pressed); }
-
 .toast[data-variant='neutral'] {
-  --_bg: var(--ingrid-feedback-neutral-bold-background);
-  --_content: var(--ingrid-feedback-neutral-bold-content);
+  --_bg: var(--ingrid-feedback-neutral-inverse-background);
+  --_content: var(--ingrid-feedback-neutral-inverse-content);
 }
 .toast[data-variant='info'] {
-  --_bg: var(--ingrid-feedback-info-bold-background);
-  --_content: var(--ingrid-feedback-info-bold-content);
+  --_bg: var(--ingrid-feedback-info-inverse-background);
+  --_content: var(--ingrid-feedback-info-inverse-content);
 }
 .toast[data-variant='success'] {
-  --_bg: var(--ingrid-feedback-success-bold-background);
-  --_content: var(--ingrid-feedback-success-bold-content);
+  --_bg: var(--ingrid-feedback-success-inverse-background);
+  --_content: var(--ingrid-feedback-success-inverse-content);
 }
 .toast[data-variant='warning'] {
-  --_bg: var(--ingrid-feedback-warning-bold-background);
-  --_content: var(--ingrid-feedback-warning-bold-content);
+  --_bg: var(--ingrid-feedback-warning-inverse-background);
+  --_content: var(--ingrid-feedback-warning-inverse-content);
 }
 .toast[data-variant='error'] {
-  --_bg: var(--ingrid-feedback-error-bold-background);
-  --_content: var(--ingrid-feedback-error-bold-content);
+  --_bg: var(--ingrid-feedback-error-inverse-background);
+  --_content: var(--ingrid-feedback-error-inverse-content);
 }
