@@ -72,7 +72,7 @@
       {
         "text": "Confirm something that just happened in a few words, and offer Undo where it makes sense.",
         "example": [
-          {"variant": "neutral", "title": "Message archived", "action": {"label": "Undo"}}
+          {"variant": "neutral", "title": "Message archived"}
         ]
       },
       {

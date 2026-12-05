@@ -140,9 +140,6 @@ declare const contract: {
       readonly "example": readonly [{
         readonly "variant": "neutral";
         readonly "title": "Message archived";
-        readonly "action": {
-          readonly "label": "Undo";
-        };
       }];
     }, {
       readonly "text": "Use the status variants only when the toast reports a status.";
