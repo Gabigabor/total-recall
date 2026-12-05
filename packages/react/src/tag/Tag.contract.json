@@ -1,0 +1,141 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "Tag",
+  "status": "beta",
+  "description": "A compact label for an item’s category, status or a chosen value, in a Tag Group. It can be selected (as a filter) and removed; its colour can carry a status.",
+  "category": "data-display",
+  "anatomy": ["container", "state-overlay", "icon", "label", "remove", "focus-ring"],
+  "icons": {
+    "remove": ["close"]
+  },
+  "iconSlots": {
+    "icon": {
+      "prop": "icon",
+      "figma": "Icon",
+      "toggle": "Show icon",
+      "default": "filter",
+      "description": "Icon before the label, by name from the Icons page."
+    }
+  },
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Height: Small 1.25rem (20px), Medium 1.5rem (24px), Large 2rem (32px). Set on Tag Group."
+    },
+    "variant": {
+      "values": ["neutral", "info", "success", "warning", "error"],
+      "default": "neutral",
+      "figma": "Variant",
+      "description": "Colour role: Neutral for categories and values; Info, Success, Warning and Error when the tag shows a status (Approved, Overdue)."
+    },
+    "selected": {
+      "values": ["false", "true"],
+      "default": "false",
+      "figma": "Selected",
+      "description": "A selected tag (with Tag Group selectionMode): the primary fill, whatever its variant.",
+      "args": {
+        "false": {
+          "isSelected": false
+        },
+        "true": {
+          "isSelected": true
+        }
+      }
+    },
+    "removable": {
+      "values": ["false", "true"],
+      "default": "false",
+      "figma": "Removable",
+      "description": "Shows a remove button (when the Tag Group has onRemove).",
+      "args": {
+        "false": {
+          "isRemovable": false
+        },
+        "true": {
+          "isRemovable": true
+        }
+      }
+    }
+  },
+  "states": ["default", "hovered", "pressed", "focused", "disabled"],
+  "stateTokenNames": {
+    "hovered": "hover",
+    "pressed": "pressed",
+    "focused": "focus"
+  },
+  "tokens": [
+    {"part": "container", "property": "height", "token": "size/{size}/height"},
+    {"part": "container", "property": "padding-x", "token": "size/{size}/padding-x"},
+    {"part": "container", "property": "gap", "token": "size/{size}/gap"},
+    {"part": "container", "property": "corner-radius", "token": "size/border-radius"},
+    {"part": "container", "property": "border-width", "token": "size/border-width"},
+    {"part": "container", "property": "background", "token": "color/{variant}/background", "when": {"selected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "container", "property": "background", "token": "color/selected/background", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "container", "property": "background", "token": "colors/state/disabled", "when": {"state": ["disabled"]}},
+    {"part": "container", "property": "border", "token": "color/{variant}/border", "when": {"selected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "container", "property": "border", "token": "color/selected/border", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "container", "property": "border", "token": "colors/border/disabled", "when": {"state": ["disabled"]}},
+    {"part": "state-overlay", "property": "fill", "token": "colors/state/{state}", "when": {"state": ["hovered", "pressed", "focused"]}},
+    {"part": "icon", "property": "color", "token": "color/{variant}/content", "when": {"selected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "icon", "property": "color", "token": "color/selected/content", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "icon", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
+    {"part": "icon", "property": "size", "token": "size/{size}/icon-size"},
+    {"part": "label", "property": "color", "token": "color/{variant}/content", "when": {"selected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "label", "property": "color", "token": "color/selected/content", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "label", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
+    {"part": "remove", "property": "color", "token": "color/{variant}/content", "when": {"selected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "remove", "property": "color", "token": "color/selected/content", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "remove", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
+    {"part": "remove", "property": "size", "token": "size/{size}/icon-size"},
+    {"part": "label", "property": "textStyle", "token": "Label/Small", "when": {"size": ["small"]}},
+    {"part": "label", "property": "textStyle", "token": "Label/Medium", "when": {"size": ["medium"]}},
+    {"part": "label", "property": "textStyle", "token": "Label/Large", "when": {"size": ["large"]}},
+    {"part": "focus-ring", "property": "stroke", "token": "colors/focus-ring", "when": {"state": ["focused"]}},
+    {"part": "focus-ring", "property": "stroke-width", "token": "sizes/focus-ring/width", "when": {"state": ["focused"]}},
+    {"part": "focus-ring", "property": "offset", "token": "sizes/focus-ring/offset", "when": {"state": ["focused"]}}
+  ],
+  "a11y": {
+    "role": "row in the Tag Group’s grid; selectable tags have aria-selected",
+    "requires": ["Short text that names the value", "A remove label (Tag Group removeLabel) when removable"],
+    "keyboard": ["Arrow keys: next / previous tag", "Space or Enter: select", "Delete or Backspace: remove"]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Keep the text to one or two words.",
+        "example": [
+          {"variant": "neutral", "children": "Design"},
+          {"variant": "success", "children": "Approved"}
+        ]
+      },
+      {
+        "text": "Use status colours only for status; categories stay neutral.",
+        "example": [
+          {"variant": "warning", "children": "Overdue"}
+        ]
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t give every tag a different colour to tell them apart; colour should mean something.",
+        "example": [
+          {"variant": "info", "children": "Design"},
+          {"variant": "success", "children": "Code"},
+          {"variant": "error", "children": "Docs"}
+        ]
+      },
+      {
+        "text": "Don’t use a tag as a button; use a button."
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Tag",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Data Display/Tag"
+  }
+}

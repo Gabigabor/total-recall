@@ -244,3 +244,5 @@ export const TextStyles: Story = { name: 'Text styles', render: () => <TextStyle
 export const Inputs: Story = { name: 'Inputs', ...table('inputs', true) };
 export const Containers: Story = { name: 'Containers', ...table('containers', true) };
 export const Navigation: Story = { name: 'Navigation', ...table('navigation', true) };
+export const Feedback: Story = { name: 'Feedback', ...table('feedback', true) };
+export const DataDisplay: Story = { name: 'Data Display', ...table('data-display', true) };

@@ -1,0 +1,82 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "Badge",
+  "status": "beta",
+  "description": "A small status mark next to or on top of something: a short label (New, Beta), a count (3, 99+) or a dot (something unread). It isn’t interactive.",
+  "category": "feedback",
+  "anatomy": ["container", "label"],
+  "props": {
+    "variant": {
+      "values": ["neutral", "info", "success", "warning", "error"],
+      "default": "neutral",
+      "figma": "Variant",
+      "description": "Colour role: Neutral for plain counts and labels; Info, Success, Warning and Error when the badge reports a status."
+    },
+    "type": {
+      "values": ["label", "count", "dot"],
+      "default": "label",
+      "figma": "Type",
+      "description": "Label: a word or two. Count: a number, shown as max+ above max (99+ by default). Dot: no text, give it an aria-label."
+    },
+    "size": {
+      "values": ["small", "medium"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Height: Small 1rem (16px), Medium 1.25rem (20px). A dot is always 0.5rem (8px)."
+    }
+  },
+  "states": ["default"],
+  "tokens": [
+    {"part": "container", "property": "background", "token": "color/{variant}/bold/background"},
+    {"part": "container", "property": "corner-radius", "token": "size/indicator-radius"},
+    {"part": "container", "property": "height", "token": "size/{size}/indicator-height", "when": {"type": ["label", "count"]}},
+    {"part": "container", "property": "min-width", "token": "size/{size}/indicator-height", "when": {"type": ["label", "count"]}},
+    {"part": "container", "property": "padding-x", "token": "size/{size}/indicator-padding-x", "when": {"type": ["label", "count"]}},
+    {"part": "container", "property": "size", "token": "size/dot-size", "when": {"type": ["dot"]}},
+    {"part": "label", "property": "color", "token": "color/{variant}/bold/content", "when": {"type": ["label", "count"]}},
+    {"part": "label", "property": "textStyle", "token": "Label/Small", "when": {"type": ["label", "count"]}}
+  ],
+  "a11y": {
+    "role": "none (inline text); a dot is an img with an aria-label",
+    "requires": [
+      "A dot needs an aria-label that says what it marks",
+      "Colour never carries the meaning alone: the label or the context says it"
+    ],
+    "keyboard": []
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Keep a label to one or two words.",
+        "example": [
+          {"type": "label", "variant": "info", "children": "Beta"},
+          {"type": "label", "variant": "success", "children": "Paid"}
+        ]
+      },
+      {
+        "text": "Cap large counts; the exact number belongs on the page it leads to.",
+        "example": [
+          {"type": "count", "variant": "error", "count": 128}
+        ]
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t use a badge as a button or a filter; use a tag or a button.",
+        "example": [
+          {"type": "label", "children": "Remove"}
+        ]
+      },
+      {
+        "text": "Don’t write sentences in a badge; use an alert."
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Badge",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Feedback/Badge"
+  }
+}

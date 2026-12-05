@@ -1,0 +1,61 @@
+/*
+ * Badge. Every value comes from a token listed in Badge.contract.json; the contract check fails
+ * if this file uses a token the contract doesn't list, or misses one it does.
+ * Props arrive as data-variant, data-type and data-size.
+ */
+
+.badge {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--_height);
+  min-width: var(--_height);
+  padding: 0 var(--_padding-x);
+  border-radius: var(--ingrid-feedback-indicator-radius);
+  background: var(--_bg);
+  color: var(--_content);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.label {
+  color: inherit;
+}
+
+.badge[data-type='dot'] {
+  width: var(--ingrid-feedback-dot-size);
+  height: var(--ingrid-feedback-dot-size);
+  min-width: 0;
+  padding: 0;
+}
+
+.badge[data-size='small'] {
+  --_height: var(--ingrid-feedback-small-indicator-height);
+  --_padding-x: var(--ingrid-feedback-small-indicator-padding-x);
+}
+.badge[data-size='medium'] {
+  --_height: var(--ingrid-feedback-medium-indicator-height);
+  --_padding-x: var(--ingrid-feedback-medium-indicator-padding-x);
+}
+
+.badge[data-variant='neutral'] {
+  --_bg: var(--ingrid-feedback-neutral-bold-background);
+  --_content: var(--ingrid-feedback-neutral-bold-content);
+}
+.badge[data-variant='info'] {
+  --_bg: var(--ingrid-feedback-info-bold-background);
+  --_content: var(--ingrid-feedback-info-bold-content);
+}
+.badge[data-variant='success'] {
+  --_bg: var(--ingrid-feedback-success-bold-background);
+  --_content: var(--ingrid-feedback-success-bold-content);
+}
+.badge[data-variant='warning'] {
+  --_bg: var(--ingrid-feedback-warning-bold-background);
+  --_content: var(--ingrid-feedback-warning-bold-content);
+}
+.badge[data-variant='error'] {
+  --_bg: var(--ingrid-feedback-error-bold-background);
+  --_content: var(--ingrid-feedback-error-bold-content);
+}

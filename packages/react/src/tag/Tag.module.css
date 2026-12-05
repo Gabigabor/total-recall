@@ -1,0 +1,155 @@
+/*
+ * Tag. Every value comes from a token listed in Tag.contract.json; the contract check fails if
+ * this file uses a token the contract doesn't list, or misses one it does.
+ *
+ * Props arrive as data-size (from Tag Group) and data-variant. React Aria adds data-selected,
+ * data-hovered, data-pressed, data-focus-visible, data-disabled and data-allows-removing.
+ */
+
+.tag {
+  --_overlay: transparent;
+
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--_gap);
+  height: var(--_height);
+  padding: 0 var(--_padding-x);
+  border: var(--ingrid-data-border-width) solid var(--_border);
+  border-radius: var(--ingrid-data-border-radius);
+  background: var(--_bg);
+  color: var(--_content);
+  white-space: nowrap;
+  cursor: default;
+  outline: none;
+}
+.tag[data-selection-mode],
+.tag[data-href] {
+  cursor: pointer;
+}
+
+/* State overlay: its own layer over the tag (border included). */
+.overlay {
+  position: absolute;
+  inset: calc(var(--ingrid-data-border-width) * -1);
+  border-radius: inherit;
+  background: var(--_overlay);
+  pointer-events: none;
+}
+
+.label,
+.icon,
+.remove {
+  position: relative;
+}
+
+.label {
+  color: var(--_content);
+}
+
+.icon,
+.remove {
+  display: inline-flex;
+  flex: none;
+  width: var(--_icon);
+  height: var(--_icon);
+  color: var(--_content);
+}
+.icon > svg,
+.remove svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Remove: just the icon, with no box of its own; the whole tag shows hover and focus. */
+.remove {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ingrid-data-border-radius);
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Focus ring: its own layer outside the tag, shown only on keyboard focus. */
+.focusRing {
+  position: absolute;
+  inset: calc((var(--ingrid-data-border-width) + var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width)) * -1);
+  border: var(--ingrid-focus-ring-width) solid var(--ingrid-color-focus-ring);
+  border-radius: var(--ingrid-data-border-radius);
+  pointer-events: none;
+  display: none;
+}
+.tag[data-focus-visible] .focusRing {
+  display: block;
+}
+
+/* ---- Size ----------------------------------------------------------------------------- */
+.tag[data-size='small'] {
+  --_height: var(--ingrid-data-small-height);
+  --_padding-x: var(--ingrid-data-small-padding-x);
+  --_gap: var(--ingrid-data-small-gap);
+  --_icon: var(--ingrid-data-small-icon-size);
+}
+.tag[data-size='medium'] {
+  --_height: var(--ingrid-data-medium-height);
+  --_padding-x: var(--ingrid-data-medium-padding-x);
+  --_gap: var(--ingrid-data-medium-gap);
+  --_icon: var(--ingrid-data-medium-icon-size);
+}
+.tag[data-size='large'] {
+  --_height: var(--ingrid-data-large-height);
+  --_padding-x: var(--ingrid-data-large-padding-x);
+  --_gap: var(--ingrid-data-large-gap);
+  --_icon: var(--ingrid-data-large-icon-size);
+}
+
+/* ---- Variant ---------------------------------------------------------------------------- */
+.tag[data-variant='neutral'] {
+  --_bg: var(--ingrid-data-neutral-background);
+  --_border: var(--ingrid-data-neutral-border);
+  --_content: var(--ingrid-data-neutral-content);
+}
+.tag[data-variant='info'] {
+  --_bg: var(--ingrid-data-info-background);
+  --_border: var(--ingrid-data-info-border);
+  --_content: var(--ingrid-data-info-content);
+}
+.tag[data-variant='success'] {
+  --_bg: var(--ingrid-data-success-background);
+  --_border: var(--ingrid-data-success-border);
+  --_content: var(--ingrid-data-success-content);
+}
+.tag[data-variant='warning'] {
+  --_bg: var(--ingrid-data-warning-background);
+  --_border: var(--ingrid-data-warning-border);
+  --_content: var(--ingrid-data-warning-content);
+}
+.tag[data-variant='error'] {
+  --_bg: var(--ingrid-data-error-background);
+  --_border: var(--ingrid-data-error-border);
+  --_content: var(--ingrid-data-error-content);
+}
+
+/* ---- Selected: the primary fill, whatever the variant ----------------------------------- */
+.tag[data-selected][data-variant] {
+  --_bg: var(--ingrid-data-selected-background);
+  --_border: var(--ingrid-data-selected-border);
+  --_content: var(--ingrid-data-selected-content);
+}
+
+/* ---- States (later rules win: focus < hover < pressed) ---------------------------------- */
+.tag[data-focus-visible] { --_overlay: var(--ingrid-color-state-focus); }
+.tag[data-hovered] { --_overlay: var(--ingrid-color-state-hover); }
+.tag[data-pressed] { --_overlay: var(--ingrid-color-state-pressed); }
+
+/* Disabled: three attributes, so it outranks the rules above. */
+.tag[data-disabled][data-variant][data-size] {
+  --_overlay: transparent;
+  --_bg: var(--ingrid-color-state-disabled);
+  --_border: var(--ingrid-color-border-disabled);
+  --_content: var(--ingrid-color-surface-on-surface-disabled);
+  cursor: not-allowed;
+}

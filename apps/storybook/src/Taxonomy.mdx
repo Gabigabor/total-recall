@@ -152,6 +152,23 @@ and navigation bars later. CSS prefix `--ingrid-nav-`.
   `color/selected/indicator` (`size/indicator-thickness`) over a `color/border/default`
   divider; **contained** marks it with `color/selected/background`.
 
+### Feedback
+
+Shared by status marks and messages: Badge, Alert and Toast. CSS prefix `--ingrid-feedback-`.
+Five variants, each in two appearances: **subtle** (a tinted background, border and content:
+alerts) and **bold** (a strong background with its on-colour: badges and toasts). Neutral uses
+the surface colours; the others the semantic `info`, `success`, `warning` and `error` groups.
+
+<GroupTable collection="feedback" />
+
+### Data Display
+
+Shared by components that show data: Tag and Tag Group today; Avatar and Table later. CSS
+prefix `--ingrid-data-`. Tags have the same five variants, and a selected tag uses
+`color/selected/*` (primary) whatever its variant.
+
+<GroupTable collection="data-display" />
+
 ### Adding a category
 
 A new family of components gets its own collection (prefix `--ingrid-<category>-`) instead of

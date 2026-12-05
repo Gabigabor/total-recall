@@ -1,0 +1,92 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "Alert",
+  "status": "beta",
+  "description": "A message on the page about something that needs attention: a status icon, a title, an optional description, an optional action and an optional close button. It stays until it is closed or the situation changes.",
+  "category": "feedback",
+  "anatomy": ["container", "icon", "title", "description", "action", "close"],
+  "components": {
+    "close": "IconButton"
+  },
+  "icons": {
+    "icon": ["info", "success", "warning", "error"]
+  },
+  "props": {
+    "variant": {
+      "values": ["neutral", "info", "success", "warning", "error"],
+      "default": "info",
+      "figma": "Variant",
+      "description": "What kind of message it is, with a matching icon: Neutral and Info (information), Success (it worked), Warning (check before going on), Error (it didn’t work; say how to fix it)."
+    },
+    "dismissable": {
+      "values": ["false", "true"],
+      "default": "false",
+      "figma": "Dismissable",
+      "description": "Shows a close button that hides the alert (onDismiss).",
+      "args": {
+        "false": {
+          "isDismissable": false
+        },
+        "true": {
+          "isDismissable": true
+        }
+      }
+    }
+  },
+  "states": ["default"],
+  "tokens": [
+    {"part": "container", "property": "background", "token": "color/{variant}/subtle/background"},
+    {"part": "container", "property": "border", "token": "color/{variant}/subtle/border"},
+    {"part": "container", "property": "border-width", "token": "size/border-width"},
+    {"part": "container", "property": "corner-radius", "token": "size/border-radius"},
+    {"part": "container", "property": "padding", "token": "size/padding"},
+    {"part": "container", "property": "gap", "token": "size/gap"},
+    {"part": "icon", "property": "color", "token": "color/{variant}/subtle/content"},
+    {"part": "icon", "property": "size", "token": "size/icon-size"},
+    {"part": "title", "property": "color", "token": "color/{variant}/subtle/content"},
+    {"part": "title", "property": "textStyle", "token": "Title/Small"},
+    {"part": "description", "property": "color", "token": "color/{variant}/subtle/content"},
+    {"part": "description", "property": "textStyle", "token": "Body/Medium"},
+    {"part": "description", "property": "gap", "token": "size/stack-gap"}
+  ],
+  "a11y": {
+    "role": "none by default; role=\"alert\" (or \"status\") when it appears after the page loaded, so it is announced",
+    "requires": ["A title that says what happened", "The close button’s label (closeLabel)"],
+    "keyboard": ["Tab reaches the action and the close button"]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Say what happened in the title and what to do next in the description or the action.",
+        "example": [
+          {"variant": "error", "title": "Payment failed", "children": "Your card was declined. Try another card or contact your bank."}
+        ]
+      },
+      {
+        "text": "Match the variant to the message: success for done, warning for check first.",
+        "example": [
+          {"variant": "success", "title": "Changes saved"},
+          {"variant": "warning", "title": "Your trial ends in 3 days", "children": "Add a payment method to keep your projects."}
+        ]
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t use an error alert for a message that isn’t a problem.",
+        "example": [
+          {"variant": "error", "title": "New features are available"}
+        ]
+      },
+      {
+        "text": "Don’t stack several alerts; combine them or show the most important one."
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Alert",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Feedback/Alert"
+  }
+}

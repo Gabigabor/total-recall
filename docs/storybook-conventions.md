@@ -64,6 +64,12 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
     Sheet, Modal, Menu). They use the Containers token collection (`category: containers`).
   - **Navigation**: elements that move between views or places (Tabs, Tab). They use the
     Navigation token collection (`category: navigation`, `--ingrid-nav-…`).
+  - **Feedback**: status marks and messages (Badge, Alert, Toast), with the variants neutral,
+    info, success, warning, error. They use the Feedback collection (`category: feedback`,
+    `--ingrid-feedback-…`): `color/{variant}/subtle/*` (alerts) and `color/{variant}/bold/*`
+    (badges, toasts).
+  - **Data Display**: components that show data (Tag, Tag Group; later Avatar, Table). They
+    use the Data Display collection (`category: data-display`, `--ingrid-data-…`).
   A new group also goes into `storySort` in `.storybook/preview.tsx`.
 
 ## 2. Component and CSS

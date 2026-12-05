@@ -28,12 +28,14 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
 - `.claude/skills/`: `ds-add-token`, `ds-new-component`.
 - `docs/proposals/`: proposals and their decisions. `token-collections-and-names.md` is done:
   role-based Inputs names, a Containers collection, shared state/disabled tokens; Buttons stay
-  in Inputs for now. Navigation (Tabs) has its own collection.
+  in Inputs for now. Navigation (Tabs), Feedback (Badge, Alert,
+  Toast) and Data Display (Tag, Tag Group) have their own collections.
 
 ## Rules
 
 - Components use only their category tokens (`--ingrid-input-…` for Inputs and Buttons,
-  `--ingrid-container-…` for Containers, `--ingrid-nav-…` for Navigation), text-style classes and
+  `--ingrid-container-…` for Containers, `--ingrid-nav-…` for Navigation, `--ingrid-feedback-…` for Feedback, `--ingrid-data-…`
+  for Data Display), text-style classes and
   the **shared semantic tokens** listed in the token JSON (`$extensions["io.updown"].sharedTokens`):
   the focus ring, the state overlays (`colors/state/hover|focus|pressed`, and `inverse/*`) and the
   disabled colours (`colors/state/disabled` fills, `colors/border/disabled` outlines,

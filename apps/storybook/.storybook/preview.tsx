@@ -65,8 +65,9 @@ const preview: Preview = {
   parameters: {
     // Sidebar: About first, then Foundation, then the component groups: Buttons (actions), Inputs
     // (form controls and their building blocks), Containers (elements that hold other content), Navigation
-    // (moving between views or places).
-    options: { storySort: { order: ['About', 'Foundation', ['Tokens', 'Typography', 'Icons'], 'Buttons', 'Inputs', 'Containers', 'Navigation'] } },
+    // (moving between views or places), Feedback (status and messages), Data Display (showing
+    // data: tags, later avatars and tables).
+    options: { storySort: { order: ['About', 'Foundation', ['Tokens', 'Typography', 'Icons'], 'Buttons', 'Inputs', 'Containers', 'Navigation', 'Feedback', 'Data Display'] } },
     // Docs page: the default blocks, plus the component's contract under the property table.
     docs: {
       page: () => (

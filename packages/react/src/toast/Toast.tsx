@@ -1,0 +1,140 @@
+import type { ReactNode } from 'react';
+import {
+  Button,
+  Text,
+  UNSTABLE_Toast as AriaToast,
+  UNSTABLE_ToastContent as AriaToastContent,
+  UNSTABLE_ToastQueue as AriaToastQueue,
+  UNSTABLE_ToastRegion as AriaToastRegion,
+  type QueuedToast,
+} from 'react-aria-components';
+import { textStyles } from '@updown/tokens';
+import type { PropValue } from '@updown/contracts';
+import { Icon } from '@updown/icons';
+import contract from './Toast.contract.json';
+import styles from './Toast.module.css';
+
+export type ToastVariant = PropValue<typeof contract, 'variant'>;
+
+/** The status icon of each variant (Neutral uses the info icon), as in Alert. */
+const ICON: Record<ToastVariant, 'info' | 'success' | 'warning' | 'error'> = {
+  neutral: 'info',
+  info: 'info',
+  success: 'success',
+  warning: 'warning',
+  error: 'error',
+};
+
+/** What a toast shows. */
+export interface ToastContent {
+  variant?: ToastVariant;
+  /** What happened, in a few words. */
+  title: ReactNode;
+  /** Optional detail. */
+  description?: ReactNode;
+  /** One action, e.g. { label: 'Undo', onAction }. The toast closes after it. */
+  action?: { label: string; onAction?: () => void };
+}
+
+/** The app’s toast queue. Show a toast with showToast(); render one ToastRegion near the root. */
+export const toastQueue = new AriaToastQueue<ToastContent>({ maxVisibleToasts: 3 });
+
+/**
+ * Shows a toast. It closes after 5 seconds, or stays until closed when it has an action
+ * (so the action can be reached). Returns its key, for toastQueue.close(key).
+ */
+export function showToast(content: ToastContent, options: { timeout?: number } = {}) {
+  return toastQueue.add(content, { timeout: options.timeout ?? (content.action ? undefined : 5000) });
+}
+
+interface PartsProps extends ToastContent {
+  closeLabel: string;
+  onClose?: () => void;
+  live: boolean;
+}
+
+// The parts inside a toast; inside a real toast, title and description name and describe it.
+function ToastParts({ variant = contract.props.variant.default, title, description, action, closeLabel, onClose, live }: PartsProps) {
+  const TitleTag = live ? Text : 'div';
+  return (
+    <>
+      <span className={styles.icon} data-part="icon" aria-hidden="true">
+        <Icon name={ICON[variant]} />
+      </span>
+      <div className={styles.text}>
+        <TitleTag {...(live ? { slot: 'title' } : {})} className={[styles.title, textStyles['Title/Small']].join(' ')} data-part="title">
+          {title}
+        </TitleTag>
+        {description != null && (
+          <TitleTag {...(live ? { slot: 'description' } : {})} className={[styles.description, textStyles['Body/Medium']].join(' ')} data-part="description">
+            {description}
+          </TitleTag>
+        )}
+      </div>
+      {action != null && (
+        <Button
+          // Inside a live toast, React Aria reserves Button slots for close; slot={null} opts out.
+          slot={null}
+          className={[styles.action, textStyles['Label/Large']].join(' ')}
+          onPress={() => {
+            action.onAction?.();
+            onClose?.();
+          }}
+          data-part="action"
+        >
+          <span className={styles.overlay} data-part="state-overlay" aria-hidden="true" />
+          <span className={styles.actionLabel}>{action.label}</span>
+          <span className={styles.focusRing} data-part="focus-ring" aria-hidden="true" />
+        </Button>
+      )}
+      <Button className={styles.close} aria-label={closeLabel} onPress={onClose} {...(live ? { slot: 'close' } : {})} data-part="close">
+        <span className={styles.overlay} aria-hidden="true" />
+        <span className={styles.closeIcon} aria-hidden="true">
+          <Icon name="close" />
+        </span>
+        <span className={styles.focusRing} aria-hidden="true" />
+      </Button>
+    </>
+  );
+}
+
+export interface ToastPanelProps extends ToastContent {
+  closeLabel?: string;
+  onClose?: () => void;
+  className?: string;
+}
+
+/** One toast drawn in place, without the queue: for previews and documentation. */
+export function ToastPanel({ variant = contract.props.variant.default, closeLabel = 'Close', className, ...content }: ToastPanelProps) {
+  return (
+    <div className={[styles.toast, className].filter(Boolean).join(' ')} data-variant={variant} data-part="container">
+      <ToastParts {...content} variant={variant} closeLabel={closeLabel} live={false} />
+    </div>
+  );
+}
+
+export interface ToastRegionProps {
+  /** Defaults to the shared toastQueue. */
+  queue?: AriaToastQueue<ToastContent>;
+  /** Accessible name of each toast’s close button. */
+  closeLabel?: string;
+  className?: string;
+}
+
+/** Where toasts appear: the bottom end of the screen, newest at the bottom. Render one per app. */
+export function ToastRegion({ queue = toastQueue, closeLabel = 'Close', className }: ToastRegionProps) {
+  return (
+    <AriaToastRegion queue={queue} className={[styles.region, className].filter(Boolean).join(' ')} data-part="region">
+      {({ toast }: { toast: QueuedToast<ToastContent> }) => {
+        const variant = toast.content.variant ?? contract.props.variant.default;
+        return (
+          <AriaToast toast={toast} className={styles.toast} data-variant={variant} data-part="container">
+            <AriaToastContent className={styles.content}>
+              <ToastParts {...toast.content} variant={variant} closeLabel={closeLabel} onClose={() => queue.close(toast.key)} live />
+            </AriaToastContent>
+          </AriaToast>
+        );
+      }}
+    </AriaToastRegion>
+  );
+}

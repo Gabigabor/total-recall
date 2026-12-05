@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "TagGroup",
+  "status": "beta",
+  "description": "A set of Tags with an optional label and helper text. Tags can be selected (as filters) and removed (as chosen values); the arrow keys move between them.",
+  "category": "data-display",
+  "anatomy": ["container", "label", "list", "item", "description"],
+  "components": {
+    "label": "FormLabel",
+    "description": "FormHelperText",
+    "item": "Tag"
+  },
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Size of every tag and the gap between them."
+    }
+  },
+  "states": ["default"],
+  "tokens": [
+    {"part": "container", "property": "gap", "token": "size/stack-gap"},
+    {"part": "list", "property": "gap", "token": "size/{size}/group-gap"}
+  ],
+  "a11y": {
+    "role": "grid of tags (React Aria TagGroup), named by its label",
+    "requires": [
+      "A label, or an aria-label, that says what the tags are",
+      "A remove button label on removable tags (removeLabel)"
+    ],
+    "keyboard": [
+      "Arrow keys move between tags",
+      "Space or Enter selects a selectable tag",
+      "Delete or Backspace removes a removable tag"
+    ]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Use selectable tags to filter a list, with a label that says what they filter.",
+        "example": [
+          {"label": "Categories", "selectionMode": "multiple"}
+        ]
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t use tags as navigation or to run commands; use tabs or buttons."
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Tag Group",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Data Display/Tag Group"
+  }
+}
