@@ -14,6 +14,17 @@ declare const contract: {
       };
     };
   };
+  readonly "layout": {
+    readonly "track": {
+      readonly "justify": {
+        readonly "selected": {
+          readonly "false": "start";
+          readonly "true": "end";
+        };
+      };
+      readonly "children": readonly ["state-overlay", "thumb", "focus-ring"];
+    };
+  };
   readonly "props": {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];

@@ -291,6 +291,16 @@
               "type": "string"
             }
           }
+        },
+        "text": {
+          "type": "object",
+          "description": "Sample text Figma shows in a text part, e.g. { \"title\": \"Title\" }. Default: the component's name.",
+          "additionalProperties": { "type": "string" }
+        },
+        "icons": {
+          "type": "object",
+          "description": "Which of a part's icons (see icons) Figma shows when it depends on the props: a literal, \"{prop}\" or a map from one prop. Default: the first.",
+          "additionalProperties": { "oneOf": [ { "type": "string" }, { "type": "object", "minProperties": 1, "maxProperties": 1, "additionalProperties": { "type": "object", "additionalProperties": { "type": "string" } } } ] }
         }
       }
     },
@@ -346,10 +356,31 @@
               "overlay": {
                 "type": "boolean",
                 "description": "Opens over the page (menu, popover): not drawn inside the Figma component."
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "How many instances Figma draws (menu items, tabs, a group's items). Default 1."
               }
             }
           }
         ]
+      }
+    },
+    "layout": {
+      "type": "object",
+      "description": "The structure: each part that holds other parts, with its children (in order) and their layout. Parts no entry lists are children of container, in anatomy order. direction, align and justify take a literal, a prop's value (\"{orientation}\") or a map from one prop.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["children"],
+        "properties": {
+          "children": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "direction": { "oneOf": [ { "type": "string" }, { "type": "object", "minProperties": 1, "maxProperties": 1, "additionalProperties": { "type": "object", "additionalProperties": { "type": "string" } } } ] },
+          "align": { "oneOf": [ { "type": "string" }, { "type": "object", "minProperties": 1, "maxProperties": 1, "additionalProperties": { "type": "object", "additionalProperties": { "type": "string" } } } ] },
+          "justify": { "oneOf": [ { "type": "string" }, { "type": "object", "minProperties": 1, "maxProperties": 1, "additionalProperties": { "type": "object", "additionalProperties": { "type": "string" } } } ] },
+          "width": { "enum": ["hug", "fill"] }
+        }
       }
     },
     "icons": {

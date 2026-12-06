@@ -54,15 +54,18 @@ nested set's `03` when it is up to date.
 - **Every value is the variable the contract lists for that combination.** Only what Figma can't bind
   is a raw value: the focus ring's position and corner radius, a negative `overlap` gap (computed
   from the same tokens) and the squared corners of joined parts.
-- **One row of parts.** The variant is a horizontal auto layout with the parts in anatomy order.
-  Components whose parts stack or nest (fields, dialogs, a checkbox's box) need a layout description
-  in the contract first (step 3 of the nesting plan); don't build them by hand.
-- **Nested components**: a part listed in the contract's `components` is an instance of that
-  component's set (built first), exposed (`isExposedInstance`) so its properties show on the parent.
-  The variant comes from the object form's `props` (literal, `{prop}` or a map from a parent prop),
-  the nested component's defaults for the rest, and `State=Disabled` when the parent is disabled.
-  Icon-slot props swap its icon, `children` sets its Label. `corners` squares the other corners (raw
-  0, as in code); `overlay` parts (menus, popovers) are left out.
+- **Structure from `layout`.** The variant is an auto layout; each part the contract's `layout` lists
+  as a holder is a frame inside it (`direction`, `align`, `justify`, `width` per combination), and
+  parts no entry lists sit in the variant in anatomy order. `stack` centres its children; the
+  `state-overlay` and `focus-ring` cover, or sit outside, the part that holds them (a checkbox's
+  box), not the whole variant. A vertical variant whose parts fill its width and has no width
+  token gets a sample width of 240px.
+- **Parts**: a part with a text style is a text layer (sample text from `figma.text`, else the
+  component's name), drawn only in the combinations that style it (a required indicator only when
+  required); a container that is itself text (a label) gets a text layer named `label`; an icon
+  part is an `Icon/<name>` instance (which icon from `figma.icons` when it depends on the props),
+  filling its holder when it has no size of its own; a part's `inset` is its holder's padding (a
+  switch thumb in its track); any other part with tokens is a frame.
 - **Properties**: `Label` (text), and per icon slot a boolean (`toggle`, hidden by default) and an
   instance swap (`figma`), as in the contract's `iconSlots`. Only the set's own layers get them; a
   nested instance's layers belong to its own set.

@@ -76,7 +76,10 @@
   },
   "figma": {
     "componentSet": "Control Label",
-    "stateProperty": "State"
+    "stateProperty": "State",
+    "text": {
+      "required-indicator": "*"
+    }
   },
   "storybook": {
     "title": "Inputs/Control Label"

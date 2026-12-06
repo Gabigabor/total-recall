@@ -141,6 +141,9 @@ declare const contract: {
   readonly "figma": {
     readonly "componentSet": "Control Label";
     readonly "stateProperty": "State";
+    readonly "text": {
+      readonly "required-indicator": "*";
+    };
   };
   readonly "storybook": {
     readonly "title": "Inputs/Control Label";

@@ -1,7 +1,9 @@
 # Proposal: component structure in the contract (layout tree)
 
-Status: **decided** (December 2026): option A, `layout` at the top level, `count` and
-`figma.text` included. Step 3 of building nested components in Figma; steps 1–2 (in-place
+Status: **decided; steps 1–2 done, step 3 started** (December 2026): option A, `layout` at the top
+level, `count` and `figma.text` included, plus `figma.icons` (which of a part's icons Figma shows
+when it depends on the props). Filled in so far: Checkbox, Radio, Switch, Control Label; Control
+Label and Checkbox are built in Figma from them. Step 3 of building nested components in Figma; steps 1–2 (in-place
 updates, nested instances from the object form of `components`) are done.
 
 ## Why

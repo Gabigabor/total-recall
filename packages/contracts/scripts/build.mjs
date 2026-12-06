@@ -26,6 +26,11 @@
 //  11. every part listed in "iconSlots" is an anatomy part not also under "icons" (fixed),
 //      its default is in icons.json, <Name>.tsx has its prop, its Figma names don't clash with
 //      the variant props, and <Name>.stories.tsx builds its controls with iconSlotArgs.
+//  12. "layout" names anatomy parts only; container is the root, every other part has at most
+//      one parent, there are no loops, a part that is another component has no entry of its own,
+//      and direction / align / justify resolve to an allowed value for every combination;
+//      figma.text names anatomy parts; figma.icons picks one of the part's icons for every
+//      combination; a "components" count is a whole number of at least 1.
 //
 // It also writes <Name>.contract.d.json.ts: the contract's exact literal types, so that
 // `import contract from './Button.contract.json'` gives 'filled' | 'outlined' | 'text'
@@ -259,6 +264,60 @@ for (const file of files.sort()) {
   }
   if (tsxSource !== undefined && /<svg\b/.test(tsxSource)) err(`${name}.tsx draws its own <svg>; use <Icon name="…"> from @updown/icons and list it under "icons"`);
 
+  // 12. layout tree, sample text, repeated items
+  const LAYOUT_VALUES = {
+    direction: ['horizontal', 'vertical', 'stack'],
+    align: ['start', 'center', 'end', 'stretch'],
+    justify: ['start', 'center', 'end', 'space-between'],
+  };
+  const parentOf = new Map();
+  const nestedParts = new Set(Object.keys(contract.components ?? {}));
+  for (const [part, node] of Object.entries(contract.layout ?? {})) {
+    if (!contract.anatomy.includes(part)) err(`layout.${part}: "${part}" is not an anatomy part`);
+    if (nestedParts.has(part)) err(`layout.${part}: "${part}" is another component; its structure is in its own contract`);
+    for (const k of Object.keys(node)) if (!['children', 'direction', 'align', 'justify', 'width'].includes(k)) err(`layout.${part}: unknown key "${k}"`);
+    if (!Array.isArray(node.children) || !node.children.length) { err(`layout.${part}.children: list the parts it holds`); continue; }
+    for (const child of node.children) {
+      if (!contract.anatomy.includes(child)) err(`layout.${part}.children: "${child}" is not an anatomy part`);
+      if (child === 'container') err(`layout.${part}.children: container is the root; it can't be inside another part`);
+      if (parentOf.has(child)) err(`layout.${part}.children: "${child}" is already inside ${parentOf.get(child)}`);
+      parentOf.set(child, part);
+    }
+    if (node.width !== undefined && !['hug', 'fill'].includes(node.width)) err(`layout.${part}.width: "${node.width}" is not hug or fill`);
+    for (const [key, allowed] of Object.entries(LAYOUT_VALUES)) {
+      const spec = node[key];
+      if (spec === undefined) continue;
+      for (const combo of cells.map((c) => c.combo)) {
+        let v;
+        if (typeof spec === 'string') v = spec.replace(/\{(\w+)\}/g, (_, k) => (k in combo ? combo[k] : `{${k}}`));
+        else { const [from, map] = Object.entries(spec)[0]; v = from in combo ? map[combo[from]] : `{${from}}`; }
+        if (!allowed.includes(v)) { err(`layout.${part}.${key}: "${v ?? 'nothing'}" for ${JSON.stringify(combo)} is not one of ${allowed.join(', ')}`); break; }
+      }
+    }
+  }
+  for (const part of Object.keys(contract.layout ?? {})) {
+    if (part === 'container') continue;
+    const seen = new Set([part]);
+    for (let p = parentOf.get(part); p; p = parentOf.get(p)) {
+      if (seen.has(p)) { err(`layout.${part}: loop through ${[...seen].join(' → ')}`); break; }
+      seen.add(p);
+    }
+  }
+  for (const part of Object.keys(contract.figma?.text ?? {})) if (!contract.anatomy.includes(part)) err(`figma.text.${part}: "${part}" is not an anatomy part`);
+  for (const [part, spec] of Object.entries(contract.figma?.icons ?? {})) {
+    const allowed = contract.icons?.[part];
+    if (!allowed) { err(`figma.icons.${part}: "${part}" has no icons (list them under "icons")`); continue; }
+    for (const combo of cells.map((c) => c.combo)) {
+      let v;
+      if (typeof spec === 'string') v = spec.replace(/\{(\w+)\}/g, (_, k) => (k in combo ? combo[k] : `{${k}}`));
+      else { const [from, map] = Object.entries(spec)[0]; v = from in combo ? map[combo[from]] : undefined; }
+      if (!allowed.includes(v)) { err(`figma.icons.${part}: "${v ?? 'nothing'}" for ${JSON.stringify(combo)} is not one of its icons (${allowed.join(', ')})`); break; }
+    }
+  }
+  for (const [part, ref] of Object.entries(contract.components ?? {})) {
+    if (typeof ref === 'object' && ref.count !== undefined && !(Number.isInteger(ref.count) && ref.count >= 1)) err(`components.${part}.count: ${ref.count} is not a whole number of at least 1`);
+  }
+
   // 6. stories
   const storyFile = path.join(dir, `${name}.stories.tsx`);
   if (!fs.existsSync(storyFile)) err(`missing ${name}.stories.tsx`);
@@ -288,7 +347,7 @@ for (const c of out) {
     const where = `${c.source}: components.${part}`;
     if (!nested) { problems.push(`${where} names ${component}, which has no contract`); continue; }
     if (typeof ref === 'string') continue;
-    for (const k of Object.keys(ref)) if (!['component', 'props', 'corners', 'overlay'].includes(k)) problems.push(`${where}: unknown key "${k}"`);
+    for (const k of Object.keys(ref)) if (!['component', 'props', 'corners', 'overlay', 'count'].includes(k)) problems.push(`${where}: unknown key "${k}"`);
     if (ref.corners && !['start', 'end'].includes(ref.corners)) problems.push(`${where}.corners: "${ref.corners}" is not start or end`);
     const slotProps = new Map(Object.values(nested.iconSlots ?? {}).map((s) => [s.prop, s]));
     // Every value a nested prop can take, one per parent combination.

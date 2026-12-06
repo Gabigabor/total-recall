@@ -18,6 +18,12 @@ declare const contract: {
       };
     };
   };
+  readonly "layout": {
+    readonly "box": {
+      readonly "direction": "stack";
+      readonly "children": readonly ["state-overlay", "mark", "focus-ring"];
+    };
+  };
   readonly "props": {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
@@ -256,6 +262,15 @@ declare const contract: {
   readonly "figma": {
     readonly "componentSet": "Checkbox";
     readonly "stateProperty": "State";
+    readonly "icons": {
+      readonly "mark": {
+        readonly "checked": {
+          readonly "unchecked": "check";
+          readonly "checked": "check";
+          readonly "indeterminate": "remove";
+        };
+      };
+    };
   };
   readonly "storybook": {
     readonly "title": "Inputs/Checkbox";

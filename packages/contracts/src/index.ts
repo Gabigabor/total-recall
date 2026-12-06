@@ -89,6 +89,27 @@ export interface ComponentRef {
   corners?: 'start' | 'end';
   /** Opens over the page (a menu, a popover): not drawn inside the Figma component. */
   overlay?: boolean;
+  /** How many instances Figma draws (menu items, tabs, a group's items). Default 1. */
+  count?: number;
+}
+
+/**
+ * A value that can follow the props: a literal ('vertical'), a prop's value ('{orientation}'),
+ * or a map from one prop's values ({ orientation: { horizontal: 'horizontal', vertical: 'vertical' } }).
+ */
+export type PropDrivenValue = string | Readonly<Record<string, Readonly<Record<string, string>>>>;
+
+/** A part that holds other parts: its children, in order, and how they are laid out. */
+export interface LayoutNode {
+  children: readonly string[];
+  /** horizontal (default), vertical, or stack (children on top of each other). */
+  direction?: PropDrivenValue;
+  /** Cross axis: start, center (default), end or stretch. */
+  align?: PropDrivenValue;
+  /** Main axis: start (default), center, end or space-between. */
+  justify?: PropDrivenValue;
+  /** hug (default) or fill: fills its parent along the parent's main axis. */
+  width?: 'hug' | 'fill';
 }
 
 export interface Contract {
@@ -115,6 +136,11 @@ export interface Contract {
    * takes a semantic icon name; `toggle` is set only for optional slots.
    */
   iconSlots?: Readonly<Record<string, IconSlotSpec>>;
+  /**
+   * The structure: each part that holds other parts, with its children and their layout. Parts no
+   * entry lists are children of container, in anatomy order.
+   */
+  layout?: Readonly<Record<string, LayoutNode>>;
   props: Readonly<Record<string, VariantProp>>;
   /** Interaction states. 'default' first. In Figma they become the State property. */
   states: readonly string[];
@@ -135,6 +161,10 @@ export interface Contract {
     stateProperty: string;
     /** Combinations that keep the Light Colors mode in both themes (Ingrid: inverse). */
     lockLightMode?: Readonly<Record<string, readonly string[]>>;
+    /** Sample text Figma shows in a text part, e.g. { title: 'Title' }. Default: the component's name. */
+    text?: Readonly<Record<string, string>>;
+    /** Which of a part's icons Figma shows, when it depends on the props: { mark: { checked: { checked: 'check', indeterminate: 'remove' } } }. Default: the first. */
+    icons?: Readonly<Record<string, PropDrivenValue>>;
   };
   storybook: {
     title: string;
