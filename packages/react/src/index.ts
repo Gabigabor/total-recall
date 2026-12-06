@@ -119,7 +119,7 @@ export { DateRangePicker } from './date-range-picker/DateRangePicker.tsx';
 export type { DateRangePickerProps, DateRangePickerSize } from './date-range-picker/DateRangePicker.tsx';
 export { default as dateRangePickerContract } from './date-range-picker/DateRangePicker.contract.json';
 export { Container } from './container/Container.tsx';
-export type { ContainerProps } from './container/Container.tsx';
+export type { ContainerProps, ContainerWidth } from './container/Container.tsx';
 export { default as containerContract } from './container/Container.contract.json';
 export { Grid, GridItem } from './grid/Grid.tsx';
 export type { GridProps, GridItemProps, GridGap, GridSpan, GridBreakpoint } from './grid/Grid.tsx';
