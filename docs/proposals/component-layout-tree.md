@@ -1,7 +1,8 @@
 # Proposal: component structure in the contract (layout tree)
 
-Status: **proposed** (December 2026). Step 3 of building nested components in Figma; steps 1–2
-(in-place updates, nested instances from the object form of `components`) are done.
+Status: **decided** (December 2026): option A, `layout` at the top level, `count` and
+`figma.text` included. Step 3 of building nested components in Figma; steps 1–2 (in-place
+updates, nested instances from the object form of `components`) are done.
 
 ## Why
 
@@ -90,8 +91,8 @@ allowed value for every combination (like the `components` props).
    then Tabs, Navigation Bar, Menu and the groups, and Table and the calendars last.
 4. Later: the DOM check (option B), and the Storybook anatomy drawn from the tree.
 
-## Decisions needed
+## Decisions
 
-- **A** (a tree in the contract) or B as the source.
-- `layout` at the top level (it describes the component, not only Figma) or under `figma`.
-- `count` and `figma.text` as proposed, or left out for now.
+- **A**: the tree is written in the contract; B comes later as a check.
+- `layout` is a top-level key: it describes the component, not only Figma.
+- `count` and `figma.text` are included now.
