@@ -65,6 +65,10 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
 - Category tokens are named by role (`content/default`, `surface/default`, `border/error`,
   `checked/background`, `size/{size}/indicator-size`), never by component (`field`, `menu`,
   `button`…); `pnpm tokens:validate` checks it.
+- Text and icons on a colour group's solid colour (primary, accent, error…) always alias the
+  group's `on-<group>`, which is white or neutral/950, whichever contrasts better. After changing
+  a group's default, run `pnpm tokens:on-colours --write`; `pnpm tokens:validate` fails until the
+  on-colours follow (and when neither reaches 4.5:1).
 - Each token tier aliases only the tier above it. Every token carries scopes, WEB code
   syntax and a description, because Figma is rebuilt from the JSON alone.
 - Every contract, story file and Docs page follows `docs/storybook-conventions.md` (Button is
@@ -106,6 +110,7 @@ After a PR is merged: `git checkout main` and `git pull` (plus `pnpm install` if
 pnpm check           # build icons and tokens, validate taxonomy, validate contracts, check component CSS
 pnpm typecheck
 pnpm icons:sync      # after editing icons.json: copy the SVGs from node_modules/remixicon
+pnpm tokens:on-colours --write   # after changing a colour group's default: on-colours follow
 pnpm storybook       # http://localhost:6006
 ```
 

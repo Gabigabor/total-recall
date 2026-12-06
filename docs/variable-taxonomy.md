@@ -120,7 +120,9 @@ Every background token has exactly one family of content tokens that may sit on 
 | `<group>/default`, `lighter`, `darker` | `<group>/on-<group>`, e.g. `primary/on-primary` |
 | `<group>/subtle`, `subtler`, `subtlest` | `<group>/on-<group>-subtle`, e.g. `primary/on-primary-subtle` |
 
-`on-<group>` is white or `neutral/950`, whichever contrasts better with the group's 500. `on-<group>-subtle` is the group's 800 in Light and 200 in Dark.
+`on-<group>` is white or `neutral/950`, whichever contrasts better with the group's `default`, in each mode, and it must reach 4.5:1. `on-<group>-subtle` is the group's 800 in Light and 200 in Dark.
+
+**On-colours follow their background (checked).** When a group's `default` changes (a new brand colour, a project theme), its `on-<group>` must follow: `pnpm tokens:on-colours --write` picks white or `neutral/950` again, and `pnpm tokens:validate` fails while one is wrong, or when neither reaches 4.5:1 (then pick a lighter or darker default shade). Every label and icon on a group's solid colour reaches it through an alias of `on-<group>` (a category `…/background` that aliases `<group>/default`, `lighter` or `darker` has its `…/label` and `…/content` alias `<group>/on-<group>`, also checked), so Button labels, checkbox marks and badge text change with it, without touching a component.
 
 ### Translucent colours
 

@@ -72,6 +72,9 @@ pnpm tokens && pnpm tokens:validate
 ```
 
 Both must pass. Read any contrast warning and report it; don't change other tokens to fix it.
+The one exception: when you changed a colour group's `default` (or its primitive), run
+`pnpm tokens:on-colours --write` so its `on-<group>` follows, and report the change. A new label
+or content token on a group's solid colour aliases that group's `on-<group>`, never a fixed colour.
 
 ## 5. Hand off
 

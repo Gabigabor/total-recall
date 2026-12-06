@@ -90,6 +90,12 @@
 .checkbox[data-invalid] {
   --_border: var(--ingrid-input-border-error);
 }
+/* Checked and invalid: the box takes the error colour, and the mark the colour that reads on it. */
+.checkbox[data-invalid][data-selected],
+.checkbox[data-invalid][data-indeterminate] {
+  --_bg: var(--ingrid-input-invalid-background);
+  --_mark: var(--ingrid-input-invalid-content);
+}
 
 /* ---- States (later rules win: focus < hover < pressed) ---------------------------------- */
 .checkbox[data-focus-visible] { --_overlay: var(--ingrid-color-state-focus); }

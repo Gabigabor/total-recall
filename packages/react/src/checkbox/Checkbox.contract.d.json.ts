@@ -118,6 +118,16 @@ declare const contract: {
     readonly "token": "color/checked/background";
     readonly "when": {
       readonly "checked": readonly ["checked", "indeterminate"];
+      readonly "invalid": readonly ["false"];
+      readonly "state": readonly ["default", "hovered", "pressed", "focused"];
+    };
+  }, {
+    readonly "part": "box";
+    readonly "property": "background";
+    readonly "token": "color/invalid/background";
+    readonly "when": {
+      readonly "checked": readonly ["checked", "indeterminate"];
+      readonly "invalid": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -176,6 +186,16 @@ declare const contract: {
     readonly "token": "color/checked/content";
     readonly "when": {
       readonly "checked": readonly ["checked", "indeterminate"];
+      readonly "invalid": readonly ["false"];
+      readonly "state": readonly ["default", "hovered", "pressed", "focused"];
+    };
+  }, {
+    readonly "part": "mark";
+    readonly "property": "color";
+    readonly "token": "color/invalid/content";
+    readonly "when": {
+      readonly "checked": readonly ["checked", "indeterminate"];
+      readonly "invalid": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
