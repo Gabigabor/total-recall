@@ -1,0 +1,125 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "DateField",
+  "status": "beta",
+  "description": "A date typed in parts: day, month and year are separate segments, edited by typing or with the Up and Down arrow keys. The order, separators and placeholder follow the locale. With label, helper text, error message and Required, like a Text Field. Date Picker adds a calendar to it.",
+  "category": "inputs",
+  "anatomy": [
+    "container",
+    "label",
+    "field",
+    "segment",
+    "description",
+    "error-message",
+    "state-overlay",
+    "focus-ring"
+  ],
+  "components": {
+    "label": "FormLabel",
+    "description": "FormHelperText",
+    "error-message": "FormHelperText"
+  },
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Field height: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px)."
+    },
+    "invalid": {
+      "values": ["false", "true"],
+      "default": "false",
+      "figma": "Invalid",
+      "description": "Shows the error border and the error message instead of the helper text.",
+      "args": {
+        "false": {
+          "isInvalid": false
+        },
+        "true": {
+          "isInvalid": true
+        }
+      }
+    },
+    "required": {
+      "values": ["false", "true"],
+      "default": "false",
+      "figma": "Required",
+      "description": "It must be filled in: an asterisk after the label, and a required check on submit (the error message then says what is missing).",
+      "args": {
+        "false": {
+          "isRequired": false
+        },
+        "true": {
+          "isRequired": true
+        }
+      }
+    }
+  },
+  "states": ["default", "hovered", "focused", "disabled"],
+  "stateTokenNames": {
+    "hovered": "hover",
+    "focused": "focus"
+  },
+  "tokens": [
+    {"part": "container", "property": "gap", "token": "size/stack-gap"},
+    {"part": "field", "property": "height", "token": "size/{size}/height"},
+    {"part": "field", "property": "padding-x", "token": "size/{size}/padding-x"},
+    {"part": "field", "property": "corner-radius", "token": "size/border-radius"},
+    {"part": "field", "property": "border-width", "token": "size/border-width"},
+    {"part": "field", "property": "background", "token": "color/surface/default"},
+    {"part": "field", "property": "border", "token": "color/border/default", "when": {"invalid": ["false"], "state": ["default", "hovered", "focused"]}},
+    {"part": "field", "property": "border", "token": "color/border/error", "when": {"invalid": ["true"], "state": ["default", "hovered", "focused"]}},
+    {"part": "field", "property": "border", "token": "colors/border/disabled", "when": {"state": ["disabled"]}},
+    {"part": "segment", "property": "color", "token": "color/content/default", "when": {"state": ["default", "hovered", "focused"]}},
+    {"part": "segment", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
+    {"part": "segment", "property": "placeholder-color", "token": "color/content/placeholder", "when": {"state": ["default", "hovered", "focused"]}},
+    {"part": "segment", "property": "placeholder-color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
+    {"part": "segment", "property": "textStyle", "token": "Body/Small", "when": {"size": ["small"]}},
+    {"part": "segment", "property": "textStyle", "token": "Body/Medium", "when": {"size": ["medium"]}},
+    {"part": "segment", "property": "textStyle", "token": "Body/Large", "when": {"size": ["large"]}},
+    {"part": "state-overlay", "property": "fill", "token": "colors/state/hover", "when": {"state": ["hovered"]}},
+    {"part": "focus-ring", "property": "stroke", "token": "colors/focus-ring", "when": {"state": ["focused"]}},
+    {"part": "focus-ring", "property": "stroke-width", "token": "sizes/focus-ring/width", "when": {"state": ["focused"]}},
+    {"part": "focus-ring", "property": "offset", "token": "sizes/focus-ring/offset", "when": {"state": ["focused"]}},
+    {"part": "segment", "property": "background", "token": "color/selected/background", "when": {"state": ["focused"]}},
+    {"part": "segment", "property": "corner-radius", "token": "size/border-radius", "when": {"state": ["focused"]}}
+  ],
+  "a11y": {
+    "role": "group of spinbutton segments (React Aria DateField), named by the label",
+    "requires": ["A visible label", "An error message that says what to fix"],
+    "keyboard": [
+      "Tab / Shift+Tab or Left / Right: next / previous segment",
+      "Up / Down: change the segment",
+      "Typing a number fills the segment and moves on",
+      "Backspace clears the segment"
+    ]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Always show a label that says what the date is for.",
+        "example": [
+          {"label": "Delivery date"}
+        ]
+      },
+      {
+        "text": "Say what is allowed in the error message.",
+        "example": [
+          {"label": "Delivery date", "invalid": "true", "isInvalid": true, "errorMessage": "Pick a date from today on."}
+        ]
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t build a date from separate text fields or selects; this field already handles every part and every locale."
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Date Field",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Inputs/Date Field"
+  }
+}

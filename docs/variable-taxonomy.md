@@ -192,7 +192,7 @@ needed); new tokens go into the group that matches their type.
 ### Inputs (`--ingrid-input-…`)
 
 Every input-type component: buttons, icon, toggle and split buttons, button and toggle groups,
-text fields, textareas, selects, autocompletes, calendars, checkboxes, radios, switches, menu items, labels
+text fields, textareas, date and time fields, selects, autocompletes, calendars, checkboxes, radios, switches, menu items, labels
 and helper text.
 
 | Group | Tokens |
