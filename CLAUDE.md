@@ -40,6 +40,8 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
   repositories, with token-override themes and narrowing project contracts.
   `layout-grid-breakpoints.md` (decided, steps 1–4 done): Tailwind's breakpoints, a 4/8/12-column
   grid, the Layout collection and Container/Grid/Stack; Figma layout grids still open.
+  `component-layout-tree.md` (proposed): a `layout` tree in contracts (which part holds which,
+  direction, alignment), so the Figma generator can build stacked and nested components.
 
 ## Rules
 
