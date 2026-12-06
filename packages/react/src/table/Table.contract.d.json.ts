@@ -238,7 +238,12 @@ declare const contract: {
     readonly "title": "Data Display/Table";
   };
   readonly "components": {
-    readonly "checkbox": "Checkbox";
+    readonly "checkbox": {
+      readonly "component": "Checkbox";
+      readonly "props": {
+        readonly "size": "{size}";
+      };
+    };
   };
 };
 export default contract;

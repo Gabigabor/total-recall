@@ -39,6 +39,16 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   (`{"label": "FormLabel"}`). It has no token bindings in this contract (they live in the
   building block's contract) **(checked)**, and the component passes `data-part="<part>"` to it.
   In Figma it is a nested instance. The Docs page links to it.
+  When the component sets the building block's props (a close button that is always `text` /
+  `neutral`, a label that follows the parent's size), use the object form, so Figma picks the
+  same variant: `{"close": {"component": "IconButton", "props": {"appearance": "text", "size":
+  "{size}", "icon": "close"}}}`. A value is a literal, the parent's value (`"{size}"`) or a map
+  from one parent prop (`{"size": {"small": "xsmall", "medium": "small"}}`); keys are the
+  building block's props, its icon-slot props, `children` (its label) or `state` (default: disabled
+  when the parent is). `corners: "start" | "end"` keeps only those corners rounded (joined
+  controls, like a split button); `overlay: true` marks a part that opens over the page (a menu)
+  and isn't drawn in the Figma component. Every value is checked against the building block's
+  contract for every combination **(checked)**.
 - **Icon slots**: an icon the user can swap (an instance swap in Figma) is listed under
   `iconSlots`, keyed by its part: `prop` (e.g. `leadingIcon`), `figma` (the instance-swap
   property, e.g. **Leading icon**), `toggle` for optional slots (the boolean, e.g. **Show

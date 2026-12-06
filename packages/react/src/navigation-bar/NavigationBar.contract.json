@@ -6,7 +6,13 @@
   "category": "navigation",
   "anatomy": ["container", "list", "item"],
   "components": {
-    "item": "NavLink"
+    "item": {
+      "component": "NavLink",
+      "props": {
+        "size": "{size}",
+        "appearance": "{appearance}"
+      }
+    }
   },
   "props": {
     "size": {
@@ -32,10 +38,7 @@
       "An aria-label that names the navigation, e.g. “Main”, when the page has more than one",
       "isCurrent on the link of the page the user is on"
     ],
-    "keyboard": [
-      "Tab / Shift+Tab move between the links",
-      "Enter follows a link"
-    ]
+    "keyboard": ["Tab / Shift+Tab move between the links", "Enter follows a link"]
   },
   "rules": {
     "do": [

@@ -7,7 +7,13 @@ declare const contract: {
   readonly "category": "navigation";
   readonly "anatomy": readonly ["container", "list", "item"];
   readonly "components": {
-    readonly "item": "NavLink";
+    readonly "item": {
+      readonly "component": "NavLink";
+      readonly "props": {
+        readonly "size": "{size}";
+        readonly "appearance": "{appearance}";
+      };
+    };
   };
   readonly "props": {
     readonly "size": {

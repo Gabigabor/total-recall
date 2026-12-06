@@ -4,7 +4,7 @@ import { createElement, useLayoutEffect, useRef, useState, type ComponentType, t
 import { useOf } from '@storybook/addon-docs/blocks';
 import { Icon, icons, type IconName } from '@updown/icons';
 import contractsData from '../../../../packages/contracts/dist/contracts.json';
-import { argsFor, axisName, combinationCount, docsHref, isLockedLight, whenText, type Contract, type ContractParameters, type ContractRule } from './shared';
+import { argsFor, axisName, componentName, combinationCount, docsHref, isLockedLight, whenText, type Contract, type ContractParameters, type ContractRule } from './shared';
 
 type Render = (args: Record<string, unknown>) => ReactNode;
 type Theme = 'light' | 'dark';
@@ -202,7 +202,7 @@ export function ContractSection() {
   };
   const all = (contractsData as unknown as { contracts: { name: string; resolvedTokens: Record<string, string>; storybook: { title: string } }[] }).contracts;
   const built = all.find((c) => c.name === contract.name);
-  const components = contract.components ?? {};
+  const components = Object.fromEntries(Object.entries(contract.components ?? {}).map(([part, ref]) => [part, componentName(ref)]));
   // A link to a building block's Docs page (opens in the whole Storybook, not inside this frame).
   const componentLink = (name: string) => {
     const title = all.find((c) => c.name === name)?.storybook.title;

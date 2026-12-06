@@ -2,13 +2,15 @@
 // Figma sync generator: turns the token JSON and one component contract into Plugin API scripts
 // that build the component in Figma. Code is the source of truth; nothing here reads Figma.
 //
-//   node scripts/figma/build.mjs <Component>     e.g. Button, IconButton, "Icon Button"
+//   node scripts/figma/build.mjs <Component> [--only]   e.g. Button, IconButton, "Split Button"
 //
 // Writes scripts/figma/out/<Component>/ (git-ignored), to run in order with the use_figma tool:
-//   01-variables-<n>.js   the variables the component needs, with their alias chains (upsert)
-//   02-styles-icons.js    the text styles and icon components it needs (upsert)
-//   03-component.js       the component set, every value bound, on its own page (rebuilt)
-//   04-audit.js           read-only check: unbound paints, primitive bindings, variant count
+//   01-variables-<n>.js        the variables the components need, with their alias chains (upsert)
+//   02-styles-icons.js         the text styles and icon components they need (upsert)
+//   03-component-<n>-<Name>.js one per component set, nested components first (updated in place)
+//   04-audit.js                read-only check: unbound paints, primitive bindings, variant counts
+// A part listed in a contract's "components" is an instance of that component's set, so those
+// sets are built first. --only builds just the named component (its nested sets must exist).
 // See .claude/skills/ds-sync-figma/SKILL.md for the workflow and the rules.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,52 +26,66 @@ const COLL = Object.fromEntries(meta.collections.map((c) => [c.key, c]));
 const SEMANTIC = new Set(['colors', 'sizes', 'opacity', 'typography']);
 const TIER = (key) => (key === 'primitives' ? 0 : SEMANTIC.has(key) ? 1 : 2);
 
-// ---- the contract -----------------------------------------------------------------------------
+// ---- the contracts ------------------------------------------------------------------------------
 const srcDir = path.join(repo, 'packages/react/src');
-let contract = null;
+const contracts = new Map();
 for (const dir of fs.readdirSync(srcDir)) {
   const d = path.join(srcDir, dir);
   if (!fs.statSync(d).isDirectory()) continue;
   for (const f of fs.readdirSync(d).filter((f) => f.endsWith('.contract.json'))) {
     const c = JSON.parse(fs.readFileSync(path.join(d, f), 'utf8'));
-    if (c.name === arg || c.figma?.componentSet === arg) contract = c;
+    contracts.set(c.name, c);
   }
 }
-if (!contract) { console.error(`No contract named "${arg}"`); process.exit(1); }
-const category = contract.category;
-if (!COLL[category]) { console.error(`Unknown category collection "${category}"`); process.exit(1); }
+const target = [...contracts.values()].find((c) => c.name === arg || c.figma?.componentSet === arg);
+if (!target) { console.error(`No contract named "${arg}"`); process.exit(1); }
+const refOf = (r) => (typeof r === 'string' ? { component: r } : r);
+const nestedRefs = (c) => Object.entries(c.components ?? {}).map(([part, r]) => [part, refOf(r)]).filter(([, r]) => !r.overlay);
 
-const unsupported = Object.keys(contract.components ?? {});
-if (unsupported.length) {
-  console.error(`Parts that are other components (${unsupported.join(', ')}) are not generated yet; build ${contract.name} by hand or extend 03-component.`);
-  process.exit(1);
-}
+// Nested components first, each once.
+const order = [];
+(function visit(c, trail) {
+  if (trail.includes(c.name)) throw new Error(`Nested components loop: ${[...trail, c.name].join(' → ')}`);
+  for (const [, r] of nestedRefs(c)) visit(contracts.get(r.component), [...trail, c.name]);
+  if (!order.includes(c)) order.push(c);
+})(target, []);
+const build = process.argv.includes('--only') ? [target] : order;
 
-// ---- every combination, and the tokens it binds -----------------------------------------------
-const propNames = Object.keys(contract.props);
-const combos = [];
-(function walk(i, acc) {
-  if (i === propNames.length) { for (const state of contract.states) combos.push({ ...acc, state }); return; }
-  for (const v of contract.props[propNames[i]].values) walk(i + 1, { ...acc, [propNames[i]]: v });
-})(0, {});
+const setName = (c) => c.figma?.componentSet ?? c.name;
 const matches = (when, combo) => !when || Object.entries(when).every(([k, vals]) => vals.includes(combo[k]));
-const fill = (tpl, combo) =>
-  tpl.replace(/\{(\w+)\}/g, (_, k) => (k === 'state' ? contract.stateTokenNames?.[combo.state] ?? combo.state : combo[k]));
+const combosOf = (c) => {
+  const out = [];
+  const names = Object.keys(c.props);
+  (function walk(i, acc) {
+    if (i === names.length) { for (const state of c.states) out.push({ ...acc, state }); return; }
+    for (const v of c.props[names[i]].values) walk(i + 1, { ...acc, [names[i]]: v });
+  })(0, {});
+  return out;
+};
+const fillFor = (c) => (tpl, combo) =>
+  tpl.replace(/\{(\w+)\}/g, (_, k) => (k === 'state' ? c.stateTokenNames?.[combo.state] ?? combo.state : combo[k]));
 // Token path in a contract → [collection key, ...path]
-const tokenPath = (t) => {
+const tokenPathFor = (c) => (t) => {
   const [head, ...rest] = t.split('/');
-  return SEMANTIC.has(head) ? [head, ...rest] : [category, ...t.split('/')];
+  return SEMANTIC.has(head) ? [head, ...rest] : [c.category, ...t.split('/')];
 };
 
-const usedTokens = new Set(['colors/surface/inverse', 'colors/surface/default'].map((t) => tokenPath(t).join('.')));
+const usedTokens = new Set(['colors.surface.inverse', 'colors.surface.default']);
 const usedTextStyles = new Set();
-for (const combo of combos)
-  for (const b of contract.tokens)
-    if (matches(b.when, combo)) {
-      const t = fill(b.token, combo);
-      if (b.property === 'textStyle') usedTextStyles.add(t);
-      else usedTokens.add(tokenPath(t).join('.'));
-    }
+let variantCount = 0;
+for (const c of build) {
+  if (!COLL[c.category]) { console.error(`Unknown category collection "${c.category}" in ${c.name}`); process.exit(1); }
+  const fill = fillFor(c), tokenPath = tokenPathFor(c);
+  const combos = combosOf(c);
+  variantCount += combos.length;
+  for (const combo of combos)
+    for (const b of c.tokens)
+      if (matches(b.when, combo)) {
+        const t = fill(b.token, combo);
+        if (b.property === 'textStyle') usedTextStyles.add(t);
+        else usedTokens.add(tokenPath(t).join('.'));
+      }
+}
 const textStyles = meta.textStyles.filter((s) => usedTextStyles.has(s.name));
 for (const s of textStyles)
   for (const k of ['fontFamily', 'fontSize', 'lineHeight', 'fontWeight', 'letterSpacing']) usedTokens.add(s[k].slice(1, -1));
@@ -116,10 +132,15 @@ for (const [key, t] of seen) if (t.$type === 'number') numbers[varName(key).join
 // ---- icons ---------------------------------------------------------------------------------------
 const iconsDoc = JSON.parse(fs.readFileSync(path.join(repo, 'packages/icons/icons.json'), 'utf8'));
 const setDir = fs.readdirSync(path.join(repo, 'packages/icons/sets'))[0];
-const iconNames = new Set([
-  ...Object.values(contract.iconSlots ?? {}).map((s) => s.default),
-  ...Object.values(contract.icons ?? {}).flat(),
-]);
+const iconNames = new Set(build.flatMap((c) => [
+  ...Object.values(c.iconSlots ?? {}).map((s) => s.default),
+  ...Object.values(c.icons ?? {}).flat(),
+  // icons a parent sets on a nested component's icon slot
+  ...nestedRefs(c).flatMap(([, r]) => {
+    const slots = new Set(Object.values(contracts.get(r.component).iconSlots ?? {}).map((s) => s.prop));
+    return Object.entries(r.props ?? {}).filter(([k, v]) => slots.has(k) && typeof v === 'string' && !v.includes('{')).map(([, v]) => v);
+  }),
+]));
 const icons = [...iconNames].map((name) => {
   const def = iconsDoc.icons[name];
   if (!def) throw new Error(`Icon "${name}" is not in icons.json`);
@@ -139,7 +160,7 @@ const styles = textStyles.map((s) => ({
 }));
 
 // ---- write the scripts ---------------------------------------------------------------------------
-const outDir = path.join(repo, 'scripts/figma/out', contract.name);
+const outDir = path.join(repo, 'scripts/figma/out', target.name);
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
 const tpl = (f) => fs.readFileSync(path.join(repo, 'scripts/figma/plugin', f), 'utf8');
@@ -159,27 +180,39 @@ for (const v of vars) {
   chunk.push(v);
 }
 flush();
-
 files.push(emit('02-styles-icons.js', 'styles-icons.js', { styles, icons }));
-const component = {
-  name: contract.name,
-  description: contract.description,
-  componentSet: contract.figma?.componentSet ?? contract.name,
-  stateProperty: contract.figma?.stateProperty ?? 'State',
-  lock: contract.figma?.lockLightMode ?? null,
-  category: COLL[category].name,
-  props: Object.fromEntries(propNames.map((p) => [p, { values: contract.props[p].values, figma: contract.props[p].figma }])),
-  states: contract.states,
-  stateTokenNames: contract.stateTokenNames ?? {},
-  anatomy: contract.anatomy,
-  iconSlots: contract.iconSlots ?? {},
-  icons: contract.icons ?? {},
-  tokens: contract.tokens,
-  numbers,
-  label: contract.figma?.componentSet ?? contract.name,
-};
-files.push(emit('03-component.js', 'component.js', component));
-files.push(emit('04-audit.js', 'audit.js', { componentSet: component.componentSet }));
 
-console.log(`${contract.name}: ${combos.length} variants, ${vars.length} variables, ${styles.length} text styles, ${icons.length} icons.`);
+// What a parent needs to know about a nested component's set to pick and set up the instance.
+const nestedInfo = (c) => ({
+  componentSet: setName(c),
+  stateProperty: c.figma?.stateProperty ?? 'State',
+  props: Object.entries(c.props).map(([name, p]) => ({ name, figma: p.figma, values: p.values, default: p.default })),
+  states: c.states,
+  iconSlots: Object.fromEntries(Object.values(c.iconSlots ?? {}).map((s) => [s.prop, s.figma])),
+});
+build.forEach((c, i) => {
+  const data = {
+    name: c.name,
+    description: c.description,
+    componentSet: setName(c),
+    stateProperty: c.figma?.stateProperty ?? 'State',
+    lock: c.figma?.lockLightMode ?? null,
+    category: COLL[c.category].name,
+    props: Object.fromEntries(Object.entries(c.props).map(([p, d]) => [p, { values: d.values, figma: d.figma }])),
+    states: c.states,
+    stateTokenNames: c.stateTokenNames ?? {},
+    anatomy: c.anatomy,
+    iconSlots: c.iconSlots ?? {},
+    icons: c.icons ?? {},
+    tokens: c.tokens,
+    numbers,
+    label: setName(c),
+    overlays: Object.entries(c.components ?? {}).filter(([, r]) => refOf(r).overlay).map(([part]) => part),
+    nested: Object.fromEntries(nestedRefs(c).map(([part, r]) => [part, { ...nestedInfo(contracts.get(r.component)), set: r.props ?? {}, corners: r.corners ?? null }])),
+  };
+  files.push(emit(`03-component-${i + 1}-${c.name}.js`, 'component.js', data));
+});
+files.push(emit('04-audit.js', 'audit.js', { componentSets: build.map(setName) }));
+
+console.log(`${target.name}: ${build.map((c) => c.name).join(' → ')}; ${variantCount} variants, ${vars.length} variables, ${styles.length} text styles, ${icons.length} icons.`);
 for (const f of files) console.log(`  ${path.relative(repo, path.join(outDir, f))}`);

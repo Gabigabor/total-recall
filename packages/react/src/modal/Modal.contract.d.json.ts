@@ -7,7 +7,14 @@ declare const contract: {
   readonly "category": "containers";
   readonly "anatomy": readonly ["scrim", "container", "header", "title", "close", "content", "footer"];
   readonly "components": {
-    readonly "close": "IconButton";
+    readonly "close": {
+      readonly "component": "IconButton";
+      readonly "props": {
+        readonly "appearance": "text";
+        readonly "variant": "neutral";
+        readonly "icon": "close";
+      };
+    };
   };
   readonly "props": {
     readonly "size": {

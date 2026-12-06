@@ -18,7 +18,9 @@
 //      (fills), colors/border/disabled (outlines), colors/surface/on-surface/disabled (text and
 //      icons) or colors/state/inverse/disabled (anything on inverse);
 //   9. every part listed in "components" is an anatomy part, has no token bindings of its own
-//      (they belong to the nested component), and names a component that has a contract.
+//      (they belong to the nested component), and names a component that has a contract; in the
+//      object form, every prop it sets exists on that component and every value it can take, for
+//      every combination of the parent, is one of that prop's values;
 //  10. every part listed in "icons" is an anatomy part, every icon name exists in
 //      packages/icons/icons.json, and <Name>.tsx draws it with <Icon name=…>.
 //  11. every part listed in "iconSlots" is an anatomy part not also under "icons" (fixed),
@@ -223,7 +225,8 @@ for (const file of files.sort()) {
   }
 
   // 9. nested components (checked against the full list after the loop)
-  for (const [part, component] of Object.entries(contract.components ?? {})) {
+  for (const [part, ref] of Object.entries(contract.components ?? {})) {
+    const component = typeof ref === 'string' ? ref : ref.component;
     if (!contract.anatomy.includes(part)) err(`components.${part}: "${part}" is not an anatomy part`);
     if (contract.tokens.some((b) => b.part === part)) err(`components.${part}: part "${part}" is ${component}; its tokens belong in ${component}.contract.json`);
   }
@@ -277,10 +280,36 @@ for (const file of files.sort()) {
   out.push({ ...data, source: rel, combinations: cells.length, resolvedTokens: Object.fromEntries(resolved), matrix: cells });
 }
 
-const names = new Set(out.map((c) => c.name));
+const byName = new Map(out.map((c) => [c.name, c]));
 for (const c of out) {
-  for (const [part, component] of Object.entries(c.components ?? {})) {
-    if (!names.has(component)) problems.push(`${c.source}: components.${part} names ${component}, which has no contract`);
+  for (const [part, ref] of Object.entries(c.components ?? {})) {
+    const component = typeof ref === 'string' ? ref : ref.component;
+    const nested = byName.get(component);
+    const where = `${c.source}: components.${part}`;
+    if (!nested) { problems.push(`${where} names ${component}, which has no contract`); continue; }
+    if (typeof ref === 'string') continue;
+    for (const k of Object.keys(ref)) if (!['component', 'props', 'corners', 'overlay'].includes(k)) problems.push(`${where}: unknown key "${k}"`);
+    if (ref.corners && !['start', 'end'].includes(ref.corners)) problems.push(`${where}.corners: "${ref.corners}" is not start or end`);
+    const slotProps = new Map(Object.values(nested.iconSlots ?? {}).map((s) => [s.prop, s]));
+    // Every value a nested prop can take, one per parent combination.
+    const parentCombos = combos(c);
+    for (const [prop, spec] of Object.entries(ref.props ?? {})) {
+      const allowed = prop === 'state' ? nested.states : nested.props[prop]?.values;
+      if (!allowed && !slotProps.has(prop) && prop !== 'children') { problems.push(`${where}.props.${prop}: ${component} has no prop "${prop}"`); continue; }
+      const valueFor = (combo) => {
+        if (typeof spec === 'string') return spec.replace(/\{(\w+)\}/g, (_, k) => (k in combo ? combo[k] : `{${k}}`));
+        const [from, map] = Object.entries(spec)[0];
+        if (!(from in combo)) return `{${from}}`;
+        return map[combo[from]];
+      };
+      const seen = new Set(parentCombos.map(valueFor));
+      for (const v of seen) {
+        if (v === undefined) problems.push(`${where}.props.${prop}: the map misses a value of the parent's ${Object.keys(spec)[0]}`);
+        else if (/\{\w+\}/.test(v)) problems.push(`${where}.props.${prop}: "${v}" names no prop of ${c.name}`);
+        else if (allowed && !allowed.includes(v)) problems.push(`${where}.props.${prop}: "${v}" is not a ${component} ${prop} (${allowed.join(', ')})`);
+        else if (slotProps.has(prop) && !ICONS.has(v)) problems.push(`${where}.props.${prop}: "${v}" is not in packages/icons/icons.json`);
+      }
+    }
   }
 }
 

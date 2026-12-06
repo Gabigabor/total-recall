@@ -8,7 +8,7 @@ import { textStyles } from '@updown/tokens';
 import contractsData from '../../../../packages/contracts/dist/contracts.json';
 import { componentParts, winningDeclarations } from '../token-inspector/decorator';
 import { aliasRefs, rawValue, type Theme } from '../tokens-css';
-import { REQUEST_EVENT, RESULT_EVENT, axisName, comboFrom, hasContract, type Contract, type ContractParameters, type ContractResult, type ContractRow } from './shared';
+import { REQUEST_EVENT, RESULT_EVENT, axisName, componentName, comboFrom, hasContract, type Contract, type ContractParameters, type ContractResult, type ContractRow } from './shared';
 
 type Binding = { part: string; property: string; token?: string; css?: string; textStyle?: string };
 type Cell = { combo: Record<string, string>; bindings: Binding[] };
@@ -89,7 +89,8 @@ function check(el: Element, c: Contract, args: Record<string, unknown>, theme: s
   for (const b of cell.bindings) rows.push(row(b, parts.get(b.part)));
   // Building blocks (a field's FormLabel, FormHelperText): their tokens are in their own
   // contract, for the combination their element is in.
-  for (const [part, name] of Object.entries(c.components ?? {})) {
+  for (const [part, ref] of Object.entries(c.components ?? {})) {
+    const name = componentName(ref);
     const target = parts.get(part);
     const nested = built.find((n) => n.name === name);
     if (!target || !nested) continue;

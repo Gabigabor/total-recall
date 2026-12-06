@@ -18,8 +18,24 @@
     "error-message"
   ],
   "components": {
-    "previous": "IconButton",
-    "next": "IconButton",
+    "previous": {
+      "component": "IconButton",
+      "props": {
+        "appearance": "text",
+        "variant": "neutral",
+        "size": "{size}",
+        "icon": "chevron-left"
+      }
+    },
+    "next": {
+      "component": "IconButton",
+      "props": {
+        "appearance": "text",
+        "variant": "neutral",
+        "size": "{size}",
+        "icon": "chevron-right"
+      }
+    },
     "error-message": "FormHelperText"
   },
   "props": {

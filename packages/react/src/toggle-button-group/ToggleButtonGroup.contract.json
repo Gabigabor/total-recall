@@ -6,7 +6,12 @@
   "category": "inputs",
   "anatomy": ["container", "item"],
   "components": {
-    "item": "ToggleButton"
+    "item": {
+      "component": "ToggleButton",
+      "props": {
+        "size": "{size}"
+      }
+    }
   },
   "props": {
     "size": {

@@ -9,7 +9,13 @@
     "mark": ["check", "remove"]
   },
   "components": {
-    "label": "ControlLabel"
+    "label": {
+      "component": "ControlLabel",
+      "props": {
+        "size": "{size}",
+        "required": "{required}"
+      }
+    }
   },
   "props": {
     "size": {

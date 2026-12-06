@@ -6,8 +6,23 @@
   "category": "feedback",
   "anatomy": ["container", "icon", "title", "description", "action", "close"],
   "components": {
-    "action": "Button",
-    "close": "IconButton"
+    "action": {
+      "component": "Button",
+      "props": {
+        "appearance": "text",
+        "variant": "neutral",
+        "size": "small"
+      }
+    },
+    "close": {
+      "component": "IconButton",
+      "props": {
+        "appearance": "text",
+        "variant": "neutral",
+        "size": "small",
+        "icon": "close"
+      }
+    }
   },
   "icons": {
     "icon": ["info", "success", "warning", "error"]

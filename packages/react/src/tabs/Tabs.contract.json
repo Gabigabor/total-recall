@@ -6,7 +6,13 @@
   "category": "navigation",
   "anatomy": ["container", "list", "item", "panel", "focus-ring"],
   "components": {
-    "item": "Tab"
+    "item": {
+      "component": "Tab",
+      "props": {
+        "size": "{size}",
+        "appearance": "{appearance}"
+      }
+    }
   },
   "props": {
     "size": {

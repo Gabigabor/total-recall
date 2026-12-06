@@ -17,7 +17,8 @@ the file key, and pass `figma-use,figma-generate-library` as `skillNames`.
 ## 1. Generate the scripts
 
 ```sh
-node scripts/figma/build.mjs <Component>      # contract name or Figma name: Button, IconButton, "Icon Button"
+node scripts/figma/build.mjs <Component>          # contract name or Figma name: Button, IconButton, "Split Button"
+node scripts/figma/build.mjs <Component> --only   # just this set; its nested sets are already in the file
 ```
 
 It writes `scripts/figma/out/<Component>/` (git-ignored):
@@ -26,13 +27,12 @@ It writes `scripts/figma/out/<Component>/` (git-ignored):
 | --- | --- | --- |
 | `01-variables-<n>.js` | Upserts every variable the component needs, with its whole alias chain (Primitives → semantic → category), scopes, WEB code syntax, description and every mode. Split under 50 000 characters; run them in order. | Yes |
 | `02-styles-icons.js` | Upserts the text styles (bound to Typography variables) and creates missing icon components on the Icons page. Existing icons are kept. | Yes |
-| `03-component.js` | Rebuilds the component set on the page named after it (`contract.figma.componentSet`), in a section with the same name in lower case. | Yes; it replaces the section, so instances in other files lose their link |
-| `04-audit.js` | Read-only: every solid fill and stroke bound, no binding to a primitive, variant count. | Yes |
+| `03-component-<n>-<Name>.js` | One per component set, nested components first. Builds the set on the page named after it (`contract.figma.componentSet`), in a section with the same name in lower case, or **updates it in place**: variants and layers are matched by name and kept, so instances of the set (in other sets and other files) stay linked. Variants the contract no longer has are removed and listed in `removed`. | Yes |
+| `04-audit.js` | Read-only, for every set built: every solid fill and stroke bound, no binding to a primitive, variant count. | Yes |
 
 Pass each file's whole content as the `code` of one `use_figma` call, in order, one at a time (never
-in parallel). Skip `02` when it would only re-list existing styles and icons. If the generator stops
-with "Parts that are other components…", the component nests another one (FormLabel, Button…); that
-is not generated yet: say so instead of building it by hand.
+in parallel). Skip `01` and `02` when the variables, styles and icons are already in the file, and a
+nested set's `03` when it is up to date.
 
 ## 2. What the scripts encode (the rules)
 
@@ -52,9 +52,20 @@ is not generated yet: say so instead of building it by hand.
   rectangle covering it; `focus-ring` is an absolute rectangle offset + width outside it; icon parts are
   instances of `Icon/<name>`; `label` is a text layer with its text style.
 - **Every value is the variable the contract lists for that combination.** Only what Figma can't bind
-  is a raw value: the focus ring's position and corner radius (computed from the same tokens).
+  is a raw value: the focus ring's position and corner radius, a negative `overlap` gap (computed
+  from the same tokens) and the squared corners of joined parts.
+- **One row of parts.** The variant is a horizontal auto layout with the parts in anatomy order.
+  Components whose parts stack or nest (fields, dialogs, a checkbox's box) need a layout description
+  in the contract first (step 3 of the nesting plan); don't build them by hand.
+- **Nested components**: a part listed in the contract's `components` is an instance of that
+  component's set (built first), exposed (`isExposedInstance`) so its properties show on the parent.
+  The variant comes from the object form's `props` (literal, `{prop}` or a map from a parent prop),
+  the nested component's defaults for the rest, and `State=Disabled` when the parent is disabled.
+  Icon-slot props swap its icon, `children` sets its Label. `corners` squares the other corners (raw
+  0, as in code); `overlay` parts (menus, popovers) are left out.
 - **Properties**: `Label` (text), and per icon slot a boolean (`toggle`, hidden by default) and an
-  instance swap (`figma`), as in the contract's `iconSlots`.
+  instance swap (`figma`), as in the contract's `iconSlots`. Only the set's own layers get them; a
+  nested instance's layers belong to its own set.
 - **Layout**: columns are the states; rows nest the props in contract order, with larger gaps between
   outer groups. The set has a dashed purple stroke and a 12px radius.
 
