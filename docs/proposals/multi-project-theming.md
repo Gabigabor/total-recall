@@ -88,7 +88,9 @@ may get a project note appended.
 `tokens.css` (and the merged JSON for Figma). Because the core's CSS is a chain of aliases
 (`--ingrid-input-primary-filled-background` → `--ingrid-color-primary-default` →
 `--ingrid-color-brand-500`), a theme that changes a primitive reaches every component without
-touching the components.
+touching the components. The build also runs the on-colour rule (`packages/tokens/scripts/on-colours.mjs`): when a
+theme's brand colour makes white read better than `neutral/950` (or the other way round), the
+theme's `on-<group>` values follow, so labels and icons keep their contrast.
 
 ### What happens when the core changes
 

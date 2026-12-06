@@ -13,10 +13,15 @@
 //   6. Contrast: text/background pairs in Inputs reach 4.5:1 in Light and Dark.
 //   7. Category tokens are named by role: no segment is a component name (a folder in
 //      packages/react/src) or a component word (field, form, control, menu, …).
+//   8. On-colours follow their background: every on-<group> is white or neutral/950, whichever
+//      contrasts better with the group's default in that mode, and reaches 4.5:1. Labels and
+//      icons on coloured backgrounds alias an on-colour, so they follow a new default too.
+//      Fix with pnpm tokens:on-colours --write (scripts/on-colours.mjs).
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkOnColours } from './on-colours.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const doc = JSON.parse(fs.readFileSync(path.join(root, 'src/ingrid.tokens.json'), 'utf8'));
@@ -144,10 +149,47 @@ for (const [p] of tokens) {
   }
 }
 
+// Pairs a component draws on a coloured fill: a checked or invalid checkbox's mark.
+for (const [bg, fg] of [['inputs.color.checked.background', 'inputs.color.checked.content'], ['inputs.color.invalid.background', 'inputs.color.invalid.content']]) {
+  if (!tokens.has(bg) || !tokens.has(fg)) continue;
+  for (const mode of colorModes) {
+    const [f, b] = [resolve(fg, mode), resolve(bg, mode)];
+    if (!f || !b) continue;
+    const r = ratio(f, b);
+    const line = `${fg} on ${bg} [${mode}]: ${r.toFixed(2)}:1`;
+    contrast.push(line);
+    if (r < 4.5) (strictContrast ? errors : warnings).push(`contrast below 4.5:1 — ${line}`);
+  }
+}
+
+// ---- rule 8: on-colours follow their background --------------------------------------------
+const onColours = checkOnColours(doc);
+for (const r of onColours) {
+  if (!r.ok) errors.push(`${r.token} [${r.mode}] is {${r.current}}, but {${r.best}} contrasts better with ${r.background} (${r.ratio.toFixed(2)}:1): run pnpm tokens:on-colours --write`);
+  else if (r.ratio < 4.5) errors.push(`${r.token} [${r.mode}]: neither white nor neutral/950 reaches 4.5:1 on ${r.background} (best ${r.ratio.toFixed(2)}:1); pick a lighter or darker default shade`);
+}
+
+// …and a category label or icon on a group's solid colour must use that group's on-colour, so it
+// follows when the colour changes: x/background → colors.<group>.default|lighter|darker means
+// x/label and x/content alias colors.<group>.on-<group>.
+const SOLID = /^colors\.((?:primary|accent\.\d|semantic\.[a-z]+))\.(default|lighter|darker)$/;
+for (const [p, t] of tokens) {
+  if (tierOf(p.split('.')[0]) !== 3 || !p.endsWith('.background')) continue;
+  const m = refOf(t.$value)?.match(SOLID);
+  if (!m) continue;
+  const group = m[1];
+  const on = `colors.${group}.on-${group.split('.').at(-1).replace(/^(\d)$/, `${group.split('.')[0]}-$1`)}`;
+  for (const fgName of ['label', 'content']) {
+    const fg = p.replace(/background$/, fgName);
+    if (!tokens.has(fg)) continue;
+    if (refOf(tokens.get(fg).$value) !== on) errors.push(`${fg} sits on ${p} ({colors.${group}.${m[2]}}), so it must alias {${on}} to follow that colour, not {${refOf(tokens.get(fg).$value)}}`);
+  }
+}
+
 // ---- report ---------------------------------------------------------------------------------
 for (const w of warnings) console.warn(`warning: ${w}`);
 if (errors.length) {
   console.error(`Token validation failed with ${errors.length} problem(s):\n${errors.map((e) => `  - ${e}`).join('\n')}`);
   process.exit(1);
 }
-console.log(`${tokens.size} tokens and ${meta.textStyles?.length ?? 0} text styles follow the taxonomy. ${contrast.length} contrast pairs checked.`);
+console.log(`${tokens.size} tokens and ${meta.textStyles?.length ?? 0} text styles follow the taxonomy. ${contrast.length} contrast pairs checked; ${onColours.length / 2 || 0} on-colours follow their background.`);

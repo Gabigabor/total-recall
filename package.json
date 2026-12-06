@@ -12,6 +12,7 @@
     "icons:sync": "node packages/icons/scripts/sync.mjs",
     "tokens": "node packages/tokens/scripts/build.mjs",
     "tokens:validate": "node packages/tokens/scripts/validate.mjs",
+    "tokens:on-colours": "node packages/tokens/scripts/on-colours.mjs",
     "contracts": "node packages/contracts/scripts/build.mjs",
     "contracts:format": "node packages/contracts/scripts/format.mjs",
     "lint:css": "node scripts/check-css-tokens.mjs",

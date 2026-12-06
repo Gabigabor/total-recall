@@ -12436,6 +12436,49 @@
           }
         }
       },
+      "invalid": {
+        "background": {
+          "$type": "color",
+          "$value": "{colors.semantic.error.default}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Fill (and ring) of a checked selection indicator that is invalid, e.g. a checked checkbox with an error. Pair with color/invalid/content.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-invalid-background)"
+              },
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL",
+                "STROKE_COLOR"
+              ],
+              "modes": {
+                "Value": "{colors.semantic.error.default}"
+              }
+            }
+          }
+        },
+        "content": {
+          "$type": "color",
+          "$value": "{colors.semantic.error.on-error}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Mark on color/invalid/background: the check and dash of an invalid checked checkbox.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-invalid-content)"
+              },
+              "scopes": [
+                "SHAPE_FILL",
+                "FRAME_FILL"
+              ],
+              "modes": {
+                "Value": "{colors.semantic.error.on-error}"
+              }
+            }
+          }
+        }
+      },
       "selected": {
         "background": {
           "$type": "color",

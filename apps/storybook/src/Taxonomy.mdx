@@ -77,6 +77,10 @@ same shades:
 | `<group>/default`, `lighter`, `darker` | `<group>/on-<group>` |
 | `<group>/subtle`, `subtler`, `subtlest` | `<group>/on-<group>-subtle` |
 
+`on-<group>` is white or `neutral/950`, whichever contrasts better with the group's default:
+when that colour changes, `pnpm tokens:on-colours --write` picks it again, and every label and
+icon on the colour follows through its alias (checked by `pnpm tokens:validate`).
+
 **Translucent colours** combine a solid primitive with an opacity primitive (for example
 `state/hover` = black + 5% in Light, white + 5% in Dark). State overlays sit on top of any
 background. **Every disabled colour is 25% black (Light) or white (Dark)**, so a disabled
