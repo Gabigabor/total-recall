@@ -62,6 +62,7 @@ export function buildTokenFiles(doc) {
   const unitFor = (t) => {
     if (t.path.includes('opacity')) return 'ratio';      // Figma 0–100  ->  CSS 0–1
     if (t.path.includes('font-weight')) return 'none';
+    if (t.path.includes('count')) return 'none';           // column counts: plain numbers
     return 'rem';
   };
   const literal = (t, value) => {

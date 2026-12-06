@@ -83,6 +83,14 @@
             "Value"
           ],
           "defaultMode": "Value"
+        },
+        {
+          "key": "layout",
+          "name": "Layout",
+          "modes": [
+            "Value"
+          ],
+          "defaultMode": "Value"
         }
       ],
       "textStyles": [
@@ -6080,6 +6088,23 @@
           }
         }
       },
+      "11200": {
+        "$type": "number",
+        "$value": 448,
+        "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-size-11200)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": 448
+            }
+          }
+        }
+      },
       "12000": {
         "$type": "number",
         "$value": 480,
@@ -6093,6 +6118,176 @@
             "scopes": [],
             "modes": {
               "Value": 480
+            }
+          }
+        }
+      },
+      "12800": {
+        "$type": "number",
+        "$value": 512,
+        "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-size-12800)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": 512
+            }
+          }
+        }
+      },
+      "14400": {
+        "$type": "number",
+        "$value": 576,
+        "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-size-14400)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": 576
+            }
+          }
+        }
+      },
+      "16000": {
+        "$type": "number",
+        "$value": 640,
+        "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-size-16000)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": 640
+            }
+          }
+        }
+      },
+      "16800": {
+        "$type": "number",
+        "$value": 672,
+        "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-size-16800)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": 672
+            }
+          }
+        }
+      },
+      "19200": {
+        "$type": "number",
+        "$value": 768,
+        "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-size-19200)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": 768
+            }
+          }
+        }
+      },
+      "22400": {
+        "$type": "number",
+        "$value": 896,
+        "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-size-22400)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": 896
+            }
+          }
+        }
+      },
+      "25600": {
+        "$type": "number",
+        "$value": 1024,
+        "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-size-25600)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": 1024
+            }
+          }
+        }
+      },
+      "28800": {
+        "$type": "number",
+        "$value": 1152,
+        "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-size-28800)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": 1152
+            }
+          }
+        }
+      },
+      "32000": {
+        "$type": "number",
+        "$value": 1280,
+        "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-size-32000)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": 1280
+            }
+          }
+        }
+      },
+      "38400": {
+        "$type": "number",
+        "$value": 1536,
+        "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-size-38400)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": 1536
             }
           }
         }
@@ -6732,6 +6927,59 @@
             "scopes": [],
             "modes": {
               "Value": 100
+            }
+          }
+        }
+      }
+    },
+    "count": {
+      "4": {
+        "$type": "number",
+        "$value": 4,
+        "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-count-4)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": 4
+            }
+          }
+        }
+      },
+      "8": {
+        "$type": "number",
+        "$value": 8,
+        "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-count-8)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": 8
+            }
+          }
+        }
+      },
+      "12": {
+        "$type": "number",
+        "$value": 12,
+        "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Primitives",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-count-12)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": 12
             }
           }
         }
@@ -9429,6 +9677,679 @@
             ],
             "modes": {
               "Value": "{primitives.size.12000}"
+            }
+          }
+        }
+      }
+    },
+    "breakpoint": {
+      "sm": {
+        "$type": "number",
+        "$value": "{primitives.size.16000}",
+        "$description": "Breakpoint sm: layouts change from a viewport width of 40rem (640px) up (mobile-first, Tailwind’s values). For media queries in page layouts; components use container sizes.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Sizes",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-breakpoint-sm)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": "{primitives.size.16000}"
+            }
+          }
+        }
+      },
+      "md": {
+        "$type": "number",
+        "$value": "{primitives.size.19200}",
+        "$description": "Breakpoint md: layouts change from a viewport width of 48rem (768px) up (mobile-first, Tailwind’s values). For media queries in page layouts; components use container sizes.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Sizes",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-breakpoint-md)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": "{primitives.size.19200}"
+            }
+          }
+        }
+      },
+      "lg": {
+        "$type": "number",
+        "$value": "{primitives.size.25600}",
+        "$description": "Breakpoint lg: layouts change from a viewport width of 64rem (1024px) up (mobile-first, Tailwind’s values). For media queries in page layouts; components use container sizes.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Sizes",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-breakpoint-lg)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": "{primitives.size.25600}"
+            }
+          }
+        }
+      },
+      "xl": {
+        "$type": "number",
+        "$value": "{primitives.size.32000}",
+        "$description": "Breakpoint xl: layouts change from a viewport width of 80rem (1280px) up (mobile-first, Tailwind’s values). For media queries in page layouts; components use container sizes.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Sizes",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-breakpoint-xl)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": "{primitives.size.32000}"
+            }
+          }
+        }
+      },
+      "2xl": {
+        "$type": "number",
+        "$value": "{primitives.size.38400}",
+        "$description": "Breakpoint 2xl: layouts change from a viewport width of 96rem (1536px) up (mobile-first, Tailwind’s values). For media queries in page layouts; components use container sizes.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Sizes",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-breakpoint-2xl)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": "{primitives.size.38400}"
+            }
+          }
+        }
+      }
+    },
+    "container": {
+      "3xs": {
+        "$type": "number",
+        "$value": "{primitives.size.6400}",
+        "$description": "Container size 3xs: a component changes its layout when its container is at least 16rem (256px) wide (container queries, Tailwind’s values).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Sizes",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-container-3xs)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": "{primitives.size.6400}"
+            }
+          }
+        }
+      },
+      "2xs": {
+        "$type": "number",
+        "$value": "{primitives.size.7200}",
+        "$description": "Container size 2xs: a component changes its layout when its container is at least 18rem (288px) wide (container queries, Tailwind’s values).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Sizes",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-container-2xs)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": "{primitives.size.7200}"
+            }
+          }
+        }
+      },
+      "xs": {
+        "$type": "number",
+        "$value": "{primitives.size.8000}",
+        "$description": "Container size xs: a component changes its layout when its container is at least 20rem (320px) wide (container queries, Tailwind’s values).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Sizes",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-container-xs)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": "{primitives.size.8000}"
+            }
+          }
+        }
+      },
+      "sm": {
+        "$type": "number",
+        "$value": "{primitives.size.9600}",
+        "$description": "Container size sm: a component changes its layout when its container is at least 24rem (384px) wide (container queries, Tailwind’s values).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Sizes",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-container-sm)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": "{primitives.size.9600}"
+            }
+          }
+        }
+      },
+      "md": {
+        "$type": "number",
+        "$value": "{primitives.size.11200}",
+        "$description": "Container size md: a component changes its layout when its container is at least 28rem (448px) wide (container queries, Tailwind’s values).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Sizes",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-container-md)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": "{primitives.size.11200}"
+            }
+          }
+        }
+      },
+      "lg": {
+        "$type": "number",
+        "$value": "{primitives.size.12800}",
+        "$description": "Container size lg: a component changes its layout when its container is at least 32rem (512px) wide (container queries, Tailwind’s values).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Sizes",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-container-lg)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": "{primitives.size.12800}"
+            }
+          }
+        }
+      },
+      "xl": {
+        "$type": "number",
+        "$value": "{primitives.size.14400}",
+        "$description": "Container size xl: a component changes its layout when its container is at least 36rem (576px) wide (container queries, Tailwind’s values).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Sizes",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-container-xl)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": "{primitives.size.14400}"
+            }
+          }
+        }
+      },
+      "2xl": {
+        "$type": "number",
+        "$value": "{primitives.size.16800}",
+        "$description": "Container size 2xl: a component changes its layout when its container is at least 42rem (672px) wide (container queries, Tailwind’s values).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Sizes",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-container-2xl)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": "{primitives.size.16800}"
+            }
+          }
+        }
+      },
+      "3xl": {
+        "$type": "number",
+        "$value": "{primitives.size.19200}",
+        "$description": "Container size 3xl: a component changes its layout when its container is at least 48rem (768px) wide (container queries, Tailwind’s values).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Sizes",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-container-3xl)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": "{primitives.size.19200}"
+            }
+          }
+        }
+      },
+      "4xl": {
+        "$type": "number",
+        "$value": "{primitives.size.22400}",
+        "$description": "Container size 4xl: a component changes its layout when its container is at least 56rem (896px) wide (container queries, Tailwind’s values).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Sizes",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-container-4xl)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": "{primitives.size.22400}"
+            }
+          }
+        }
+      },
+      "5xl": {
+        "$type": "number",
+        "$value": "{primitives.size.25600}",
+        "$description": "Container size 5xl: a component changes its layout when its container is at least 64rem (1024px) wide (container queries, Tailwind’s values).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Sizes",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-container-5xl)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": "{primitives.size.25600}"
+            }
+          }
+        }
+      },
+      "6xl": {
+        "$type": "number",
+        "$value": "{primitives.size.28800}",
+        "$description": "Container size 6xl: a component changes its layout when its container is at least 72rem (1152px) wide (container queries, Tailwind’s values).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Sizes",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-container-6xl)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": "{primitives.size.28800}"
+            }
+          }
+        }
+      },
+      "7xl": {
+        "$type": "number",
+        "$value": "{primitives.size.32000}",
+        "$description": "Container size 7xl: a component changes its layout when its container is at least 80rem (1280px) wide (container queries, Tailwind’s values).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Sizes",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-container-7xl)"
+            },
+            "scopes": [],
+            "modes": {
+              "Value": "{primitives.size.32000}"
+            }
+          }
+        }
+      }
+    },
+    "grid": {
+      "base": {
+        "columns": {
+          "$type": "number",
+          "$value": "{primitives.count.4}",
+          "$description": "Layout grid below sm: 4 columns.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Sizes",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-grid-base-columns)"
+              },
+              "scopes": [],
+              "modes": {
+                "Value": "{primitives.count.4}"
+              }
+            }
+          }
+        },
+        "gutter": {
+          "$type": "number",
+          "$value": "{primitives.size.400}",
+          "$description": "Layout grid below sm: 1rem (16px) between columns.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Sizes",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-grid-base-gutter)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{primitives.size.400}"
+              }
+            }
+          }
+        },
+        "margin": {
+          "$type": "number",
+          "$value": "{primitives.size.400}",
+          "$description": "Layout grid below sm: 1rem (16px) page margin on each side.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Sizes",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-grid-base-margin)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{primitives.size.400}"
+              }
+            }
+          }
+        }
+      },
+      "sm": {
+        "columns": {
+          "$type": "number",
+          "$value": "{primitives.count.8}",
+          "$description": "Layout grid from sm up: 8 columns.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Sizes",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-grid-sm-columns)"
+              },
+              "scopes": [],
+              "modes": {
+                "Value": "{primitives.count.8}"
+              }
+            }
+          }
+        },
+        "gutter": {
+          "$type": "number",
+          "$value": "{primitives.size.400}",
+          "$description": "Layout grid from sm up: 1rem (16px) between columns.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Sizes",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-grid-sm-gutter)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{primitives.size.400}"
+              }
+            }
+          }
+        },
+        "margin": {
+          "$type": "number",
+          "$value": "{primitives.size.600}",
+          "$description": "Layout grid from sm up: 1.5rem (24px) page margin on each side.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Sizes",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-grid-sm-margin)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{primitives.size.600}"
+              }
+            }
+          }
+        }
+      },
+      "md": {
+        "columns": {
+          "$type": "number",
+          "$value": "{primitives.count.8}",
+          "$description": "Layout grid from md up: 8 columns.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Sizes",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-grid-md-columns)"
+              },
+              "scopes": [],
+              "modes": {
+                "Value": "{primitives.count.8}"
+              }
+            }
+          }
+        },
+        "gutter": {
+          "$type": "number",
+          "$value": "{primitives.size.600}",
+          "$description": "Layout grid from md up: 1.5rem (24px) between columns.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Sizes",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-grid-md-gutter)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{primitives.size.600}"
+              }
+            }
+          }
+        },
+        "margin": {
+          "$type": "number",
+          "$value": "{primitives.size.800}",
+          "$description": "Layout grid from md up: 2rem (32px) page margin on each side.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Sizes",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-grid-md-margin)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{primitives.size.800}"
+              }
+            }
+          }
+        }
+      },
+      "lg": {
+        "columns": {
+          "$type": "number",
+          "$value": "{primitives.count.12}",
+          "$description": "Layout grid from lg up: 12 columns.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Sizes",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-grid-lg-columns)"
+              },
+              "scopes": [],
+              "modes": {
+                "Value": "{primitives.count.12}"
+              }
+            }
+          }
+        },
+        "gutter": {
+          "$type": "number",
+          "$value": "{primitives.size.600}",
+          "$description": "Layout grid from lg up: 1.5rem (24px) between columns.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Sizes",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-grid-lg-gutter)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{primitives.size.600}"
+              }
+            }
+          }
+        },
+        "margin": {
+          "$type": "number",
+          "$value": "{primitives.size.800}",
+          "$description": "Layout grid from lg up: 2rem (32px) page margin on each side.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Sizes",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-grid-lg-margin)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{primitives.size.800}"
+              }
+            }
+          }
+        }
+      },
+      "xl": {
+        "columns": {
+          "$type": "number",
+          "$value": "{primitives.count.12}",
+          "$description": "Layout grid from xl up: 12 columns.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Sizes",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-grid-xl-columns)"
+              },
+              "scopes": [],
+              "modes": {
+                "Value": "{primitives.count.12}"
+              }
+            }
+          }
+        },
+        "gutter": {
+          "$type": "number",
+          "$value": "{primitives.size.600}",
+          "$description": "Layout grid from xl up: 1.5rem (24px) between columns.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Sizes",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-grid-xl-gutter)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{primitives.size.600}"
+              }
+            }
+          }
+        },
+        "margin": {
+          "$type": "number",
+          "$value": "{primitives.size.1200}",
+          "$description": "Layout grid from xl up: 3rem (48px) page margin on each side.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Sizes",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-grid-xl-margin)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{primitives.size.1200}"
+              }
+            }
+          }
+        }
+      },
+      "2xl": {
+        "columns": {
+          "$type": "number",
+          "$value": "{primitives.count.12}",
+          "$description": "Layout grid from 2xl up: 12 columns.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Sizes",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-grid-2xl-columns)"
+              },
+              "scopes": [],
+              "modes": {
+                "Value": "{primitives.count.12}"
+              }
+            }
+          }
+        },
+        "gutter": {
+          "$type": "number",
+          "$value": "{primitives.size.600}",
+          "$description": "Layout grid from 2xl up: 1.5rem (24px) between columns.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Sizes",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-grid-2xl-gutter)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{primitives.size.600}"
+              }
+            }
+          }
+        },
+        "margin": {
+          "$type": "number",
+          "$value": "{primitives.size.1200}",
+          "$description": "Layout grid from 2xl up: 3rem (48px) page margin on each side.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Sizes",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-grid-2xl-margin)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{primitives.size.1200}"
+              }
+            }
+          }
+        }
+      },
+      "max-width": {
+        "$type": "number",
+        "$value": "{primitives.size.32000}",
+        "$description": "Layout grid: the widest the content gets, 80rem (1280px); wider screens get wider margins.",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Sizes",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-grid-max-width)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "modes": {
+              "Value": "{primitives.size.32000}"
             }
           }
         }
@@ -15297,6 +16218,506 @@
               ],
               "modes": {
                 "Value": "{sizes.spacing.md}"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "layout": {
+    "size": {
+      "max-width": {
+        "$type": "number",
+        "$value": "{sizes.grid.max-width}",
+        "$description": "Shared by all layout components (container, grid, stack). The widest a page’s content gets: 80rem (1280px).",
+        "$extensions": {
+          "com.figma": {
+            "collection": "Layout",
+            "codeSyntax": {
+              "WEB": "var(--ingrid-layout-max-width)"
+            },
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "modes": {
+              "Value": "{sizes.grid.max-width}"
+            }
+          }
+        }
+      },
+      "base": {
+        "columns": {
+          "$type": "number",
+          "$value": "{sizes.grid.base.columns}",
+          "$description": "Shared by all layout components (container, grid, stack). The layout grid below sm: number of columns.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Layout",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-layout-base-columns)"
+              },
+              "scopes": [],
+              "modes": {
+                "Value": "{sizes.grid.base.columns}"
+              }
+            }
+          }
+        },
+        "gutter": {
+          "$type": "number",
+          "$value": "{sizes.grid.base.gutter}",
+          "$description": "Shared by all layout components (container, grid, stack). The layout grid below sm: gap between columns.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Layout",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-layout-base-gutter)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.grid.base.gutter}"
+              }
+            }
+          }
+        },
+        "margin": {
+          "$type": "number",
+          "$value": "{sizes.grid.base.margin}",
+          "$description": "Shared by all layout components (container, grid, stack). The layout grid below sm: page margin on each side.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Layout",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-layout-base-margin)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.grid.base.margin}"
+              }
+            }
+          }
+        }
+      },
+      "sm": {
+        "columns": {
+          "$type": "number",
+          "$value": "{sizes.grid.sm.columns}",
+          "$description": "Shared by all layout components (container, grid, stack). The layout grid from sm up: number of columns.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Layout",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-layout-sm-columns)"
+              },
+              "scopes": [],
+              "modes": {
+                "Value": "{sizes.grid.sm.columns}"
+              }
+            }
+          }
+        },
+        "gutter": {
+          "$type": "number",
+          "$value": "{sizes.grid.sm.gutter}",
+          "$description": "Shared by all layout components (container, grid, stack). The layout grid from sm up: gap between columns.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Layout",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-layout-sm-gutter)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.grid.sm.gutter}"
+              }
+            }
+          }
+        },
+        "margin": {
+          "$type": "number",
+          "$value": "{sizes.grid.sm.margin}",
+          "$description": "Shared by all layout components (container, grid, stack). The layout grid from sm up: page margin on each side.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Layout",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-layout-sm-margin)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.grid.sm.margin}"
+              }
+            }
+          }
+        }
+      },
+      "md": {
+        "columns": {
+          "$type": "number",
+          "$value": "{sizes.grid.md.columns}",
+          "$description": "Shared by all layout components (container, grid, stack). The layout grid from md up: number of columns.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Layout",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-layout-md-columns)"
+              },
+              "scopes": [],
+              "modes": {
+                "Value": "{sizes.grid.md.columns}"
+              }
+            }
+          }
+        },
+        "gutter": {
+          "$type": "number",
+          "$value": "{sizes.grid.md.gutter}",
+          "$description": "Shared by all layout components (container, grid, stack). The layout grid from md up: gap between columns.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Layout",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-layout-md-gutter)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.grid.md.gutter}"
+              }
+            }
+          }
+        },
+        "margin": {
+          "$type": "number",
+          "$value": "{sizes.grid.md.margin}",
+          "$description": "Shared by all layout components (container, grid, stack). The layout grid from md up: page margin on each side.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Layout",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-layout-md-margin)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.grid.md.margin}"
+              }
+            }
+          }
+        }
+      },
+      "lg": {
+        "columns": {
+          "$type": "number",
+          "$value": "{sizes.grid.lg.columns}",
+          "$description": "Shared by all layout components (container, grid, stack). The layout grid from lg up: number of columns.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Layout",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-layout-lg-columns)"
+              },
+              "scopes": [],
+              "modes": {
+                "Value": "{sizes.grid.lg.columns}"
+              }
+            }
+          }
+        },
+        "gutter": {
+          "$type": "number",
+          "$value": "{sizes.grid.lg.gutter}",
+          "$description": "Shared by all layout components (container, grid, stack). The layout grid from lg up: gap between columns.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Layout",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-layout-lg-gutter)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.grid.lg.gutter}"
+              }
+            }
+          }
+        },
+        "margin": {
+          "$type": "number",
+          "$value": "{sizes.grid.lg.margin}",
+          "$description": "Shared by all layout components (container, grid, stack). The layout grid from lg up: page margin on each side.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Layout",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-layout-lg-margin)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.grid.lg.margin}"
+              }
+            }
+          }
+        }
+      },
+      "xl": {
+        "columns": {
+          "$type": "number",
+          "$value": "{sizes.grid.xl.columns}",
+          "$description": "Shared by all layout components (container, grid, stack). The layout grid from xl up: number of columns.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Layout",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-layout-xl-columns)"
+              },
+              "scopes": [],
+              "modes": {
+                "Value": "{sizes.grid.xl.columns}"
+              }
+            }
+          }
+        },
+        "gutter": {
+          "$type": "number",
+          "$value": "{sizes.grid.xl.gutter}",
+          "$description": "Shared by all layout components (container, grid, stack). The layout grid from xl up: gap between columns.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Layout",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-layout-xl-gutter)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.grid.xl.gutter}"
+              }
+            }
+          }
+        },
+        "margin": {
+          "$type": "number",
+          "$value": "{sizes.grid.xl.margin}",
+          "$description": "Shared by all layout components (container, grid, stack). The layout grid from xl up: page margin on each side.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Layout",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-layout-xl-margin)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.grid.xl.margin}"
+              }
+            }
+          }
+        }
+      },
+      "2xl": {
+        "columns": {
+          "$type": "number",
+          "$value": "{sizes.grid.2xl.columns}",
+          "$description": "Shared by all layout components (container, grid, stack). The layout grid from 2xl up: number of columns.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Layout",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-layout-2xl-columns)"
+              },
+              "scopes": [],
+              "modes": {
+                "Value": "{sizes.grid.2xl.columns}"
+              }
+            }
+          }
+        },
+        "gutter": {
+          "$type": "number",
+          "$value": "{sizes.grid.2xl.gutter}",
+          "$description": "Shared by all layout components (container, grid, stack). The layout grid from 2xl up: gap between columns.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Layout",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-layout-2xl-gutter)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.grid.2xl.gutter}"
+              }
+            }
+          }
+        },
+        "margin": {
+          "$type": "number",
+          "$value": "{sizes.grid.2xl.margin}",
+          "$description": "Shared by all layout components (container, grid, stack). The layout grid from 2xl up: page margin on each side.",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Layout",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-layout-2xl-margin)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.grid.2xl.margin}"
+              }
+            }
+          }
+        }
+      },
+      "gap": {
+        "none": {
+          "$type": "number",
+          "$value": "{sizes.spacing.none}",
+          "$description": "Shared by all layout components (container, grid, stack). Gap none between the items of a stack or a grid (spacing/none).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Layout",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-layout-gap-none)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.none}"
+              }
+            }
+          }
+        },
+        "2xs": {
+          "$type": "number",
+          "$value": "{sizes.spacing.2xs}",
+          "$description": "Shared by all layout components (container, grid, stack). Gap 2xs between the items of a stack or a grid (spacing/2xs).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Layout",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-layout-gap-2xs)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.2xs}"
+              }
+            }
+          }
+        },
+        "xs": {
+          "$type": "number",
+          "$value": "{sizes.spacing.xs}",
+          "$description": "Shared by all layout components (container, grid, stack). Gap xs between the items of a stack or a grid (spacing/xs).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Layout",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-layout-gap-xs)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.xs}"
+              }
+            }
+          }
+        },
+        "sm": {
+          "$type": "number",
+          "$value": "{sizes.spacing.sm}",
+          "$description": "Shared by all layout components (container, grid, stack). Gap sm between the items of a stack or a grid (spacing/sm).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Layout",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-layout-gap-sm)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.sm}"
+              }
+            }
+          }
+        },
+        "md": {
+          "$type": "number",
+          "$value": "{sizes.spacing.md}",
+          "$description": "Shared by all layout components (container, grid, stack). Gap md between the items of a stack or a grid (spacing/md).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Layout",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-layout-gap-md)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.md}"
+              }
+            }
+          }
+        },
+        "lg": {
+          "$type": "number",
+          "$value": "{sizes.spacing.lg}",
+          "$description": "Shared by all layout components (container, grid, stack). Gap lg between the items of a stack or a grid (spacing/lg).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Layout",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-layout-gap-lg)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.lg}"
+              }
+            }
+          }
+        },
+        "xl": {
+          "$type": "number",
+          "$value": "{sizes.spacing.xl}",
+          "$description": "Shared by all layout components (container, grid, stack). Gap xl between the items of a stack or a grid (spacing/xl).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Layout",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-layout-gap-xl)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.xl}"
               }
             }
           }

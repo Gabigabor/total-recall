@@ -14,7 +14,7 @@ with live counts, groups and aliases read from the JSON.
 ```mermaid
 flowchart LR
   P["1 · Primitives<br/>raw values, named by value"] --> S["2 · Semantic<br/>Colors (Light, Dark), Sizes,<br/>Opacity, Typography"]
-  S --> C["3 · Category<br/>Inputs, Containers, Navigation,<br/>Feedback, Data Display"]
+  S --> C["3 · Category<br/>Inputs, Containers, Navigation,<br/>Feedback, Data Display, Layout"]
   S --> T["Text styles<br/>bound to Typography"]
   C --> X["Components"]
   T --> X
@@ -29,20 +29,21 @@ disabled colours (see [Shared semantic tokens](#shared-semantic-tokens)).
 
 ## Collections
 
-Ingrid has 10 token collections and 15 text styles. Each collection belongs to exactly one tier.
+Ingrid has 11 token collections and 15 text styles. Each collection belongs to exactly one tier.
 
 | Collection | Tier | Modes | Groups | Tokens | CSS prefix |
 | --- | --- | --- | --- | --- | --- |
-| Primitives | 1 · Primitive | Value | `color`, `size`, `opacity`, `typography` | 378 | `--ingrid-` |
+| Primitives | 1 · Primitive | Value | `color`, `size`, `count`, `opacity`, `typography` | 392 | `--ingrid-` |
 | Colors | 2 · Semantic | Light, Dark | `surface`, `surface/on-surface`, `primary`, `accent/1`, `accent/2`, `semantic/*`, `border`, `state`, `focus-ring`, `scrim` | 86 | `--ingrid-color-` |
 | Opacity | 2 · Semantic | Value | `opacity` | 4 | `--ingrid-` |
-| Sizes | 2 · Semantic | Value | `border`, `border-radius`, `spacing`, `dimension`, `focus-ring`, `panel` | 37 | `--ingrid-` |
+| Sizes | 2 · Semantic | Value | `border`, `border-radius`, `spacing`, `dimension`, `focus-ring`, `panel`, `breakpoint`, `container`, `grid` | 74 | `--ingrid-` |
 | Typography | 2 · Semantic | Value | `display`, `headline`, `title`, `body`, `label` | 75 | `--ingrid-` |
 | Inputs | 3 · Category | Value | `color`, `size` | 65 | `--ingrid-input-` |
 | Containers | 3 · Category | Value | `color`, `opacity`, `size` | 29 | `--ingrid-container-` |
 | Navigation | 3 · Category | Value | `color`, `size` | 23 | `--ingrid-nav-` |
 | Feedback | 3 · Category | Value | `color`, `size` | 48 | `--ingrid-feedback-` |
 | Data Display | 3 · Category | Value | `color`, `size` | 51 | `--ingrid-data-` |
+| Layout | 3 · Category | Value | `size` | 26 | `--ingrid-layout-` |
 
 Text styles are composite: 15 styles (`Display/Large` … `Label/Small`) whose five properties are
 bound to the Typography collection. In code they are classes (`.ingrid-text-…`).
@@ -266,6 +267,32 @@ Components that show data: Tag, Tag Group and Table.
 | `size` | border-width, border-radius, container-radius, handle-width, stack-gap |
 | `size/{size}` | height, padding-x, gap, icon-size, group-gap, row-height, cell-padding-x |
 
+### Layout (`--ingrid-layout-…`)
+
+The page layout components: Container, Grid and Stack.
+
+| Group | Tokens |
+| --- | --- |
+| `size` | max-width |
+| `size/{base,sm,md,lg,xl,2xl}` | columns, gutter, margin (the layout grid from each breakpoint up) |
+| `size/gap` | none, 2xs, xs, sm, md, lg, xl (aliases of `spacing/*`) |
+
+## Breakpoints, containers and the layout grid
+
+Sizes holds the responsive tokens, with Tailwind's names and values (mobile-first, rem):
+
+| Group | Tokens | Used in |
+| --- | --- | --- |
+| `breakpoint` | sm 640, md 768, lg 1024, xl 1280, 2xl 1536 | Media queries, only in Layout components and page CSS |
+| `container` | 3xs 256 … 7xl 1280 (13 sizes) | Container queries in components |
+| `grid/{base,sm,md,lg,xl,2xl}` | columns (4 / 8 / 8 / 12 / 12 / 12), gutter, margin | The layout grid; aliased by the Layout collection |
+| `grid/max-width` | 1280 | The widest page content |
+
+Column counts are primitives in `count/*` (plain numbers in CSS). Queries are written with the
+token values in rem (`@media (width >= 48rem)`); `pnpm check` fails on any other length in a
+query, and on a media query in a component outside Layout. Projects can't override these tokens
+for now.
+
 ### Rules for category collections
 
 - **No component-level tokens.** Names describe a role (`color/content/default`,
@@ -326,6 +353,7 @@ slashes replaced by hyphens and the collection's prefix rule applied.
 | Navigation | `--ingrid-nav-<name>`, the same drops | `color/selected/indicator` → `var(--ingrid-nav-selected-indicator)` |
 | Feedback | `--ingrid-feedback-<name>`, the same drops | `color/error/subtle/border` → `var(--ingrid-feedback-error-subtle-border)` |
 | Data Display | `--ingrid-data-<name>`, the same drops | `size/large/row-height` → `var(--ingrid-data-large-row-height)` |
+| Layout | `--ingrid-layout-<name>`, the same drops | `size/md/gutter` → `var(--ingrid-layout-md-gutter)` |
 
 Every CSS name must be unique across all collections. The built CSS keeps the alias chain
 (`--ingrid-input-primary-filled-background` → `--ingrid-color-primary-default` →

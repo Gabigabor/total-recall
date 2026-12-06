@@ -19,6 +19,8 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
 - `packages/tokens/src/Tokens.stories.tsx`: the Foundation/Tokens pages (one per collection).
 - `apps/storybook/src/Taxonomy.mdx` (+ `packages/tokens/src/Taxonomy.tsx`): the Foundation/Tokens ›
   Taxonomy Docs page; its tables are read from the token JSON. Keep its prose in step with the taxonomy.
+- `apps/storybook/src/Layout.mdx` (+ `packages/tokens/src/Layout.tsx`): the Foundation/Layout page:
+  breakpoints, the layout grid and container sizes, read from the token JSON.
 - `packages/tokens/src/Typography.stories.tsx`: the Foundation/Typography page, read from the
   text styles, the token CSS and the contracts.
 - `apps/storybook/src/About.mdx`: the About page (what the design system is). Keep it current
@@ -34,14 +36,14 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
   Toast) and Data Display (Tag, Tag Group, Table) have their own collections.
   `multi-project-theming.md` (proposed): Ingrid as versioned packages for several project
   repositories, with token-override themes and narrowing project contracts.
-  `layout-grid-breakpoints.md` (proposed): breakpoint and container tokens on Tailwind's model,
-  a layout grid, Grid/Stack/Container components and container queries in components.
+  `layout-grid-breakpoints.md` (decided, steps 1–4 done): Tailwind's breakpoints, a 4/8/12-column
+  grid, the Layout collection and Container/Grid/Stack; Figma layout grids still open.
 
 ## Rules
 
 - Components use only their category tokens (`--ingrid-input-…` for Inputs and Buttons,
   `--ingrid-container-…` for Containers, `--ingrid-nav-…` for Navigation, `--ingrid-feedback-…` for Feedback, `--ingrid-data-…`
-  for Data Display), text-style classes and
+  for Data Display, `--ingrid-layout-…` for Layout), text-style classes and
   the **shared semantic tokens** listed in the token JSON (`$extensions["io.updown"].sharedTokens`):
   the focus ring, the state overlays (`colors/state/hover|focus|pressed`, and `inverse/*`) and the
   disabled colours (`colors/state/disabled` fills, `colors/border/disabled` outlines,
@@ -49,6 +51,9 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
   No raw values, no primitives, no other semantic tokens. Category collections never repeat
   the shared roles.
 - A component's CSS uses exactly the tokens its contract lists.
+- Responsive: mobile-first (`width >= …`). Media queries only in Layout components; other
+  components use container queries. Only breakpoint/container token sizes, in rem, in queries
+  (`pnpm check` verifies both).
 - Icons only through `<Icon name="…">` with a semantic name from `icons.json`; no inline `<svg>`
   in components. Ask before adding or renaming an icon name.
 - Sizes are px in the token JSON (Figma works in px) and rem in CSS (16px = 1rem); Storybook

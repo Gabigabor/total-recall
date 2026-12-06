@@ -1,0 +1,51 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { BreakpointTable, ContainerTable, GridTable } from '../../../packages/tokens/src/Layout';
+
+<Meta title="Foundation/Layout" />
+
+# Layout
+
+How Ingrid pages adapt to the screen, and how components adapt to the space they get. The tables
+on this page are read from the token JSON. The names and values follow Tailwind (v4), so they are
+familiar in code; everything is still an Ingrid token. The decision is recorded in
+`docs/proposals/layout-grid-breakpoints.md`.
+
+## Mobile-first
+
+Write the styles for the smallest screen first, then change them from a breakpoint up
+(`width >= …`). A style without a query applies everywhere; a breakpoint only adds to it.
+
+## Breakpoints
+
+For page layouts (the Layout components and page CSS). The viewport toolbar has a preset for
+each one.
+
+<BreakpointTable />
+
+## The layout grid
+
+4 columns on small screens, 8 from `sm`, 12 from `lg`, with a gutter between the columns and a
+margin on each side of the page. Use it through the **Container** (margins and max width) and
+**Grid** (columns, gutters, spans per breakpoint) components; spans are written for the smallest
+screen first: `span={{ base: 4, sm: 4, lg: 3 }}`.
+
+<GridTable />
+
+## Container sizes
+
+Components don't look at the screen: a Card in a narrow sidebar and the same Card in the main
+column each lay out for their own width. A component that changes its layout marks its root
+`container-type: inline-size` and uses container queries with these sizes.
+
+<ContainerTable />
+
+## Rules
+
+- **Mobile-first**: base styles first, then `min-width` (`width >= …`) overrides.
+- **Media queries only in Layout components and page CSS**; every other component uses container
+  queries. `pnpm check` fails on a media query in a component.
+- **Only the token sizes** in media and container queries, written in rem (`48rem`, not `768px`).
+  `pnpm check` fails on any other length there.
+- **Stacks for spacing**: use a Stack's gap instead of margins between items.
+- **Projects can't change the grid or the breakpoints** for now (see
+  `docs/proposals/multi-project-theming.md`), so components and layouts behave the same everywhere.

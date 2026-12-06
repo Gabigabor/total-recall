@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "Container",
+  "status": "beta",
+  "description": "The page’s content column: as wide as the screen minus the page margins, never wider than the layout’s max width (80rem), centred. The margins grow with the breakpoints (16, 24, 32, 48px).",
+  "category": "layout",
+  "anatomy": ["container"],
+  "props": {},
+  "states": ["default"],
+  "tokens": [
+    {"part": "container", "property": "max-width", "token": "size/max-width"},
+    {"part": "container", "property": "padding-x@base", "token": "size/base/margin"},
+    {"part": "container", "property": "padding-x@sm", "token": "size/sm/margin"},
+    {"part": "container", "property": "padding-x@md", "token": "size/md/margin"},
+    {"part": "container", "property": "padding-x@lg", "token": "size/lg/margin"},
+    {"part": "container", "property": "padding-x@xl", "token": "size/xl/margin"},
+    {"part": "container", "property": "padding-x@2xl", "token": "size/2xl/margin"}
+  ],
+  "a11y": {
+    "role": "none (a div); give it a landmark element with as=\"main\" when it is the page’s main content",
+    "requires": [],
+    "keyboard": []
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Wrap a page’s content in one Container, and put a Grid or Stacks inside it."
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t nest Containers; the margins would add up."
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Container",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Layout/Container"
+  }
+}

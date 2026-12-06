@@ -246,3 +246,4 @@ export const Containers: Story = { name: 'Containers', ...table('containers', tr
 export const Navigation: Story = { name: 'Navigation', ...table('navigation', true) };
 export const Feedback: Story = { name: 'Feedback', ...table('feedback', true) };
 export const DataDisplay: Story = { name: 'Data Display', ...table('data-display', true) };
+export const Layout: Story = { name: 'Layout', ...table('layout', true) };

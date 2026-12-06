@@ -3,7 +3,10 @@
 //   2. it is a category token (tier 3, e.g. Inputs) or one of the shared tokens (focus ring,
 //      state overlays, disabled colours, listed in the token JSON) —
 //      never a primitive or another semantic token (Ingrid taxonomy);
-//   3. there are no raw design values (hex/rgb/hsl colours, px/rem/em sizes).
+//   3. there are no raw design values (hex/rgb/hsl colours, px/rem/em sizes);
+//   4. media and container queries use only breakpoint and container sizes (Sizes
+//      breakpoint/* and container/*, written in rem), and media queries appear only in Layout
+//      components: every other component adapts to its container (container queries).
 // No dependencies: `node scripts/check-css-tokens.mjs`.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,6 +25,21 @@ const walk = (node, trail) => {
   }
 };
 walk(doc, []);
+
+// Breakpoint and container widths in rem, resolved from the token JSON (px / 16).
+const get = (ref) => ref.split('.').reduce((n, k) => n?.[k], doc);
+const remOf = (t) => {
+  let v = t.$value;
+  while (typeof v === 'string' && v.startsWith('{')) v = get(v.slice(1, -1)).$value;
+  return `${Math.round((v / 16) * 100000) / 100000}rem`;
+};
+const BREAKPOINTS = new Set(Object.values(doc.sizes.breakpoint).map(remOf));
+const CONTAINERS = new Set(Object.values(doc.sizes.container).map(remOf));
+const categoryOf = (cssFile) => {
+  const dir = path.dirname(cssFile);
+  const contract = fs.readdirSync(dir).find((f) => f.endsWith('.contract.json'));
+  return contract ? JSON.parse(fs.readFileSync(path.join(dir, contract), 'utf8')).category : undefined;
+};
 
 const files = [];
 const find = (dir) => {
@@ -44,6 +62,17 @@ for (const file of files) {
       else if (SEMANTIC_OR_PRIMITIVE.has(token.split('.')[0]) && !SHARED.has(token)) {
         problems.push(`${where}  ${name} is ${token}; components use category tokens (or the shared tokens) only`);
       }
+    }
+    const query = /^\s*@(media|container)\b/.exec(line);
+    if (query) {
+      const allowed = query[1] === 'media' ? BREAKPOINTS : CONTAINERS;
+      for (const [len] of line.matchAll(/\b\d*\.?\d+(px|rem|em)\b/g)) {
+        if (!allowed.has(len)) problems.push(`${where}  ${len} in @${query[1]} is not a ${query[1] === 'media' ? 'breakpoint' : 'container'} size (${[...allowed].join(', ')})`);
+      }
+      if (query[1] === 'media' && /width/.test(line) && categoryOf(file) !== 'layout') {
+        problems.push(`${where}  a media query in a component; components use container queries (@container), only Layout components use media queries`);
+      }
+      return;
     }
     if (/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(|oklch\(|\b\d*\.?\d+(px|rem|em)\b/i.test(line)) {
       problems.push(`${where}  raw value: ${line.trim()}`);

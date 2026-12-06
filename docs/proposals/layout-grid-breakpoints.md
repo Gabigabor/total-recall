@@ -1,7 +1,13 @@
 # Proposal: breakpoints, layout grid and responsive rules
 
-Status: **proposed** (December 2026). Nothing is built yet; this records the plan so later work
-can refer to it. Open decisions are listed at the end.
+Status: **decided; steps 1–4 done** (December 2026). Decisions: Tailwind's breakpoint names and
+values (A, B); 4 / 8 / 12 columns (D); projects can't override the grid or the breakpoints for now
+(F). For C, media and container queries are written with the token values in rem and
+`pnpm check` verifies them (no PostCSS step, no new dependency); custom media can come later.
+For E, component CSS may not use media queries (checked); container queries are added to a
+component when it needs to change layout. Built: breakpoint, container and grid tokens (Sizes),
+the Layout collection, Container, Grid and Stack, the Foundation / Layout page and the viewport
+presets. Open: step 5 (Figma layout grids).
 
 ## Why
 

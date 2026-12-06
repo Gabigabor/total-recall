@@ -66,8 +66,20 @@ const preview: Preview = {
     // Sidebar: About first, then Foundation, then the component groups: Buttons (actions), Inputs
     // (form controls and their building blocks), Containers (elements that hold other content), Navigation
     // (moving between views or places), Feedback (status and messages), Data Display (showing
-    // data: tags, later avatars and tables).
-    options: { storySort: { order: ['About', 'Foundation', ['Tokens', 'Typography', 'Icons'], 'Buttons', 'Inputs', 'Containers', 'Navigation', 'Feedback', 'Data Display'] } },
+    // data: tags, tables), Layout (page layout: container, grid, stack).
+    options: { storySort: { order: ['About', 'Foundation', ['Tokens', 'Typography', 'Icons', 'Layout'], 'Buttons', 'Inputs', 'Containers', 'Navigation', 'Feedback', 'Data Display', 'Layout'] } },
+    // Viewport toolbar: one preset per Ingrid breakpoint (Sizes breakpoint/*, Tailwind's values),
+    // plus a phone below sm, so every story can be checked at each layout.
+    viewport: {
+      options: {
+        base: { name: 'base · phone (375px)', styles: { width: '375px', height: '812px' }, type: 'mobile' },
+        sm: { name: 'sm · 640px', styles: { width: '640px', height: '900px' }, type: 'tablet' },
+        md: { name: 'md · 768px', styles: { width: '768px', height: '1024px' }, type: 'tablet' },
+        lg: { name: 'lg · 1024px', styles: { width: '1024px', height: '768px' }, type: 'desktop' },
+        xl: { name: 'xl · 1280px', styles: { width: '1280px', height: '800px' }, type: 'desktop' },
+        '2xl': { name: '2xl · 1536px', styles: { width: '1536px', height: '900px' }, type: 'desktop' },
+      },
+    },
     // Docs page: the default blocks, plus the component's contract under the property table.
     docs: {
       page: () => (
