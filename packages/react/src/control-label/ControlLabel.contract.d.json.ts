@@ -142,6 +142,7 @@ declare const contract: {
     readonly "componentSet": "Control Label";
     readonly "stateProperty": "State";
     readonly "text": {
+      readonly "container": "Label";
       readonly "required-indicator": "*";
     };
   };

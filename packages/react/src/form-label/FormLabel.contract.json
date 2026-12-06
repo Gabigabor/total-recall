@@ -76,7 +76,11 @@
   },
   "figma": {
     "componentSet": "Form Label",
-    "stateProperty": "State"
+    "stateProperty": "State",
+    "text": {
+      "container": "Label",
+      "required-indicator": "*"
+    }
   },
   "storybook": {
     "title": "Inputs/Form Label"

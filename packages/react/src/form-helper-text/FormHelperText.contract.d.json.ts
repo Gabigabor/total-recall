@@ -6,6 +6,11 @@ declare const contract: {
   readonly "description": "Text under a form control: a hint while the value is valid, the validation message while it is invalid, always with the error icon before it. A building block: every field and group uses it.";
   readonly "category": "inputs";
   readonly "anatomy": readonly ["container", "icon"];
+  readonly "layout": {
+    readonly "container": {
+      readonly "children": readonly ["icon", "text"];
+    };
+  };
   readonly "props": {
     readonly "invalid": {
       readonly "values": readonly ["false", "true"];
@@ -117,6 +122,9 @@ declare const contract: {
   readonly "figma": {
     readonly "componentSet": "Form Helper Text";
     readonly "stateProperty": "State";
+    readonly "text": {
+      readonly "container": "Helper text";
+    };
   };
   readonly "storybook": {
     readonly "title": "Inputs/Form Helper Text";

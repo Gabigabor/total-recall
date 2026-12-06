@@ -78,6 +78,7 @@
     "componentSet": "Control Label",
     "stateProperty": "State",
     "text": {
+      "container": "Label",
       "required-indicator": "*"
     }
   },

@@ -18,11 +18,56 @@
     "option"
   ],
   "components": {
-    "label": "FormLabel",
-    "description": "FormHelperText",
-    "error-message": "FormHelperText",
-    "menu": "Menu",
-    "option": "MenuItem"
+    "label": {
+      "component": "FormLabel",
+      "props": {
+        "size": "{size}",
+        "required": "{required}"
+      }
+    },
+    "description": {
+      "component": "FormHelperText",
+      "props": {
+        "invalid": "false"
+      },
+      "when": {
+        "invalid": ["false"]
+      }
+    },
+    "error-message": {
+      "component": "FormHelperText",
+      "props": {
+        "invalid": "true"
+      },
+      "when": {
+        "invalid": ["true"]
+      }
+    },
+    "menu": {
+      "component": "Menu",
+      "props": {
+        "size": "{size}"
+      },
+      "overlay": true
+    },
+    "option": {
+      "component": "MenuItem",
+      "props": {
+        "size": "{size}"
+      },
+      "overlay": true
+    }
+  },
+  "layout": {
+    "container": {
+      "direction": "vertical",
+      "align": "stretch",
+      "children": ["label", "field", "description", "error-message"]
+    },
+    "field": {
+      "children": ["state-overlay", "value", "icon", "focus-ring"],
+      "justify": "space-between"
+    }
   },
   "icons": {
     "icon": ["chevron-down"]
@@ -132,7 +177,10 @@
   },
   "figma": {
     "componentSet": "Select",
-    "stateProperty": "State"
+    "stateProperty": "State",
+    "text": {
+      "value": "Value"
+    }
   },
   "storybook": {
     "title": "Inputs/Select"

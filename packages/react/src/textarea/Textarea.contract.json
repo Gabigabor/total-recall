@@ -15,9 +15,41 @@
     "focus-ring"
   ],
   "components": {
-    "label": "FormLabel",
-    "description": "FormHelperText",
-    "error-message": "FormHelperText"
+    "label": {
+      "component": "FormLabel",
+      "props": {
+        "size": "{size}",
+        "required": "{required}"
+      }
+    },
+    "description": {
+      "component": "FormHelperText",
+      "props": {
+        "invalid": "false"
+      },
+      "when": {
+        "invalid": ["false"]
+      }
+    },
+    "error-message": {
+      "component": "FormHelperText",
+      "props": {
+        "invalid": "true"
+      },
+      "when": {
+        "invalid": ["true"]
+      }
+    }
+  },
+  "layout": {
+    "container": {
+      "direction": "vertical",
+      "align": "stretch",
+      "children": ["label", "field", "description", "error-message"]
+    },
+    "field": {
+      "children": ["state-overlay", "value", "focus-ring"]
+    }
   },
   "props": {
     "size": {
@@ -119,7 +151,10 @@
   },
   "figma": {
     "componentSet": "Textarea",
-    "stateProperty": "State"
+    "stateProperty": "State",
+    "text": {
+      "value": "Value"
+    }
   },
   "storybook": {
     "title": "Inputs/Textarea"

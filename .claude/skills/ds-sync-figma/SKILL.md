@@ -58,11 +58,13 @@ nested set's `03` when it is up to date.
   as a holder is a frame inside it (`direction`, `align`, `justify`, `width` per combination), and
   parts no entry lists sit in the variant in anatomy order. `stack` centres its children; the
   `state-overlay` and `focus-ring` cover, or sit outside, the part that holds them (a checkbox's
-  box), not the whole variant. A vertical variant whose parts fill its width and has no width
-  token gets a sample width of 240px.
+  box), not the whole variant. A vertical variant whose parts stretch and has no width token gets a
+  sample width of 240px (reported as `sampleWidths`).
 - **Parts**: a part with a text style is a text layer (sample text from `figma.text`, else the
   component's name), drawn only in the combinations that style it (a required indicator only when
-  required); a container that is itself text (a label) gets a text layer named `label`; an icon
+  required); a container that is itself text (a label) gets a text layer named `label` (first, or
+  where `"text"` sits in container's layout children); a fixed icon the contract doesn't style in a
+  combination isn't drawn; an icon
   part is an `Icon/<name>` instance (which icon from `figma.icons` when it depends on the props),
   filling its holder when it has no size of its own; a part's `inset` is its holder's padding (a
   switch thumb in its track); any other part with tokens is a frame.

@@ -7,9 +7,41 @@ declare const contract: {
   readonly "category": "inputs";
   readonly "anatomy": readonly ["container", "label", "field", "segment", "description", "error-message", "state-overlay", "focus-ring"];
   readonly "components": {
-    readonly "label": "FormLabel";
-    readonly "description": "FormHelperText";
-    readonly "error-message": "FormHelperText";
+    readonly "label": {
+      readonly "component": "FormLabel";
+      readonly "props": {
+        readonly "size": "{size}";
+        readonly "required": "{required}";
+      };
+    };
+    readonly "description": {
+      readonly "component": "FormHelperText";
+      readonly "props": {
+        readonly "invalid": "false";
+      };
+      readonly "when": {
+        readonly "invalid": readonly ["false"];
+      };
+    };
+    readonly "error-message": {
+      readonly "component": "FormHelperText";
+      readonly "props": {
+        readonly "invalid": "true";
+      };
+      readonly "when": {
+        readonly "invalid": readonly ["true"];
+      };
+    };
+  };
+  readonly "layout": {
+    readonly "container": {
+      readonly "direction": "vertical";
+      readonly "align": "stretch";
+      readonly "children": readonly ["label", "field", "description", "error-message"];
+    };
+    readonly "field": {
+      readonly "children": readonly ["state-overlay", "segment", "focus-ring"];
+    };
   };
   readonly "props": {
     readonly "size": {
@@ -218,6 +250,9 @@ declare const contract: {
   readonly "figma": {
     readonly "componentSet": "Date Field";
     readonly "stateProperty": "State";
+    readonly "text": {
+      readonly "segment": "12/06/2026";
+    };
   };
   readonly "storybook": {
     readonly "title": "Inputs/Date Field";

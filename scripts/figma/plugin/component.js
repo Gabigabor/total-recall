@@ -90,7 +90,7 @@ const holderOf = {};
 for (const [h, node] of Object.entries(LAYOUT)) for (const ch of node.children) holderOf[ch] = h;
 // The parts a holder lays out, in order. Parts no entry lists belong to container.
 const childrenOf = (h) => {
-  const listed = (LAYOUT[h]?.children ?? []).filter((p) => !SKIP.has(p));
+  const listed = (LAYOUT[h]?.children ?? []).filter((p) => !SKIP.has(p) && (p !== 'text' || h === 'container'));
   if (h !== 'container') return listed;
   const rest = C.anatomy.filter((p) => p !== 'container' && !SKIP.has(p) && !holderOf[p] && !listed.includes(p));
   return [...listed, ...rest];
@@ -158,8 +158,12 @@ for (const row of rows) {
     const name = variantName(combo);
     let c = existing.get(name);
     if (c) { existing.delete(name); updated++; } else { c = figma.createComponent(); c.name = name; created++; }
-    applyLayout(c, 'container', combo);
+    const root = applyLayout(c, 'container', combo);
     applyFrame(c, B.container ?? {}, 'container');
+    // A vertical variant whose parts stretch needs a width; with no width token it gets a sample one.
+    if (root.direction === 'vertical' && root.align === 'stretch' && !(B.container ?? {}).width) {
+      c.counterAxisSizingMode = 'FIXED'; c.resize(240, c.height); sampleWidths.add(240);
+    }
     const kept = new Set();
     const absolutes = [];
     // Get (or make) the layer for `part` inside `holder`, reusing the variant's own layer of that name.
@@ -173,14 +177,20 @@ for (const row of rows) {
     const build = async (holder, h) => {
       const { direction, align } = h === 'container' ? applyLayout(c, 'container', combo) : applyLayout(holder, h, combo);
       let i = 0;
-      // A container that is itself text (a label): its text is a layer named label, first.
-      if (h === 'container' && (B.container?.textStyle || B.container?.color)) {
-        const t = take(holder, 'label', 'TEXT', () => figma.createText(), i++);
-        if (B.container.textStyle) await t.setTextStyleIdAsync(textStyles[B.container.textStyle].id);
-        if (!t.characters) t.characters = sampleText('label');
-        t.fills = B.container.color ? [paint(B.container.color)] : [];
-      }
-      for (const part of childrenOf(h)) {
+      // A container that is itself text (a label): its text is a layer named label, first unless
+      // container's layout entry puts "text" elsewhere.
+      const ownText = h === 'container' && (B.container?.textStyle || B.container?.color);
+      const parts = childrenOf(h);
+      if (ownText && !parts.includes('text')) parts.unshift('text');
+      for (const part of parts) {
+        if (part === 'text') {
+          if (!ownText) continue;
+          const t = take(holder, 'label', 'TEXT', () => figma.createText(), i++);
+          if (B.container.textStyle) await t.setTextStyleIdAsync(textStyles[B.container.textStyle].id);
+          if (!t.characters) t.characters = (C.text && C.text.container) ?? C.label;
+          t.fills = B.container.color ? [paint(B.container.color)] : [];
+          continue;
+        }
         const b = B[part] ?? {};
         if (part === 'state-overlay' || part === 'focus-ring') {
           const isRing = part === 'focus-ring';
@@ -195,8 +205,10 @@ for (const row of rows) {
           continue;
         }
         if (C.nested[part]) {
-          // Another component: instances of the variant the contract's "components" entry gives.
+          // Another component: instances of the variant the contract's "components" entry gives,
+          // in the combinations its "when" allows.
           const n = C.nested[part];
+          if (n.when && !matches(n.when, combo)) continue;
           const nset = nestedSets[part];
           const values = Object.fromEntries(n.props.map((p) => [p.name, n.set[p.name] !== undefined ? nestedValue(n.set[p.name], combo) : p.default]));
           const nstate = n.set.state !== undefined ? nestedValue(n.set.state, combo) : state === 'disabled' && n.states.includes('disabled') ? 'disabled' : n.states[0];
@@ -236,6 +248,8 @@ for (const row of rows) {
         }
         if (ICON_PARTS.has(part)) {
           const slot = C.iconSlots[part];
+          // A fixed icon the contract doesn't style here isn't drawn (helper text's error icon when valid).
+          if (!slot && !Object.keys(b).length) continue;
           // A part that shows one of several icons (a checkbox's check or remove) shows the first that has a colour here.
           const comp = iconComp(slot ? slot.default : C.iconFor[part] !== undefined ? nestedValue(C.iconFor[part], combo) : C.icons[part][0]);
           const ic = take(holder, part, 'INSTANCE', () => comp.createInstance(), i++);
@@ -272,10 +286,6 @@ for (const row of rows) {
     // Remove the variant's own layers the contract no longer gives this combination.
     const sweep = (n) => { for (const ch of [...(n.children ?? [])]) { if (!kept.has(ch)) ch.remove(); else if (ch.type !== 'INSTANCE') sweep(ch); } };
     sweep(c);
-    // A vertical variant whose parts fill its width needs a width; it has no token, so it gets a sample one.
-    if (c.layoutMode === 'VERTICAL' && !(B.container ?? {}).width && c.findChildren((n) => n.layoutSizingHorizontal === 'FILL').length) {
-      c.counterAxisSizingMode = 'FIXED'; c.resize(240, c.height); sampleWidths.add(240);
-    }
     // The overlay covers its part; the ring sits offset + width outside it (Figma can't bind position).
     for (const { r, holder, h, out } of absolutes) {
       r.x = -out; r.y = -out; r.resize(holder.width + 2 * out, holder.height + 2 * out);
@@ -302,7 +312,7 @@ set.description = C.description + ' Generated from the contract by scripts/figma
 // Component properties: the label text, and each icon slot (show toggle + instance swap).
 const ensureProp = (name, type, value) => propKey(set, name) ?? set.addComponentProperty(name, type, value);
 const refs = {};
-if (comps.some(({ c }) => findOwn(c, 'label').some((n) => n.type === 'TEXT'))) refs.label = ensureProp('Label', 'TEXT', C.label);
+if (comps.some(({ c }) => findOwn(c, 'label').some((n) => n.type === 'TEXT'))) refs.label = ensureProp('Label', 'TEXT', (C.text && C.text.container) ?? C.label);
 for (const [part, slot] of Object.entries(C.iconSlots)) {
   refs[part] = {
     show: slot.toggle ? ensureProp(slot.toggle, 'BOOLEAN', false) : null,
@@ -375,5 +385,5 @@ sec.appendChild(set); set.x = 100; set.y = 100;
 sec.resizeWithoutConstraints(set.width + 200, set.height + 200);
 return {
   page: page.id, section: sec.id, componentSet: set.id, variants: set.children.length, created, updated, removed,
-  properties: Object.keys(set.componentPropertyDefinitions), backgrounds, skipped: [...skipped],
+  properties: Object.keys(set.componentPropertyDefinitions), backgrounds, skipped: [...skipped], sampleWidths: [...sampleWidths],
 };

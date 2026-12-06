@@ -5,6 +5,11 @@
   "description": "Text under a form control: a hint while the value is valid, the validation message while it is invalid, always with the error icon before it. A building block: every field and group uses it.",
   "category": "inputs",
   "anatomy": ["container", "icon"],
+  "layout": {
+    "container": {
+      "children": ["icon", "text"]
+    }
+  },
   "props": {
     "invalid": {
       "values": ["false", "true"],
@@ -69,7 +74,10 @@
   },
   "figma": {
     "componentSet": "Form Helper Text",
-    "stateProperty": "State"
+    "stateProperty": "State",
+    "text": {
+      "container": "Helper text"
+    }
   },
   "storybook": {
     "title": "Inputs/Form Helper Text"

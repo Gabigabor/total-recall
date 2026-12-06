@@ -7,11 +7,56 @@ declare const contract: {
   readonly "category": "inputs";
   readonly "anatomy": readonly ["container", "label", "field", "value", "icon", "description", "error-message", "state-overlay", "focus-ring", "menu", "option"];
   readonly "components": {
-    readonly "label": "FormLabel";
-    readonly "description": "FormHelperText";
-    readonly "error-message": "FormHelperText";
-    readonly "menu": "Menu";
-    readonly "option": "MenuItem";
+    readonly "label": {
+      readonly "component": "FormLabel";
+      readonly "props": {
+        readonly "size": "{size}";
+        readonly "required": "{required}";
+      };
+    };
+    readonly "description": {
+      readonly "component": "FormHelperText";
+      readonly "props": {
+        readonly "invalid": "false";
+      };
+      readonly "when": {
+        readonly "invalid": readonly ["false"];
+      };
+    };
+    readonly "error-message": {
+      readonly "component": "FormHelperText";
+      readonly "props": {
+        readonly "invalid": "true";
+      };
+      readonly "when": {
+        readonly "invalid": readonly ["true"];
+      };
+    };
+    readonly "menu": {
+      readonly "component": "Menu";
+      readonly "props": {
+        readonly "size": "{size}";
+      };
+      readonly "overlay": true;
+    };
+    readonly "option": {
+      readonly "component": "MenuItem";
+      readonly "props": {
+        readonly "size": "{size}";
+      };
+      readonly "overlay": true;
+    };
+  };
+  readonly "layout": {
+    readonly "container": {
+      readonly "direction": "vertical";
+      readonly "align": "stretch";
+      readonly "children": readonly ["label", "field", "description", "error-message"];
+    };
+    readonly "field": {
+      readonly "children": readonly ["state-overlay", "value", "icon", "focus-ring"];
+      readonly "justify": "space-between";
+    };
   };
   readonly "icons": {
     readonly "icon": readonly ["chevron-down"];
@@ -244,6 +289,9 @@ declare const contract: {
   readonly "figma": {
     readonly "componentSet": "Select";
     readonly "stateProperty": "State";
+    readonly "text": {
+      readonly "value": "Value";
+    };
   };
   readonly "storybook": {
     readonly "title": "Inputs/Select";
