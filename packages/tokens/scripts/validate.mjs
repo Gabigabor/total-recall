@@ -2,7 +2,7 @@
 // enough to rebuild the Figma variables. Fails (exit 1) on any rule break; contrast results
 // are warnings unless run with --strict-contrast.
 //
-// Rules (docs: https://github.com/Gabigabor/InGrid/blob/main/docs/variable-taxonomy.md):
+// Rules (docs: docs/variable-taxonomy.md):
 //   1. Every token has $type, $description and $extensions["com.figma"] with
 //      collection, codeSyntax.WEB, scopes and a value for every mode of its collection.
 //   2. Its collection matches its top-level group, and the mode names match the collection.
