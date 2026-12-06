@@ -57,7 +57,7 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   group (Storybook sidebar, later Figma pages), not the token collection (`category`):
   - **Buttons**: actions and toggles (Button, Icon Button, Toggle Button, Button Group,
     Toggle Button Group, Split Button).
-  - **Inputs**: form controls and their building blocks (Text Field, Textarea, Date Field, Time Field, Select, Autocomplete, Calendar, Range Calendar, Checkbox, Checkbox
+  - **Inputs**: form controls and their building blocks (Text Field, Textarea, Date Field, Time Field, Date Picker, Date Range Picker, Select, Autocomplete, Calendar, Range Calendar, Checkbox, Checkbox
     Group, Radio, Radio Group, Switch,
     Form Label, Form Helper Text, Control Label, Menu Item).
   - **Containers**: elements that hold other content (Card, Accordion, Accordion Item, Side

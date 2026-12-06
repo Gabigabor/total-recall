@@ -1,0 +1,138 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "DatePicker",
+  "status": "beta",
+  "description": "A date field with a calendar button: type the date in parts, or pick it from a Calendar that opens in a Popover. Every Date Field option works (min/max, unavailable dates, granularity, locale).",
+  "category": "inputs",
+  "anatomy": [
+    "container",
+    "label",
+    "field",
+    "segment",
+    "button",
+    "icon",
+    "description",
+    "error-message",
+    "state-overlay",
+    "focus-ring",
+    "popover",
+    "calendar"
+  ],
+  "components": {
+    "label": "FormLabel",
+    "description": "FormHelperText",
+    "error-message": "FormHelperText",
+    "popover": "Popover",
+    "calendar": "Calendar"
+  },
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Field height: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px)."
+    },
+    "invalid": {
+      "values": ["false", "true"],
+      "default": "false",
+      "figma": "Invalid",
+      "description": "Shows the error border and the error message instead of the helper text.",
+      "args": {
+        "false": {
+          "isInvalid": false
+        },
+        "true": {
+          "isInvalid": true
+        }
+      }
+    },
+    "required": {
+      "values": ["false", "true"],
+      "default": "false",
+      "figma": "Required",
+      "description": "It must be filled in: an asterisk after the label, and a required check on submit (the error message then says what is missing).",
+      "args": {
+        "false": {
+          "isRequired": false
+        },
+        "true": {
+          "isRequired": true
+        }
+      }
+    }
+  },
+  "states": ["default", "hovered", "focused", "disabled"],
+  "stateTokenNames": {
+    "hovered": "hover",
+    "focused": "focus"
+  },
+  "tokens": [
+    {"part": "container", "property": "gap", "token": "size/stack-gap"},
+    {"part": "field", "property": "height", "token": "size/{size}/height"},
+    {"part": "field", "property": "padding-x", "token": "size/{size}/padding-x"},
+    {"part": "field", "property": "corner-radius", "token": "size/border-radius"},
+    {"part": "field", "property": "border-width", "token": "size/border-width"},
+    {"part": "field", "property": "background", "token": "color/surface/default"},
+    {"part": "field", "property": "border", "token": "color/border/default", "when": {"invalid": ["false"], "state": ["default", "hovered", "focused"]}},
+    {"part": "field", "property": "border", "token": "color/border/error", "when": {"invalid": ["true"], "state": ["default", "hovered", "focused"]}},
+    {"part": "field", "property": "border", "token": "colors/border/disabled", "when": {"state": ["disabled"]}},
+    {"part": "segment", "property": "color", "token": "color/content/default", "when": {"state": ["default", "hovered", "focused"]}},
+    {"part": "segment", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
+    {"part": "segment", "property": "placeholder-color", "token": "color/content/placeholder", "when": {"state": ["default", "hovered", "focused"]}},
+    {"part": "segment", "property": "placeholder-color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
+    {"part": "segment", "property": "textStyle", "token": "Body/Small", "when": {"size": ["small"]}},
+    {"part": "segment", "property": "textStyle", "token": "Body/Medium", "when": {"size": ["medium"]}},
+    {"part": "segment", "property": "textStyle", "token": "Body/Large", "when": {"size": ["large"]}},
+    {"part": "state-overlay", "property": "fill", "token": "colors/state/hover", "when": {"state": ["hovered"]}},
+    {"part": "focus-ring", "property": "stroke", "token": "colors/focus-ring", "when": {"state": ["focused"]}},
+    {"part": "focus-ring", "property": "stroke-width", "token": "sizes/focus-ring/width", "when": {"state": ["focused"]}},
+    {"part": "focus-ring", "property": "offset", "token": "sizes/focus-ring/offset", "when": {"state": ["focused"]}},
+    {"part": "segment", "property": "background", "token": "color/selected/background", "when": {"state": ["focused"]}},
+    {"part": "segment", "property": "corner-radius", "token": "size/border-radius", "when": {"state": ["focused"]}},
+    {"part": "field", "property": "gap", "token": "size/{size}/gap"},
+    {"part": "icon", "property": "size", "token": "size/{size}/icon-size"},
+    {"part": "icon", "property": "color", "token": "color/content/default", "when": {"state": ["default", "hovered", "focused"]}},
+    {"part": "icon", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}}
+  ],
+  "a11y": {
+    "role": "group with a date input and a button that opens a dialog with a calendar",
+    "requires": [
+      "A visible label",
+      "An error message that says what to fix",
+      "The calendar button’s label (calendarLabel)"
+    ],
+    "keyboard": [
+      "Tab: the segments, then the calendar button",
+      "Alt + Down (or the button): open the calendar",
+      "In the calendar: arrow keys, Enter to pick, Escape to close"
+    ]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Use it when people may want to see the days around a date (weekdays, a free slot); for a date they know by heart, like a birth date, a Date Field is enough.",
+        "example": [
+          {"label": "Delivery date"}
+        ]
+      },
+      {
+        "text": "Mark days that can’t be picked with isDateUnavailable and minValue, so the calendar and the field agree."
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t show the calendar without the typed field; typing is quicker for many people."
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Date Picker",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Inputs/Date Picker"
+  },
+  "icons": {
+    "icon": ["calendar"]
+  }
+}

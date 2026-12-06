@@ -57,10 +57,10 @@ export function RangeCalendar<T extends DateValue>({
 }: RangeCalendarProps<T>) {
   return (
     <AriaRangeCalendar
+      data-part="container"
       {...rest}
       className={[styles.calendar, className].filter(Boolean).join(' ')}
       data-size={size}
-      data-part="container"
     >
       {({ isInvalid }) => (
         <>

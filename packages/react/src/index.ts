@@ -112,3 +112,9 @@ export { default as dateFieldContract } from './date-field/DateField.contract.js
 export { TimeField } from './time-field/TimeField.tsx';
 export type { TimeFieldProps, TimeFieldSize } from './time-field/TimeField.tsx';
 export { default as timeFieldContract } from './time-field/TimeField.contract.json';
+export { DatePicker } from './date-picker/DatePicker.tsx';
+export type { DatePickerProps, DatePickerSize } from './date-picker/DatePicker.tsx';
+export { default as datePickerContract } from './date-picker/DatePicker.contract.json';
+export { DateRangePicker } from './date-range-picker/DateRangePicker.tsx';
+export type { DateRangePickerProps, DateRangePickerSize } from './date-range-picker/DateRangePicker.tsx';
+export { default as dateRangePickerContract } from './date-range-picker/DateRangePicker.contract.json';
