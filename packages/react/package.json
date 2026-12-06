@@ -10,6 +10,7 @@
     "**/*.css"
   ],
   "dependencies": {
+    "@internationalized/date": "^3.10.0",
     "@updown/contracts": "workspace:*",
     "@updown/icons": "workspace:*",
     "@updown/tokens": "workspace:*",

@@ -4,7 +4,6 @@ import {
   ListBox,
   Menu as AriaMenu,
   MenuSection as AriaMenuSection,
-  Popover,
   Separator,
   type ListBoxProps,
   type MenuProps as AriaMenuProps,
@@ -14,6 +13,7 @@ import {
 import { textStyles } from '@updown/tokens';
 import type { PropValue } from '@updown/contracts';
 import contract from './Menu.contract.json';
+import { Popover as IngridPopover } from '../popover/Popover.tsx';
 import styles from './Menu.module.css';
 
 export { MenuTrigger, SubmenuTrigger } from 'react-aria-components';
@@ -73,9 +73,9 @@ export interface MenuPopoverProps extends Omit<PopoverProps, 'className' | 'styl
   className?: string;
 }
 
-/** Positions a Menu or MenuListBox as an overlay next to its trigger. It draws nothing itself. */
-export function MenuPopover({ className, offset = 4, ...rest }: MenuPopoverProps) {
-  return <Popover {...rest} offset={offset} className={[styles.popover, className].filter(Boolean).join(' ')} />;
+/** Positions a Menu or MenuListBox as an overlay next to its trigger: the Popover without its surface. */
+export function MenuPopover({ className, ...rest }: MenuPopoverProps) {
+  return <IngridPopover {...rest} hasSurface={false} className={[styles.popover, className].filter(Boolean).join(' ')} />;
 }
 
 export interface MenuSectionProps<T extends object> extends Omit<AriaMenuSectionProps<T>, 'className' | 'style'> {

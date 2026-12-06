@@ -1,0 +1,131 @@
+/*
+ * Calendar. Every value comes from a token listed in Calendar.contract.json; the contract
+ * check fails if this file uses a token the contract doesn't list, or misses one it does.
+ *
+ * Props arrive as data-size. React Aria adds data-selected, data-hovered, data-pressed,
+ * data-focus-visible, data-disabled, data-unavailable and data-outside-month to each day; the
+ * component adds data-today. The header buttons are Icon Buttons and the error message is a
+ * Form Helper Text; they bring their own styles.
+ */
+
+.calendar {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--_gap);
+  color: var(--ingrid-input-content-default);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--_gap);
+}
+
+.title {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+  color: var(--ingrid-input-content-default);
+}
+
+.grid {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.weekday {
+  width: var(--_cell);
+  height: var(--_cell);
+  padding: 0;
+  color: var(--ingrid-input-content-subtle);
+  text-align: center;
+}
+
+/* A day: a circle the size of an input, with its own state overlay and focus ring. */
+.cell {
+  --_bg: transparent;
+  --_content: var(--ingrid-input-content-default);
+  --_overlay: transparent;
+  --_border: transparent;
+
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--_cell);
+  height: var(--_cell);
+  border: var(--ingrid-input-border-width) solid var(--_border);
+  border-radius: var(--ingrid-input-border-radius-full);
+  background: var(--_bg);
+  color: var(--_content);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+.cell[data-outside-month] {
+  visibility: hidden;
+}
+
+.overlay {
+  position: absolute;
+  inset: calc(var(--ingrid-input-border-width) * -1);
+  border-radius: inherit;
+  background: var(--_overlay);
+  pointer-events: none;
+}
+
+.label {
+  position: relative;
+}
+
+.focusRing {
+  position: absolute;
+  inset: calc((var(--ingrid-input-border-width) + var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width)) * -1);
+  border: var(--ingrid-focus-ring-width) solid var(--ingrid-color-focus-ring);
+  border-radius: var(--ingrid-input-border-radius-full);
+  pointer-events: none;
+  display: none;
+}
+.cell[data-focus-visible] .focusRing {
+  display: block;
+}
+
+.cell[data-today] { --_border: var(--ingrid-input-border-default); }
+
+.cell[data-selected] {
+  --_bg: var(--ingrid-input-checked-background);
+  --_content: var(--ingrid-input-checked-content);
+}
+
+.cell[data-unavailable] {
+  --_content: var(--ingrid-input-content-subtle);
+  text-decoration: line-through;
+  cursor: default;
+}
+
+/* ---- States (later rules win: focus < hover < pressed) ---------------------------------- */
+.cell[data-focus-visible] { --_overlay: var(--ingrid-color-state-focus); }
+.cell[data-hovered] { --_overlay: var(--ingrid-color-state-hover); }
+.cell[data-pressed] { --_overlay: var(--ingrid-color-state-pressed); }
+
+/* Disabled (the whole calendar, or days outside minValue / maxValue). */
+.cell[data-disabled] {
+  --_overlay: transparent;
+  --_content: var(--ingrid-color-surface-on-surface-disabled);
+  cursor: default;
+}
+
+/* ---- Size ----------------------------------------------------------------------------- */
+.calendar[data-size='small'] {
+  --_cell: var(--ingrid-input-small-height);
+  --_gap: var(--ingrid-input-small-gap);
+}
+.calendar[data-size='medium'] {
+  --_cell: var(--ingrid-input-medium-height);
+  --_gap: var(--ingrid-input-medium-gap);
+}
+.calendar[data-size='large'] {
+  --_cell: var(--ingrid-input-large-height);
+  --_gap: var(--ingrid-input-large-gap);
+}

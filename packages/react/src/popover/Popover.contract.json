@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "Popover",
+  "status": "beta",
+  "description": "An overlay surface that opens next to the element that opened it, for content that belongs to that element: a calendar for a date field, a short form, more options. It closes on Escape or a click outside. Menu, Select and Autocomplete use the same positioning without the surface (they draw their own).",
+  "category": "containers",
+  "anatomy": ["container"],
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Padding inside the surface: Small 0.75rem (12px), Medium 1rem (16px), Large 1.5rem (24px)."
+    }
+  },
+  "states": ["default"],
+  "tokens": [
+    {"part": "container", "property": "background", "token": "color/surface/overlay"},
+    {"part": "container", "property": "border", "token": "color/border/default"},
+    {"part": "container", "property": "border-width", "token": "size/border-width"},
+    {"part": "container", "property": "corner-radius", "token": "size/overlay/border-radius"},
+    {"part": "container", "property": "padding", "token": "size/{size}/padding"},
+    {"part": "container", "property": "color", "token": "color/content/default"}
+  ],
+  "a11y": {
+    "role": "dialog when it holds a Dialog (React Aria DialogTrigger), named by its trigger or a heading",
+    "requires": [
+      "A trigger that opens it (a Button inside DialogTrigger)",
+      "A Dialog inside, with an aria-label or a heading, when it holds interactive content"
+    ],
+    "keyboard": ["Escape closes it and returns focus to the trigger", "Tab moves through its content"]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Keep a popover’s content small and about the element that opened it."
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t put a long form or several steps in a popover; use a side sheet or a modal."
+      },
+      {
+        "text": "Don’t open a popover from another popover."
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Popover",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Containers/Popover"
+  }
+}
