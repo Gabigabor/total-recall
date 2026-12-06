@@ -14,7 +14,7 @@ const shared: string[] = (doc as Json).$extensions['io.updown'].sharedTokens;
 const TIER: Record<string, 1 | 2 | 3> = { primitives: 1, colors: 2, opacity: 2, sizes: 2, typography: 2 };
 const tierOf = (key: string) => TIER[key] ?? 3;
 const TIER_NAME = { 1: 'Primitive', 2: 'Semantic', 3: 'Category' } as const;
-const SIZES = new Set(['small', 'medium', 'large']);
+const SIZES = new Set(['xsmall', 'small', 'medium', 'large']);
 
 function leaves(node: Json, path: string[] = [], out: Leaf[] = []): Leaf[] {
   if (node && typeof node === 'object' && '$type' in node) {

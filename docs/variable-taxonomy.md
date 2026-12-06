@@ -192,7 +192,7 @@ needed); new tokens go into the group that matches their type.
 ### Inputs (`--ingrid-input-…`)
 
 Every input-type component: buttons, icon, toggle and split buttons, button and toggle groups,
-text fields, textareas, selects, autocompletes, calendars, checkboxes, radios, switches, menu items, labels
+text fields, textareas, date and time fields, date pickers, selects, autocompletes, calendars, checkboxes, radios, switches, menu items, labels
 and helper text.
 
 | Group | Tokens |
@@ -205,6 +205,7 @@ and helper text.
 | `color/selected` | background, border, label (selected menu item, toggle) |
 | `size` | border-radius, border-radius-full, border-width, border-width-heavy, indicator-inset, stack-gap |
 | `size/{size}` | height, padding-x, padding-y, gap, icon-size, group-gap, indicator-size, indicator-width, knob-size |
+| `size/xsmall` | height, icon-size (only the Icon Button’s extra-small size, for buttons inside small fields) |
 
 **Inverse inputs are only for dark backgrounds** (`surface/inverse` in Light mode) and use the
 inverse shared tokens. **Inverse is locked to Light mode:** in code the component sets

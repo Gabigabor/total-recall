@@ -5,13 +5,14 @@ declare const contract: {
   readonly "status": "beta";
   readonly "description": "A text field that suggests matching options as you type, in a list that opens under it; pick one with the mouse or the arrow keys and Enter. Hovered and Focused come from React Aria.";
   readonly "category": "inputs";
-  readonly "anatomy": readonly ["container", "label", "field", "value", "button", "icon", "description", "error-message", "state-overlay", "focus-ring", "menu", "option"];
+  readonly "anatomy": readonly ["container", "label", "field", "value", "button", "description", "error-message", "state-overlay", "focus-ring", "menu", "option"];
   readonly "components": {
     readonly "label": "FormLabel";
     readonly "description": "FormHelperText";
     readonly "error-message": "FormHelperText";
     readonly "menu": "Menu";
     readonly "option": "MenuItem";
+    readonly "button": "IconButton";
   };
   readonly "props": {
     readonly "size": {
@@ -162,24 +163,6 @@ declare const contract: {
     readonly "property": "gap";
     readonly "token": "size/{size}/gap";
   }, {
-    readonly "part": "icon";
-    readonly "property": "size";
-    readonly "token": "size/{size}/icon-size";
-  }, {
-    readonly "part": "icon";
-    readonly "property": "color";
-    readonly "token": "color/content/default";
-    readonly "when": {
-      readonly "state": readonly ["default", "hovered", "focused"];
-    };
-  }, {
-    readonly "part": "icon";
-    readonly "property": "color";
-    readonly "token": "colors/surface/on-surface/disabled";
-    readonly "when": {
-      readonly "state": readonly ["disabled"];
-    };
-  }, {
     readonly "part": "focus-ring";
     readonly "property": "stroke";
     readonly "token": "colors/focus-ring";
@@ -236,7 +219,7 @@ declare const contract: {
     readonly "title": "Inputs/Autocomplete";
   };
   readonly "icons": {
-    readonly "icon": readonly ["chevron-down"];
+    readonly "button": readonly ["chevron-down"];
   };
 };
 export default contract;

@@ -11635,6 +11635,46 @@
           }
         }
       },
+      "xsmall": {
+        "height": {
+          "$type": "number",
+          "$value": "{sizes.dimension.sm}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Height (and width) of extra-small icon buttons, the size used inside small fields: 1.25rem (20px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-xsmall-height)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.sm}"
+              }
+            }
+          }
+        },
+        "icon-size": {
+          "$type": "number",
+          "$value": "{sizes.dimension.xs}",
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Icon size of extra-small icon buttons: 1rem (16px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Inputs",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-input-xsmall-icon-size)"
+              },
+              "scopes": [
+                "WIDTH_HEIGHT"
+              ],
+              "modes": {
+                "Value": "{sizes.dimension.xs}"
+              }
+            }
+          }
+        }
+      },
       "small": {
         "height": {
           "$type": "number",
