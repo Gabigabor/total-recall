@@ -21,12 +21,12 @@ const badge = (n: number): ReactNode => (
 );
 
 /** A stage for live examples: the chosen mode, or surface/inverse in Light for locked combinations. */
-function Stage({ theme, inverse, height = 120, children }: { theme: Theme; inverse?: boolean; height?: number; children: ReactNode }) {
+function Stage({ theme, inverse, height = 120, align = 'center', children }: { theme: Theme; inverse?: boolean; height?: number; align?: 'center' | 'start'; children: ReactNode }) {
   return (
     <div
       data-theme={inverse ? 'light' : theme}
       style={{
-        minHeight: height, display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: 12, padding: 16,
+        minHeight: height, display: 'flex', alignItems: 'center', justifyContent: align === 'start' ? 'flex-start' : 'center', flexWrap: 'wrap', gap: 12, padding: 16,
         background: inverse ? 'var(--ingrid-color-surface-inverse)' : 'var(--ingrid-color-surface-muted)',
       }}
     >
@@ -190,8 +190,9 @@ export function ContractSection() {
   if (!contract) return null;
 
   const base = meta.args ?? {};
-  // Sizes always show one under the other, so each is seen at its real width; other variant
-  // props too when contractDocs.stackVariants is set (large components such as a modal).
+  // Sizes always show one under the other, left-aligned, so each is seen at its real width and
+  // the sizes compare along one edge; other variant props too when contractDocs.stackVariants is
+  // set (large components such as a modal).
   const stackVariants = meta.parameters?.contractDocs?.stackVariants === true;
   const stacked = (key: string) => key === 'size' || stackVariants;
   const render: Render = (props) => {
@@ -312,10 +313,10 @@ export function ContractSection() {
             <div style={{ display: 'grid', gridTemplateColumns: stacked(key) ? 'minmax(0, 1fr)' : `repeat(${def.values.length}, minmax(0, 1fr))` }}>
               {def.values.map((value) => (
                 <div key={value} style={{ display: 'grid', gridTemplateRows: '1fr auto' }}>
-                  <Stage theme={theme} inverse={isLockedLight(contract, { [key]: value })} height={stacked(key) ? 72 : 96}>
+                  <Stage theme={theme} inverse={isLockedLight(contract, { [key]: value })} height={stacked(key) ? 72 : 96} align={stacked(key) ? 'start' : 'center'}>
                     {render(argsFor(contract, key, value))}
                   </Stage>
-                  <div style={{ padding: '6px 10px', fontSize: 12, textAlign: 'center', color: value === def.default ? ink : quiet, fontWeight: value === def.default ? 600 : 400 }}>
+                  <div style={{ padding: '6px 10px', fontSize: 12, textAlign: stacked(key) ? 'start' : 'center', color: value === def.default ? ink : quiet, fontWeight: value === def.default ? 600 : 400 }}>
                     {value}
                     {value === def.default ? ' · default' : ''}
                   </div>

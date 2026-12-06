@@ -153,7 +153,7 @@ Lay the file out like `Button.stories.tsx`:
   - `parameters.contract`: the imported contract JSON.
   - `parameters.contractDocs`: `selector` (the root) and `anatomy` (props for the anatomy
     drawing, every optional part switched on). The anatomy always shows the component at its
-    real size (never scaled). In Variants, the sizes always show one under the other; for
+    real size (never scaled). In Variants, the sizes always show one under the other, left-aligned; for
     large components whose other variants don't fit side by side either (a modal), add
     `stackVariants: true`.
   - A decorator that puts inverse variants on `surface/inverse` with `data-theme="light"`.
