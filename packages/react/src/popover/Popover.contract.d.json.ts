@@ -3,7 +3,7 @@
 declare const contract: {
   readonly "name": "Popover";
   readonly "status": "beta";
-  readonly "description": "An overlay surface that opens next to the element that opened it, for content that belongs to that element: a calendar for a date field, a short form, more options. It closes on Escape or a click outside. Menu, Select and Autocomplete use the same positioning without the surface (they draw their own).";
+  readonly "description": "An overlay surface that opens next to the element that opened it, for content that belongs to that element: a calendar for a date field, a short form, more options. It opens on the side of its trigger that placement names (top, bottom, start or end, aligned to the start, the centre or the end), flips to the other side when there isn’t room, and closes on Escape or a click outside. Menu, Select and Autocomplete use the same positioning without the surface (they draw their own).";
   readonly "category": "containers";
   readonly "anatomy": readonly ["container"];
   readonly "props": {
@@ -48,6 +48,8 @@ declare const contract: {
   readonly "rules": {
     readonly "do": readonly [{
       readonly "text": "Keep a popover’s content small and about the element that opened it.";
+    }, {
+      readonly "text": "Open it where it covers the least of what people need: below a field (bottom start), beside a button in a sidebar (end).";
     }];
     readonly "dont": readonly [{
       readonly "text": "Don’t put a long form or several steps in a popover; use a side sheet or a modal.";

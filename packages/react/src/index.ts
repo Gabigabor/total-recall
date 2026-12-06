@@ -97,8 +97,8 @@ export { default as tagGroupContract } from './tag-group/TagGroup.contract.json'
 export { Table, TableHeader, Column, TableBody, Row, Cell, TableLoadMoreItem } from './table/Table.tsx';
 export type { TableProps, TableHeaderProps, ColumnProps, TableBodyProps, RowProps, CellProps, TableLoadMoreItemProps, TableSize } from './table/Table.tsx';
 export { default as tableContract } from './table/Table.contract.json';
-export { Popover, PopoverPanel } from './popover/Popover.tsx';
-export type { PopoverProps, PopoverPanelProps, PopoverSize } from './popover/Popover.tsx';
+export { Popover, PopoverPanel, POPOVER_PLACEMENTS } from './popover/Popover.tsx';
+export type { PopoverProps, PopoverPanelProps, PopoverSize, PopoverPlacement } from './popover/Popover.tsx';
 export { default as popoverContract } from './popover/Popover.contract.json';
 export { Calendar } from './calendar/Calendar.tsx';
 export type { CalendarProps, CalendarSize } from './calendar/Calendar.tsx';
