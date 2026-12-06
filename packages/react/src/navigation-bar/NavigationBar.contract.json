@@ -1,0 +1,74 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "NavigationBar",
+  "status": "beta",
+  "description": "The main navigation of a site or app: a row of Nav Links to its top-level pages, and nothing else. A brand, actions, a background or a divider belong to the page header it sits in. When the links don’t fit, they wrap.",
+  "category": "navigation",
+  "anatomy": ["container", "list", "item"],
+  "components": {
+    "item": "NavLink"
+  },
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Size of every Nav Link (height Small 2rem (32px), Medium 2.5rem (40px), Large 3rem (48px)) and the gap between them."
+    },
+    "appearance": {
+      "values": ["underline", "contained"],
+      "default": "underline",
+      "figma": "Appearance",
+      "description": "How the current link is marked: Underline, a primary line under it; Contained, a tinted background."
+    }
+  },
+  "states": ["default"],
+  "tokens": [
+    {"part": "list", "property": "gap", "token": "size/{size}/item-gap"}
+  ],
+  "a11y": {
+    "role": "navigation landmark (<nav>) holding a list of links",
+    "requires": [
+      "An aria-label that names the navigation, e.g. “Main”, when the page has more than one",
+      "isCurrent on the link of the page the user is on"
+    ],
+    "keyboard": [
+      "Tab / Shift+Tab move between the links",
+      "Enter follows a link"
+    ]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Put the few top-level pages of the site in the bar, five to seven at most, in a fixed order.",
+        "example": [
+          {"appearance": "underline"}
+        ]
+      },
+      {
+        "text": "Use the contained appearance where the header behind the bar is coloured or busy and a line would be hard to see.",
+        "example": [
+          {"appearance": "contained"}
+        ]
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t put a logo, a search field or account actions in the bar; they go in the page header beside it."
+      },
+      {
+        "text": "Don’t build the main navigation from a Menu: it is for commands, and keyboard and screen-reader users expect links."
+      },
+      {
+        "text": "Don’t put more than one navigation bar on a page; use tabs or a side navigation for the next level."
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Navigation Bar",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Navigation/Navigation Bar"
+  }
+}

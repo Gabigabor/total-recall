@@ -14016,6 +14016,25 @@
               }
             }
           }
+        },
+        "item-gap": {
+          "$type": "number",
+          "$value": "{sizes.spacing.2xs}",
+          "$description": "Shared by all navigation components (navigation bar…). Gap between small items in a list of links: 0.25rem (4px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Navigation",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-nav-small-item-gap)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.2xs}"
+              }
+            }
+          }
         }
       },
       "medium": {
@@ -14113,6 +14132,25 @@
               }
             }
           }
+        },
+        "item-gap": {
+          "$type": "number",
+          "$value": "{sizes.spacing.2xs}",
+          "$description": "Shared by all navigation components (navigation bar…). Gap between medium items in a list of links: 0.25rem (4px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Navigation",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-nav-medium-item-gap)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.2xs}"
+              }
+            }
+          }
         }
       },
       "large": {
@@ -14207,6 +14245,25 @@
               ],
               "modes": {
                 "Value": "{sizes.spacing.lg}"
+              }
+            }
+          }
+        },
+        "item-gap": {
+          "$type": "number",
+          "$value": "{sizes.spacing.xs}",
+          "$description": "Shared by all navigation components (navigation bar…). Gap between large items in a list of links: 0.5rem (8px).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Navigation",
+              "codeSyntax": {
+                "WEB": "var(--ingrid-nav-large-item-gap)"
+              },
+              "scopes": [
+                "GAP"
+              ],
+              "modes": {
+                "Value": "{sizes.spacing.xs}"
               }
             }
           }

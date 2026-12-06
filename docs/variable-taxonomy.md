@@ -40,7 +40,7 @@ Ingrid has 11 token collections and 15 text styles. Each collection belongs to e
 | Typography | 2 · Semantic | Value | `display`, `headline`, `title`, `body`, `label` | 75 | `--ingrid-` |
 | Inputs | 3 · Category | Value | `color`, `size` | 65 | `--ingrid-input-` |
 | Containers | 3 · Category | Value | `color`, `opacity`, `size` | 29 | `--ingrid-container-` |
-| Navigation | 3 · Category | Value | `color`, `size` | 23 | `--ingrid-nav-` |
+| Navigation | 3 · Category | Value | `color`, `size` | 26 | `--ingrid-nav-` |
 | Feedback | 3 · Category | Value | `color`, `size` | 48 | `--ingrid-feedback-` |
 | Data Display | 3 · Category | Value | `color`, `size` | 51 | `--ingrid-data-` |
 | Layout | 3 · Category | Value | `size` | 26 | `--ingrid-layout-` |
@@ -228,15 +228,15 @@ Components that hold other content: Card, Accordion, Side Sheet, Modal, Popover 
 
 ### Navigation (`--ingrid-nav-…`)
 
-Components that move between views or places: Tabs and Tab.
+Components that move between views or places: Tabs and Tab, Navigation Bar and Nav Link.
 
 | Group | Tokens |
 | --- | --- |
-| `color/content` | default (selected), subtle (the others) |
+| `color/content` | default (selected or current), subtle (the others) |
 | `color/selected` | indicator (underline), background (contained) |
 | `color/border` | default (the divider) |
 | `size` | border-width, indicator-thickness, border-radius |
-| `size/{size}` | height, padding-x, gap, icon-size, content-gap |
+| `size/{size}` | height, padding-x, gap, icon-size (items); content-gap (between a list and its content); item-gap (between links) |
 
 ### Feedback (`--ingrid-feedback-…`)
 

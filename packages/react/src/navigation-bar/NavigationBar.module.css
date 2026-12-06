@@ -1,0 +1,31 @@
+/*
+ * Navigation Bar. Every value comes from a token listed in NavigationBar.contract.json; the
+ * contract check fails if this file uses a token the contract doesn't list, or misses one it does.
+ * The Nav Links draw themselves; the bar only lines them up. No background and no divider: those
+ * belong to the page header around it.
+ *
+ * Props arrive as data-size and data-appearance. When the links don't fit, they wrap.
+ */
+
+.bar {
+  display: block;
+}
+.bar[data-size='small'] { --_item-gap: var(--ingrid-nav-small-item-gap); }
+.bar[data-size='medium'] { --_item-gap: var(--ingrid-nav-medium-item-gap); }
+.bar[data-size='large'] { --_item-gap: var(--ingrid-nav-large-item-gap); }
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--_item-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listItem {
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
