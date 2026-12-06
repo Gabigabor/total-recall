@@ -1,0 +1,79 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "NavigationBar",
+  "status": "beta",
+  "description": "The main navigation of a site or app, across the top of the page: an optional brand (logo or product name), a list of Nav Links and optional actions at the end. Below a 48rem (768px) wide bar the links collapse behind a menu button and open as a stacked list under the bar.",
+  "category": "navigation",
+  "anatomy": ["container", "brand", "list", "item", "actions", "menu-button"],
+  "components": {
+    "item": "NavLink",
+    "menu-button": "IconButton"
+  },
+  "props": {
+    "size": {
+      "values": ["small", "medium", "large"],
+      "default": "medium",
+      "figma": "Size",
+      "description": "Height of the bar: Small 3rem (48px), Medium 3.5rem (56px), Large 4rem (64px); also the size of every Nav Link and of the menu button."
+    },
+    "appearance": {
+      "values": ["underline", "contained"],
+      "default": "underline",
+      "figma": "Appearance",
+      "description": "How the current link is marked: Underline, a primary line on the bar’s divider; Contained, a tinted background."
+    }
+  },
+  "states": ["default"],
+  "tokens": [
+    {"part": "container", "property": "background", "token": "color/surface/default"},
+    {"part": "container", "property": "border", "token": "color/border/default"},
+    {"part": "container", "property": "border-width", "token": "size/border-width"},
+    {"part": "container", "property": "min-height", "token": "size/{size}/region-height"},
+    {"part": "container", "property": "padding-x", "token": "size/{size}/region-padding-x"},
+    {"part": "container", "property": "gap", "token": "size/{size}/content-gap"},
+    {"part": "list", "property": "gap", "token": "size/{size}/item-gap"},
+    {"part": "actions", "property": "gap", "token": "size/{size}/item-gap"}
+  ],
+  "a11y": {
+    "role": "navigation landmark (<nav>) holding a list of links",
+    "requires": [
+      "An aria-label that names the navigation, e.g. “Main”, when the page has more than one",
+      "isCurrent on the link of the page the user is on"
+    ],
+    "keyboard": [
+      "Tab / Shift+Tab move through the brand, the links and the actions",
+      "Narrow bar: Enter or Space on the menu button opens and closes the links; Escape closes them and returns to the button"
+    ]
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Put the few top-level pages of the site in the bar, five to seven at most, in a fixed order.",
+        "example": [
+          {"appearance": "underline"}
+        ]
+      },
+      {
+        "text": "Use the contained appearance where the bar sits on a coloured or busy background and a line would be hard to see.",
+        "example": [
+          {"appearance": "contained"}
+        ]
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t build the main navigation from a Menu: it is for commands, and keyboard and screen-reader users expect links."
+      },
+      {
+        "text": "Don’t put more than one navigation bar on a page; use tabs or a side navigation for the next level."
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Navigation Bar",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Navigation/Navigation Bar"
+  }
+}
