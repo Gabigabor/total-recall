@@ -33,6 +33,9 @@ const meta = {
     },
     defaultValue: { table: { disable: true } },
     'aria-label': { table: { disable: true } },
+    errorMessage: { table: { disable: true } },
+    previousLabel: { table: { disable: true } },
+    nextLabel: { table: { disable: true } },
   },
   parameters: {
     docs: {

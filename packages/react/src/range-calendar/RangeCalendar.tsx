@@ -64,11 +64,11 @@ export function RangeCalendar<T extends DateValue>({
     >
       {({ isInvalid }) => (
         <>
-          <header className={styles.header} data-part="header">
+          <div className={styles.header} data-part="header">
             <IconButton slot="previous" appearance="text" variant="neutral" size={size} icon="chevron-left" aria-label={previousLabel} data-part="previous" />
             <Heading className={[styles.title, TITLE_STYLE[size]].join(' ')} data-part="title" />
             <IconButton slot="next" appearance="text" variant="neutral" size={size} icon="chevron-right" aria-label={nextLabel} data-part="next" />
-          </header>
+          </div>
           <CalendarGrid className={styles.grid} data-part="grid">
             <CalendarGridHeader>
               {(day) => (
