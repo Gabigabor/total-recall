@@ -34,6 +34,8 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
   Toast) and Data Display (Tag, Tag Group, Table) have their own collections.
   `multi-project-theming.md` (proposed): Ingrid as versioned packages for several project
   repositories, with token-override themes and narrowing project contracts.
+  `layout-grid-breakpoints.md` (proposed): breakpoint and container tokens on Tailwind's model,
+  a layout grid, Grid/Stack/Container components and container queries in components.
 
 ## Rules
 
