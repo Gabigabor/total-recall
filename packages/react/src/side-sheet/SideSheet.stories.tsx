@@ -58,7 +58,7 @@ const meta = {
     isModal: {
       name: modal.figma,
       control: 'boolean',
-      description: `${modal.description} Prop: \`isModal\` (default true). Turn it on to see the backdrop: the sheet then opens over the whole page; press Escape to close it.`,
+      description: `${modal.description} Prop: \`isModal\` (default true). Here it previews the backdrop in the box; the Modal story opens the real overlay.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'true' } },
     },
     children: { table: { disable: true } },
@@ -67,7 +67,7 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `${contract.description} Open it from a Button inside \`<SideSheetTrigger>\`. The examples on this page show the non-modal sheet in a box; the Modal story opens the real overlay. The full specification is \`SideSheet.contract.json\`.`,
+        component: `${contract.description} Open it from a Button inside \`<SideSheetTrigger>\`. The examples on this page show the sheet in a box (Modal adds the backdrop to the box); the Modal story opens the real overlay. The full specification is \`SideSheet.contract.json\`.`,
       },
     },
     tokenInspector: { selector: 'section[data-part="container"], [role="dialog"][data-part="container"]' },
@@ -75,10 +75,18 @@ const meta = {
     contractDocs: { selector: '[role="dialog"][data-part="container"]', anatomy: {} },
     controls: { include: ['Title', size.figma, side.figma, modal.figma] },
   },
-  // Shown open, non-modal, in a box, so it can be inspected in place.
-  render: (args) => (
+  // Shown open in a box, so it can be inspected in place. A real modal sheet would cover the whole
+  // Docs page (and couldn't be closed there), so Modal is previewed: the sheet stays in the box
+  // and the box gets the backdrop (the Containers scrim tokens). The Modal story opens the real one.
+  render: ({ isModal, ...args }) => (
     <Frame>
-      <SideSheet key={`${args.isModal}`} {...args} isOpen />
+      {isModal && (
+        <div
+          aria-hidden="true"
+          style={{ position: 'absolute', inset: 0, background: 'var(--ingrid-container-scrim)', opacity: 'var(--ingrid-container-opacity-scrim)' }}
+        />
+      )}
+      <SideSheet {...args} isModal={false} isOpen />
     </Frame>
   ),
 } satisfies Meta<SideSheetStoryArgs>;
