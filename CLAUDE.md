@@ -6,7 +6,7 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
 ## Where things are
 
 - `packages/tokens/src/ingrid.tokens.json`: every token, in the Ingrid variable format
-  (taxonomy: https://github.com/Gabigabor/InGrid/blob/main/docs/variable-taxonomy.md).
+  (taxonomy: `docs/variable-taxonomy.md`).
   `dist/` is generated; never edit it.
 - `packages/icons/icons.json`: semantic icon names → the active set (Remix Icon). `sets/<set>/`
   holds its SVGs (copied by `pnpm icons:sync`) and licence; `src/generated/` and `dist/` are
@@ -23,6 +23,8 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
   text styles, the token CSS and the contracts.
 - `apps/storybook/src/About.mdx`: the About page (what the design system is). Keep it current
   when a package, component group or principle is added.
+- `docs/variable-taxonomy.md`: the token taxonomy (tiers, collections, naming, CSS names,
+  scopes, change rules). Update it with every new collection, group or rule.
 - `docs/storybook-conventions.md`: the rulebook for every contract, story file and Docs page,
   and for how token values are shown in Storybook.
 - `.claude/skills/`: `ds-add-token`, `ds-new-component`.

@@ -8,7 +8,7 @@ description: Use when a component or design needs a token that doesn't exist yet
 The token JSON is the source of truth. Figma variables are generated from it later, so
 everything Figma needs (collection, modes, scopes, code syntax, description) must be in the JSON.
 
-The rules are the Ingrid taxonomy: https://github.com/Gabigabor/InGrid/blob/main/docs/variable-taxonomy.md.
+The rules are the Ingrid taxonomy: `docs/variable-taxonomy.md` in this repository.
 `packages/tokens/scripts/validate.mjs` enforces the mechanical ones.
 
 ## 1. Check you really need one
