@@ -1,0 +1,83 @@
+---
+name: ds-sync-figma
+description: Use when a component (or its tokens) should be built or rebuilt in Figma from code. Generates Plugin API scripts from the token JSON and the component contract with scripts/figma/build.mjs, runs them with use_figma, and checks the result.
+---
+
+# Build a component in Figma from code
+
+Code is the source of truth: the token JSON and the component contract. Figma is generated from
+them and never read back as an input. A difference between Figma and code is drift to fix in Figma,
+by running this again.
+
+Figma is on the Professional plan: no Variables REST API and no Code Connect, so everything goes
+through the Plugin API (the `use_figma` tool). Load the `figma:figma-use` and
+`figma:figma-generate-library` skills before the first `use_figma` call, call `create_session` with
+the file key, and pass `figma-use,figma-generate-library` as `skillNames`.
+
+## 1. Generate the scripts
+
+```sh
+node scripts/figma/build.mjs <Component>      # contract name or Figma name: Button, IconButton, "Icon Button"
+```
+
+It writes `scripts/figma/out/<Component>/` (git-ignored):
+
+| File | What it does | Safe to re-run |
+| --- | --- | --- |
+| `01-variables-<n>.js` | Upserts every variable the component needs, with its whole alias chain (Primitives → semantic → category), scopes, WEB code syntax, description and every mode. Split under 50 000 characters; run them in order. | Yes |
+| `02-styles-icons.js` | Upserts the text styles (bound to Typography variables) and creates missing icon components on the Icons page. Existing icons are kept. | Yes |
+| `03-component.js` | Rebuilds the component set on the page named after it (`contract.figma.componentSet`), in a section with the same name in lower case. | Yes; it replaces the section, so instances in other files lose their link |
+| `04-audit.js` | Read-only: every solid fill and stroke bound, no binding to a primitive, variant count. | Yes |
+
+Pass each file's whole content as the `code` of one `use_figma` call, in order, one at a time (never
+in parallel). Skip `02` when it would only re-list existing styles and icons. If the generator stops
+with "Parts that are other components…", the component nests another one (FormLabel, Button…); that
+is not generated yet: say so instead of building it by hand.
+
+## 2. What the scripts encode (the rules)
+
+- **Variables come from the token JSON alone.** Each Figma variable is the token's path without the
+  collection key (`colors.state.hover` → Colors › `state/hover`), with the token's scopes, WEB code
+  syntax and description. Each tier aliases only the tier above it.
+- **Translucent colours are two aliases**: a colour primitive + an opacity primitive
+  (`{ color, opacity }`, Figma's composed colour). Never a raw RGBA.
+- **Colors has three modes in Figma: Light, Dark and Fixed.** Fixed is generated: every Colors
+  variable's Light value, in both themes. It is not in the token JSON. Combinations listed in the
+  contract's `figma.lockLightMode` (Ingrid: `variant: inverse`) and the `surface/inverse` backgrounds
+  behind them get the Fixed mode explicitly, so they look the same in a Dark frame. Code does the same
+  with `data-theme="light"`.
+- **One variant per prop combination × state**, named `Prop=Value, …, State=Value` with the contract's
+  Figma names. Each anatomy part is a layer with the part's name: `container` is the variant itself
+  (auto layout, hugging unless the contract binds a width or height); `state-overlay` is an absolute
+  rectangle covering it; `focus-ring` is an absolute rectangle offset + width outside it; icon parts are
+  instances of `Icon/<name>`; `label` is a text layer with its text style.
+- **Every value is the variable the contract lists for that combination.** Only what Figma can't bind
+  is a raw value: the focus ring's position and corner radius (computed from the same tokens).
+- **Properties**: `Label` (text), and per icon slot a boolean (`toggle`, hidden by default) and an
+  instance swap (`figma`), as in the contract's `iconSlots`.
+- **Layout**: columns are the states; rows nest the props in contract order, with larger gaps between
+  outer groups. The set has a dashed purple stroke and a 12px radius.
+
+## 3. Check
+
+- `04-audit.js` must report `problemCount: 0`; the result's `skipped` (from `03`) must be empty. A
+  skipped entry is a contract property the builder doesn't map yet: extend `plugin/component.js`
+  rather than fixing it in Figma.
+- Take one screenshot of the section (`get_screenshot` on the section id from `03`). Look for clipped
+  focus rings, inverse rows off their dark background and anything overlapping.
+- For a component with icon slots, show both icons on one instance and look at it once (the variant
+  must hug its content).
+
+## 4. Hand off
+
+Report the file link, the variant count, the variables created or updated, the audit result and
+anything not generated. The generator lives in the repo, so a change to it goes through the usual
+flow: commit on a branch, run `pnpm check`, then ask whether to open a pull request (in the user's
+language). Changes made only in Figma are not committed anywhere: say so.
+
+## Extending the generator
+
+- `scripts/figma/build.mjs` reads the JSON and the contract and writes the scripts.
+- `scripts/figma/plugin/*.js` are the Plugin API templates; `__DATA__` is replaced with the data.
+- A new part type or property: add it to `plugin/component.js` (and keep `skipped` honest).
+- Keep this file in step with what the scripts do.

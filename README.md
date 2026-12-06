@@ -9,7 +9,7 @@ packages/react/src/<Name>/
   <Name>.contract.json ──▶ packages/contracts/dist/contracts.json + <Name>.contract.d.json.ts (pnpm contracts)
   <Name>.tsx, <Name>.module.css, <Name>.stories.tsx ──▶ Storybook                   (pnpm storybook)
                      │
-                     └──▶ Figma variables + component sets (Phase 3: sync plugin + Claude skill)
+                     └──▶ Figma variables + component sets (scripts/figma + the ds-sync-figma skill)
 ```
 
 ## Quick start
@@ -47,7 +47,7 @@ Requires Node 22 or later and pnpm 10.
 
 1. **Foundations** (this): tokens, contracts, Storybook, CI, first skills, Button as the reference.
 2. **Components:** 8–10 components with contracts and stories; `ds-write-stories` skill; visual and a11y tests.
-3. **Figma pipeline:** Ingrid sync plugin (variables from the JSON), `ds-sync-figma` skill (component sets from contracts), drift check.
+3. **Figma pipeline:** `scripts/figma/build.mjs` generates Plugin API scripts (variables from the JSON, component sets from contracts); the `ds-sync-figma` skill runs them. Drift check still open.
 4. **Pilot:** build a sample screen; measure; decide.
 
 Plan: [Code-First Design System — Plan](https://claude.ai/artifact/NZis8ckqVtP5b1JvG6hZhv).

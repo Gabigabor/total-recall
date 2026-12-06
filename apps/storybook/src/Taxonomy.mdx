@@ -25,7 +25,9 @@ The full reference (with the Figma side) is the
   (focus ring, state overlays, disabled colours). Nothing else: no primitives, no other
   semantic tokens, no raw values.
 - **Only Colors has modes** (Light, Dark). Category tokens and components still switch,
-  because their aliases resolve through Colors.
+  because their aliases resolve through Colors. In Figma, Colors also has a generated **Fixed**
+  mode (the Light values in both themes) for components that stay light, like inverse buttons;
+  in code that is `data-theme="light"`.
 
 ## Collections
 
