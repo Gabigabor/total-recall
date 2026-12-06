@@ -2,15 +2,15 @@
   "$schema": "../../../contracts/contract.schema.json",
   "name": "FormHelperText",
   "status": "beta",
-  "description": "Text under a form control: a hint while the value is valid, the validation message while it is invalid. A building block: Text Field and Select use it.",
+  "description": "Text under a form control: a hint while the value is valid, the validation message while it is invalid, always with the error icon before it. A building block: every field and group uses it.",
   "category": "inputs",
-  "anatomy": ["container"],
+  "anatomy": ["container", "icon"],
   "props": {
     "invalid": {
       "values": ["false", "true"],
       "default": "false",
       "figma": "Invalid",
-      "description": "Hint text, or the error message of a failed validation.",
+      "description": "Hint text, or the error message of a failed validation, always with the error icon before it.",
       "args": {
         "false": {
           "isInvalid": false
@@ -26,7 +26,11 @@
     {"part": "container", "property": "color", "token": "color/content/subtle", "when": {"invalid": ["false"], "state": ["default"]}},
     {"part": "container", "property": "color", "token": "color/content/error", "when": {"invalid": ["true"], "state": ["default"]}},
     {"part": "container", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
-    {"part": "container", "property": "textStyle", "token": "Body/Small"}
+    {"part": "container", "property": "textStyle", "token": "Body/Small"},
+    {"part": "container", "property": "gap", "token": "size/small/gap", "when": {"invalid": ["true"]}},
+    {"part": "icon", "property": "size", "token": "size/small/icon-size", "when": {"invalid": ["true"]}},
+    {"part": "icon", "property": "color", "token": "color/content/error", "when": {"invalid": ["true"], "state": ["default"]}},
+    {"part": "icon", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"invalid": ["true"], "state": ["disabled"]}}
   ],
   "a11y": {
     "role": "text, linked to the control with aria-describedby (inside a field)",
@@ -69,5 +73,8 @@
   },
   "storybook": {
     "title": "Inputs/Form Helper Text"
+  },
+  "icons": {
+    "icon": ["error"]
   }
 }

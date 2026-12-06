@@ -41,7 +41,7 @@ const meta = {
     },
     tokenInspector: { selector: '[data-part="container"]' },
     contract,
-    contractDocs: { selector: '[data-part="container"]', anatomy: { children: 'Helper text' } },
+    contractDocs: { selector: '[data-part="container"]', anatomy: { children: 'Enter a valid email address.', isInvalid: true } },
     controls: { include: ['Text', invalid.figma, 'Disabled'] },
   },
   render: ({ invalid: _invalid, ...args }) => <FormHelperText {...args} />,
