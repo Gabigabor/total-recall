@@ -32,6 +32,8 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
   role-based Inputs names, a Containers collection, shared state/disabled tokens; Buttons stay
   in Inputs for now. Navigation (Tabs), Feedback (Badge, Alert,
   Toast) and Data Display (Tag, Tag Group, Table) have their own collections.
+  `multi-project-theming.md` (proposed): Ingrid as versioned packages for several project
+  repositories, with token-override themes and narrowing project contracts.
 
 ## Rules
 
