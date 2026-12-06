@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import {
-  Button,
   ComboBox,
   Group,
   Input,
@@ -9,8 +8,8 @@ import {
 } from 'react-aria-components';
 import { textStyles } from '@updown/tokens';
 import type { PropValue } from '@updown/contracts';
-import { Icon } from '@updown/icons';
 import contract from './Autocomplete.contract.json';
+import { IconButton } from '../icon-button/IconButton.tsx';
 import { FormLabel } from '../form-label/FormLabel.tsx';
 import { FormHelperText, FormValidationMessage } from '../form-helper-text/FormHelperText.tsx';
 import { MenuListBox, MenuPopover } from '../menu/Menu.tsx';
@@ -35,6 +34,9 @@ export interface AutocompleteProps<T extends object> extends Omit<ComboBoxProps<
   children: ReactNode | ((item: T) => ReactNode);
   className?: string;
 }
+
+// A button inside a field is an Icon Button one size smaller than the field.
+const INNER_BUTTON: Record<AutocompleteSize, 'xsmall' | 'small' | 'medium'> = { small: 'xsmall', medium: 'small', large: 'medium' };
 
 const VALUE_STYLE: Record<AutocompleteSize, string> = {
   small: textStyles['Body/Small'],
@@ -78,11 +80,7 @@ export function Autocomplete<T extends object>({
           <Group className={styles.field} data-part="field">
             <span className={styles.overlay} data-part="state-overlay" aria-hidden="true" />
             <Input className={[styles.value, VALUE_STYLE[size]].join(' ')} placeholder={placeholder} data-part="value" />
-            <Button className={styles.button} aria-label={openLabel} data-part="button">
-              <span className={styles.icon} data-part="icon" aria-hidden="true">
-                <Icon name="chevron-down" />
-              </span>
-            </Button>
+            <IconButton appearance="text" variant="neutral" size={INNER_BUTTON[size]} icon="chevron-down" aria-label={openLabel} className={styles.button} data-part="button" />
             <span className={styles.focusRing} data-part="focus-ring" aria-hidden="true" />
           </Group>
           {isInvalid ? (

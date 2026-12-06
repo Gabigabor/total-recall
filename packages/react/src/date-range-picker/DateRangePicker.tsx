@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import {
-  Button,
   DateInput,
   DateSegment,
   Dialog,
@@ -12,8 +11,8 @@ import {
 } from 'react-aria-components';
 import { textStyles } from '@updown/tokens';
 import type { PropValue } from '@updown/contracts';
-import { Icon } from '@updown/icons';
 import contract from './DateRangePicker.contract.json';
+import { IconButton } from '../icon-button/IconButton.tsx';
 import { FormLabel } from '../form-label/FormLabel.tsx';
 import { FormHelperText, FormValidationMessage } from '../form-helper-text/FormHelperText.tsx';
 import { Popover } from '../popover/Popover.tsx';
@@ -34,6 +33,9 @@ export interface DateRangePickerProps<T extends DateValue> extends Omit<AriaDate
   calendarLabel?: string;
   className?: string;
 }
+
+// A button inside a field is an Icon Button one size smaller than the field.
+const INNER_BUTTON: Record<DateRangePickerSize, 'xsmall' | 'small' | 'medium'> = { small: 'xsmall', medium: 'small', large: 'medium' };
 
 const VALUE_STYLE: Record<DateRangePickerSize, string> = {
   small: textStyles['Body/Small'],
@@ -76,11 +78,7 @@ export function DateRangePicker<T extends DateValue>({
             <DateInput slot="end" className={[styles.input, VALUE_STYLE[size]].join(' ')}>
               {(segment) => <DateSegment segment={segment} className={styles.segment} data-part="segment" />}
             </DateInput>
-            <Button className={styles.button} aria-label={calendarLabel} data-part="button">
-              <span className={styles.icon} data-part="icon" aria-hidden="true">
-                <Icon name="calendar" />
-              </span>
-            </Button>
+            <IconButton appearance="text" variant="neutral" size={INNER_BUTTON[size]} icon="calendar" aria-label={calendarLabel} className={styles.button} data-part="button" />
             <span className={styles.focusRing} data-part="focus-ring" aria-hidden="true" />
           </Group>
           {isInvalid ? (

@@ -11,7 +11,6 @@
     "segment",
     "separator",
     "button",
-    "icon",
     "description",
     "error-message",
     "state-overlay",
@@ -24,7 +23,8 @@
     "description": "FormHelperText",
     "error-message": "FormHelperText",
     "popover": "Popover",
-    "calendar": "RangeCalendar"
+    "calendar": "RangeCalendar",
+    "button": "IconButton"
   },
   "props": {
     "size": {
@@ -91,9 +91,6 @@
     {"part": "segment", "property": "background", "token": "color/selected/background", "when": {"state": ["focused"]}},
     {"part": "segment", "property": "corner-radius", "token": "size/border-radius", "when": {"state": ["focused"]}},
     {"part": "field", "property": "gap", "token": "size/{size}/gap"},
-    {"part": "icon", "property": "size", "token": "size/{size}/icon-size"},
-    {"part": "icon", "property": "color", "token": "color/content/default", "when": {"state": ["default", "hovered", "focused"]}},
-    {"part": "icon", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
     {"part": "separator", "property": "color", "token": "color/content/default", "when": {"state": ["default", "hovered", "focused"]}},
     {"part": "separator", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}}
   ],
@@ -136,6 +133,6 @@
     "title": "Inputs/Date Range Picker"
   },
   "icons": {
-    "icon": ["calendar"]
+    "button": ["calendar"]
   }
 }

@@ -99,6 +99,10 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   Disabled text is low contrast on purpose; WCAG exempts it. Storybook's accessibility check
   skips the contrast rule on anything with `data-disabled` or inside it, so a disabled
   component, and its label and helper text building blocks, must carry `data-disabled`.
+- **Buttons inside fields** (open a calendar or a list, clear, show a password…) are always the
+  Icon Button (text, neutral), one size smaller than the field: large field → medium, medium →
+  small, small → xsmall. Never a custom button or a bare icon. The contract lists it under
+  `components`.
 - **Required**: every control that takes a value people may have to give (fields, selects,
   autocompletes, a single checkbox, checkbox and radio groups) has a `required` prop in its
   contract (Figma property **Required**, React `isRequired`) and a Required control in its

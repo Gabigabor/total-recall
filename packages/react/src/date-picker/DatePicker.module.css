@@ -73,29 +73,10 @@
   color: var(--_value);
 }
 
-/* The calendar button: just the icon, with no box of its own (like the Autocomplete chevron). */
+/* The button: an Icon Button one size smaller than the field, at the end. */
 .button {
-  position: relative;
-  display: inline-flex;
   flex: none;
-  margin: 0 0 0 auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  outline: none;
-}
-
-.icon {
-  display: inline-flex;
-  width: var(--_icon);
-  height: var(--_icon);
-  color: var(--_icon-color, var(--ingrid-input-content-default));
-}
-.icon > svg {
-  width: 100%;
-  height: 100%;
+  margin-inline-start: auto;
 }
 
 /* Focus ring: its own layer outside the field, shown while the field has focus. */
@@ -116,19 +97,16 @@
   --_height: var(--ingrid-input-small-height);
   --_padding-x: var(--ingrid-input-small-padding-x);
   --_gap: var(--ingrid-input-small-gap);
-  --_icon: var(--ingrid-input-small-icon-size);
 }
 .field[data-size='medium'] {
   --_height: var(--ingrid-input-medium-height);
   --_padding-x: var(--ingrid-input-medium-padding-x);
   --_gap: var(--ingrid-input-medium-gap);
-  --_icon: var(--ingrid-input-medium-icon-size);
 }
 .field[data-size='large'] {
   --_height: var(--ingrid-input-large-height);
   --_padding-x: var(--ingrid-input-large-padding-x);
   --_gap: var(--ingrid-input-large-gap);
-  --_icon: var(--ingrid-input-large-icon-size);
 }
 
 /* ---- Invalid, hover ------------------------------------------------------------------- */
@@ -144,10 +122,8 @@
   --_value: var(--ingrid-color-surface-on-surface-disabled);
   --_placeholder: var(--ingrid-color-surface-on-surface-disabled);
   --_border: var(--ingrid-color-border-disabled);
-  --_icon-color: var(--ingrid-color-surface-on-surface-disabled);
 }
-.field[data-disabled] .box,
-.field[data-disabled] .button {
+.field[data-disabled] .box {
   --_overlay: transparent;
   cursor: not-allowed;
 }

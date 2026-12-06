@@ -205,6 +205,7 @@ and helper text.
 | `color/selected` | background, border, label (selected menu item, toggle) |
 | `size` | border-radius, border-radius-full, border-width, border-width-heavy, indicator-inset, stack-gap |
 | `size/{size}` | height, padding-x, padding-y, gap, icon-size, group-gap, indicator-size, indicator-width, knob-size |
+| `size/xsmall` | height, icon-size (only the Icon Button’s extra-small size, for buttons inside small fields) |
 
 **Inverse inputs are only for dark backgrounds** (`surface/inverse` in Light mode) and use the
 inverse shared tokens. **Inverse is locked to Light mode:** in code the component sets

@@ -27,10 +27,10 @@
       "description": "Primary for the main action, Neutral for secondary actions, Destructive for actions that delete or can’t be undone, Inverse only on dark backgrounds (surface/inverse)."
     },
     "size": {
-      "values": ["small", "medium", "large"],
+      "values": ["xsmall", "small", "medium", "large"],
       "default": "medium",
       "figma": "Size",
-      "description": "Square: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px)."
+      "description": "Square: Extra small 1.25rem (20px), Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px). Extra small is for buttons inside small fields; a button inside a field is always one size smaller than the field."
     }
   },
   "states": ["default", "hovered", "pressed", "focused", "disabled"],

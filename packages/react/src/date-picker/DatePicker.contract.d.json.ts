@@ -5,13 +5,14 @@ declare const contract: {
   readonly "status": "beta";
   readonly "description": "A date field with a calendar button: type the date in parts, or pick it from a Calendar that opens in a Popover. Every Date Field option works (min/max, unavailable dates, granularity, locale).";
   readonly "category": "inputs";
-  readonly "anatomy": readonly ["container", "label", "field", "segment", "button", "icon", "description", "error-message", "state-overlay", "focus-ring", "popover", "calendar"];
+  readonly "anatomy": readonly ["container", "label", "field", "segment", "button", "description", "error-message", "state-overlay", "focus-ring", "popover", "calendar"];
   readonly "components": {
     readonly "label": "FormLabel";
     readonly "description": "FormHelperText";
     readonly "error-message": "FormHelperText";
     readonly "popover": "Popover";
     readonly "calendar": "Calendar";
+    readonly "button": "IconButton";
   };
   readonly "props": {
     readonly "size": {
@@ -196,24 +197,6 @@ declare const contract: {
     readonly "part": "field";
     readonly "property": "gap";
     readonly "token": "size/{size}/gap";
-  }, {
-    readonly "part": "icon";
-    readonly "property": "size";
-    readonly "token": "size/{size}/icon-size";
-  }, {
-    readonly "part": "icon";
-    readonly "property": "color";
-    readonly "token": "color/content/default";
-    readonly "when": {
-      readonly "state": readonly ["default", "hovered", "focused"];
-    };
-  }, {
-    readonly "part": "icon";
-    readonly "property": "color";
-    readonly "token": "colors/surface/on-surface/disabled";
-    readonly "when": {
-      readonly "state": readonly ["disabled"];
-    };
   }];
   readonly "a11y": {
     readonly "role": "group with a date input and a button that opens a dialog with a calendar";
@@ -241,7 +224,7 @@ declare const contract: {
     readonly "title": "Inputs/Date Picker";
   };
   readonly "icons": {
-    readonly "icon": readonly ["calendar"];
+    readonly "button": readonly ["calendar"];
   };
 };
 export default contract;

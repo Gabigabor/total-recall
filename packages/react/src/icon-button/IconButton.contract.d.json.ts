@@ -28,10 +28,10 @@ declare const contract: {
       readonly "description": "Primary for the main action, Neutral for secondary actions, Destructive for actions that delete or can’t be undone, Inverse only on dark backgrounds (surface/inverse).";
     };
     readonly "size": {
-      readonly "values": readonly ["small", "medium", "large"];
+      readonly "values": readonly ["xsmall", "small", "medium", "large"];
       readonly "default": "medium";
       readonly "figma": "Size";
-      readonly "description": "Square: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px).";
+      readonly "description": "Square: Extra small 1.25rem (20px), Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px). Extra small is for buttons inside small fields; a button inside a field is always one size smaller than the field.";
     };
   };
   readonly "states": readonly ["default", "hovered", "pressed", "focused", "disabled"];

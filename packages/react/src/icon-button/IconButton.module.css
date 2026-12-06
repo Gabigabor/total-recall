@@ -5,7 +5,7 @@
  *
  * Props arrive as data attributes:   data-appearance  filled | outlined | text
  *                                    data-variant     primary | neutral | destructive | inverse
- *                                    data-size        small | medium | large
+ *                                    data-size        xsmall | small | medium | large
  * React Aria adds interaction state: data-hovered, data-pressed, data-focus-visible, data-disabled
  */
 
@@ -81,6 +81,10 @@
 }
 
 /* ---- Size ----------------------------------------------------------------------------- */
+.button[data-size='xsmall'] {
+  --_height: var(--ingrid-input-xsmall-height);
+  --_icon: var(--ingrid-input-xsmall-icon-size);
+}
 .button[data-size='small'] {
   --_height: var(--ingrid-input-small-height);
   --_icon: var(--ingrid-input-small-icon-size);

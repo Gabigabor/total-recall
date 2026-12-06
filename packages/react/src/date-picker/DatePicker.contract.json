@@ -10,7 +10,6 @@
     "field",
     "segment",
     "button",
-    "icon",
     "description",
     "error-message",
     "state-overlay",
@@ -23,7 +22,8 @@
     "description": "FormHelperText",
     "error-message": "FormHelperText",
     "popover": "Popover",
-    "calendar": "Calendar"
+    "calendar": "Calendar",
+    "button": "IconButton"
   },
   "props": {
     "size": {
@@ -89,10 +89,7 @@
     {"part": "focus-ring", "property": "offset", "token": "sizes/focus-ring/offset", "when": {"state": ["focused"]}},
     {"part": "segment", "property": "background", "token": "color/selected/background", "when": {"state": ["focused"]}},
     {"part": "segment", "property": "corner-radius", "token": "size/border-radius", "when": {"state": ["focused"]}},
-    {"part": "field", "property": "gap", "token": "size/{size}/gap"},
-    {"part": "icon", "property": "size", "token": "size/{size}/icon-size"},
-    {"part": "icon", "property": "color", "token": "color/content/default", "when": {"state": ["default", "hovered", "focused"]}},
-    {"part": "icon", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}}
+    {"part": "field", "property": "gap", "token": "size/{size}/gap"}
   ],
   "a11y": {
     "role": "group with a date input and a button that opens a dialog with a calendar",
@@ -133,6 +130,6 @@
     "title": "Inputs/Date Picker"
   },
   "icons": {
-    "icon": ["calendar"]
+    "button": ["calendar"]
   }
 }

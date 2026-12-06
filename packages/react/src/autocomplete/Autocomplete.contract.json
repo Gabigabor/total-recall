@@ -10,7 +10,6 @@
     "field",
     "value",
     "button",
-    "icon",
     "description",
     "error-message",
     "state-overlay",
@@ -23,7 +22,8 @@
     "description": "FormHelperText",
     "error-message": "FormHelperText",
     "menu": "Menu",
-    "option": "MenuItem"
+    "option": "MenuItem",
+    "button": "IconButton"
   },
   "props": {
     "size": {
@@ -85,9 +85,6 @@
     {"part": "value", "property": "textStyle", "token": "Body/Large", "when": {"size": ["large"]}},
     {"part": "state-overlay", "property": "fill", "token": "colors/state/hover", "when": {"state": ["hovered"]}},
     {"part": "field", "property": "gap", "token": "size/{size}/gap"},
-    {"part": "icon", "property": "size", "token": "size/{size}/icon-size"},
-    {"part": "icon", "property": "color", "token": "color/content/default", "when": {"state": ["default", "hovered", "focused"]}},
-    {"part": "icon", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
     {"part": "focus-ring", "property": "stroke", "token": "colors/focus-ring", "when": {"state": ["focused"]}},
     {"part": "focus-ring", "property": "stroke-width", "token": "sizes/focus-ring/width", "when": {"state": ["focused"]}},
     {"part": "focus-ring", "property": "offset", "token": "sizes/focus-ring/offset", "when": {"state": ["focused"]}}
@@ -134,6 +131,6 @@
     "title": "Inputs/Autocomplete"
   },
   "icons": {
-    "icon": ["chevron-down"]
+    "button": ["chevron-down"]
   }
 }

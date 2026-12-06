@@ -5,13 +5,14 @@ declare const contract: {
   readonly "status": "beta";
   readonly "description": "Two date fields, the start and the end of a period, with a calendar button: type the dates, or pick both from a Range Calendar that opens in a Popover. Every Date Field option works (min/max, unavailable dates, granularity, locale).";
   readonly "category": "inputs";
-  readonly "anatomy": readonly ["container", "label", "field", "segment", "separator", "button", "icon", "description", "error-message", "state-overlay", "focus-ring", "popover", "calendar"];
+  readonly "anatomy": readonly ["container", "label", "field", "segment", "separator", "button", "description", "error-message", "state-overlay", "focus-ring", "popover", "calendar"];
   readonly "components": {
     readonly "label": "FormLabel";
     readonly "description": "FormHelperText";
     readonly "error-message": "FormHelperText";
     readonly "popover": "Popover";
     readonly "calendar": "RangeCalendar";
+    readonly "button": "IconButton";
   };
   readonly "props": {
     readonly "size": {
@@ -197,24 +198,6 @@ declare const contract: {
     readonly "property": "gap";
     readonly "token": "size/{size}/gap";
   }, {
-    readonly "part": "icon";
-    readonly "property": "size";
-    readonly "token": "size/{size}/icon-size";
-  }, {
-    readonly "part": "icon";
-    readonly "property": "color";
-    readonly "token": "color/content/default";
-    readonly "when": {
-      readonly "state": readonly ["default", "hovered", "focused"];
-    };
-  }, {
-    readonly "part": "icon";
-    readonly "property": "color";
-    readonly "token": "colors/surface/on-surface/disabled";
-    readonly "when": {
-      readonly "state": readonly ["disabled"];
-    };
-  }, {
     readonly "part": "separator";
     readonly "property": "color";
     readonly "token": "color/content/default";
@@ -255,7 +238,7 @@ declare const contract: {
     readonly "title": "Inputs/Date Range Picker";
   };
   readonly "icons": {
-    readonly "icon": readonly ["calendar"];
+    readonly "button": readonly ["calendar"];
   };
 };
 export default contract;
