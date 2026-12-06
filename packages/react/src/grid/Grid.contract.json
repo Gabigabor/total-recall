@@ -4,34 +4,143 @@
   "status": "beta",
   "description": "The layout grid: 4 columns on small screens, 8 from sm, 12 from lg, with the gutters of each breakpoint. GridItems span columns, and the span can change at each breakpoint (span={{ base: 4, md: 4, lg: 6 }}).",
   "category": "layout",
-  "anatomy": ["container", "item"],
+  "anatomy": [
+    "container",
+    "item"
+  ],
   "props": {
     "gap": {
-      "values": ["gutter", "none", "2xs", "xs", "sm", "md", "lg", "xl"],
+      "values": [
+        "gutter",
+        "none",
+        "2xs",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
       "default": "gutter",
       "figma": "Gap",
       "description": "Gutter: the layout grid’s gutter of each breakpoint (16 / 24px). Or a fixed gap from the spacing scale, the same at every size."
     }
   },
-  "states": ["default"],
+  "states": [
+    "default"
+  ],
   "tokens": [
-    {"part": "container", "property": "columns@base", "token": "size/base/columns"},
-    {"part": "container", "property": "columns@sm", "token": "size/sm/columns"},
-    {"part": "container", "property": "columns@md", "token": "size/md/columns"},
-    {"part": "container", "property": "columns@lg", "token": "size/lg/columns"},
-    {"part": "container", "property": "columns@xl", "token": "size/xl/columns"},
-    {"part": "container", "property": "columns@2xl", "token": "size/2xl/columns"},
-    {"part": "container", "property": "gap@base", "token": "size/base/gutter", "when": {"gap": ["gutter"]}},
-    {"part": "container", "property": "gap@sm", "token": "size/sm/gutter", "when": {"gap": ["gutter"]}},
-    {"part": "container", "property": "gap@md", "token": "size/md/gutter", "when": {"gap": ["gutter"]}},
-    {"part": "container", "property": "gap@lg", "token": "size/lg/gutter", "when": {"gap": ["gutter"]}},
-    {"part": "container", "property": "gap@xl", "token": "size/xl/gutter", "when": {"gap": ["gutter"]}},
-    {"part": "container", "property": "gap@2xl", "token": "size/2xl/gutter", "when": {"gap": ["gutter"]}},
-    {"part": "container", "property": "gap", "token": "size/gap/{gap}", "when": {"gap": ["none", "2xs", "xs", "sm", "md", "lg", "xl"]}}
+    {
+      "part": "container",
+      "property": "columns@base",
+      "token": "size/base/columns"
+    },
+    {
+      "part": "container",
+      "property": "columns@sm",
+      "token": "size/sm/columns"
+    },
+    {
+      "part": "container",
+      "property": "columns@md",
+      "token": "size/md/columns"
+    },
+    {
+      "part": "container",
+      "property": "columns@lg",
+      "token": "size/lg/columns"
+    },
+    {
+      "part": "container",
+      "property": "columns@xl",
+      "token": "size/xl/columns"
+    },
+    {
+      "part": "container",
+      "property": "columns@2xl",
+      "token": "size/2xl/columns"
+    },
+    {
+      "part": "container",
+      "property": "gap@base",
+      "token": "size/base/gutter",
+      "when": {
+        "gap": [
+          "gutter"
+        ]
+      }
+    },
+    {
+      "part": "container",
+      "property": "gap@sm",
+      "token": "size/sm/gutter",
+      "when": {
+        "gap": [
+          "gutter"
+        ]
+      }
+    },
+    {
+      "part": "container",
+      "property": "gap@md",
+      "token": "size/md/gutter",
+      "when": {
+        "gap": [
+          "gutter"
+        ]
+      }
+    },
+    {
+      "part": "container",
+      "property": "gap@lg",
+      "token": "size/lg/gutter",
+      "when": {
+        "gap": [
+          "gutter"
+        ]
+      }
+    },
+    {
+      "part": "container",
+      "property": "gap@xl",
+      "token": "size/xl/gutter",
+      "when": {
+        "gap": [
+          "gutter"
+        ]
+      }
+    },
+    {
+      "part": "container",
+      "property": "gap@2xl",
+      "token": "size/2xl/gutter",
+      "when": {
+        "gap": [
+          "gutter"
+        ]
+      }
+    },
+    {
+      "part": "container",
+      "property": "gap",
+      "token": "size/gap/{gap}",
+      "when": {
+        "gap": [
+          "none",
+          "2xs",
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ]
+      }
+    }
   ],
   "a11y": {
     "role": "none (divs); the content brings its own structure",
-    "requires": ["Content in reading order: the grid only places it"],
+    "requires": [
+      "Content in reading order: the grid only places it"
+    ],
     "keyboard": []
   },
   "rules": {
@@ -54,6 +163,6 @@
     "stateProperty": "State"
   },
   "storybook": {
-    "title": "Layout/Grid"
+    "title": "Foundation/Layout/Grid"
   }
 }

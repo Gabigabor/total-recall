@@ -66,8 +66,9 @@ const preview: Preview = {
     // Sidebar: About first, then Foundation, then the component groups: Buttons (actions), Inputs
     // (form controls and their building blocks), Containers (elements that hold other content), Navigation
     // (moving between views or places), Feedback (status and messages), Data Display (showing
-    // data: tags, tables), Layout (page layout: container, grid, stack).
-    options: { storySort: { order: ['About', 'Foundation', ['Tokens', 'Typography', 'Icons', 'Layout'], 'Buttons', 'Inputs', 'Containers', 'Navigation', 'Feedback', 'Data Display', 'Layout'] } },
+    // data: tags, tables). The layout components (Container, Grid, Stack) live in Foundation /
+    // Layout, next to its Overview page.
+    options: { storySort: { order: ['About', 'Foundation', ['Tokens', 'Typography', 'Icons', 'Layout', ['Overview', 'Container', 'Grid', 'Stack']], 'Buttons', 'Inputs', 'Containers', 'Navigation', 'Feedback', 'Data Display'] } },
     // Viewport toolbar: one preset per Ingrid breakpoint (Sizes breakpoint/*, Tailwind's values),
     // plus a phone below sm, so every story can be checked at each layout.
     viewport: {

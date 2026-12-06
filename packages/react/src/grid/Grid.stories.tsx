@@ -10,7 +10,7 @@ const union = (values: readonly string[]) => values.map((v) => `'${v}'`).join(' 
 
 const meta = {
   // Storybook needs a string literal here; pnpm contracts checks it equals contract.storybook.title.
-  title: 'Layout/Grid',
+  title: 'Foundation/Layout/Grid',
   component: Grid,
   tags: ['autodocs'],
   args: { gap: gap.default },

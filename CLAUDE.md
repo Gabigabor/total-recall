@@ -19,8 +19,9 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
 - `packages/tokens/src/Tokens.stories.tsx`: the Foundation/Tokens pages (one per collection).
 - `apps/storybook/src/Taxonomy.mdx` (+ `packages/tokens/src/Taxonomy.tsx`): the Foundation/Tokens ›
   Taxonomy Docs page; its tables are read from the token JSON. Keep its prose in step with the taxonomy.
-- `apps/storybook/src/Layout.mdx` (+ `packages/tokens/src/Layout.tsx`): the Foundation/Layout page:
-  breakpoints, the layout grid and container sizes, read from the token JSON.
+- `apps/storybook/src/Layout.mdx` (+ `packages/tokens/src/Layout.tsx`): the Foundation/Layout/Overview page:
+  breakpoints, the layout grid and container sizes, read from the token JSON. The layout components
+  (Container, Grid, Stack) are listed beside it, in Foundation/Layout.
 - `packages/tokens/src/Typography.stories.tsx`: the Foundation/Typography page, read from the
   text styles, the token CSS and the contracts.
 - `apps/storybook/src/About.mdx`: the About page (what the design system is). Keep it current

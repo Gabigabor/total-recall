@@ -1,4 +1,4 @@
-// Blocks for the Foundation/Layout Docs page, read from src/ingrid.tokens.json, so the page
+// Blocks for the Foundation/Layout/Overview Docs page, read from src/ingrid.tokens.json, so the page
 // can't drift from the tokens.
 import doc from './ingrid.tokens.json';
 

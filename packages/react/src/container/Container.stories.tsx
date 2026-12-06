@@ -5,7 +5,7 @@ import { DemoBox } from '../_stories/layout-demo.tsx';
 
 const meta = {
   // Storybook needs a string literal here; pnpm contracts checks it equals contract.storybook.title.
-  title: 'Layout/Container',
+  title: 'Foundation/Layout/Container',
   component: Container,
   tags: ['autodocs'],
   args: { width: contract.props.width.default },

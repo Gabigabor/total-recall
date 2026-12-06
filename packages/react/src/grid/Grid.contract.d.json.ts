@@ -109,7 +109,7 @@ declare const contract: {
     readonly "stateProperty": "State";
   };
   readonly "storybook": {
-    readonly "title": "Layout/Grid";
+    readonly "title": "Foundation/Layout/Grid";
   };
 };
 export default contract;
