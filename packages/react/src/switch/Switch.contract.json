@@ -13,6 +13,17 @@
       }
     }
   },
+  "layout": {
+    "track": {
+      "justify": {
+        "selected": {
+          "false": "start",
+          "true": "end"
+        }
+      },
+      "children": ["state-overlay", "thumb", "focus-ring"]
+    }
+  },
   "props": {
     "size": {
       "values": ["small", "medium", "large"],

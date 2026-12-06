@@ -49,6 +49,19 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   controls, like a split button); `overlay: true` marks a part that opens over the page (a menu)
   and isn't drawn in the Figma component. Every value is checked against the building block's
   contract for every combination **(checked)**.
+  `count: 3` draws that many instances in Figma (menu items, tabs, a group's items).
+- **Structure**: when parts sit inside other parts or stack (a checkbox's box holds its overlay,
+  mark and ring; a field stacks label, field and helper text), describe it in `layout`, keyed by
+  each part that holds others: `children` (in order), `direction` (`horizontal`, `vertical`,
+  `stack`), `align`, `justify` (literal, `"{prop}"` or a map from one prop, like a switch track's
+  `justify` from `selected`) and `width` (`hug`, `fill`). Parts no entry lists are children of
+  `container`, in anatomy order, so a one-row component needs no `layout` **(checked: parts exist,
+  one parent each, no loops, values valid for every combination)**. The Figma generator builds the
+  frames from it.
+- **Figma extras**: `figma.text` gives the sample text of a text part (`{"required-indicator":
+  "*"}`); `figma.icons` picks which of a part's `icons` Figma shows when it depends on the props
+  (`{"mark": {"checked": {"checked": "check", "indeterminate": "remove", "unchecked": "check"}}}`)
+  **(checked)**.
 - **Icon slots**: an icon the user can swap (an instance swap in Figma) is listed under
   `iconSlots`, keyed by its part: `prop` (e.g. `leadingIcon`), `figma` (the instance-swap
   property, e.g. **Leading icon**), `toggle` for optional slots (the boolean, e.g. **Show

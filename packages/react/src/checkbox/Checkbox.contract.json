@@ -17,6 +17,12 @@
       }
     }
   },
+  "layout": {
+    "box": {
+      "direction": "stack",
+      "children": ["state-overlay", "mark", "focus-ring"]
+    }
+  },
   "props": {
     "size": {
       "values": ["small", "medium", "large"],
@@ -143,7 +149,16 @@
   },
   "figma": {
     "componentSet": "Checkbox",
-    "stateProperty": "State"
+    "stateProperty": "State",
+    "icons": {
+      "mark": {
+        "checked": {
+          "unchecked": "check",
+          "checked": "check",
+          "indeterminate": "remove"
+        }
+      }
+    }
   },
   "storybook": {
     "title": "Inputs/Checkbox"

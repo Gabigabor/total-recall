@@ -84,17 +84,73 @@ for (const v of existing.values()) for (const t of v.findAll((n) => n.type === '
 }
 
 const ICON_PARTS = new Set([...Object.keys(C.iconSlots), ...Object.keys(C.icons)]);
-const SKIP = new Set(['container', ...C.overlays]);
-// Reuse the child layer named `part` when it has the right type; otherwise make a new one.
-const layer = (c, part, type, make) => {
-  const old = c.children.find((n) => n.name === part);
-  if (old && old.type === type) return old;
-  if (old) old.remove();
-  const n = make(); n.name = part; c.appendChild(n);
-  return n;
+const SKIP = new Set(C.overlays);
+const LAYOUT = C.layout ?? {};
+const holderOf = {};
+for (const [h, node] of Object.entries(LAYOUT)) for (const ch of node.children) holderOf[ch] = h;
+// The parts a holder lays out, in order. Parts no entry lists belong to container.
+const childrenOf = (h) => {
+  const listed = (LAYOUT[h]?.children ?? []).filter((p) => !SKIP.has(p));
+  if (h !== 'container') return listed;
+  const rest = C.anatomy.filter((p) => p !== 'container' && !SKIP.has(p) && !holderOf[p] && !listed.includes(p));
+  return [...listed, ...rest];
 };
+const TEXT_PARTS = new Set([...C.tokens.filter((b) => b.property === 'textStyle').map((b) => b.part), ...Object.keys(C.text ?? {}), 'label']);
+const AXIS = { start: 'MIN', center: 'CENTER', end: 'MAX', 'space-between': 'SPACE_BETWEEN' };
+// The variant's own layers named `name`, not looking inside nested instances.
+const findOwn = (root, name) => {
+  const out = [];
+  const walk = (n) => { for (const ch of n.children ?? []) { if (ch.name === name) out.push(ch); if (ch.type !== 'INSTANCE') walk(ch); } };
+  walk(root);
+  return out;
+};
+const sampleText = (part) => (C.text && C.text[part]) ?? C.label;
+
+// Sizes, paddings, gaps, radius, fill and border of a frame (the variant itself or a part).
+function applyFrame(f, b, part) {
+  for (const k of ['paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'itemSpacing', 'width', 'height', 'minHeight', 'strokeWeight', ...RADII]) f.setBoundVariable(k, null);
+  for (const k of ['paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'itemSpacing', ...RADII]) f[k] = 0;
+  f.fills = []; f.strokes = [];
+  const w = b.width ?? b.size, h = b.height ?? b.size;
+  f.resize(w ? num(w) : Math.max(f.width, 1), h ? num(h) : Math.max(f.height, 1));
+  const horizontal = f.layoutMode !== 'VERTICAL';
+  f.primaryAxisSizingMode = (horizontal ? w : h) ? 'FIXED' : 'AUTO';
+  f.counterAxisSizingMode = (horizontal ? h : w) ? 'FIXED' : 'AUTO';
+  for (const [prop, t] of Object.entries(b)) {
+    if (prop === 'height' || prop === 'width') f.setBoundVariable(prop, need(t));
+    else if (prop === 'size') { f.setBoundVariable('width', need(t)); f.setBoundVariable('height', need(t)); }
+    else if (prop === 'min-height') f.setBoundVariable('minHeight', need(t));
+    else if (prop === 'padding-x') { f.setBoundVariable('paddingLeft', need(t)); f.setBoundVariable('paddingRight', need(t)); }
+    else if (prop === 'padding-y') { f.setBoundVariable('paddingTop', need(t)); f.setBoundVariable('paddingBottom', need(t)); }
+    else if (prop === 'padding') for (const k of ['paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom']) f.setBoundVariable(k, need(t));
+    else if (prop === 'gap') f.setBoundVariable('itemSpacing', need(t));
+    // Overlap (e.g. a split button's shared border): a negative gap, which Figma can't bind.
+    else if (prop === 'overlap') f.itemSpacing = -num(t);
+    else if (prop === 'corner-radius') for (const r of RADII) f.setBoundVariable(r, need(t));
+    else if (prop === 'background' || prop === 'fill') f.fills = [paint(t)];
+    else if (prop === 'border') { f.strokes = [paint(t)]; f.strokeAlign = 'INSIDE'; }
+    else if (prop === 'border-width') f.setBoundVariable('strokeWeight', need(t));
+    else if (prop === 'textStyle' || prop === 'color') { if (part !== 'container') skipped.add(part + '.' + prop); }
+    else skipped.add(part + '.' + prop);
+  }
+}
+// Direction and alignment of a holder, from its layout entry for this combination.
+function applyLayout(f, part, combo) {
+  const node = LAYOUT[part] ?? {};
+  const val = (spec, dflt) => (spec === undefined ? dflt : nestedValue(spec, combo));
+  const direction = val(node.direction, 'horizontal');
+  f.layoutMode = direction === 'vertical' ? 'VERTICAL' : 'HORIZONTAL';
+  const align = val(node.align, direction === 'stack' ? 'center' : 'center');
+  const justify = val(node.justify, direction === 'stack' ? 'center' : 'start');
+  f.primaryAxisAlignItems = AXIS[justify] ?? 'MIN';
+  f.counterAxisAlignItems = align === 'stretch' ? 'MIN' : AXIS[align] ?? 'CENTER';
+  f.clipsContent = false;
+  return { direction, align };
+}
+
 const comps = [];
 let created = 0, updated = 0;
+const sampleWidths = new Set();
 for (const row of rows) {
   for (const state of C.states) {
     const combo = { ...row, state };
@@ -102,108 +158,132 @@ for (const row of rows) {
     const name = variantName(combo);
     let c = existing.get(name);
     if (c) { existing.delete(name); updated++; } else { c = figma.createComponent(); c.name = name; created++; }
-    c.layoutMode = 'HORIZONTAL';
-    c.primaryAxisAlignItems = 'CENTER';
-    c.counterAxisAlignItems = 'CENTER';
-    c.clipsContent = false;
-    c.fills = [];
-    c.strokes = [];
-    c.itemSpacing = 0;
-    for (const f of ['paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'itemSpacing', 'width', 'height', 'minHeight', 'strokeWeight', ...RADII]) c.setBoundVariable(f, null);
-    for (const f of ['paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', ...RADII]) c[f] = 0;
-    const root = B.container ?? {};
-    c.resize(root.width ? num(root.width) : Math.max(c.width, 1), root.height ? num(root.height) : Math.max(c.height, 1));
-    c.primaryAxisSizingMode = root.width ? 'FIXED' : 'AUTO';
-    c.counterAxisSizingMode = root.height ? 'FIXED' : 'AUTO';
-    for (const [prop, t] of Object.entries(root)) {
-      if (prop === 'height') c.setBoundVariable('height', need(t));
-      else if (prop === 'width') c.setBoundVariable('width', need(t));
-      else if (prop === 'min-height') c.setBoundVariable('minHeight', need(t));
-      else if (prop === 'padding-x') { c.setBoundVariable('paddingLeft', need(t)); c.setBoundVariable('paddingRight', need(t)); }
-      else if (prop === 'padding-y') { c.setBoundVariable('paddingTop', need(t)); c.setBoundVariable('paddingBottom', need(t)); }
-      else if (prop === 'gap') c.setBoundVariable('itemSpacing', need(t));
-      // Overlap (e.g. a split button's shared border): a negative gap, which Figma can't bind.
-      else if (prop === 'overlap') c.itemSpacing = -num(t);
-      else if (prop === 'corner-radius') for (const r of RADII) c.setBoundVariable(r, need(t));
-      else if (prop === 'background') c.fills = [paint(t)];
-      else if (prop === 'border') { c.strokes = [paint(t)]; c.strokeAlign = 'INSIDE'; }
-      else if (prop === 'border-width') c.setBoundVariable('strokeWeight', need(t));
-      else skipped.add('container.' + prop);
-    }
-    const keep = new Set();
-    let overlay = null, ring = null, ringOut = 0;
-    for (const part of C.anatomy) {
-      if (SKIP.has(part)) continue;
-      const b = B[part] ?? {};
-      if (part === 'state-overlay') {
-        if (!b.fill) continue;
-        overlay = layer(c, part, 'RECTANGLE', () => figma.createRectangle());
-        overlay.layoutPositioning = 'ABSOLUTE';
-        overlay.fills = [paint(b.fill)];
-        for (const r of RADII) overlay.setBoundVariable(r, root['corner-radius'] ? need(root['corner-radius']) : null);
-      } else if (part === 'focus-ring') {
-        if (!b.stroke) continue;
-        ring = layer(c, part, 'RECTANGLE', () => figma.createRectangle());
-        ring.layoutPositioning = 'ABSOLUTE';
-        ring.fills = []; ring.strokes = [paint(b.stroke)]; ring.strokeAlign = 'INSIDE';
-        if (b['stroke-width']) ring.setBoundVariable('strokeWeight', need(b['stroke-width']));
-        ringOut = (b.offset ? num(b.offset) : 0) + (b['stroke-width'] ? num(b['stroke-width']) : 0);
-      } else if (C.nested[part]) {
-        // Another component: an instance of the variant the contract's "components" entry gives.
-        const n = C.nested[part];
-        const nset = nestedSets[part];
-        const values = Object.fromEntries(n.props.map((p) => [p.name, n.set[p.name] !== undefined ? nestedValue(n.set[p.name], combo) : p.default]));
-        const nstate = n.set.state !== undefined ? nestedValue(n.set.state, combo) : state === 'disabled' && n.states.includes('disabled') ? 'disabled' : n.states[0];
-        const vname = [...n.props.map((p) => `${p.figma}=${cap(values[p.name])}`), `${n.stateProperty}=${cap(nstate)}`].join(', ');
-        const variant = nset.children.find((x) => x.name === vname);
-        if (!variant) throw new Error(`${part}: ${n.componentSet} has no variant ${vname}`);
-        let inst = c.children.find((x) => x.name === part);
-        if (inst && (inst.type !== 'INSTANCE' || inst.mainComponent?.parent !== nset)) { inst.remove(); inst = null; }
-        if (!inst) { inst = variant.createInstance(); inst.name = part; c.appendChild(inst); }
-        else if (inst.mainComponent !== variant) inst.swapComponent(variant);
-        const props = {};
-        if (n.set.children !== undefined) { const k = propKey(nset, 'Label'); if (k) props[k] = nestedValue(n.set.children, combo); }
-        for (const [prop, figmaName] of Object.entries(n.iconSlots)) {
-          if (n.set[prop] === undefined) continue;
-          const k = propKey(nset, figmaName);
-          if (k) props[k] = iconComp(nestedValue(n.set[prop], combo)).id;
-        }
-        if (Object.keys(props).length) inst.setProperties(props);
-        // Joined to a neighbour: only the start (or end) corners stay rounded, as in code.
-        const square = n.corners === 'start' ? ['topRightRadius', 'bottomRightRadius'] : n.corners === 'end' ? ['topLeftRadius', 'bottomLeftRadius'] : [];
-        for (const r of square) { inst.setBoundVariable(r, null); inst[r] = 0; }
-        inst.isExposedInstance = true;
-      } else if (ICON_PARTS.has(part)) {
-        const slot = C.iconSlots[part];
-        const comp = iconComp(slot ? slot.default : C.icons[part][0]);
-        const i = layer(c, part, 'INSTANCE', () => comp.createInstance());
-        if (b.size) { i.setBoundVariable('width', need(b.size)); i.setBoundVariable('height', need(b.size)); }
-        if (b.color) for (const s of i.findAll((n) => n.name === 'shape')) s.fills = [paint(b.color)];
-        if (slot && slot.toggle) i.visible = false;
-        for (const p of Object.keys(b)) if (p !== 'size' && p !== 'color') skipped.add(part + '.' + p);
-      } else if (part === 'label' || b.textStyle) {
-        const t = layer(c, part, 'TEXT', () => figma.createText());
-        if (b.textStyle) await t.setTextStyleIdAsync(textStyles[b.textStyle].id);
-        if (!t.characters) t.characters = C.label;
-        t.fills = b.color ? [paint(b.color)] : [];
-        for (const p of Object.keys(b)) if (p !== 'textStyle' && p !== 'color') skipped.add(part + '.' + p);
-      } else {
-        const f = layer(c, part, 'FRAME', () => figma.createFrame());
-        f.fills = b.background ? [paint(b.background)] : [];
-        if (b.size) { f.setBoundVariable('width', need(b.size)); f.setBoundVariable('height', need(b.size)); }
-        for (const p of Object.keys(b)) if (p !== 'background' && p !== 'size') skipped.add(part + '.' + p);
+    applyLayout(c, 'container', combo);
+    applyFrame(c, B.container ?? {}, 'container');
+    const kept = new Set();
+    const absolutes = [];
+    // Get (or make) the layer for `part` inside `holder`, reusing the variant's own layer of that name.
+    const take = (holder, part, type, make, index) => {
+      let n = findOwn(c, part).find((x) => x.type === type && !kept.has(x));
+      if (!n) { n = make(); n.name = part; }
+      holder.insertChild(Math.min(index, holder.children.length), n);
+      kept.add(n);
+      return n;
+    };
+    const build = async (holder, h) => {
+      const { direction, align } = h === 'container' ? applyLayout(c, 'container', combo) : applyLayout(holder, h, combo);
+      let i = 0;
+      // A container that is itself text (a label): its text is a layer named label, first.
+      if (h === 'container' && (B.container?.textStyle || B.container?.color)) {
+        const t = take(holder, 'label', 'TEXT', () => figma.createText(), i++);
+        if (B.container.textStyle) await t.setTextStyleIdAsync(textStyles[B.container.textStyle].id);
+        if (!t.characters) t.characters = sampleText('label');
+        t.fills = B.container.color ? [paint(B.container.color)] : [];
       }
-      keep.add(part);
+      for (const part of childrenOf(h)) {
+        const b = B[part] ?? {};
+        if (part === 'state-overlay' || part === 'focus-ring') {
+          const isRing = part === 'focus-ring';
+          if (isRing ? !b.stroke : !b.fill) continue;
+          const r = take(holder, part, 'RECTANGLE', () => figma.createRectangle(), i++);
+          r.layoutPositioning = 'ABSOLUTE';
+          if (isRing) {
+            r.fills = []; r.strokes = [paint(b.stroke)]; r.strokeAlign = 'INSIDE';
+            r.setBoundVariable('strokeWeight', b['stroke-width'] ? need(b['stroke-width']) : null);
+          } else r.fills = [paint(b.fill)];
+          absolutes.push({ r, holder, h, out: isRing ? (b.offset ? num(b.offset) : 0) + (b['stroke-width'] ? num(b['stroke-width']) : 0) : 0 });
+          continue;
+        }
+        if (C.nested[part]) {
+          // Another component: instances of the variant the contract's "components" entry gives.
+          const n = C.nested[part];
+          const nset = nestedSets[part];
+          const values = Object.fromEntries(n.props.map((p) => [p.name, n.set[p.name] !== undefined ? nestedValue(n.set[p.name], combo) : p.default]));
+          const nstate = n.set.state !== undefined ? nestedValue(n.set.state, combo) : state === 'disabled' && n.states.includes('disabled') ? 'disabled' : n.states[0];
+          const vname = [...n.props.map((p) => `${p.figma}=${cap(values[p.name])}`), `${n.stateProperty}=${cap(nstate)}`].join(', ');
+          const variant = nset.children.find((x) => x.name === vname);
+          if (!variant) throw new Error(`${part}: ${n.componentSet} has no variant ${vname}`);
+          for (let k = 0; k < (n.count ?? 1); k++) {
+            let inst = findOwn(c, part).find((x) => x.type === 'INSTANCE' && x.mainComponent?.parent === nset && !kept.has(x));
+            if (!inst) { inst = variant.createInstance(); inst.name = part; }
+            else if (inst.mainComponent !== variant) inst.swapComponent(variant);
+            holder.insertChild(Math.min(i++, holder.children.length), inst);
+            kept.add(inst);
+            const props = {};
+            if (n.set.children !== undefined) { const key = propKey(nset, 'Label'); if (key) props[key] = nestedValue(n.set.children, combo); }
+            for (const [prop, figmaName] of Object.entries(n.iconSlots)) {
+              if (n.set[prop] === undefined) continue;
+              const key = propKey(nset, figmaName);
+              if (key) props[key] = iconComp(nestedValue(n.set[prop], combo)).id;
+            }
+            if (Object.keys(props).length) inst.setProperties(props);
+            // Joined to a neighbour: only the start (or end) corners stay rounded, as in code.
+            const square = n.corners === 'start' ? ['topRightRadius', 'bottomRightRadius'] : n.corners === 'end' ? ['topLeftRadius', 'bottomLeftRadius'] : [];
+            for (const r of square) { inst.setBoundVariable(r, null); inst[r] = 0; }
+            inst.isExposedInstance = true;
+            if (align === 'stretch') inst.layoutSizingHorizontal = direction === 'vertical' ? 'FILL' : inst.layoutSizingHorizontal;
+          }
+          continue;
+        }
+        if (LAYOUT[part]) {
+          const f = take(holder, part, 'FRAME', () => figma.createFrame(), i++);
+          applyLayout(f, part, combo);
+          applyFrame(f, b, part);
+          await build(f, part);
+          if (LAYOUT[part].width === 'fill') f.layoutSizingHorizontal = 'FILL';
+          else if (align === 'stretch' && direction === 'vertical') f.layoutSizingHorizontal = 'FILL';
+          continue;
+        }
+        if (ICON_PARTS.has(part)) {
+          const slot = C.iconSlots[part];
+          // A part that shows one of several icons (a checkbox's check or remove) shows the first that has a colour here.
+          const comp = iconComp(slot ? slot.default : C.iconFor[part] !== undefined ? nestedValue(C.iconFor[part], combo) : C.icons[part][0]);
+          const ic = take(holder, part, 'INSTANCE', () => comp.createInstance(), i++);
+          if (ic.mainComponent !== comp) ic.swapComponent(comp);
+          if (b.size) { ic.setBoundVariable('width', need(b.size)); ic.setBoundVariable('height', need(b.size)); }
+          // No size of its own inside a part (a checkbox's mark): it fills that part, as in code.
+          else if (holder !== c) { ic.layoutSizingHorizontal = 'FILL'; ic.layoutSizingVertical = 'FILL'; }
+          for (const s of ic.findAll((n) => n.name === 'shape')) s.fills = b.color ? [paint(b.color)] : [];
+          ic.visible = !(slot && slot.toggle);
+          for (const p of Object.keys(b)) if (p !== 'size' && p !== 'color') skipped.add(part + '.' + p);
+          continue;
+        }
+        if (TEXT_PARTS.has(part)) {
+          // Drawn only where the contract styles it (a required indicator only when required).
+          if (!b.textStyle && !b.color) continue;
+          const t = take(holder, part, 'TEXT', () => figma.createText(), i++);
+          if (b.textStyle) await t.setTextStyleIdAsync(textStyles[b.textStyle].id);
+          if (!t.characters || (C.text && C.text[part] && t.characters !== C.text[part] && part !== 'label')) t.characters = sampleText(part);
+          t.fills = b.color ? [paint(b.color)] : [];
+          if (align === 'stretch' && direction === 'vertical') { t.layoutSizingHorizontal = 'FILL'; t.textAutoResize = 'HEIGHT'; }
+          for (const p of Object.keys(b)) if (p !== 'textStyle' && p !== 'color') skipped.add(part + '.' + p);
+          continue;
+        }
+        if (!Object.keys(b).length) continue;
+        const f = take(holder, part, 'FRAME', () => figma.createFrame(), i++);
+        f.layoutMode = 'HORIZONTAL';
+        const { inset, ...own } = b;
+        applyFrame(f, own, part);
+        // Inset (a switch's thumb inside its track): the holder's padding on every side.
+        if (inset) for (const k of ['paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom']) holder.setBoundVariable(k, need(inset));
+      }
+    };
+    await build(c, 'container');
+    // Remove the variant's own layers the contract no longer gives this combination.
+    const sweep = (n) => { for (const ch of [...(n.children ?? [])]) { if (!kept.has(ch)) ch.remove(); else if (ch.type !== 'INSTANCE') sweep(ch); } };
+    sweep(c);
+    // A vertical variant whose parts fill its width needs a width; it has no token, so it gets a sample one.
+    if (c.layoutMode === 'VERTICAL' && !(B.container ?? {}).width && c.findChildren((n) => n.layoutSizingHorizontal === 'FILL').length) {
+      c.counterAxisSizingMode = 'FIXED'; c.resize(240, c.height); sampleWidths.add(240);
     }
-    for (const n of [...c.children]) if (!keep.has(n.name)) n.remove();
-    // Layers in anatomy order (moving a layer keeps it, and its overrides).
-    C.anatomy.filter((p) => keep.has(p)).forEach((p, i) => c.insertChild(i, c.children.find((n) => n.name === p)));
-    if (overlay) { overlay.x = 0; overlay.y = 0; overlay.resize(c.width, c.height); overlay.constraints = { horizontal: 'STRETCH', vertical: 'STRETCH' }; }
-    if (ring) {
-      const o = ringOut;
-      ring.x = -o; ring.y = -o; ring.resize(c.width + 2 * o, c.height + 2 * o);
-      ring.constraints = { horizontal: 'STRETCH', vertical: 'STRETCH' };
-      ring.cornerRadius = (root['corner-radius'] ? num(root['corner-radius']) : 0) + o;
+    // The overlay covers its part; the ring sits offset + width outside it (Figma can't bind position).
+    for (const { r, holder, h, out } of absolutes) {
+      r.x = -out; r.y = -out; r.resize(holder.width + 2 * out, holder.height + 2 * out);
+      r.constraints = { horizontal: 'STRETCH', vertical: 'STRETCH' };
+      const radius = (B[h] ?? {})['corner-radius'];
+      for (const k of RADII) r.setBoundVariable(k, null);
+      if (out) r.cornerRadius = (radius ? num(radius) : 0) + out;
+      else if (radius) for (const k of RADII) r.setBoundVariable(k, need(radius));
     }
     c.clearExplicitVariableModeForCollection(colors);
     if (locked(combo)) c.setExplicitVariableModeForCollection(colors, fixedMode.modeId);
@@ -222,7 +302,7 @@ set.description = C.description + ' Generated from the contract by scripts/figma
 // Component properties: the label text, and each icon slot (show toggle + instance swap).
 const ensureProp = (name, type, value) => propKey(set, name) ?? set.addComponentProperty(name, type, value);
 const refs = {};
-if (comps.some(({ c }) => c.children.some((n) => n.name === 'label' && n.type === 'TEXT'))) refs.label = ensureProp('Label', 'TEXT', C.label);
+if (comps.some(({ c }) => findOwn(c, 'label').some((n) => n.type === 'TEXT'))) refs.label = ensureProp('Label', 'TEXT', C.label);
 for (const [part, slot] of Object.entries(C.iconSlots)) {
   refs[part] = {
     show: slot.toggle ? ensureProp(slot.toggle, 'BOOLEAN', false) : null,
@@ -231,11 +311,11 @@ for (const [part, slot] of Object.entries(C.iconSlots)) {
 }
 for (const { c } of comps) {
   // Own layers only: a nested instance's layers belong to its own set.
-  const label = c.children.find((n) => n.name === 'label' && n.type === 'TEXT');
+  const label = findOwn(c, 'label').find((n) => n.type === 'TEXT');
   if (label && refs.label) label.componentPropertyReferences = { characters: refs.label };
   for (const [part, r] of Object.entries(refs)) {
     if (part === 'label') continue;
-    const n = c.children.find((x) => x.name === part);
+    const n = findOwn(c, part)[0];
     if (n) n.componentPropertyReferences = r.show ? { visible: r.show, mainComponent: r.swap } : { mainComponent: r.swap };
   }
 }

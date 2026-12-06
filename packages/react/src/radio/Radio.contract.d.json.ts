@@ -14,6 +14,12 @@ declare const contract: {
       };
     };
   };
+  readonly "layout": {
+    readonly "circle": {
+      readonly "direction": "stack";
+      readonly "children": readonly ["state-overlay", "focus-ring"];
+    };
+  };
   readonly "props": {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
