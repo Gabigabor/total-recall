@@ -30,7 +30,8 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
   scopes, change rules). Update it with every new collection, group or rule.
 - `docs/storybook-conventions.md`: the rulebook for every contract, story file and Docs page,
   and for how token values are shown in Storybook.
-- `.claude/skills/`: `ds-add-token`, `ds-new-component`.
+- `.claude/skills/`: `ds-add-token`, `ds-new-component`, `ds-sync-figma` (builds a component in Figma
+  from its contract with the generator in `scripts/figma/`; its output, `scripts/figma/out/`, is git-ignored).
 - `docs/proposals/`: proposals and their decisions. `token-collections-and-names.md` is done:
   role-based Inputs names, a Containers collection, shared state/disabled tokens; Buttons stay
   in Inputs for now. Navigation (Tabs, Navigation Bar), Feedback (Badge, Alert,

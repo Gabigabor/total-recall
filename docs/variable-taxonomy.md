@@ -132,6 +132,14 @@ A translucent colour is one variable whose value combines two aliases: a solid c
 
 **Every disabled element uses the same 25% transparency,** so a disabled element reads the same on any background: `state/disabled` and `surface/disabled` for backgrounds, `border/disabled` for borders, and `surface/on-surface/disabled` for text and icons are all black at 25% in Light and white at 25% in Dark. Layer dimming uses opacity/disabled, also 25%. Keep these in step: a change to one disabled value means changing all of them.
 
+### The Fixed mode (Figma only)
+
+In Figma, Colors has a third mode, **Fixed**: every variable's Light value, in both themes. It is not
+in the token JSON; the Figma generator (`scripts/figma/build.mjs`) copies it from Light, so it can't
+drift. Components that stay light in both themes (a contract's `figma.lockLightMode`, in Ingrid the
+inverse variants) and the `surface/inverse` backgrounds behind them use the Fixed mode explicitly, so
+they look the same inside a Dark frame. In code the same thing is `data-theme="light"` on the component.
+
 ## Sizes, Opacity and Typography
 
 These three semantic collections have one mode each. Every value aliases `size/*`, `opacity/*` or a `typography/*` primitive.
