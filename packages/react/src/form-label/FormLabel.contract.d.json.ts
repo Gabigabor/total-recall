@@ -141,6 +141,10 @@ declare const contract: {
   readonly "figma": {
     readonly "componentSet": "Form Label";
     readonly "stateProperty": "State";
+    readonly "text": {
+      readonly "container": "Label";
+      readonly "required-indicator": "*";
+    };
   };
   readonly "storybook": {
     readonly "title": "Inputs/Form Label";

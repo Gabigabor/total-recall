@@ -19,12 +19,68 @@
     "calendar"
   ],
   "components": {
-    "label": "FormLabel",
-    "description": "FormHelperText",
-    "error-message": "FormHelperText",
-    "popover": "Popover",
-    "calendar": "RangeCalendar",
-    "button": "IconButton"
+    "label": {
+      "component": "FormLabel",
+      "props": {
+        "size": "{size}",
+        "required": "{required}"
+      }
+    },
+    "description": {
+      "component": "FormHelperText",
+      "props": {
+        "invalid": "false"
+      },
+      "when": {
+        "invalid": ["false"]
+      }
+    },
+    "error-message": {
+      "component": "FormHelperText",
+      "props": {
+        "invalid": "true"
+      },
+      "when": {
+        "invalid": ["true"]
+      }
+    },
+    "popover": {
+      "component": "Popover",
+      "overlay": true
+    },
+    "calendar": {
+      "component": "RangeCalendar",
+      "props": {
+        "size": "{size}"
+      },
+      "overlay": true
+    },
+    "button": {
+      "component": "IconButton",
+      "props": {
+        "appearance": "text",
+        "variant": "neutral",
+        "size": {
+          "size": {
+            "small": "xsmall",
+            "medium": "small",
+            "large": "medium"
+          }
+        },
+        "icon": "calendar"
+      }
+    }
+  },
+  "layout": {
+    "container": {
+      "direction": "vertical",
+      "align": "stretch",
+      "children": ["label", "field", "description", "error-message"]
+    },
+    "field": {
+      "children": ["state-overlay", "segment", "separator", "button", "focus-ring"],
+      "justify": "space-between"
+    }
   },
   "props": {
     "size": {
@@ -127,7 +183,11 @@
   },
   "figma": {
     "componentSet": "Date Range Picker",
-    "stateProperty": "State"
+    "stateProperty": "State",
+    "text": {
+      "segment": "12/06/2026",
+      "separator": "–"
+    }
   },
   "storybook": {
     "title": "Inputs/Date Range Picker"

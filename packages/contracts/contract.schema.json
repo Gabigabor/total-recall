@@ -361,6 +361,11 @@
                 "type": "integer",
                 "minimum": 1,
                 "description": "How many instances Figma draws (menu items, tabs, a group's items). Default 1."
+              },
+              "when": {
+                "type": "object",
+                "description": "Shown only in these combinations (like a token binding's when), e.g. an error message only when invalid.",
+                "additionalProperties": { "type": "array", "items": { "type": "string" } }
               }
             }
           }

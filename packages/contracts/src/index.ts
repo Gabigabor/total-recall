@@ -91,6 +91,8 @@ export interface ComponentRef {
   overlay?: boolean;
   /** How many instances Figma draws (menu items, tabs, a group's items). Default 1. */
   count?: number;
+  /** Shown only in these combinations (like a token binding's when), e.g. an error message only when invalid. */
+  when?: Readonly<Record<string, readonly string[]>>;
 }
 
 /**
@@ -101,6 +103,7 @@ export type PropDrivenValue = string | Readonly<Record<string, Readonly<Record<s
 
 /** A part that holds other parts: its children, in order, and how they are laid out. */
 export interface LayoutNode {
+  /** Anatomy parts, in order; in container's entry, "text" places a container that is itself text. */
   children: readonly string[];
   /** horizontal (default), vertical, or stack (children on top of each other). */
   direction?: PropDrivenValue;
@@ -161,7 +164,7 @@ export interface Contract {
     stateProperty: string;
     /** Combinations that keep the Light Colors mode in both themes (Ingrid: inverse). */
     lockLightMode?: Readonly<Record<string, readonly string[]>>;
-    /** Sample text Figma shows in a text part, e.g. { title: 'Title' }. Default: the component's name. */
+    /** Sample text Figma shows in a text part, e.g. { title: 'Title' }; "container" for a container that is itself text. Default: the component's name. */
     text?: Readonly<Record<string, string>>;
     /** Which of a part's icons Figma shows, when it depends on the props: { mark: { checked: { checked: 'check', indeterminate: 'remove' } } }. Default: the first. */
     icons?: Readonly<Record<string, PropDrivenValue>>;

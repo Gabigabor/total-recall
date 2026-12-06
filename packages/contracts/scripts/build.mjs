@@ -278,6 +278,8 @@ for (const file of files.sort()) {
     for (const k of Object.keys(node)) if (!['children', 'direction', 'align', 'justify', 'width'].includes(k)) err(`layout.${part}: unknown key "${k}"`);
     if (!Array.isArray(node.children) || !node.children.length) { err(`layout.${part}.children: list the parts it holds`); continue; }
     for (const child of node.children) {
+      // "text": where a container that is itself text (a label) puts its own text among its parts.
+      if (child === 'text' && part === 'container' && contract.tokens.some((b) => b.part === 'container' && b.property === 'textStyle')) continue;
       if (!contract.anatomy.includes(child)) err(`layout.${part}.children: "${child}" is not an anatomy part`);
       if (child === 'container') err(`layout.${part}.children: container is the root; it can't be inside another part`);
       if (parentOf.has(child)) err(`layout.${part}.children: "${child}" is already inside ${parentOf.get(child)}`);
@@ -304,6 +306,14 @@ for (const file of files.sort()) {
     }
   }
   for (const part of Object.keys(contract.figma?.text ?? {})) if (!contract.anatomy.includes(part)) err(`figma.text.${part}: "${part}" is not an anatomy part`);
+  for (const [part, ref] of Object.entries(contract.components ?? {})) {
+    if (typeof ref !== 'object' || !ref.when) continue;
+    for (const [k, vals] of Object.entries(ref.when)) {
+      const allowed = k === 'state' ? contract.states : contract.props[k]?.values;
+      if (!allowed) { err(`components.${part}.when: "${k}" is not a prop of ${name}`); continue; }
+      for (const v of vals) if (!allowed.includes(v)) err(`components.${part}.when.${k}: "${v}" is not one of ${allowed.join(', ')}`);
+    }
+  }
   for (const [part, spec] of Object.entries(contract.figma?.icons ?? {})) {
     const allowed = contract.icons?.[part];
     if (!allowed) { err(`figma.icons.${part}: "${part}" has no icons (list them under "icons")`); continue; }
@@ -347,11 +357,11 @@ for (const c of out) {
     const where = `${c.source}: components.${part}`;
     if (!nested) { problems.push(`${where} names ${component}, which has no contract`); continue; }
     if (typeof ref === 'string') continue;
-    for (const k of Object.keys(ref)) if (!['component', 'props', 'corners', 'overlay', 'count'].includes(k)) problems.push(`${where}: unknown key "${k}"`);
+    for (const k of Object.keys(ref)) if (!['component', 'props', 'corners', 'overlay', 'count', 'when'].includes(k)) problems.push(`${where}: unknown key "${k}"`);
     if (ref.corners && !['start', 'end'].includes(ref.corners)) problems.push(`${where}.corners: "${ref.corners}" is not start or end`);
     const slotProps = new Map(Object.values(nested.iconSlots ?? {}).map((s) => [s.prop, s]));
     // Every value a nested prop can take, one per parent combination.
-    const parentCombos = combos(c);
+    const parentCombos = combos(c).filter((combo) => !ref.when || Object.entries(ref.when).every(([k, vals]) => vals.includes(combo[k])));
     for (const [prop, spec] of Object.entries(ref.props ?? {})) {
       const allowed = prop === 'state' ? nested.states : nested.props[prop]?.values;
       if (!allowed && !slotProps.has(prop) && prop !== 'children') { problems.push(`${where}.props.${prop}: ${component} has no prop "${prop}"`); continue; }
