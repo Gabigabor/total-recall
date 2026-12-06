@@ -1,5 +1,5 @@
 import { createContext, useContext, type ReactNode } from 'react';
-import { Link as AriaLink, type LinkProps as AriaLinkProps, type PressEvent } from 'react-aria-components';
+import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components';
 import { textStyles } from '@updown/tokens';
 import type { PropValue } from '@updown/contracts';
 import { renderIconSlot, type IconSlot } from '@updown/icons';
@@ -9,15 +9,11 @@ import styles from './NavLink.module.css';
 export type NavLinkSize = PropValue<typeof contract, 'size'>;
 export type NavLinkAppearance = PropValue<typeof contract, 'appearance'>;
 
-/**
- * What a Navigation Bar gives the Nav Links inside it: size, appearance, their "item" part name,
- * and a callback that closes the bar's collapsed menu when a link is pressed.
- */
+/** What a Navigation Bar gives the Nav Links inside it: size, appearance and their "item" part name. */
 export const NavLinkContext = createContext<{
   size: NavLinkSize;
   appearance: NavLinkAppearance;
   itemProps: { 'data-part': string };
-  onNavigate?: () => void;
 } | null>(null);
 export const useNavLinkContext = () => useContext(NavLinkContext);
 
@@ -51,7 +47,6 @@ export function NavLink({
   icon,
   children,
   className,
-  onPress,
   ...rest
 }: NavLinkProps) {
   const bar = useNavLinkContext();
@@ -63,15 +58,10 @@ export function NavLink({
       {...bar?.itemProps}
       {...rest}
       aria-current={isCurrent ? 'page' : undefined}
-      onPress={(e: PressEvent) => {
-        onPress?.(e);
-        bar?.onNavigate?.();
-      }}
       className={[styles.link, LABEL_STYLE[size], className].filter(Boolean).join(' ')}
       data-size={size}
       data-appearance={appearance}
       data-current={isCurrent || undefined}
-      data-context={bar ? 'bar' : undefined}
     >
       <span className={styles.overlay} data-part="state-overlay" aria-hidden="true" />
       {icon != null && (

@@ -2,8 +2,7 @@
  * Nav Link. Every value comes from a token listed in NavLink.contract.json; the contract check
  * fails if this file uses a token the contract doesn't list, or misses one it does.
  *
- * Props arrive as data-size, data-appearance and data-current; data-context="bar" inside a
- * Navigation Bar. React Aria adds data-hovered, data-pressed, data-focus-visible and data-disabled.
+ * Props arrive as data-size, data-appearance and data-current. React Aria adds data-hovered, data-pressed, data-focus-visible and data-disabled.
  * Underline: the current link shows the indicator line along its bottom edge. Contained: the
  * current link gets the selected background.
  */
@@ -70,38 +69,6 @@
 }
 .link[data-appearance='contained'] .indicator {
   display: none;
-}
-
-/*
- * In a Navigation Bar, mobile-first: narrow bars stack the links in the collapsed menu, full
- * width, with the indicator along the start edge. From a 48rem (768px) wide bar the links sit
- * in a row; underline links fill the bar's height, so the line lies on the bar's divider.
- */
-.link[data-context='bar'] {
-  display: flex;
-  width: 100%;
-}
-.link[data-context='bar'] .indicator {
-  top: 0;
-  right: auto;
-  width: var(--ingrid-nav-indicator-thickness);
-  height: auto;
-}
-@container ingrid-navigation (width >= 48rem) {
-  .link[data-context='bar'] {
-    display: inline-flex;
-    width: auto;
-  }
-  .link[data-context='bar'][data-appearance='underline'] {
-    height: auto;
-    align-self: stretch;
-  }
-  .link[data-context='bar'] .indicator {
-    top: auto;
-    right: 0;
-    width: auto;
-    height: var(--ingrid-nav-indicator-thickness);
-  }
 }
 
 /* Focus ring: its own layer outside the link, shown only on keyboard focus. */

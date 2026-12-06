@@ -3,7 +3,7 @@
 declare const contract: {
   readonly "name": "NavLink";
   readonly "status": "beta";
-  readonly "description": "A link to a page of the site or app: a label (and an optional icon) that navigates when pressed. The link to the page the user is on is the current one, marked by the indicator line (underline) or the selected background (contained). Used in a Navigation Bar; in its collapsed menu the links stack.";
+  readonly "description": "A link to a page of the site or app: a label (and an optional icon) that navigates when pressed. The link to the page the user is on is the current one, marked by the indicator line (underline) or the selected background (contained). Used in a Navigation Bar.";
   readonly "category": "navigation";
   readonly "anatomy": readonly ["container", "state-overlay", "icon", "label", "indicator", "focus-ring"];
   readonly "iconSlots": {

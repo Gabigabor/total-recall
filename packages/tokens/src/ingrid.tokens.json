@@ -13799,28 +13799,6 @@
           }
         }
       },
-      "surface": {
-        "default": {
-          "$type": "color",
-          "$value": "{colors.surface.default}",
-          "$description": "Shared by all navigation components (navigation bar…). Background of a navigation region, e.g. the navigation bar and its collapsed menu. Pair with color/content/default and color/border/default.",
-          "$extensions": {
-            "com.figma": {
-              "collection": "Navigation",
-              "codeSyntax": {
-                "WEB": "var(--ingrid-nav-surface-default)"
-              },
-              "scopes": [
-                "FRAME_FILL",
-                "SHAPE_FILL"
-              ],
-              "modes": {
-                "Value": "{colors.surface.default}"
-              }
-            }
-          }
-        }
-      },
       "selected": {
         "indicator": {
           "$type": "color",
@@ -14023,7 +14001,7 @@
         "content-gap": {
           "$type": "number",
           "$value": "{sizes.spacing.sm}",
-          "$description": "Shared by all navigation components (tabs…). Gap between a small list of items and the content it shows, e.g. a tab list and its panel, or the regions of a navigation bar: 0.75rem (12px).",
+          "$description": "Shared by all navigation components (tabs…). Gap between a small list of items and the content it shows, e.g. a tab list and its panel: 0.75rem (12px).",
           "$extensions": {
             "com.figma": {
               "collection": "Navigation",
@@ -14054,44 +14032,6 @@
               ],
               "modes": {
                 "Value": "{sizes.spacing.2xs}"
-              }
-            }
-          }
-        },
-        "region-height": {
-          "$type": "number",
-          "$value": "{sizes.dimension.4xl}",
-          "$description": "Shared by all navigation components (navigation bar…). Height of a small navigation region, e.g. the navigation bar: 3rem (48px). Pair with size/small/height for its items.",
-          "$extensions": {
-            "com.figma": {
-              "collection": "Navigation",
-              "codeSyntax": {
-                "WEB": "var(--ingrid-nav-small-region-height)"
-              },
-              "scopes": [
-                "WIDTH_HEIGHT"
-              ],
-              "modes": {
-                "Value": "{sizes.dimension.4xl}"
-              }
-            }
-          }
-        },
-        "region-padding-x": {
-          "$type": "number",
-          "$value": "{sizes.spacing.md}",
-          "$description": "Shared by all navigation components (navigation bar…). Inline padding of a small navigation region, e.g. the navigation bar: 1rem (16px).",
-          "$extensions": {
-            "com.figma": {
-              "collection": "Navigation",
-              "codeSyntax": {
-                "WEB": "var(--ingrid-nav-small-region-padding-x)"
-              },
-              "scopes": [
-                "GAP"
-              ],
-              "modes": {
-                "Value": "{sizes.spacing.md}"
               }
             }
           }
@@ -14177,7 +14117,7 @@
         "content-gap": {
           "$type": "number",
           "$value": "{sizes.spacing.md}",
-          "$description": "Shared by all navigation components (tabs…). Gap between a medium list of items and the content it shows, e.g. a tab list and its panel, or the regions of a navigation bar: 1rem (16px).",
+          "$description": "Shared by all navigation components (tabs…). Gap between a medium list of items and the content it shows, e.g. a tab list and its panel: 1rem (16px).",
           "$extensions": {
             "com.figma": {
               "collection": "Navigation",
@@ -14208,44 +14148,6 @@
               ],
               "modes": {
                 "Value": "{sizes.spacing.2xs}"
-              }
-            }
-          }
-        },
-        "region-height": {
-          "$type": "number",
-          "$value": "{sizes.dimension.5xl}",
-          "$description": "Shared by all navigation components (navigation bar…). Height of a medium navigation region, e.g. the navigation bar: 3.5rem (56px). Pair with size/medium/height for its items.",
-          "$extensions": {
-            "com.figma": {
-              "collection": "Navigation",
-              "codeSyntax": {
-                "WEB": "var(--ingrid-nav-medium-region-height)"
-              },
-              "scopes": [
-                "WIDTH_HEIGHT"
-              ],
-              "modes": {
-                "Value": "{sizes.dimension.5xl}"
-              }
-            }
-          }
-        },
-        "region-padding-x": {
-          "$type": "number",
-          "$value": "{sizes.spacing.lg}",
-          "$description": "Shared by all navigation components (navigation bar…). Inline padding of a medium navigation region, e.g. the navigation bar: 1.5rem (24px).",
-          "$extensions": {
-            "com.figma": {
-              "collection": "Navigation",
-              "codeSyntax": {
-                "WEB": "var(--ingrid-nav-medium-region-padding-x)"
-              },
-              "scopes": [
-                "GAP"
-              ],
-              "modes": {
-                "Value": "{sizes.spacing.lg}"
               }
             }
           }
@@ -14331,7 +14233,7 @@
         "content-gap": {
           "$type": "number",
           "$value": "{sizes.spacing.lg}",
-          "$description": "Shared by all navigation components (tabs…). Gap between a large list of items and the content it shows, e.g. a tab list and its panel, or the regions of a navigation bar: 1.5rem (24px).",
+          "$description": "Shared by all navigation components (tabs…). Gap between a large list of items and the content it shows, e.g. a tab list and its panel: 1.5rem (24px).",
           "$extensions": {
             "com.figma": {
               "collection": "Navigation",
@@ -14362,44 +14264,6 @@
               ],
               "modes": {
                 "Value": "{sizes.spacing.xs}"
-              }
-            }
-          }
-        },
-        "region-height": {
-          "$type": "number",
-          "$value": "{sizes.dimension.6xl}",
-          "$description": "Shared by all navigation components (navigation bar…). Height of a large navigation region, e.g. the navigation bar: 4rem (64px). Pair with size/large/height for its items.",
-          "$extensions": {
-            "com.figma": {
-              "collection": "Navigation",
-              "codeSyntax": {
-                "WEB": "var(--ingrid-nav-large-region-height)"
-              },
-              "scopes": [
-                "WIDTH_HEIGHT"
-              ],
-              "modes": {
-                "Value": "{sizes.dimension.6xl}"
-              }
-            }
-          }
-        },
-        "region-padding-x": {
-          "$type": "number",
-          "$value": "{sizes.spacing.xl}",
-          "$description": "Shared by all navigation components (navigation bar…). Inline padding of a large navigation region, e.g. the navigation bar: 2rem (32px).",
-          "$extensions": {
-            "com.figma": {
-              "collection": "Navigation",
-              "codeSyntax": {
-                "WEB": "var(--ingrid-nav-large-region-padding-x)"
-              },
-              "scopes": [
-                "GAP"
-              ],
-              "modes": {
-                "Value": "{sizes.spacing.xl}"
               }
             }
           }

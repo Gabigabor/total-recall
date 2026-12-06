@@ -1,123 +1,31 @@
 /*
  * Navigation Bar. Every value comes from a token listed in NavigationBar.contract.json; the
  * contract check fails if this file uses a token the contract doesn't list, or misses one it does.
- * The Nav Links and the menu button (an Icon Button) draw themselves.
+ * The Nav Links draw themselves; the bar only lines them up. No background and no divider: those
+ * belong to the page header around it.
  *
- * Props arrive as data-size and data-appearance; data-open while the collapsed links are open.
- * The bar is the "ingrid-navigation" container: mobile-first, the links are collapsed behind the
- * menu button; from a 48rem (768px) wide bar they sit in a row and the menu button hides.
+ * Props arrive as data-size and data-appearance. When the links don't fit, they wrap.
  */
 
 .bar {
-  container: ingrid-navigation / inline-size;
   display: block;
-  background: var(--ingrid-nav-surface-default);
-  /* The divider: an inside stroke, so it doesn't change the height. */
-  box-shadow: inset 0 calc(var(--ingrid-nav-border-width) * -1) 0 0 var(--ingrid-nav-border-default);
 }
-.bar[data-size='small'] {
-  --_height: var(--ingrid-nav-small-region-height);
-  --_padding-x: var(--ingrid-nav-small-region-padding-x);
-  --_gap: var(--ingrid-nav-small-content-gap);
-  --_item-gap: var(--ingrid-nav-small-item-gap);
-}
-.bar[data-size='medium'] {
-  --_height: var(--ingrid-nav-medium-region-height);
-  --_padding-x: var(--ingrid-nav-medium-region-padding-x);
-  --_gap: var(--ingrid-nav-medium-content-gap);
-  --_item-gap: var(--ingrid-nav-medium-item-gap);
-}
-.bar[data-size='large'] {
-  --_height: var(--ingrid-nav-large-region-height);
-  --_padding-x: var(--ingrid-nav-large-region-padding-x);
-  --_gap: var(--ingrid-nav-large-content-gap);
-  --_item-gap: var(--ingrid-nav-large-item-gap);
-}
+.bar[data-size='small'] { --_item-gap: var(--ingrid-nav-small-item-gap); }
+.bar[data-size='medium'] { --_item-gap: var(--ingrid-nav-medium-item-gap); }
+.bar[data-size='large'] { --_item-gap: var(--ingrid-nav-large-item-gap); }
 
-.row {
-  box-sizing: border-box;
+.list {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  column-gap: var(--_gap);
-  min-height: var(--_height);
-  padding: 0 var(--_padding-x);
-}
-
-.brand {
-  display: flex;
-  flex: 1 1 auto;
-  align-items: center;
-  min-width: 0;
-  min-height: var(--_height);
-}
-
-.actions {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: var(--_item-gap);
-  margin-inline-start: auto;
-}
-
-.row .menuButton {
-  flex: none;
-  margin-inline-start: auto;
-}
-.actions + .menuButton,
-.brand ~ .menuButton {
-  margin-inline-start: 0;
-}
-
-/* Narrow: the links are a stacked list under the bar, shown while the menu is open. */
-.list {
-  display: none;
-  order: 1;
-  flex-basis: 100%;
-  flex-direction: column;
   gap: var(--_item-gap);
   margin: 0;
-  padding: 0 0 var(--_item-gap);
+  padding: 0;
   list-style: none;
 }
-.bar[data-open] .list {
-  display: flex;
-}
+
 .listItem {
   display: flex;
   margin: 0;
   padding: 0;
-}
-
-/* Wide: the links in a row between the brand and the actions; no menu button. */
-@container ingrid-navigation (width >= 48rem) {
-  .row {
-    flex-wrap: nowrap;
-    height: var(--_height);
-  }
-  .brand {
-    flex: none;
-  }
-  .list,
-  .bar[data-open] .list {
-    display: flex;
-    order: 0;
-    flex-basis: auto;
-    flex-direction: row;
-    align-self: stretch;
-    align-items: center;
-    padding: 0;
-  }
-  .bar[data-appearance='underline'] .list {
-    align-items: stretch;
-  }
-  .listItem {
-    align-items: center;
-  }
-  .bar[data-appearance='underline'] .listItem {
-    align-items: stretch;
-  }
-  .row .menuButton {
-    display: none;
-  }
 }
