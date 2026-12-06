@@ -7,8 +7,23 @@ declare const contract: {
   readonly "category": "feedback";
   readonly "anatomy": readonly ["container", "icon", "title", "description", "action", "close"];
   readonly "components": {
-    readonly "action": "Button";
-    readonly "close": "IconButton";
+    readonly "action": {
+      readonly "component": "Button";
+      readonly "props": {
+        readonly "appearance": "text";
+        readonly "variant": "neutral";
+        readonly "size": "small";
+      };
+    };
+    readonly "close": {
+      readonly "component": "IconButton";
+      readonly "props": {
+        readonly "appearance": "text";
+        readonly "variant": "neutral";
+        readonly "size": "small";
+        readonly "icon": "close";
+      };
+    };
   };
   readonly "icons": {
     readonly "icon": readonly ["info", "success", "warning", "error"];

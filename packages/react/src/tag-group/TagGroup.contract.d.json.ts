@@ -7,9 +7,19 @@ declare const contract: {
   readonly "category": "data-display";
   readonly "anatomy": readonly ["container", "label", "list", "item", "description"];
   readonly "components": {
-    readonly "label": "FormLabel";
+    readonly "label": {
+      readonly "component": "FormLabel";
+      readonly "props": {
+        readonly "size": "{size}";
+      };
+    };
     readonly "description": "FormHelperText";
-    readonly "item": "Tag";
+    readonly "item": {
+      readonly "component": "Tag";
+      readonly "props": {
+        readonly "size": "{size}";
+      };
+    };
   };
   readonly "props": {
     readonly "size": {

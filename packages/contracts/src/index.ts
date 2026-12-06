@@ -75,6 +75,22 @@ export interface IconSlotSpec {
   description: string;
 }
 
+/**
+ * A part that is another component, with the variant it shows. Each prop value is a literal
+ * ('text'), the parent's value ('{size}'), or a map from one parent prop's values
+ * ({ size: { small: 'xsmall', medium: 'small' } }). Keys are the nested component's props, its
+ * icon-slot props (an icon name), 'children' (its label text) or 'state'. Without 'state', the
+ * part is disabled when the parent is.
+ */
+export interface ComponentRef {
+  component: string;
+  props?: Readonly<Record<string, string | Readonly<Record<string, Readonly<Record<string, string>>>>>>;
+  /** Joined to a neighbour: only the start (or end) corners stay rounded, like a split button. */
+  corners?: 'start' | 'end';
+  /** Opens over the page (a menu, a popover): not drawn inside the Figma component. */
+  overlay?: boolean;
+}
+
 export interface Contract {
   name: string;
   status: ContractStatus;
@@ -85,9 +101,10 @@ export interface Contract {
   anatomy: readonly string[];
   /**
    * Parts that are other components (building blocks), e.g. { label: 'FormLabel' }. Their tokens
-   * live in that component's contract; in Figma they are nested instances.
+   * live in that component's contract; in Figma they are nested instances. The object form also
+   * says which variant the part is (see ComponentRef).
    */
-  components?: Readonly<Record<string, string>>;
+  components?: Readonly<Record<string, string | ComponentRef>>;
   /**
    * Icons a part always draws, by semantic name from packages/icons/icons.json, e.g.
    * { icon: ['chevron-down'] }. Slots the user fills (a Button's leading icon) are not listed.

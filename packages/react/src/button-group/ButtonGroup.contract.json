@@ -6,7 +6,14 @@
   "category": "inputs",
   "anatomy": ["container", "item"],
   "components": {
-    "item": "Button"
+    "item": {
+      "component": "Button",
+      "props": {
+        "appearance": "{appearance}",
+        "variant": "{variant}",
+        "size": "{size}"
+      }
+    }
   },
   "props": {
     "size": {

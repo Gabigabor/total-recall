@@ -6,9 +6,19 @@
   "category": "data-display",
   "anatomy": ["container", "label", "list", "item", "description"],
   "components": {
-    "label": "FormLabel",
+    "label": {
+      "component": "FormLabel",
+      "props": {
+        "size": "{size}"
+      }
+    },
     "description": "FormHelperText",
-    "item": "Tag"
+    "item": {
+      "component": "Tag",
+      "props": {
+        "size": "{size}"
+      }
+    }
   },
   "props": {
     "size": {

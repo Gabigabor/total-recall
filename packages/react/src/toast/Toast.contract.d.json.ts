@@ -112,8 +112,23 @@ declare const contract: {
     readonly "title": "Feedback/Toast";
   };
   readonly "components": {
-    readonly "action": "Button";
-    readonly "close": "IconButton";
+    readonly "action": {
+      readonly "component": "Button";
+      readonly "props": {
+        readonly "appearance": "text";
+        readonly "variant": "inverse";
+        readonly "size": "small";
+      };
+    };
+    readonly "close": {
+      readonly "component": "IconButton";
+      readonly "props": {
+        readonly "appearance": "text";
+        readonly "variant": "inverse";
+        readonly "size": "small";
+        readonly "icon": "close";
+      };
+    };
   };
 };
 export default contract;

@@ -7,7 +7,14 @@ declare const contract: {
   readonly "category": "inputs";
   readonly "anatomy": readonly ["container", "item"];
   readonly "components": {
-    readonly "item": "Button";
+    readonly "item": {
+      readonly "component": "Button";
+      readonly "props": {
+        readonly "appearance": "{appearance}";
+        readonly "variant": "{variant}";
+        readonly "size": "{size}";
+      };
+    };
   };
   readonly "props": {
     readonly "size": {

@@ -6,7 +6,12 @@
   "category": "inputs",
   "anatomy": ["container", "circle", "label", "state-overlay", "focus-ring"],
   "components": {
-    "label": "ControlLabel"
+    "label": {
+      "component": "ControlLabel",
+      "props": {
+        "size": "{size}"
+      }
+    }
   },
   "props": {
     "size": {

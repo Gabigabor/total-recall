@@ -7,9 +7,32 @@ declare const contract: {
   readonly "category": "inputs";
   readonly "anatomy": readonly ["container", "action", "trigger", "menu"];
   readonly "components": {
-    readonly "action": "Button";
-    readonly "trigger": "IconButton";
-    readonly "menu": "Menu";
+    readonly "action": {
+      readonly "component": "Button";
+      readonly "props": {
+        readonly "appearance": "{appearance}";
+        readonly "variant": "{variant}";
+        readonly "size": "{size}";
+      };
+      readonly "corners": "start";
+    };
+    readonly "trigger": {
+      readonly "component": "IconButton";
+      readonly "props": {
+        readonly "appearance": "{appearance}";
+        readonly "variant": "{variant}";
+        readonly "size": "{size}";
+        readonly "icon": "chevron-down";
+      };
+      readonly "corners": "end";
+    };
+    readonly "menu": {
+      readonly "component": "Menu";
+      readonly "props": {
+        readonly "size": "{size}";
+      };
+      readonly "overlay": true;
+    };
   };
   readonly "props": {
     readonly "appearance": {

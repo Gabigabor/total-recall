@@ -6,9 +6,32 @@
   "category": "inputs",
   "anatomy": ["container", "action", "trigger", "menu"],
   "components": {
-    "action": "Button",
-    "trigger": "IconButton",
-    "menu": "Menu"
+    "action": {
+      "component": "Button",
+      "props": {
+        "appearance": "{appearance}",
+        "variant": "{variant}",
+        "size": "{size}"
+      },
+      "corners": "start"
+    },
+    "trigger": {
+      "component": "IconButton",
+      "props": {
+        "appearance": "{appearance}",
+        "variant": "{variant}",
+        "size": "{size}",
+        "icon": "chevron-down"
+      },
+      "corners": "end"
+    },
+    "menu": {
+      "component": "Menu",
+      "props": {
+        "size": "{size}"
+      },
+      "overlay": true
+    }
   },
   "props": {
     "appearance": {

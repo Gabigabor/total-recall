@@ -1,6 +1,6 @@
 // Shared by the Docs page section (ContractSection.tsx), the story side of the "Contract" tab
 // (decorator.tsx) and the tab itself (Panel.tsx). No React, no DOM: plain contract logic.
-import type { Contract, ContractRule } from '@updown/contracts';
+import type { ComponentRef, Contract, ContractRule } from '@updown/contracts';
 import type { AliasRef } from '../token-value';
 
 export type { Contract, ContractRule };
@@ -117,3 +117,6 @@ export type ContractResult = {
   theme: string;
   rows: ContractRow[];
 };
+
+/** The component a contract's `components` entry names, in either form. */
+export const componentName = (ref: string | ComponentRef): string => (typeof ref === 'string' ? ref : ref.component);

@@ -6,7 +6,12 @@
   "category": "containers",
   "anatomy": ["container", "item", "section-header", "separator"],
   "components": {
-    "item": "MenuItem"
+    "item": {
+      "component": "MenuItem",
+      "props": {
+        "size": "{size}"
+      }
+    }
   },
   "props": {
     "size": {

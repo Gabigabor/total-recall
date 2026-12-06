@@ -7,8 +7,24 @@ declare const contract: {
   readonly "category": "inputs";
   readonly "anatomy": readonly ["container", "header", "title", "previous", "next", "grid", "weekday", "cell", "state-overlay", "focus-ring", "error-message"];
   readonly "components": {
-    readonly "previous": "IconButton";
-    readonly "next": "IconButton";
+    readonly "previous": {
+      readonly "component": "IconButton";
+      readonly "props": {
+        readonly "appearance": "text";
+        readonly "variant": "neutral";
+        readonly "size": "{size}";
+        readonly "icon": "chevron-left";
+      };
+    };
+    readonly "next": {
+      readonly "component": "IconButton";
+      readonly "props": {
+        readonly "appearance": "text";
+        readonly "variant": "neutral";
+        readonly "size": "{size}";
+        readonly "icon": "chevron-right";
+      };
+    };
     readonly "error-message": "FormHelperText";
   };
   readonly "props": {

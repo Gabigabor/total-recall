@@ -77,7 +77,22 @@
     "title": "Feedback/Toast"
   },
   "components": {
-    "action": "Button",
-    "close": "IconButton"
+    "action": {
+      "component": "Button",
+      "props": {
+        "appearance": "text",
+        "variant": "inverse",
+        "size": "small"
+      }
+    },
+    "close": {
+      "component": "IconButton",
+      "props": {
+        "appearance": "text",
+        "variant": "inverse",
+        "size": "small",
+        "icon": "close"
+      }
+    }
   }
 }

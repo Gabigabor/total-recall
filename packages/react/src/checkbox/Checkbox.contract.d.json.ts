@@ -10,7 +10,13 @@ declare const contract: {
     readonly "mark": readonly ["check", "remove"];
   };
   readonly "components": {
-    readonly "label": "ControlLabel";
+    readonly "label": {
+      readonly "component": "ControlLabel";
+      readonly "props": {
+        readonly "size": "{size}";
+        readonly "required": "{required}";
+      };
+    };
   };
   readonly "props": {
     readonly "size": {

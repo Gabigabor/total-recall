@@ -308,10 +308,48 @@
     },
     "components": {
       "type": "object",
-      "description": "Parts that are other components (building blocks), e.g. { \"label\": \"FormLabel\" }. Their tokens live in that component's contract; in Figma they are nested instances. Pass data-part=\"<part>\" to the nested component.",
+      "description": "Parts that are other components (building blocks), e.g. { \"label\": \"FormLabel\" }, or { \"close\": { \"component\": \"IconButton\", \"props\": { \"appearance\": \"text\" } } } to say which variant. Their tokens live in that component's contract; in Figma they are nested instances. Pass data-part=\"<part>\" to the nested component.",
       "additionalProperties": {
-        "type": "string",
-        "pattern": "^[A-Z][A-Za-z0-9]*$"
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "^[A-Z][A-Za-z0-9]*$"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["component"],
+            "properties": {
+              "component": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Za-z0-9]*$"
+              },
+              "props": {
+                "type": "object",
+                "description": "The nested component's props for each parent combination: a literal (\"text\"), the parent's value (\"{size}\"), or a map from one parent prop ({ \"size\": { \"small\": \"xsmall\" } }). Keys: its props, its icon-slot props (an icon name), \"children\" (its label) or \"state\" (default: disabled when the parent is).",
+                "additionalProperties": {
+                  "oneOf": [
+                    { "type": "string" },
+                    {
+                      "type": "object",
+                      "minProperties": 1,
+                      "maxProperties": 1,
+                      "additionalProperties": { "type": "object", "additionalProperties": { "type": "string" } }
+                    }
+                  ]
+                }
+              },
+              "corners": {
+                "enum": ["start", "end"],
+                "description": "Joined to a neighbour: only these corners stay rounded."
+              },
+              "overlay": {
+                "type": "boolean",
+                "description": "Opens over the page (menu, popover): not drawn inside the Figma component."
+              }
+            }
+          }
+        ]
       }
     },
     "icons": {

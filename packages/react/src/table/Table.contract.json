@@ -126,6 +126,11 @@
     "title": "Data Display/Table"
   },
   "components": {
-    "checkbox": "Checkbox"
+    "checkbox": {
+      "component": "Checkbox",
+      "props": {
+        "size": "{size}"
+      }
+    }
   }
 }
