@@ -28,7 +28,7 @@
     "info": {"source": "information-line", "group": "Status", "description": "Neutral information in a message or a hint."},
     "success": {"source": "checkbox-circle-line", "group": "Status", "description": "Success: an action completed."},
     "warning": {"source": "alert-line", "group": "Status", "description": "Warning: something needs attention."},
-    "error": {"source": "error-warning-line", "group": "Status", "description": "Error: something failed or a value is invalid."},
+    "error": {"source": "spam-2-line", "group": "Status", "description": "Error: something failed or a value is invalid."},
     "help": {"source": "question-line", "group": "Status", "description": "Opens help or an explanation."},
     "visibility-on": {"source": "eye-line", "group": "Form fields", "description": "Shows a hidden value, e.g. a password."},
     "visibility-off": {"source": "eye-off-line", "group": "Form fields", "description": "Hides a shown value, e.g. a password."},
