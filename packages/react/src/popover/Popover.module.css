@@ -1,0 +1,29 @@
+/*
+ * Popover. Every value comes from a token listed in Popover.contract.json; the contract check
+ * fails if this file uses a token the contract doesn't list, or misses one it does.
+ * Props arrive as data-size. Without the surface (hasSurface={false}) it only positions content.
+ */
+
+.popover {
+  outline: none;
+}
+
+.surface {
+  box-sizing: border-box;
+  max-width: calc(100vw - var(--_padding) * 2);
+  padding: var(--_padding);
+  border: var(--ingrid-container-border-width) solid var(--ingrid-container-border-default);
+  border-radius: var(--ingrid-container-overlay-border-radius);
+  background: var(--ingrid-container-surface-overlay);
+  color: var(--ingrid-container-content-default);
+  overflow: auto;
+}
+
+/* The Dialog inside takes no focus outline of its own; its content shows focus. */
+.surface > [role='dialog'] {
+  outline: none;
+}
+
+.popover[data-size='small'] { --_padding: var(--ingrid-container-small-padding); }
+.popover[data-size='medium'] { --_padding: var(--ingrid-container-medium-padding); }
+.popover[data-size='large'] { --_padding: var(--ingrid-container-large-padding); }

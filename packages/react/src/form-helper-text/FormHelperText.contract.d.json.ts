@@ -3,15 +3,15 @@
 declare const contract: {
   readonly "name": "FormHelperText";
   readonly "status": "beta";
-  readonly "description": "Text under a form control: a hint while the value is valid, the validation message while it is invalid. A building block: Text Field and Select use it.";
+  readonly "description": "Text under a form control: a hint while the value is valid, the validation message while it is invalid, always with the error icon before it. A building block: every field and group uses it.";
   readonly "category": "inputs";
-  readonly "anatomy": readonly ["container"];
+  readonly "anatomy": readonly ["container", "icon"];
   readonly "props": {
     readonly "invalid": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
       readonly "figma": "Invalid";
-      readonly "description": "Hint text, or the error message of a failed validation.";
+      readonly "description": "Hint text, or the error message of a failed validation, always with the error icon before it.";
       readonly "args": {
         readonly "false": {
           readonly "isInvalid": false;
@@ -50,6 +50,36 @@ declare const contract: {
     readonly "part": "container";
     readonly "property": "textStyle";
     readonly "token": "Body/Small";
+  }, {
+    readonly "part": "container";
+    readonly "property": "gap";
+    readonly "token": "size/small/gap";
+    readonly "when": {
+      readonly "invalid": readonly ["true"];
+    };
+  }, {
+    readonly "part": "icon";
+    readonly "property": "size";
+    readonly "token": "size/small/icon-size";
+    readonly "when": {
+      readonly "invalid": readonly ["true"];
+    };
+  }, {
+    readonly "part": "icon";
+    readonly "property": "color";
+    readonly "token": "color/content/error";
+    readonly "when": {
+      readonly "invalid": readonly ["true"];
+      readonly "state": readonly ["default"];
+    };
+  }, {
+    readonly "part": "icon";
+    readonly "property": "color";
+    readonly "token": "colors/surface/on-surface/disabled";
+    readonly "when": {
+      readonly "invalid": readonly ["true"];
+      readonly "state": readonly ["disabled"];
+    };
   }];
   readonly "a11y": {
     readonly "role": "text, linked to the control with aria-describedby (inside a field)";
@@ -90,6 +120,9 @@ declare const contract: {
   };
   readonly "storybook": {
     readonly "title": "Inputs/Form Helper Text";
+  };
+  readonly "icons": {
+    readonly "icon": readonly ["error"];
   };
 };
 export default contract;

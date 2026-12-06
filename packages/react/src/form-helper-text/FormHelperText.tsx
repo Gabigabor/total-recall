@@ -1,10 +1,11 @@
 import { useContext, type ReactNode } from 'react';
 import { FieldErrorContext, Text, type TextProps, type ValidationResult } from 'react-aria-components';
 import { textStyles } from '@updown/tokens';
+import { Icon } from '@updown/icons';
 import styles from './FormHelperText.module.css';
 
 export interface FormHelperTextProps extends Omit<TextProps, 'className' | 'style' | 'children' | 'slot'> {
-  /** Shows the validation message (error colour) instead of a hint. */
+  /** Shows the validation message (error colour, with the error icon before it) instead of a hint. */
   isInvalid?: boolean;
   /** Shows the disabled colour, e.g. when its field is disabled. */
   isDisabled?: boolean;
@@ -28,7 +29,17 @@ export function FormHelperText({ isInvalid, isDisabled, children, className, ...
       data-invalid={isInvalid || undefined}
       data-disabled={isDisabled || undefined}
     >
-      {children}
+      {isInvalid ? (
+        <>
+          {/* Always shown with an error, so the message doesn't rely on colour alone. */}
+          <span className={styles.icon} data-part="icon" aria-hidden="true">
+            <Icon name="error" />
+          </span>
+          <span className={styles.message}>{children}</span>
+        </>
+      ) : (
+        children
+      )}
     </Text>
   );
 }
