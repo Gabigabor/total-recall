@@ -3,6 +3,7 @@ import type { ComponentProps } from 'react';
 import { NavLink } from './NavLink.tsx';
 import contract from './NavLink.contract.json';
 import { iconSlotArgs } from '../_stories/icon-slots.ts';
+import { StoryRouter } from '../_stories/story-router.tsx';
 
 const { size, appearance, current } = contract.props;
 
@@ -65,6 +66,8 @@ const meta = {
     controls: { include: ['Label', size.figma, appearance.figma, current.figma, ...slots.include, 'Disabled'] },
   },
   render: (args) => <NavLink {...(slots.apply(args) as NavLinkStoryArgs)} />,
+  // Storybook's preview would load a pressed link's URL in the whole window; the router stops it.
+  decorators: [(Story) => <StoryRouter>{() => <Story />}</StoryRouter>],
 } satisfies Meta<NavLinkStoryArgs>;
 
 export default meta;

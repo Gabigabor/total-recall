@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { NavigationBar } from './NavigationBar.tsx';
 import contract from './NavigationBar.contract.json';
 import { NavLink } from '../nav-link/NavLink.tsx';
+import { StoryRouter } from '../_stories/story-router.tsx';
 
 const { size, appearance } = contract.props;
 
@@ -10,13 +11,23 @@ type NavigationBarStoryArgs = ComponentProps<typeof NavigationBar>;
 
 const union = (values: readonly string[]) => values.map((v) => `'${v}'`).join(' | ');
 
-const links = (
-  <>
-    <NavLink href="#overview">Overview</NavLink>
-    <NavLink href="#products" isCurrent>Products</NavLink>
-    <NavLink href="#pricing">Pricing</NavLink>
-    <NavLink href="#docs">Docs</NavLink>
-  </>
+const PAGES = [
+  { href: '#overview', label: 'Overview' },
+  { href: '#products', label: 'Products' },
+  { href: '#pricing', label: 'Pricing' },
+  { href: '#docs', label: 'Docs' },
+];
+
+/** The links; pressing one makes it current (StoryRouter keeps the story from leaving the page). */
+const links = (current: string | undefined) =>
+  PAGES.map((p) => (
+    <NavLink key={p.href} href={p.href} isCurrent={p.href === current}>
+      {p.label}
+    </NavLink>
+  ));
+
+const withRouter = (bar: (current: string | undefined) => ReactNode) => (
+  <StoryRouter initial="#products">{bar}</StoryRouter>
 );
 
 const meta = {
@@ -55,7 +66,7 @@ const meta = {
     contractDocs: { selector: 'nav[data-part="container"]', anatomy: {} },
     controls: { include: [size.figma, appearance.figma] },
   },
-  render: (args) => <NavigationBar {...args}>{links}</NavigationBar>,
+  render: (args) => withRouter((current) => <NavigationBar {...args}>{links(current)}</NavigationBar>),
 } satisfies Meta<NavigationBarStoryArgs>;
 
 export default meta;
@@ -78,9 +89,13 @@ export const AllVariants: Story = {
     <div style={{ display: 'grid', gap: 24 }}>
       {size.values.map((s) =>
         appearance.values.map((a) => (
-          <NavigationBar key={`${s}-${a}`} size={s} appearance={a} aria-label={`${s} ${a}`}>
-            {links}
-          </NavigationBar>
+          <div key={`${s}-${a}`}>
+            {withRouter((current) => (
+              <NavigationBar size={s} appearance={a} aria-label={`${s} ${a}`}>
+                {links(current)}
+              </NavigationBar>
+            ))}
+          </div>
         )),
       )}
     </div>
