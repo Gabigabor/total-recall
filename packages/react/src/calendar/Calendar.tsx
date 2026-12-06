@@ -92,7 +92,7 @@ export function Calendar<T extends DateValue>({
   );
 }
 
-/** One day: a circle with its state overlay and focus ring; today has a ring. */
+/** One day, shaped like an Icon Button, with its state overlay and focus ring; today has a border. */
 function Day({ date, size }: { date: CalendarDate; size: CalendarSize }) {
   return (
     <CalendarCell

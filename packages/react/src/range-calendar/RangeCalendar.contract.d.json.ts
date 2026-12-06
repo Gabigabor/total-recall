@@ -73,7 +73,7 @@ declare const contract: {
   }, {
     readonly "part": "cell";
     readonly "property": "corner-radius";
-    readonly "token": "size/border-radius-full";
+    readonly "token": "size/border-radius";
   }, {
     readonly "part": "cell";
     readonly "property": "color";
@@ -105,14 +105,14 @@ declare const contract: {
   }, {
     readonly "part": "cell";
     readonly "property": "background";
-    readonly "token": "color/checked/background";
+    readonly "token": "color/primary/filled/background";
     readonly "when": {
       readonly "state": readonly ["selected"];
     };
   }, {
     readonly "part": "cell";
     readonly "property": "color";
-    readonly "token": "color/checked/content";
+    readonly "token": "color/primary/filled/label";
     readonly "when": {
       readonly "state": readonly ["selected"];
     };
