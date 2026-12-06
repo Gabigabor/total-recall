@@ -1,0 +1,50 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "Stack",
+  "status": "beta",
+  "description": "Items in a row or a column with an even gap from the spacing scale: the everyday layout inside a page section (a form’s fields, a row of buttons, a card’s content).",
+  "category": "layout",
+  "anatomy": ["container"],
+  "props": {
+    "direction": {
+      "values": ["vertical", "horizontal"],
+      "default": "vertical",
+      "figma": "Direction",
+      "description": "Vertical: one item under the other. Horizontal: side by side (they wrap with wrap)."
+    },
+    "gap": {
+      "values": ["none", "2xs", "xs", "sm", "md", "lg", "xl"],
+      "default": "md",
+      "figma": "Gap",
+      "description": "The space between items, from the spacing scale: none 0, 2xs 4, xs 8, sm 12, md 16, lg 24, xl 32px."
+    }
+  },
+  "states": ["default"],
+  "tokens": [
+    {"part": "container", "property": "gap", "token": "size/gap/{gap}"}
+  ],
+  "a11y": {
+    "role": "none (a div); use as=\"ul\" with list items for a list",
+    "requires": ["Content in reading order"],
+    "keyboard": []
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Use one gap per stack, and nest stacks for a different rhythm."
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t add margins to the items of a stack; the gap does the spacing."
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Stack",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Layout/Stack"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../contracts/contract.schema.json",
+  "name": "Container",
+  "status": "beta",
+  "description": "The page’s content column. Contained (default): as wide as the screen minus the page margins, never wider than the layout’s max width (80rem), centred. Full: as wide as the screen, with the page margins (no max width). Bleed: edge to edge, no margins, for full-width content such as a hero image, a banner or a map. The margins grow with the breakpoints (16, 24, 32, 48px).",
+  "category": "layout",
+  "anatomy": ["container"],
+  "props": {
+    "width": {
+      "values": ["contained", "full", "bleed"],
+      "default": "contained",
+      "figma": "Width",
+      "description": "Contained: the page margins and at most 80rem (1280px) wide, centred. Full: the page margins, no max width. Bleed: edge to edge, no margins and no max width."
+    }
+  },
+  "states": ["default"],
+  "tokens": [
+    {"part": "container", "property": "max-width", "token": "size/max-width", "when": {"width": ["contained"]}},
+    {"part": "container", "property": "padding-x@base", "token": "size/base/margin", "when": {"width": ["contained", "full"]}},
+    {"part": "container", "property": "padding-x@sm", "token": "size/sm/margin", "when": {"width": ["contained", "full"]}},
+    {"part": "container", "property": "padding-x@md", "token": "size/md/margin", "when": {"width": ["contained", "full"]}},
+    {"part": "container", "property": "padding-x@lg", "token": "size/lg/margin", "when": {"width": ["contained", "full"]}},
+    {"part": "container", "property": "padding-x@xl", "token": "size/xl/margin", "when": {"width": ["contained", "full"]}},
+    {"part": "container", "property": "padding-x@2xl", "token": "size/2xl/margin", "when": {"width": ["contained", "full"]}}
+  ],
+  "a11y": {
+    "role": "none (a div); give it a landmark element with as=\"main\" when it is the page’s main content",
+    "requires": [],
+    "keyboard": []
+  },
+  "rules": {
+    "do": [
+      {
+        "text": "Wrap a page’s content in one Container, and put a Grid or Stacks inside it."
+      },
+      {
+        "text": "Use Bleed only for content that should touch the screen edges (an image, a map, a coloured band), and put a Contained Container inside it for any text."
+      }
+    ],
+    "dont": [
+      {
+        "text": "Don’t nest Containers; the margins would add up."
+      },
+      {
+        "text": "Don’t use Full for long text: lines that run across a wide screen are hard to read."
+      }
+    ]
+  },
+  "figma": {
+    "componentSet": "Container",
+    "stateProperty": "State"
+  },
+  "storybook": {
+    "title": "Layout/Container"
+  }
+}

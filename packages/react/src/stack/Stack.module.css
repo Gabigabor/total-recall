@@ -1,0 +1,32 @@
+/*
+ * Stack. Every value comes from a token listed in Stack.contract.json; the contract check fails
+ * if this file uses a token the contract doesn't list, or misses one it does.
+ * Props arrive as data-direction, data-gap, data-align, data-justify and data-wrap.
+ */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_gap);
+}
+.stack[data-direction='horizontal'] { flex-direction: row; }
+.stack[data-wrap] { flex-wrap: wrap; }
+
+.stack[data-align='start'] { align-items: flex-start; }
+.stack[data-align='center'] { align-items: center; }
+.stack[data-align='end'] { align-items: flex-end; }
+.stack[data-align='stretch'] { align-items: stretch; }
+.stack[data-align='baseline'] { align-items: baseline; }
+
+.stack[data-justify='start'] { justify-content: flex-start; }
+.stack[data-justify='center'] { justify-content: center; }
+.stack[data-justify='end'] { justify-content: flex-end; }
+.stack[data-justify='between'] { justify-content: space-between; }
+
+.stack[data-gap='none'] { --_gap: var(--ingrid-layout-gap-none); }
+.stack[data-gap='2xs'] { --_gap: var(--ingrid-layout-gap-2xs); }
+.stack[data-gap='xs'] { --_gap: var(--ingrid-layout-gap-xs); }
+.stack[data-gap='sm'] { --_gap: var(--ingrid-layout-gap-sm); }
+.stack[data-gap='md'] { --_gap: var(--ingrid-layout-gap-md); }
+.stack[data-gap='lg'] { --_gap: var(--ingrid-layout-gap-lg); }
+.stack[data-gap='xl'] { --_gap: var(--ingrid-layout-gap-xl); }

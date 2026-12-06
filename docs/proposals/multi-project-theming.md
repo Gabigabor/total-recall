@@ -214,3 +214,7 @@ acme-app/
 - **D. Project contract location**: one folder (`contracts/`) or next to where the component is
   used.
 - **E. Release cadence**: release on every merge to `main`, or batch releases.
+
+Decided elsewhere: projects can't override the breakpoints or the layout grid for now (see
+`layout-grid-breakpoints.md`); a theme that touches `sizes.breakpoint`, `sizes.container`,
+`sizes.grid` or the Layout collection fails validation.

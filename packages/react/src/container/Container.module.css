@@ -1,0 +1,40 @@
+/*
+ * Container. Every value comes from a token listed in Container.contract.json; the contract
+ * check fails if this file uses a token the contract doesn't list, or misses one it does.
+ * Mobile-first: the base margin, then a wider one from each breakpoint up (media queries with
+ * the breakpoint sizes; only Layout components use media queries). data-width: contained (max
+ * width and margins), full (margins only) or bleed (neither).
+ */
+
+.container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--ingrid-layout-max-width) + var(--_margin) * 2);
+  margin-inline: auto;
+  padding-inline: var(--_margin);
+  --_margin: var(--ingrid-layout-base-margin);
+}
+@media (width >= 40rem) {
+  .container { --_margin: var(--ingrid-layout-sm-margin); }
+}
+@media (width >= 48rem) {
+  .container { --_margin: var(--ingrid-layout-md-margin); }
+}
+@media (width >= 64rem) {
+  .container { --_margin: var(--ingrid-layout-lg-margin); }
+}
+@media (width >= 80rem) {
+  .container { --_margin: var(--ingrid-layout-xl-margin); }
+}
+@media (width >= 96rem) {
+  .container { --_margin: var(--ingrid-layout-2xl-margin); }
+}
+
+/* Full: the page margins, no max width. Bleed: edge to edge. */
+.container[data-width='full'] {
+  max-width: none;
+}
+.container[data-width='bleed'] {
+  max-width: none;
+  padding-inline: 0;
+}

@@ -1,0 +1,72 @@
+/*
+ * Grid and GridItem. Every value comes from a token listed in Grid.contract.json; the contract
+ * check fails if this file uses a token the contract doesn't list, or misses one it does.
+ *
+ * Mobile-first: the base columns and gutter, then those of each breakpoint from its width up
+ * (media queries with the breakpoint sizes). A GridItem's span per breakpoint arrives as
+ * --_span-<bp> (set from its span prop); a breakpoint without one keeps the smaller one.
+ */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--_cols), minmax(0, 1fr));
+  gap: var(--_gap);
+  --_cols: var(--ingrid-layout-base-columns);
+  --_gutter: var(--ingrid-layout-base-gutter);
+  --_gap: var(--_gutter);
+}
+
+.item {
+  min-width: 0;
+  grid-column: span min(var(--_span, var(--_cols)), var(--_cols));
+  --_span: var(--_span-base);
+}
+
+@media (width >= 40rem) {
+  .grid {
+    --_cols: var(--ingrid-layout-sm-columns);
+    --_gutter: var(--ingrid-layout-sm-gutter);
+  }
+  .item { --_span: var(--_span-sm, var(--_span-base)); }
+}
+
+@media (width >= 48rem) {
+  .grid {
+    --_cols: var(--ingrid-layout-md-columns);
+    --_gutter: var(--ingrid-layout-md-gutter);
+  }
+  .item { --_span: var(--_span-md, var(--_span-sm, var(--_span-base))); }
+}
+
+@media (width >= 64rem) {
+  .grid {
+    --_cols: var(--ingrid-layout-lg-columns);
+    --_gutter: var(--ingrid-layout-lg-gutter);
+  }
+  .item { --_span: var(--_span-lg, var(--_span-md, var(--_span-sm, var(--_span-base)))); }
+}
+
+@media (width >= 80rem) {
+  .grid {
+    --_cols: var(--ingrid-layout-xl-columns);
+    --_gutter: var(--ingrid-layout-xl-gutter);
+  }
+  .item { --_span: var(--_span-xl, var(--_span-lg, var(--_span-md, var(--_span-sm, var(--_span-base))))); }
+}
+
+@media (width >= 96rem) {
+  .grid {
+    --_cols: var(--ingrid-layout-2xl-columns);
+    --_gutter: var(--ingrid-layout-2xl-gutter);
+  }
+  .item { --_span: var(--_span-2xl, var(--_span-xl, var(--_span-lg, var(--_span-md, var(--_span-sm, var(--_span-base)))))); }
+}
+
+/* A fixed gap instead of the gutter. */
+.grid[data-gap='none'] { --_gap: var(--ingrid-layout-gap-none); }
+.grid[data-gap='2xs'] { --_gap: var(--ingrid-layout-gap-2xs); }
+.grid[data-gap='xs'] { --_gap: var(--ingrid-layout-gap-xs); }
+.grid[data-gap='sm'] { --_gap: var(--ingrid-layout-gap-sm); }
+.grid[data-gap='md'] { --_gap: var(--ingrid-layout-gap-md); }
+.grid[data-gap='lg'] { --_gap: var(--ingrid-layout-gap-lg); }
+.grid[data-gap='xl'] { --_gap: var(--ingrid-layout-gap-xl); }

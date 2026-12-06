@@ -71,6 +71,9 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
     Icon Button read on it) and `color/{variant}/bold/*` (badges).
   - **Data Display**: components that show data (Tag, Tag Group, Table; later Avatar). They
     use the Data Display collection (`category: data-display`, `--ingrid-data-…`).
+  - **Layout**: page layout (Container, Grid, Stack). They use the Layout collection
+    (`category: layout`, `--ingrid-layout-…`) and are the only components with media queries.
+    Their per-breakpoint token bindings name the breakpoint in the property (`gap@md`).
   A new group also goes into `storySort` in `.storybook/preview.tsx`.
 
 ## 2. Component and CSS
