@@ -58,7 +58,7 @@ Primitives hold raw values only. They are never applied in designs directly; eve
 | Group | Contents | Naming rule |
 | --- | --- | --- |
 | `color/<palette>/<step>` | 26 Tailwind v4 palettes (red … rose, slate … taupe), converted from OKLCH to sRGB hex | Steps 50, 100–900, 950; 500 is the base of each ramp |
-| `color/brand/<step>` | The brand colour; replace this ramp to rebrand the system | Steps 50–900 (no 950) |
+| `color/brand/<step>` | The brand colour (today Tailwind’s violet 50–900); replace this ramp to rebrand the system | Steps 50–900 (no 950) |
 | `color/black`, `color/white`, `color/transparent` | Solid black and white; fully transparent white | Single values, no steps |
 | `size/<step>` | One scale for every dimension: spacing, radius, border, font size, line height, icon and control size | Step = px × 25 (4px = `size/100`, 16px = `size/400`); `size/full` = 9999 for pills |
 | `opacity/<n>` | 0 to 100 in steps of 5 | Name = the percentage |
@@ -122,6 +122,8 @@ Every background token has exactly one family of content tokens that may sit on 
 `on-<group>` is white or `neutral/950`, whichever contrasts better with the group's `default`, in each mode, and it must reach 4.5:1. `on-<group>-subtle` is the group's 800 in Light and 200 in Dark.
 
 **On-colours follow their background (checked).** When a group's `default` changes (a new brand colour, a project theme), its `on-<group>` must follow: `pnpm tokens:on-colours --write` picks white or `neutral/950` again, and `pnpm tokens:validate` fails while one is wrong, or when neither reaches 4.5:1 (then pick a lighter or darker default shade). Every label and icon on a group's solid colour reaches it through an alias of `on-<group>` (a category `…/background` that aliases `<group>/default`, `lighter` or `darker` has its `…/label` and `…/content` alias `<group>/on-<group>`, also checked), so Button labels, checkbox marks and badge text change with it, without touching a component.
+
+**Text on surfaces reaches 4.5:1 (checked).** Every `surface/on-surface/*` text colour (except `disabled` and `inverse`) and every category label or content colour drawn without a fill (Inputs outlined and text labels, except inverse, and Inputs `content/*`) must reach 4.5:1 on `surface/default`, `subtle`, `muted` and `overlay`, in Light and Dark. `pnpm tokens:validate` fails otherwise. Pairs that fail today and wait for a decision are listed in the validator (`SURFACE_TEXT_EXCEPTIONS`) and only warn; see Open decisions.
 
 ### Translucent colours
 
@@ -427,13 +429,12 @@ Known exceptions to the rules above:
 - **Border width CSS names differ from the Figma group.** `border/default` in Sizes is `--tr-border-width-default` (4 variables).
 - **The brand ramp has no 950,** so its faint tints in Dark mode use 700/800/900 instead of 800/900/950.
 - **Error is built on 600, not 500.** semantic/error/default is red/600 in both modes, lighter is 500/700 and darker is 700/500 (Light/Dark), and on-error is white. White on red/600 is 4.77:1; white on red/500 would only be 3.81:1. White on error/lighter (Light) and error/darker (Dark) is 3.81:1, so use those two for fills without text.
-- **The brand ramp is out of order at 300/400:** `brand/300` (#a9d354) is darker than `brand/400` (#a4df2b).
+- **Primary is built on brand/600, not 500.** primary/default is brand/600 in both modes, lighter is 500/700 and darker is 700/500 (Light/Dark), and on-primary is white. White on brand/600 is 5.89:1; on brand/500 it would only be 4.4:1. White on primary/lighter (Light) and primary/darker (Dark) is 4.4:1, so use those two for fills without text.
 - **focus-ring/offset has no scopes.** Figma can't bind a variable to a layer's position, so the token exists for code (outline-offset) and as the documented gap; component focus-ring layers are placed 2px outside by hand.
 
 Open decisions:
 
-- [ ] Contrast on brand green: white text on `brand/500` is 2.3:1, so `primary/on-primary` is
-  near-black. Text and outlined buttons use `brand/700` on white (about 3.3:1, under the 4.5:1
-  minimum).
+- [x] Contrast on the brand colour: the brand ramp is now violet and primary is built on brand/600 (white text 5.89:1); text and outlined buttons use brand/700 on white (7.3:1).
+- [ ] Text on surfaces that is still under 4.5:1 (warned by the validator): `surface/on-surface/muted` (neutral/500) in Dark, and on `surface/muted` in Light; destructive outlined/text labels and `content/error` on `surface/muted` in Dark (3.85:1).
 - [ ] Whether to keep `color/transparent` or express transparency only through opacity primitives.
 - [ ] Whether buttons need a colour option (accent, error) beyond primary.

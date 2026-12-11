@@ -17,6 +17,11 @@
 //      contrasts better with the group's default in that mode, and reaches 4.5:1. Labels and
 //      icons on coloured backgrounds alias an on-colour, so they follow a new default too.
 //      Fix with pnpm tokens:on-colours --write (scripts/on-colours.mjs).
+//   9. Text on surfaces reaches 4.5:1, always (not only with --strict-contrast): every
+//      colors/surface/on-surface/* text colour (except disabled and inverse) and every category
+//      label or content colour drawn without a fill (Inputs outlined/text labels except inverse,
+//      Inputs content/*) on surface/default, subtle, muted and overlay, in Light and Dark.
+//      Known failures waiting for a decision are listed in SURFACE_TEXT_EXCEPTIONS and only warn.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -159,6 +164,39 @@ for (const [bg, fg] of [['inputs.color.checked.background', 'inputs.color.checke
     const line = `${fg} on ${bg} [${mode}]: ${r.toFixed(2)}:1`;
     contrast.push(line);
     if (r < 4.5) (strictContrast ? errors : warnings).push(`contrast below 4.5:1 — ${line}`);
+  }
+}
+
+// ---- rule 9: text on surfaces ----------------------------------------------------------------
+// Pairs that fail today and wait for a decision (docs/variable-taxonomy.md, open decisions).
+// They warn instead of failing; remove a line once its pair is fixed. Never add a primary one.
+const SURFACE_TEXT_EXCEPTIONS = new Set([
+  'colors.surface.on-surface.muted on colors.surface.default [Dark]',
+  'colors.surface.on-surface.muted on colors.surface.subtle [Dark]',
+  'colors.surface.on-surface.muted on colors.surface.muted [Light]',
+  'colors.surface.on-surface.muted on colors.surface.muted [Dark]',
+  'colors.surface.on-surface.muted on colors.surface.overlay [Dark]',
+  'inputs.color.destructive.outlined.label on colors.surface.muted [Dark]',
+  'inputs.color.destructive.text.label on colors.surface.muted [Dark]',
+  'inputs.color.content.error on colors.surface.muted [Dark]',
+]);
+const SURFACES = ['default', 'subtle', 'muted', 'overlay'].map((s) => `colors.surface.${s}`).filter((s) => tokens.has(s));
+const surfaceText = [...tokens.keys()].filter((p) =>
+  /^colors\.surface\.on-surface\.(?!disabled$|inverse$)[a-z-]+$/.test(p) ||
+  /^inputs\.color\.(?!inverse\.)[a-z-]+\.(outlined|text)\.label$/.test(p) ||
+  /^inputs\.color\.content\.[a-z-]+$/.test(p));
+for (const fg of surfaceText) {
+  for (const bg of SURFACES) {
+    for (const mode of colorModes) {
+      const [f, b] = [resolve(fg, mode), resolve(bg, mode)];
+      if (!f || !b) continue;
+      const r = ratio(f, b);
+      const pair = `${fg} on ${bg} [${mode}]`;
+      contrast.push(`${pair}: ${r.toFixed(2)}:1`);
+      if (r >= 4.5) continue;
+      if (SURFACE_TEXT_EXCEPTIONS.has(pair)) warnings.push(`known exception, contrast below 4.5:1 — ${pair}: ${r.toFixed(2)}:1`);
+      else errors.push(`text on a surface must reach 4.5:1 — ${pair}: ${r.toFixed(2)}:1; use a darker (Light) or lighter (Dark) shade`);
+    }
   }
 }
 
