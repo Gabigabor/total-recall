@@ -1,7 +1,6 @@
 # Total Recall token taxonomy
 
-_Last updated: 6 December 2026. Moved here from the Gabigabor/InGrid repository and brought up to
-date with the code._
+_Last updated: 11 December 2026._
 
 How Total Recall's tokens are structured, named and changed. **Code is the source of truth:** every
 token lives in `packages/tokens/src/total-recall.tokens.json` (in the Figma variable format), and the

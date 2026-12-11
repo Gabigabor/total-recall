@@ -1,4 +1,4 @@
-// Story side of the "Tokens" tab (ported from the InGrid repository): works out which tokens the rendered component is using
+// Story side of the "Tokens" tab: works out which tokens the rendered component is using
 // right now (current props, interaction state and colour mode) and sends them to the tab. It reads
 // the root and every part (data-part), so tokens set on an inner element show up too.
 //

@@ -1,7 +1,6 @@
 // Pure token builder: turns src/total-recall.tokens.json (the source of truth) into the dist/ files.
 //
-// Ported from the InGrid repository's packages/tokens/scripts/build-core.mjs. No Node APIs and no
-// dependencies, so the same code can later run inside the Figma sync plugin.
+// No Node APIs and no dependencies, so the same code can later run inside the Figma sync plugin.
 
 const HEADER = '/* Generated from packages/tokens/src/total-recall.tokens.json by scripts/build.mjs. Do not edit by hand. */\n';
 
