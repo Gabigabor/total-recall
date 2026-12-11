@@ -99,7 +99,7 @@ before it whether Storybook must be stopped first (Ctrl+C) and restarted. Includ
 Stop Storybook first (Ctrl+C), then:
 
 ```sh
-cd ~/Documents/updown
+cd ~/Documents/total-recall
 git fetch
 git checkout <branch>
 git pull
