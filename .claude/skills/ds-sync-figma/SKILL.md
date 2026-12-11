@@ -9,6 +9,9 @@ Code is the source of truth: the token JSON and the component contract. Figma is
 them and never read back as an input. A difference between Figma and code is drift to fix in Figma,
 by running this again.
 
+**The Figma file:** [Total Recall](https://www.figma.com/design/v6m6whiSZfEy1w948JjJBr/Total-Recall),
+file key `v6m6whiSZfEy1w948JjJBr`. Every component, variable, text style and icon is built there.
+
 Figma is on the Professional plan: no Variables REST API and no Code Connect, so everything goes
 through the Plugin API (the `use_figma` tool). Load the `figma:figma-use` and
 `figma:figma-generate-library` skills before the first `use_figma` call, call `create_session` with
