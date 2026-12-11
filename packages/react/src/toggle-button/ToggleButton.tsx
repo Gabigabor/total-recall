@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { ToggleButton as AriaToggleButton, type ToggleButtonProps as AriaToggleButtonProps } from 'react-aria-components';
-import { textStyles } from '@updown/tokens';
-import type { PropValue } from '@updown/contracts';
-import { renderIconSlot, type IconSlot } from '@updown/icons';
+import { textStyles } from '@total-recall/tokens';
+import type { PropValue } from '@total-recall/contracts';
+import { renderIconSlot, type IconSlot } from '@total-recall/icons';
 import contract from './ToggleButton.contract.json';
 import { useToggleButtonGroupContext } from '../toggle-button-group/ToggleButtonGroup.tsx';
 import styles from './ToggleButton.module.css';

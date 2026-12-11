@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Radio as AriaRadio, type RadioProps as AriaRadioProps } from 'react-aria-components';
-import type { PropValue } from '@updown/contracts';
+import type { PropValue } from '@total-recall/contracts';
 import contract from './Radio.contract.json';
 import { ControlLabel } from '../control-label/ControlLabel.tsx';
 import { useRadioGroupContext } from '../radio-group/RadioGroup.tsx';

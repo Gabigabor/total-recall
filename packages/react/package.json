@@ -1,5 +1,5 @@
 {
-  "name": "@updown/react",
+  "name": "@total-recall/react",
   "version": "0.1.0",
   "private": true,
   "description": "React components: React Aria behaviour, styled only with tokens, shaped by their contracts.",
@@ -11,9 +11,9 @@
   ],
   "dependencies": {
     "@internationalized/date": "^3.10.0",
-    "@updown/contracts": "workspace:*",
-    "@updown/icons": "workspace:*",
-    "@updown/tokens": "workspace:*",
+    "@total-recall/contracts": "workspace:*",
+    "@total-recall/icons": "workspace:*",
+    "@total-recall/tokens": "workspace:*",
     "react-aria-components": "^1.13.0"
   },
   "peerDependencies": {

@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { Button as AriaButton, type ButtonProps as AriaButtonProps } from 'react-aria-components';
-import { textStyles } from '@updown/tokens';
-import type { PropValue } from '@updown/contracts';
-import { renderIconSlot, type IconSlot } from '@updown/icons';
+import { textStyles } from '@total-recall/tokens';
+import type { PropValue } from '@total-recall/contracts';
+import { renderIconSlot, type IconSlot } from '@total-recall/icons';
 import { useButtonGroupContext } from '../button-group/ButtonGroup.tsx';
 import contract from './Button.contract.json';
 import styles from './Button.module.css';

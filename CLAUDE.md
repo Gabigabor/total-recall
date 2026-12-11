@@ -1,4 +1,4 @@
-# updown: working rules
+# Total Recall: working rules
 
 Code-first design system POC. **Code is the source of truth; Figma is generated from it.**
 Never treat Figma as an input: a difference between Figma and code is drift to fix in Figma.

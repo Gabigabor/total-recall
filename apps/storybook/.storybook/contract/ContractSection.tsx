@@ -2,7 +2,7 @@
 // Everything visual is the real component, rendered live, so the page can't fall out of date.
 import { createElement, useLayoutEffect, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
 import { useOf } from '@storybook/addon-docs/blocks';
-import { Icon, icons, type IconName } from '@updown/icons';
+import { Icon, icons, type IconName } from '@total-recall/icons';
 import contractsData from '../../../../packages/contracts/dist/contracts.json';
 import { argsFor, axisName, componentName, combinationCount, docsHref, isLockedLight, whenText, type Contract, type ContractParameters, type ContractRule } from './shared';
 

@@ -4,7 +4,7 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import type { Decorator } from '@storybook/react-vite';
 import { addons } from 'storybook/preview-api';
-import { textStyles } from '@updown/tokens';
+import { textStyles } from '@total-recall/tokens';
 import contractsData from '../../../../packages/contracts/dist/contracts.json';
 import { componentParts, winningDeclarations } from '../token-inspector/decorator';
 import { aliasRefs, rawValue, type Theme } from '../tokens-css';

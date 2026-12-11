@@ -7,7 +7,7 @@ import {
   type TabListProps as AriaTabListProps,
   type TabPanelProps as AriaTabPanelProps,
 } from 'react-aria-components';
-import type { PropValue } from '@updown/contracts';
+import type { PropValue } from '@total-recall/contracts';
 import contract from './Tabs.contract.json';
 import styles from './Tabs.module.css';
 

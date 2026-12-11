@@ -1,7 +1,7 @@
 import { useContext, type ReactNode } from 'react';
 import { FieldErrorContext, Text, type TextProps, type ValidationResult } from 'react-aria-components';
-import { textStyles } from '@updown/tokens';
-import { Icon } from '@updown/icons';
+import { textStyles } from '@total-recall/tokens';
+import { Icon } from '@total-recall/icons';
 import styles from './FormHelperText.module.css';
 
 export interface FormHelperTextProps extends Omit<TextProps, 'className' | 'style' | 'children' | 'slot'> {

@@ -1,6 +1,6 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import { RadioGroup as AriaRadioGroup, type RadioGroupProps as AriaRadioGroupProps, type ValidationResult } from 'react-aria-components';
-import type { PropValue } from '@updown/contracts';
+import type { PropValue } from '@total-recall/contracts';
 import contract from './RadioGroup.contract.json';
 import { FormLabel } from '../form-label/FormLabel.tsx';
 import { FormHelperText, FormValidationMessage } from '../form-helper-text/FormHelperText.tsx';

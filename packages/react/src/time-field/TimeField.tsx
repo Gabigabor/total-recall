@@ -7,8 +7,8 @@ import {
   type TimeValue,
   type ValidationResult,
 } from 'react-aria-components';
-import { textStyles } from '@updown/tokens';
-import type { PropValue } from '@updown/contracts';
+import { textStyles } from '@total-recall/tokens';
+import type { PropValue } from '@total-recall/contracts';
 import contract from './TimeField.contract.json';
 import { FormLabel } from '../form-label/FormLabel.tsx';
 import { FormHelperText, FormValidationMessage } from '../form-helper-text/FormHelperText.tsx';

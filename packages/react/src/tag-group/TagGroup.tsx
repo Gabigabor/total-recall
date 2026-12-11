@@ -1,6 +1,6 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import { TagGroup as AriaTagGroup, TagList, type TagGroupProps as AriaTagGroupProps, type TagListProps } from 'react-aria-components';
-import type { PropValue } from '@updown/contracts';
+import type { PropValue } from '@total-recall/contracts';
 import contract from './TagGroup.contract.json';
 import { FormLabel } from '../form-label/FormLabel.tsx';
 import { FormHelperText } from '../form-helper-text/FormHelperText.tsx';

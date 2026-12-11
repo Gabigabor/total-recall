@@ -1,6 +1,6 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import { DisclosureGroup, type DisclosureGroupProps } from 'react-aria-components';
-import type { PropValue } from '@updown/contracts';
+import type { PropValue } from '@total-recall/contracts';
 import contract from './Accordion.contract.json';
 import styles from './Accordion.module.css';
 

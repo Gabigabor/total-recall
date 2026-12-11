@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { Tab as AriaTab, type TabProps as AriaTabProps } from 'react-aria-components';
-import { textStyles } from '@updown/tokens';
-import type { PropValue } from '@updown/contracts';
-import { renderIconSlot, type IconSlot } from '@updown/icons';
+import { textStyles } from '@total-recall/tokens';
+import type { PropValue } from '@total-recall/contracts';
+import { renderIconSlot, type IconSlot } from '@total-recall/icons';
 import contract from './Tab.contract.json';
 import { useTabsContext } from '../tabs/Tabs.tsx';
 import styles from './Tab.module.css';

@@ -9,8 +9,8 @@ import {
   type DateValue,
   type ValidationResult,
 } from 'react-aria-components';
-import { textStyles } from '@updown/tokens';
-import type { PropValue } from '@updown/contracts';
+import { textStyles } from '@total-recall/tokens';
+import type { PropValue } from '@total-recall/contracts';
 import contract from './DateRangePicker.contract.json';
 import { IconButton } from '../icon-button/IconButton.tsx';
 import { FormLabel } from '../form-label/FormLabel.tsx';

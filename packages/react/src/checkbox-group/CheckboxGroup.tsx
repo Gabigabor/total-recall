@@ -1,6 +1,6 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import { CheckboxGroup as AriaCheckboxGroup, type CheckboxGroupProps as AriaCheckboxGroupProps, type ValidationResult } from 'react-aria-components';
-import type { PropValue } from '@updown/contracts';
+import type { PropValue } from '@total-recall/contracts';
 import contract from './CheckboxGroup.contract.json';
 import { FormLabel } from '../form-label/FormLabel.tsx';
 import { FormHelperText, FormValidationMessage } from '../form-helper-text/FormHelperText.tsx';

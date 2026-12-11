@@ -1,6 +1,6 @@
 import { Button as AriaButton, type ButtonProps as AriaButtonProps } from 'react-aria-components';
-import type { PropValue } from '@updown/contracts';
-import { renderIconSlot, type IconSlot } from '@updown/icons';
+import type { PropValue } from '@total-recall/contracts';
+import { renderIconSlot, type IconSlot } from '@total-recall/icons';
 import { useButtonGroupContext } from '../button-group/ButtonGroup.tsx';
 import contract from './IconButton.contract.json';
 import styles from './IconButton.module.css';

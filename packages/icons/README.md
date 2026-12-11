@@ -1,10 +1,10 @@
-# @updown/icons
+# @total-recall/icons
 
 Icons by **semantic name** (`chevron-down`, `error`, `add`…). Components and contracts only use
 these names; `icons.json` maps each name to an icon of the active set.
 
 ```tsx
-import { Icon } from '@updown/icons';
+import { Icon } from '@total-recall/icons';
 
 <Icon name="chevron-down" />          // decorative: hidden from assistive technology
 <Icon name="error" label="Error" />   // meaningful on its own: role="img" with a name

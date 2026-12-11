@@ -1,5 +1,5 @@
 {
-  "name": "@updown/contracts",
+  "name": "@total-recall/contracts",
   "version": "0.1.0",
   "private": true,
   "description": "Component contract schema, validator and the generated contracts.json.",

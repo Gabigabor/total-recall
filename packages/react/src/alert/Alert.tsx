@@ -1,7 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react';
-import { textStyles } from '@updown/tokens';
-import type { PropValue } from '@updown/contracts';
-import { Icon } from '@updown/icons';
+import { textStyles } from '@total-recall/tokens';
+import type { PropValue } from '@total-recall/contracts';
+import { Icon } from '@total-recall/icons';
 import contract from './Alert.contract.json';
 import { Button } from '../button/Button.tsx';
 import { IconButton } from '../icon-button/IconButton.tsx';

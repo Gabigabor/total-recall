@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Checkbox as AriaCheckbox, type CheckboxProps as AriaCheckboxProps } from 'react-aria-components';
-import type { PropValue } from '@updown/contracts';
-import { Icon } from '@updown/icons';
+import type { PropValue } from '@total-recall/contracts';
+import { Icon } from '@total-recall/icons';
 import contract from './Checkbox.contract.json';
 import { ControlLabel } from '../control-label/ControlLabel.tsx';
 import { useCheckboxGroupContext } from '../checkbox-group/CheckboxGroup.tsx';

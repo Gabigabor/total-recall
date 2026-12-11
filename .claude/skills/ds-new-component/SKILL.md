@@ -50,12 +50,12 @@ fits. Missing ones go through the `ds-add-token` skill. Show the plan and wait f
    it validates the file and generates `<Name>.contract.d.json.ts` (commit it, never edit it).
 2. **`<Name>.tsx`**: wraps the React Aria component. Labels, hints and validation messages
    are the `FormLabel`, `FormHelperText` and `ControlLabel` (text next to a checkbox, switch or radio) building blocks; a button inside a field is an Icon Button (text, neutral) one size smaller than the field; a component that changes layout with its width uses container queries (never media queries) with the container size tokens, written in rem; a control that takes a value gets a `required` contract prop and passes `isRequired` to React Aria and to its label (and a list that opens over the page is `Menu` / `MenuListBox` with `MenuItem` / `MenuOption`) (list them in the contract's
-   `components` and pass `data-part="<part>"`), never new markup. Icons are `<Icon name="…">` from `@updown/icons` by semantic name (list the ones a part always draws in the contract's `icons`), never an inline `<svg>`; if a name is missing from `packages/icons/icons.json`, ask before adding it. An icon the user can swap (it depends on the use, like a Button's leading icon) is an `IconSlot` prop listed under the contract's `iconSlots`, rendered with `renderIconSlot()`, and its story controls come from `iconSlotArgs(contract)`. Prop types and defaults come from the
+   `components` and pass `data-part="<part>"`), never new markup. Icons are `<Icon name="…">` from `@total-recall/icons` by semantic name (list the ones a part always draws in the contract's `icons`), never an inline `<svg>`; if a name is missing from `packages/icons/icons.json`, ask before adding it. An icon the user can swap (it depends on the use, like a Button's leading icon) is an `IconSlot` prop listed under the contract's `iconSlots`, rendered with `renderIconSlot()`, and its story controls come from `iconSlotArgs(contract)`. Prop types and defaults come from the
    contract (`import contract from './<Name>.contract.json'`,
    `PropValue<typeof contract, 'size'>`, `contract.props.size.default`). Props
    reach CSS as `data-*` attributes; React Aria adds `data-hovered`, `data-pressed`,
    `data-focus-visible`, `data-disabled`. The label gets the text-style class from
-   `textStyles` in `@updown/tokens`. Inverse variants set `data-theme="light"`. Every anatomy
+   `textStyles` in `@total-recall/tokens`. Inverse variants set `data-theme="light"`. Every anatomy
    part is a real element with `data-part="<name>"` (the root is `container`; the state overlay
    and focus ring are their own spans, like the Figma layers); `pnpm contracts` checks this.
 3. **`<Name>.module.css`**: only `var(--tr-…)` tokens that the contract lists, and every
