@@ -32,12 +32,12 @@ Total Recall has 11 token collections and 15 text styles. Each collection belong
 
 | Collection | Tier | Modes | Groups | Tokens | CSS prefix |
 | --- | --- | --- | --- | --- | --- |
-| Primitives | 1 · Primitive | Value | `color`, `size`, `count`, `opacity`, `typography` | 392 | `--tr-` |
+| Primitives | 1 · Primitive | Value | `color`, `size`, `count`, `opacity`, `typography` | 393 | `--tr-` |
 | Colors | 2 · Semantic | Light, Dark | `surface`, `surface/on-surface`, `primary`, `accent/1`, `accent/2`, `semantic/*`, `border`, `state`, `focus-ring`, `scrim` | 86 | `--tr-color-` |
 | Opacity | 2 · Semantic | Value | `opacity` | 4 | `--tr-` |
 | Sizes | 2 · Semantic | Value | `border`, `border-radius`, `spacing`, `dimension`, `focus-ring`, `panel`, `breakpoint`, `container`, `grid` | 74 | `--tr-` |
 | Typography | 2 · Semantic | Value | `display`, `headline`, `title`, `body`, `label` | 75 | `--tr-` |
-| Inputs | 3 · Category | Value | `color`, `size` | 65 | `--tr-input-` |
+| Inputs | 3 · Category | Value | `color`, `size` | 69 | `--tr-input-` |
 | Containers | 3 · Category | Value | `color`, `opacity`, `size` | 29 | `--tr-container-` |
 | Navigation | 3 · Category | Value | `color`, `size` | 26 | `--tr-nav-` |
 | Feedback | 3 · Category | Value | `color`, `size` | 48 | `--tr-feedback-` |
@@ -58,7 +58,7 @@ Primitives hold raw values only. They are never applied in designs directly; eve
 | Group | Contents | Naming rule |
 | --- | --- | --- |
 | `color/<palette>/<step>` | 26 Tailwind v4 palettes (red … rose, slate … taupe), converted from OKLCH to sRGB hex | Steps 50, 100–900, 950; 500 is the base of each ramp |
-| `color/brand/<step>` | The brand colour (today Tailwind’s violet 50–900); replace this ramp to rebrand the system | Steps 50–900 (no 950) |
+| `color/brand/<step>` | A supplementary ramp for a primary colour that no Tailwind palette gives. Only used when primary is built on it (today it isn’t: primary is violet) | Steps 50, 100–900, 950, like the Tailwind palettes |
 | `color/black`, `color/white`, `color/transparent` | Solid black and white; fully transparent white | Single values, no steps |
 | `size/<step>` | One scale for every dimension: spacing, radius, border, font size, line height, icon and control size | Step = px × 25 (4px = `size/100`, 16px = `size/400`); `size/full` = 9999 for pills |
 | `opacity/<n>` | 0 to 100 in steps of 5 | Name = the percentage |
@@ -80,8 +80,8 @@ Colors is the only collection with modes (Light and Dark). Every value in every 
 | Group | Palette | Tokens | Used for |
 | --- | --- | --- | --- |
 | `surface` | gray | default, subtle, muted, strong, inverse, disabled, overlay | Backgrounds of pages, containers and overlay components |
-| `surface/on-surface` | neutral (brand for `brand`) | default, subtle, muted, disabled, inverse, brand | Text and icons on surface backgrounds |
-| `primary` | brand | 6 shades + 2 on-colours | Primary actions |
+| `surface/on-surface` | neutral (the primary palette for `brand`) | default, subtle, muted, disabled, inverse, brand | Text and icons on surface backgrounds |
+| `primary` | violet (see Choosing the primary palette) | 6 shades + 2 on-colours | Primary actions |
 | `accent/1` | indigo | 6 shades + 2 on-colours | Secondary emphasis |
 | `accent/2` | rose | 6 shades + 2 on-colours | Tertiary emphasis, promotions |
 | `semantic/error`, `warning`, `success`, `info` | red, amber, green, blue | 6 shades + 2 on-colours each | Status and feedback |
@@ -89,6 +89,18 @@ Colors is the only collection with modes (Light and Dark). Every value in every 
 | `state`, `state/inverse` | black / white + opacity | hover, focus, selected, pressed (+ state/inverse/disabled, `state/disabled`) | Interaction overlays |
 | `focus-ring` | blue | one token | The keyboard focus ring of every component |
 | `scrim` | black | one token | The backdrop behind modal overlays (with `opacity/overlay`) |
+
+### Choosing the primary palette
+
+`primary` (and `surface/on-surface/brand`, the primary colour as text on surfaces) aliases one Tailwind
+palette from the primitives, today `violet`. To change the primary colour, point these tokens at
+another palette; the primitives don’t change. The `brand` ramp is supplementary: fill it and point
+primary at it only when no Tailwind palette fits the wanted colour. Either way:
+
+- pick the `default` step whose `on-primary` (white or `neutral/950`) reaches 4.5:1 (`pnpm tokens:on-colours --write`
+  then `pnpm tokens:validate`);
+- pick the `surface/on-surface/brand` steps (Light and Dark) that reach 4.5:1 on every surface (rule 9);
+- `default` may move off 500 for this, as error and primary do (see Known exceptions).
 
 ### The 6-shade pattern
 
@@ -99,9 +111,9 @@ Every colour group (`primary`, `accent/*`, `semantic/*`) has the same six shades
 | `default` | 500 | 500 | The main colour |
 | `lighter` | 400 | 600 | Softer variant |
 | `darker` | 600 | 400 | Stronger variant |
-| `subtle` | 200 | 800 (brand: 700) | Faint tint: selected containers |
-| `subtler` | 100 | 900 (brand: 800) | Fainter tint: banners, alerts, tags |
-| `subtlest` | 50 | 950 (brand: 900) | Faintest tint: large tinted areas |
+| `subtle` | 200 | 800 | Faint tint: selected containers |
+| `subtler` | 100 | 900 | Fainter tint: banners, alerts, tags |
+| `subtlest` | 50 | 950 | Faintest tint: large tinted areas |
 
 Dark-mode rules:
 
@@ -121,7 +133,7 @@ Every background token has exactly one family of content tokens that may sit on 
 
 `on-<group>` is white or `neutral/950`, whichever contrasts better with the group's `default`, in each mode, and it must reach 4.5:1. `on-<group>-subtle` is the group's 800 in Light and 200 in Dark.
 
-**On-colours follow their background (checked).** When a group's `default` changes (a new brand colour, a project theme), its `on-<group>` must follow: `pnpm tokens:on-colours --write` picks white or `neutral/950` again, and `pnpm tokens:validate` fails while one is wrong, or when neither reaches 4.5:1 (then pick a lighter or darker default shade). Every label and icon on a group's solid colour reaches it through an alias of `on-<group>` (a category `…/background` that aliases `<group>/default`, `lighter` or `darker` has its `…/label` and `…/content` alias `<group>/on-<group>`, also checked), so Button labels, checkbox marks and badge text change with it, without touching a component.
+**On-colours follow their background (checked).** When a group's `default` changes (a new primary palette, a project theme), its `on-<group>` must follow: `pnpm tokens:on-colours --write` picks white or `neutral/950` again, and `pnpm tokens:validate` fails while one is wrong, or when neither reaches 4.5:1 (then pick a lighter or darker default shade). Every label and icon on a group's solid colour reaches it through an alias of `on-<group>` (a category `…/background` that aliases `<group>/default`, `lighter` or `darker` has its `…/label` and `…/content` alias `<group>/on-<group>`, also checked), so Button labels, checkbox marks and badge text change with it, without touching a component.
 
 **Text on surfaces reaches 4.5:1 (checked).** Every `surface/on-surface/*` text colour (except `disabled` and `inverse`) and every category label or content colour drawn without a fill (Inputs outlined and text labels, except inverse, and Inputs `content/*`) must reach 4.5:1 on `surface/default`, `subtle`, `muted` and `overlay`, in Light and Dark. `pnpm tokens:validate` fails otherwise. Pairs that fail today and wait for a decision are listed in the validator (`SURFACE_TEXT_EXCEPTIONS`) and only warn; see Open decisions.
 
@@ -368,7 +380,7 @@ slashes replaced by hyphens and the collection's prefix rule applied.
 
 Every CSS name must be unique across all collections. The built CSS keeps the alias chain
 (`--tr-input-primary-filled-background` → `--tr-color-primary-default` →
-`--tr-color-brand-500`), so a changed primitive reaches every component.
+`--tr-color-violet-600`), so a changed primitive or alias reaches every component.
 
 ### 3. Scopes
 
@@ -427,14 +439,14 @@ Known exceptions to the rules above:
 
 - **Typography primitives' CSS names omit the group.** `typography/font-weight/semibold` is `--tr-font-weight-semibold`, not `--tr-typography-font-weight-semibold` (15 variables).
 - **Border width CSS names differ from the Figma group.** `border/default` in Sizes is `--tr-border-width-default` (4 variables).
-- **The brand ramp has no 950,** so its faint tints in Dark mode use 700/800/900 instead of 800/900/950.
 - **Error is built on 600, not 500.** semantic/error/default is red/600 in both modes, lighter is 500/700 and darker is 700/500 (Light/Dark), and on-error is white. White on red/600 is 4.77:1; white on red/500 would only be 3.81:1. White on error/lighter (Light) and error/darker (Dark) is 3.81:1, so use those two for fills without text.
-- **Primary is built on brand/600, not 500.** primary/default is brand/600 in both modes, lighter is 500/700 and darker is 700/500 (Light/Dark), and on-primary is white. White on brand/600 is 5.89:1; on brand/500 it would only be 4.4:1. White on primary/lighter (Light) and primary/darker (Dark) is 4.4:1, so use those two for fills without text.
+- **Primary is built on violet/600, not 500.** primary/default is violet/600 in both modes, lighter is 500/700 and darker is 700/500 (Light/Dark), and on-primary is white. White on violet/600 is 5.89:1; on violet/500 it would only be 4.4:1. White on primary/lighter (Light) and primary/darker (Dark) is 4.4:1, so use those two for fills without text.
+- **The brand ramp is out of order at 300/400:** `brand/300` (#a9d354) is darker than `brand/400` (#a4df2b).
 - **focus-ring/offset has no scopes.** Figma can't bind a variable to a layer's position, so the token exists for code (outline-offset) and as the documented gap; component focus-ring layers are placed 2px outside by hand.
 
 Open decisions:
 
-- [x] Contrast on the brand colour: the brand ramp is now violet and primary is built on brand/600 (white text 5.89:1); text and outlined buttons use brand/700 on white (7.3:1).
+- [x] Contrast on the primary colour: primary now aliases violet, built on violet/600 (white text 5.89:1); text and outlined buttons use violet/700 on white (7.3:1).
 - [ ] Text on surfaces that is still under 4.5:1 (warned by the validator): `surface/on-surface/muted` (neutral/500) in Dark, and on `surface/muted` in Light; destructive outlined/text labels and `content/error` on `surface/muted` in Dark (3.85:1).
 - [ ] Whether to keep `color/transparent` or express transparency only through opacity primitives.
 - [ ] Whether buttons need a colour option (accent, error) beyond primary.
