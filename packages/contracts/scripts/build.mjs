@@ -50,8 +50,8 @@ const OUT = path.resolve(here, '../dist/contracts.json');
 // ---- tokens ---------------------------------------------------------------------------------
 const doc = JSON.parse(fs.readFileSync(TOKENS, 'utf8'));
 // Shared semantic tokens every component may use directly (focus ring, state overlays, disabled
-// colours), listed in the token JSON under $extensions["io.updown"].sharedTokens.
-const SHARED = new Set(doc.$extensions['io.updown'].sharedTokens);
+// colours), listed in the token JSON under $extensions["io.total-recall"].sharedTokens.
+const SHARED = new Set(doc.$extensions['io.total-recall'].sharedTokens);
 // The four disabled roles: background, border, and text and icons (one token for both).
 const DISABLED = new Set(['colors.state.disabled', 'colors.border.disabled', 'colors.surface.on-surface.disabled', 'colors.state.inverse.disabled']);
 const meta = doc.$extensions['com.figma'];

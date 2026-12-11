@@ -39,7 +39,7 @@ export interface VariantProp {
  *     → inputs.color.primary.filled.label
  *   - or absolute when it starts with a collection key: 'colors/focus-ring'
  *     (only the shared tokens may be used this way: focus ring, state overlays, disabled
- *     colours; see $extensions["io.updown"].sharedTokens in the token JSON)
+ *     colours; see $extensions["io.total-recall"].sharedTokens in the token JSON)
  *   - or a text style name when property is 'textStyle': 'Label/Medium'
  *
  * `{prop}` placeholders are filled from the current combination; `{state}` too, after

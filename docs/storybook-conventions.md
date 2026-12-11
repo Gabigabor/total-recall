@@ -24,7 +24,7 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   **(checked)**: the focus ring (`colors/focus-ring`, `sizes/focus-ring/width`,
   `sizes/focus-ring/offset`), the state overlays (`colors/state/{state}`,
   `colors/state/inverse/{state}`) and the disabled colours (below). The list lives in the
-  token JSON under `$extensions["io.updown"].sharedTokens`; category collections never repeat
+  token JSON under `$extensions["io.total-recall"].sharedTokens`; category collections never repeat
   these roles. Each binding says with
   `when` which combinations it applies to; every combination resolves to one token per
   part/property **(checked)**, and the CSS Module uses exactly these tokens **(checked)**.
