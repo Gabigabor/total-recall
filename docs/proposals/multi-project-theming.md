@@ -61,6 +61,11 @@ values it changes:
       }
     }
   },
+  "colors": {
+    "primary": {
+      "default": { "$value": "{primitives.color.brand.600}" }
+    }
+  },
   "sizes": {
     "border-radius": {
       "soft": { "$value": "{primitives.size.300}" }
@@ -77,8 +82,8 @@ may get a project note appended.
 
 | Tier | Typical overrides | Advice |
 | --- | --- | --- |
-| Primitives | The brand ramp, the font family | The first choice: one change reaches every role built on it |
-| Semantic | Which ramp step a role uses, radii, spacing | Fine, when a role should differ |
+| Primitives | The brand ramp (only for a colour no Tailwind palette gives), the font family | One change reaches every role built on it |
+| Semantic | Which palette and step primary uses, radii, spacing | The usual way to change the primary colour: point `primary/*` at another Tailwind palette |
 | Category | One component family's look | Rare; review it, because it drifts from the core's intent |
 | Component | — | Not possible: components have no tokens of their own |
 
@@ -87,9 +92,9 @@ may get a project note appended.
 `updown theme build` merges the core token JSON with the theme and writes the project's
 `tokens.css` (and the merged JSON for Figma). Because the core's CSS is a chain of aliases
 (`--tr-input-primary-filled-background` → `--tr-color-primary-default` →
-`--tr-color-brand-500`), a theme that changes a primitive reaches every component without
+`--tr-color-violet-600`), a theme that changes a primitive or a semantic alias reaches every component without
 touching the components. The build also runs the on-colour rule (`packages/tokens/scripts/on-colours.mjs`): when a
-theme's brand colour makes white read better than `neutral/950` (or the other way round), the
+theme's primary colour makes white read better than `neutral/950` (or the other way round), the
 theme's `on-<group>` values follow, so labels and icons keep their contrast.
 
 ### What happens when the core changes
