@@ -29,11 +29,13 @@
   cursor: pointer;
 }
 
-/* State overlay: its own layer over the tag (border included). */
+/* State overlay: its own layer over the tag (border included). Its radius is the token itself,
+   not inherit: React Aria wraps the tag's content in a display: contents cell, so inherit would
+   take that cell's 0 and leave square corners. */
 .overlay {
   position: absolute;
   inset: calc(var(--tr-data-border-width) * -1);
-  border-radius: inherit;
+  border-radius: var(--tr-data-border-radius);
   background: var(--_overlay);
   pointer-events: none;
 }
