@@ -232,7 +232,7 @@ Everywhere a token value is shown (Tokens pages, Tokens tab, Contract tab):
 
 - **Alias on top**, as its Figma variable name (`Colors` · **`primary/default`**); colour +
   opacity as both (`color/black` + `opacity/5`).
-- **Raw value under it**, following every alias, in that mode (`#7fbd00`, `#000000 at 5%`).
+- **Raw value under it**, following every alias, in that mode (`#7f22fe`, `#000000 at 5%`).
   Primitives show the raw value only.
 - **Sizes as rem with px**: `1.5rem (24px)`.
 

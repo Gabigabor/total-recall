@@ -40,7 +40,7 @@ Raw values only, named by value. Never used by components; every semantic token 
 | Group | Contents | Naming rule |
 | --- | --- | --- |
 | `color/<palette>/<step>` | 26 Tailwind v4 palettes, converted to sRGB hex | Steps 50, 100–900, 950; 500 is the base |
-| `color/brand/<step>` | The brand colour; replace this ramp to rebrand | Steps 50–900 (no 950) |
+| `color/brand/<step>` | The brand colour (today violet); replace this ramp to rebrand | Steps 50–900 (no 950) |
 | `color/black`, `white`, `transparent` | Single values | No steps |
 | `size/<step>` | One scale for every dimension: spacing, radius, border, font size, line height, icon and control size | Step = px × 25 (4px = `size/100`, 16px = `size/400`); `size/full` for pills |
 | `opacity/<n>` | 0 to 100 in steps of 5 | Name = the percentage |
@@ -80,6 +80,10 @@ same shades:
 `on-<group>` is white or `neutral/950`, whichever contrasts better with the group's default:
 when that colour changes, `pnpm tokens:on-colours --write` picks it again, and every label and
 icon on the colour follows through its alias (checked by `pnpm tokens:validate`).
+
+**Text on surfaces** (`surface/on-surface/*`, outlined and text button labels, field content) must
+reach 4.5:1 on `surface/default`, `subtle`, `muted` and `overlay` in Light and Dark; `pnpm tokens:validate`
+fails otherwise.
 
 **Translucent colours** combine a solid primitive with an opacity primitive (for example
 `state/hover` = black + 5% in Light, white + 5% in Dark). State overlays sit on top of any
@@ -259,5 +263,6 @@ component's CSS and contract, and every description that mentions the old name.
   `--tr-border-width-default`.
 - **The brand ramp has no 950,** so its faint tints in Dark use 700/800/900.
 - **Error is built on 600, not 500,** so white text on it reaches 4.5:1.
+- **Primary is built on brand/600, not 500,** for the same reason (white on it is 5.89:1).
 - **`focus-ring/offset` has no scopes:** Figma can't bind position; it exists for CSS
   `outline-offset`.

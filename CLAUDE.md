@@ -68,7 +68,9 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
 - Text and icons on a colour group's solid colour (primary, accent, error…) always alias the
   group's `on-<group>`, which is white or neutral/950, whichever contrasts better. After changing
   a group's default, run `pnpm tokens:on-colours --write`; `pnpm tokens:validate` fails until the
-  on-colours follow (and when neither reaches 4.5:1).
+  on-colours follow (and when neither reaches 4.5:1). Text on surfaces (`surface/on-surface/*`,
+  outlined and text labels, field content) must reach 4.5:1 on every surface in both modes;
+  `pnpm tokens:validate` checks it too.
 - Each token tier aliases only the tier above it. Every token carries scopes, WEB code
   syntax and a description, because Figma is rebuilt from the JSON alone.
 - Every contract, story file and Docs page follows `docs/storybook-conventions.md` (Button is

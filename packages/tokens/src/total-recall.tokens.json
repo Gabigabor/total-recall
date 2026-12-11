@@ -306,7 +306,7 @@
       "brand": {
         "50": {
           "$type": "color",
-          "$value": "#f2f8e6",
+          "$value": "#f5f3ff",
           "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
           "$extensions": {
             "com.figma": {
@@ -316,14 +316,14 @@
               },
               "scopes": [],
               "modes": {
-                "Value": "#f2f8e6"
+                "Value": "#f5f3ff"
               }
             }
           }
         },
         "100": {
           "$type": "color",
-          "$value": "#d7ebb0",
+          "$value": "#ede9fe",
           "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
           "$extensions": {
             "com.figma": {
@@ -333,14 +333,14 @@
               },
               "scopes": [],
               "modes": {
-                "Value": "#d7ebb0"
+                "Value": "#ede9fe"
               }
             }
           }
         },
         "200": {
           "$type": "color",
-          "$value": "#c4e18a",
+          "$value": "#ddd6ff",
           "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
           "$extensions": {
             "com.figma": {
@@ -350,14 +350,14 @@
               },
               "scopes": [],
               "modes": {
-                "Value": "#c4e18a"
+                "Value": "#ddd6ff"
               }
             }
           }
         },
         "300": {
           "$type": "color",
-          "$value": "#a9d354",
+          "$value": "#c4b4ff",
           "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
           "$extensions": {
             "com.figma": {
@@ -367,14 +367,14 @@
               },
               "scopes": [],
               "modes": {
-                "Value": "#a9d354"
+                "Value": "#c4b4ff"
               }
             }
           }
         },
         "400": {
           "$type": "color",
-          "$value": "#a4df2b",
+          "$value": "#a684ff",
           "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
           "$extensions": {
             "com.figma": {
@@ -384,14 +384,14 @@
               },
               "scopes": [],
               "modes": {
-                "Value": "#a4df2b"
+                "Value": "#a684ff"
               }
             }
           }
         },
         "500": {
           "$type": "color",
-          "$value": "#7fbd00",
+          "$value": "#8e51ff",
           "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
           "$extensions": {
             "com.figma": {
@@ -401,14 +401,14 @@
               },
               "scopes": [],
               "modes": {
-                "Value": "#7fbd00"
+                "Value": "#8e51ff"
               }
             }
           }
         },
         "600": {
           "$type": "color",
-          "$value": "#74ac00",
+          "$value": "#7f22fe",
           "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
           "$extensions": {
             "com.figma": {
@@ -418,14 +418,14 @@
               },
               "scopes": [],
               "modes": {
-                "Value": "#74ac00"
+                "Value": "#7f22fe"
               }
             }
           }
         },
         "700": {
           "$type": "color",
-          "$value": "#699d00",
+          "$value": "#7008e7",
           "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
           "$extensions": {
             "com.figma": {
@@ -435,14 +435,14 @@
               },
               "scopes": [],
               "modes": {
-                "Value": "#699d00"
+                "Value": "#7008e7"
               }
             }
           }
         },
         "800": {
           "$type": "color",
-          "$value": "#4f7500",
+          "$value": "#5d0ec0",
           "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
           "$extensions": {
             "com.figma": {
@@ -452,14 +452,14 @@
               },
               "scopes": [],
               "modes": {
-                "Value": "#4f7500"
+                "Value": "#5d0ec0"
               }
             }
           }
         },
         "900": {
           "$type": "color",
-          "$value": "#354f00",
+          "$value": "#4d179a",
           "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
           "$extensions": {
             "com.figma": {
@@ -469,7 +469,7 @@
               },
               "scopes": [],
               "modes": {
-                "Value": "#354f00"
+                "Value": "#4d179a"
               }
             }
           }
@@ -7273,7 +7273,7 @@
     "primary": {
       "default": {
         "$type": "color",
-        "$value": "{primitives.color.brand.500}",
+        "$value": "{primitives.color.brand.600}",
         "$description": "Main primary colour, used for primary actions: main buttons, active toggles, selected indicators. Use as background, icon or border colour. Text and icons on it: primary/on-primary.",
         "$extensions": {
           "com.figma": {
@@ -7286,15 +7286,15 @@
               "STROKE_COLOR"
             ],
             "modes": {
-              "Light": "{primitives.color.brand.500}",
-              "Dark": "{primitives.color.brand.500}"
+              "Light": "{primitives.color.brand.600}",
+              "Dark": "{primitives.color.brand.600}"
             }
           }
         }
       },
       "lighter": {
         "$type": "color",
-        "$value": "{primitives.color.brand.400}",
+        "$value": "{primitives.color.brand.500}",
         "$description": "Lighter variant of primary/default (400 in Light, 600 in Dark). Use where a softer primary fill or stroke is needed next to the default. Text and icons on it: primary/on-primary.",
         "$extensions": {
           "com.figma": {
@@ -7307,15 +7307,15 @@
               "STROKE_COLOR"
             ],
             "modes": {
-              "Light": "{primitives.color.brand.400}",
-              "Dark": "{primitives.color.brand.600}"
+              "Light": "{primitives.color.brand.500}",
+              "Dark": "{primitives.color.brand.700}"
             }
           }
         }
       },
       "darker": {
         "$type": "color",
-        "$value": "{primitives.color.brand.600}",
+        "$value": "{primitives.color.brand.700}",
         "$description": "Darker variant of primary/default (600 in Light, 400 in Dark). Use for primary text, borders or fills that need more emphasis than the default. Text and icons on it: primary/on-primary.",
         "$extensions": {
           "com.figma": {
@@ -7328,8 +7328,8 @@
               "STROKE_COLOR"
             ],
             "modes": {
-              "Light": "{primitives.color.brand.600}",
-              "Dark": "{primitives.color.brand.400}"
+              "Light": "{primitives.color.brand.700}",
+              "Dark": "{primitives.color.brand.500}"
             }
           }
         }
@@ -7399,7 +7399,7 @@
       },
       "on-primary": {
         "$type": "color",
-        "$value": "{primitives.color.neutral.950}",
+        "$value": "{primitives.color.white}",
         "$description": "Text and icons placed only on primary/default, primary/lighter or primary/darker backgrounds.",
         "$extensions": {
           "com.figma": {
@@ -7412,8 +7412,8 @@
               "TEXT_FILL"
             ],
             "modes": {
-              "Light": "{primitives.color.neutral.950}",
-              "Dark": "{primitives.color.neutral.950}"
+              "Light": "{primitives.color.white}",
+              "Dark": "{primitives.color.white}"
             }
           }
         }
