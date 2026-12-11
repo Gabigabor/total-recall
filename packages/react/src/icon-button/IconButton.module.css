@@ -16,9 +16,9 @@
   --_border-width: 0;
   --_label: currentColor;
   --_overlay: transparent;
-  --_hover: var(--ingrid-color-state-hover);
-  --_focus: var(--ingrid-color-state-focus);
-  --_pressed: var(--ingrid-color-state-pressed);
+  --_hover: var(--tr-color-state-hover);
+  --_focus: var(--tr-color-state-focus);
+  --_pressed: var(--tr-color-state-pressed);
 
   position: relative;
   box-sizing: border-box;
@@ -30,7 +30,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--ingrid-input-border-radius);
+  border-radius: var(--tr-input-border-radius);
   /* Inside stroke, like the Figma component: it doesn't change the button's size. */
   box-shadow: inset 0 0 0 var(--_border-width) var(--_border);
   background: var(--_bg);
@@ -58,9 +58,9 @@
 /* Focus ring: its own layer outside the border (as in Figma), shown only on keyboard focus. */
 .focusRing {
   position: absolute;
-  inset: calc((var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width)) * -1);
-  border: var(--ingrid-focus-ring-width) solid var(--ingrid-color-focus-ring);
-  border-radius: calc(var(--ingrid-input-border-radius) + var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width));
+  inset: calc((var(--tr-focus-ring-offset) + var(--tr-focus-ring-width)) * -1);
+  border: var(--tr-focus-ring-width) solid var(--tr-color-focus-ring);
+  border-radius: calc(var(--tr-input-border-radius) + var(--tr-focus-ring-offset) + var(--tr-focus-ring-width));
   pointer-events: none;
   display: none;
 }
@@ -82,72 +82,72 @@
 
 /* ---- Size ----------------------------------------------------------------------------- */
 .button[data-size='xsmall'] {
-  --_height: var(--ingrid-input-xsmall-height);
-  --_icon: var(--ingrid-input-xsmall-icon-size);
+  --_height: var(--tr-input-xsmall-height);
+  --_icon: var(--tr-input-xsmall-icon-size);
 }
 .button[data-size='small'] {
-  --_height: var(--ingrid-input-small-height);
-  --_icon: var(--ingrid-input-small-icon-size);
+  --_height: var(--tr-input-small-height);
+  --_icon: var(--tr-input-small-icon-size);
 }
 .button[data-size='medium'] {
-  --_height: var(--ingrid-input-medium-height);
-  --_icon: var(--ingrid-input-medium-icon-size);
+  --_height: var(--tr-input-medium-height);
+  --_icon: var(--tr-input-medium-icon-size);
 }
 .button[data-size='large'] {
-  --_height: var(--ingrid-input-large-height);
-  --_icon: var(--ingrid-input-large-icon-size);
+  --_height: var(--tr-input-large-height);
+  --_icon: var(--tr-input-large-icon-size);
 }
 
 /* ---- Appearance × variant ------------------------------------------------------------- */
 .button[data-appearance='filled'][data-variant='primary'] {
-  --_bg: var(--ingrid-input-primary-filled-background);
-  --_label: var(--ingrid-input-primary-filled-label);
+  --_bg: var(--tr-input-primary-filled-background);
+  --_label: var(--tr-input-primary-filled-label);
 }
 .button[data-appearance='filled'][data-variant='neutral'] {
-  --_bg: var(--ingrid-input-neutral-filled-background);
-  --_label: var(--ingrid-input-neutral-filled-label);
+  --_bg: var(--tr-input-neutral-filled-background);
+  --_label: var(--tr-input-neutral-filled-label);
 }
 .button[data-appearance='filled'][data-variant='destructive'] {
-  --_bg: var(--ingrid-input-destructive-filled-background);
-  --_label: var(--ingrid-input-destructive-filled-label);
+  --_bg: var(--tr-input-destructive-filled-background);
+  --_label: var(--tr-input-destructive-filled-label);
 }
 .button[data-appearance='filled'][data-variant='inverse'] {
-  --_bg: var(--ingrid-input-inverse-filled-background);
-  --_label: var(--ingrid-input-inverse-filled-label);
+  --_bg: var(--tr-input-inverse-filled-background);
+  --_label: var(--tr-input-inverse-filled-label);
 }
 
 .button[data-appearance='outlined'] {
-  --_border-width: var(--ingrid-input-border-width);
+  --_border-width: var(--tr-input-border-width);
 }
 .button[data-appearance='outlined'][data-variant='primary'] {
-  --_border: var(--ingrid-input-primary-outlined-border);
-  --_label: var(--ingrid-input-primary-outlined-label);
+  --_border: var(--tr-input-primary-outlined-border);
+  --_label: var(--tr-input-primary-outlined-label);
 }
 .button[data-appearance='outlined'][data-variant='neutral'] {
-  --_border: var(--ingrid-input-neutral-outlined-border);
-  --_label: var(--ingrid-input-neutral-outlined-label);
+  --_border: var(--tr-input-neutral-outlined-border);
+  --_label: var(--tr-input-neutral-outlined-label);
 }
 .button[data-appearance='outlined'][data-variant='destructive'] {
-  --_border: var(--ingrid-input-destructive-outlined-border);
-  --_label: var(--ingrid-input-destructive-outlined-label);
+  --_border: var(--tr-input-destructive-outlined-border);
+  --_label: var(--tr-input-destructive-outlined-label);
 }
 .button[data-appearance='outlined'][data-variant='inverse'] {
-  --_border: var(--ingrid-input-inverse-outlined-border);
-  --_label: var(--ingrid-input-inverse-outlined-label);
+  --_border: var(--tr-input-inverse-outlined-border);
+  --_label: var(--tr-input-inverse-outlined-label);
 }
 
-.button[data-appearance='text'][data-variant='primary'] { --_label: var(--ingrid-input-primary-text-label); }
-.button[data-appearance='text'][data-variant='neutral'] { --_label: var(--ingrid-input-neutral-text-label); }
-.button[data-appearance='text'][data-variant='destructive'] { --_label: var(--ingrid-input-destructive-text-label); }
-.button[data-appearance='text'][data-variant='inverse'] { --_label: var(--ingrid-input-inverse-text-label); }
+.button[data-appearance='text'][data-variant='primary'] { --_label: var(--tr-input-primary-text-label); }
+.button[data-appearance='text'][data-variant='neutral'] { --_label: var(--tr-input-neutral-text-label); }
+.button[data-appearance='text'][data-variant='destructive'] { --_label: var(--tr-input-destructive-text-label); }
+.button[data-appearance='text'][data-variant='inverse'] { --_label: var(--tr-input-inverse-text-label); }
 
 /* Dark containers get the inverse overlays. */
 .button[data-appearance='filled'][data-variant='neutral'],
 .button[data-appearance='outlined'][data-variant='inverse'],
 .button[data-appearance='text'][data-variant='inverse'] {
-  --_hover: var(--ingrid-color-state-inverse-hover);
-  --_focus: var(--ingrid-color-state-inverse-focus);
-  --_pressed: var(--ingrid-color-state-inverse-pressed);
+  --_hover: var(--tr-color-state-inverse-hover);
+  --_focus: var(--tr-color-state-inverse-focus);
+  --_pressed: var(--tr-color-state-inverse-pressed);
 }
 
 /* ---- States (later rules win: focus < hover < pressed) --------------------------------- */
@@ -164,11 +164,11 @@
 /* Disabled: every selector includes [data-appearance][data-variant], so it outranks the colour rules. */
 .button[data-disabled][data-appearance][data-variant] {
   --_overlay: transparent;
-  --_label: var(--ingrid-color-surface-on-surface-disabled);
+  --_label: var(--tr-color-surface-on-surface-disabled);
   cursor: not-allowed;
 }
-.button[data-disabled][data-appearance='filled'][data-variant] { --_bg: var(--ingrid-color-state-disabled); }
-.button[data-disabled][data-appearance='outlined'][data-variant] { --_border: var(--ingrid-color-border-disabled); }
-.button[data-disabled][data-appearance][data-variant='inverse'] { --_label: var(--ingrid-color-state-inverse-disabled); }
-.button[data-disabled][data-appearance='filled'][data-variant='inverse'] { --_bg: var(--ingrid-color-state-inverse-disabled); }
-.button[data-disabled][data-appearance='outlined'][data-variant='inverse'] { --_border: var(--ingrid-color-state-inverse-disabled); }
+.button[data-disabled][data-appearance='filled'][data-variant] { --_bg: var(--tr-color-state-disabled); }
+.button[data-disabled][data-appearance='outlined'][data-variant] { --_border: var(--tr-color-border-disabled); }
+.button[data-disabled][data-appearance][data-variant='inverse'] { --_label: var(--tr-color-state-inverse-disabled); }
+.button[data-disabled][data-appearance='filled'][data-variant='inverse'] { --_bg: var(--tr-color-state-inverse-disabled); }
+.button[data-disabled][data-appearance='outlined'][data-variant='inverse'] { --_border: var(--tr-color-state-inverse-disabled); }

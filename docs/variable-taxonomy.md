@@ -1,10 +1,10 @@
-# Ingrid token taxonomy
+# Total Recall token taxonomy
 
 _Last updated: 6 December 2026. Moved here from the Gabigabor/InGrid repository and brought up to
 date with the code._
 
-How Ingrid's tokens are structured, named and changed. **Code is the source of truth:** every
-token lives in `packages/tokens/src/ingrid.tokens.json` (in the Figma variable format), and the
+How Total Recall's tokens are structured, named and changed. **Code is the source of truth:** every
+token lives in `packages/tokens/src/total-recall.tokens.json` (in the Figma variable format), and the
 Figma variables are generated from that file. `pnpm tokens:validate` checks the rules that can be
 checked mechanically. The Storybook page Foundation / Tokens › Taxonomy shows the same structure
 with live counts, groups and aliases read from the JSON.
@@ -29,24 +29,24 @@ disabled colours (see [Shared semantic tokens](#shared-semantic-tokens)).
 
 ## Collections
 
-Ingrid has 11 token collections and 15 text styles. Each collection belongs to exactly one tier.
+Total Recall has 11 token collections and 15 text styles. Each collection belongs to exactly one tier.
 
 | Collection | Tier | Modes | Groups | Tokens | CSS prefix |
 | --- | --- | --- | --- | --- | --- |
-| Primitives | 1 · Primitive | Value | `color`, `size`, `count`, `opacity`, `typography` | 392 | `--ingrid-` |
-| Colors | 2 · Semantic | Light, Dark | `surface`, `surface/on-surface`, `primary`, `accent/1`, `accent/2`, `semantic/*`, `border`, `state`, `focus-ring`, `scrim` | 86 | `--ingrid-color-` |
-| Opacity | 2 · Semantic | Value | `opacity` | 4 | `--ingrid-` |
-| Sizes | 2 · Semantic | Value | `border`, `border-radius`, `spacing`, `dimension`, `focus-ring`, `panel`, `breakpoint`, `container`, `grid` | 74 | `--ingrid-` |
-| Typography | 2 · Semantic | Value | `display`, `headline`, `title`, `body`, `label` | 75 | `--ingrid-` |
-| Inputs | 3 · Category | Value | `color`, `size` | 65 | `--ingrid-input-` |
-| Containers | 3 · Category | Value | `color`, `opacity`, `size` | 29 | `--ingrid-container-` |
-| Navigation | 3 · Category | Value | `color`, `size` | 26 | `--ingrid-nav-` |
-| Feedback | 3 · Category | Value | `color`, `size` | 48 | `--ingrid-feedback-` |
-| Data Display | 3 · Category | Value | `color`, `size` | 51 | `--ingrid-data-` |
-| Layout | 3 · Category | Value | `size` | 26 | `--ingrid-layout-` |
+| Primitives | 1 · Primitive | Value | `color`, `size`, `count`, `opacity`, `typography` | 392 | `--tr-` |
+| Colors | 2 · Semantic | Light, Dark | `surface`, `surface/on-surface`, `primary`, `accent/1`, `accent/2`, `semantic/*`, `border`, `state`, `focus-ring`, `scrim` | 86 | `--tr-color-` |
+| Opacity | 2 · Semantic | Value | `opacity` | 4 | `--tr-` |
+| Sizes | 2 · Semantic | Value | `border`, `border-radius`, `spacing`, `dimension`, `focus-ring`, `panel`, `breakpoint`, `container`, `grid` | 74 | `--tr-` |
+| Typography | 2 · Semantic | Value | `display`, `headline`, `title`, `body`, `label` | 75 | `--tr-` |
+| Inputs | 3 · Category | Value | `color`, `size` | 65 | `--tr-input-` |
+| Containers | 3 · Category | Value | `color`, `opacity`, `size` | 29 | `--tr-container-` |
+| Navigation | 3 · Category | Value | `color`, `size` | 26 | `--tr-nav-` |
+| Feedback | 3 · Category | Value | `color`, `size` | 48 | `--tr-feedback-` |
+| Data Display | 3 · Category | Value | `color`, `size` | 51 | `--tr-data-` |
+| Layout | 3 · Category | Value | `size` | 26 | `--tr-layout-` |
 
 Text styles are composite: 15 styles (`Display/Large` … `Label/Small`) whose five properties are
-bound to the Typography collection. In code they are classes (`.ingrid-text-…`).
+bound to the Typography collection. In code they are classes (`.tr-text-…`).
 
 Only Colors has modes. Category collections and text styles still switch between Light and Dark,
 because their aliases resolve through Colors. Sizes are px in the JSON (Figma works in px) and rem
@@ -138,7 +138,7 @@ A translucent colour is one variable whose value combines two aliases: a solid c
 
 In Figma, Colors has a third mode, **Fixed**: every variable's Light value, in both themes. It is not
 in the token JSON; the Figma generator (`scripts/figma/build.mjs`) copies it from Light, so it can't
-drift. Components that stay light in both themes (a contract's `figma.lockLightMode`, in Ingrid the
+drift. Components that stay light in both themes (a contract's `figma.lockLightMode`, in Total Recall the
 inverse variants) and the `surface/inverse` backgrounds behind them use the Fixed mode explicitly, so
 they look the same inside a Dark frame. In code the same thing is `data-theme="light"` on the component.
 
@@ -200,7 +200,7 @@ needed); new tokens go into the group that matches their type.
 | `size/<property>` | Sizes that don't change with size | `size/border-radius`, `size/stack-gap` |
 | `size/{size}/<property>` | Per size: `small`, `medium`, `large` | `size/medium/height`, `size/large/row-height` |
 
-### Inputs (`--ingrid-input-…`)
+### Inputs (`--tr-input-…`)
 
 Every input-type component: buttons, icon, toggle and split buttons, button and toggle groups,
 text fields, textareas, date and time fields, date pickers, selects, autocompletes, calendars, checkboxes, radios, switches, menu items, labels
@@ -223,7 +223,7 @@ inverse shared tokens. **Inverse is locked to Light mode:** in code the componen
 `data-theme="light"` on itself (and the dark container behind it needs it too); in Figma every
 Inverse variant has an explicit Colors mode of Light.
 
-### Containers (`--ingrid-container-…`)
+### Containers (`--tr-container-…`)
 
 Components that hold other content: Card, Accordion, Side Sheet, Modal, Popover and Menu.
 
@@ -236,7 +236,7 @@ Components that hold other content: Card, Accordion, Side Sheet, Modal, Popover 
 | `size` | border-width, border-radius, overlay/border-radius, overlay/padding |
 | `size/{size}` | padding, gap, inset, row-height, icon-size, panel-width |
 
-### Navigation (`--ingrid-nav-…`)
+### Navigation (`--tr-nav-…`)
 
 Components that move between views or places: Tabs and Tab, Navigation Bar and Nav Link.
 
@@ -248,7 +248,7 @@ Components that move between views or places: Tabs and Tab, Navigation Bar and N
 | `size` | border-width, indicator-thickness, border-radius |
 | `size/{size}` | height, padding-x, gap, icon-size (items); content-gap (between a list and its content); item-gap (between links) |
 
-### Feedback (`--ingrid-feedback-…`)
+### Feedback (`--tr-feedback-…`)
 
 Status marks and messages: Badge, Alert and Toast, in five variants (neutral, info, success,
 warning, error), each in three appearances. Neutral uses the surface colours; the others the
@@ -262,7 +262,7 @@ semantic `info`, `success`, `warning` and `error` groups.
 | `size` | border-width, border-radius, indicator-radius, padding, gap, stack-gap, icon-size, message-width, dot-size |
 | `size/{small,medium}` | indicator-height, indicator-padding-x |
 
-### Data Display (`--ingrid-data-…`)
+### Data Display (`--tr-data-…`)
 
 Components that show data: Tag, Tag Group and Table.
 
@@ -277,7 +277,7 @@ Components that show data: Tag, Tag Group and Table.
 | `size` | border-width, border-radius, container-radius, handle-width, stack-gap |
 | `size/{size}` | height, padding-x, gap, icon-size, group-gap, row-height, cell-padding-x |
 
-### Layout (`--ingrid-layout-…`)
+### Layout (`--tr-layout-…`)
 
 The page layout components: Container, Grid and Stack.
 
@@ -350,24 +350,24 @@ Every token must pass all four rules below.
 
 ### 2. CSS code syntax
 
-Every token has a WEB code syntax `var(--ingrid-<name>)`, where `<name>` is the token name with
+Every token has a WEB code syntax `var(--tr-<name>)`, where `<name>` is the token name with
 slashes replaced by hyphens and the collection's prefix rule applied.
 
 | Collection | Pattern | Example |
 | --- | --- | --- |
-| Primitives | `--ingrid-<name>` | `color/blue/500` → `var(--ingrid-color-blue-500)` |
-| Colors | `--ingrid-color-<name>`, `semantic/` dropped | `semantic/error/default` → `var(--ingrid-color-error-default)` |
-| Opacity, Sizes, Typography | `--ingrid-<name>` | `spacing/md` → `var(--ingrid-spacing-md)` |
-| Inputs | `--ingrid-input-<name>`, `color/` and `size/` dropped | `size/medium/height` → `var(--ingrid-input-medium-height)` |
-| Containers | `--ingrid-container-<name>`, the same drops | `color/surface/overlay` → `var(--ingrid-container-surface-overlay)` |
-| Navigation | `--ingrid-nav-<name>`, the same drops | `color/selected/indicator` → `var(--ingrid-nav-selected-indicator)` |
-| Feedback | `--ingrid-feedback-<name>`, the same drops | `color/error/subtle/border` → `var(--ingrid-feedback-error-subtle-border)` |
-| Data Display | `--ingrid-data-<name>`, the same drops | `size/large/row-height` → `var(--ingrid-data-large-row-height)` |
-| Layout | `--ingrid-layout-<name>`, the same drops | `size/md/gutter` → `var(--ingrid-layout-md-gutter)` |
+| Primitives | `--tr-<name>` | `color/blue/500` → `var(--tr-color-blue-500)` |
+| Colors | `--tr-color-<name>`, `semantic/` dropped | `semantic/error/default` → `var(--tr-color-error-default)` |
+| Opacity, Sizes, Typography | `--tr-<name>` | `spacing/md` → `var(--tr-spacing-md)` |
+| Inputs | `--tr-input-<name>`, `color/` and `size/` dropped | `size/medium/height` → `var(--tr-input-medium-height)` |
+| Containers | `--tr-container-<name>`, the same drops | `color/surface/overlay` → `var(--tr-container-surface-overlay)` |
+| Navigation | `--tr-nav-<name>`, the same drops | `color/selected/indicator` → `var(--tr-nav-selected-indicator)` |
+| Feedback | `--tr-feedback-<name>`, the same drops | `color/error/subtle/border` → `var(--tr-feedback-error-subtle-border)` |
+| Data Display | `--tr-data-<name>`, the same drops | `size/large/row-height` → `var(--tr-data-large-row-height)` |
+| Layout | `--tr-layout-<name>`, the same drops | `size/md/gutter` → `var(--tr-layout-md-gutter)` |
 
 Every CSS name must be unique across all collections. The built CSS keeps the alias chain
-(`--ingrid-input-primary-filled-background` → `--ingrid-color-primary-default` →
-`--ingrid-color-brand-500`), so a changed primitive reaches every component.
+(`--tr-input-primary-filled-background` → `--tr-color-primary-default` →
+`--tr-color-brand-500`), so a changed primitive reaches every component.
 
 ### 3. Scopes
 
@@ -405,7 +405,7 @@ Figma follows from the JSON. The `ds-add-token` skill walks through adding one.
 3. Alias one tier up only: semantic → Primitives, category → semantic. Never a raw value above
    the primitive tier.
 4. Name it by role (or by value, for primitives) and place it in the existing group order.
-5. Give it scopes, its `--ingrid-` CSS code syntax and a description; in Colors, both Light and Dark.
+5. Give it scopes, its `--tr-` CSS code syntax and a description; in Colors, both Light and Dark.
 6. Check that its CSS name is unique (`pnpm tokens:validate` does).
 
 ### Changing a value
@@ -424,8 +424,8 @@ so the variable ID, and every binding, stays.
 
 Known exceptions to the rules above:
 
-- **Typography primitives' CSS names omit the group.** `typography/font-weight/semibold` is `--ingrid-font-weight-semibold`, not `--ingrid-typography-font-weight-semibold` (15 variables).
-- **Border width CSS names differ from the Figma group.** `border/default` in Sizes is `--ingrid-border-width-default` (4 variables).
+- **Typography primitives' CSS names omit the group.** `typography/font-weight/semibold` is `--tr-font-weight-semibold`, not `--tr-typography-font-weight-semibold` (15 variables).
+- **Border width CSS names differ from the Figma group.** `border/default` in Sizes is `--tr-border-width-default` (4 variables).
 - **The brand ramp has no 950,** so its faint tints in Dark mode use 700/800/900 instead of 800/900/950.
 - **Error is built on 600, not 500.** semantic/error/default is red/600 in both modes, lighter is 500/700 and darker is 700/500 (Light/Dark), and on-error is white. White on red/600 is 4.77:1; white on red/500 would only be 3.81:1. White on error/lighter (Light) and error/darker (Dark) is 3.81:1, so use those two for fills without text.
 - **The brand ramp is out of order at 300/400:** `brand/300` (#a9d354) is darker than `brand/400` (#a4df2b).

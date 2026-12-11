@@ -11,22 +11,22 @@ the three components, all in Foundation) and the viewport presets. Open: step 5 
 
 ## Why
 
-Ingrid has tokens for colour, size, spacing and type, but nothing for page layout: no breakpoints,
+Total Recall has tokens for colour, size, spacing and type, but nothing for page layout: no breakpoints,
 no layout grid, no rule for how a component or a page adapts to the screen. React Aria Components
 doesn't provide any either: it covers behaviour and accessibility, not layout. (Its "grid" means
 the ARIA grid pattern of GridList and Table, keyboard navigation between cells, not a layout
 grid.) Adobe's styled library on top of it, React Spectrum, has its own Flex and Grid components
 with responsive props, built on Spectrum's tokens; we don't use it.
 
-So Ingrid needs its own layout foundation, built like the rest: tokens in the JSON, generated CSS,
+So Total Recall needs its own layout foundation, built like the rest: tokens in the JSON, generated CSS,
 a Storybook page, rules the validators check, and Figma generated from it.
 
 ## Options
 
-| Option | What it means | Fit with Ingrid |
+| Option | What it means | Fit with Total Recall |
 | --- | --- | --- |
 | **A. Tailwind as a dependency** | Projects style layouts with Tailwind utility classes (`grid-cols-12 md:grid-cols-8`) | Poor: a second styling system next to the tokens; utility classes aren't checked against contracts; theming would have to be kept in step in two places |
-| **B. Tailwind as the model** (recommended) | Adopt Tailwind v4's breakpoint values and its conventions (mobile-first, rem, container queries, t-shirt names) as Ingrid tokens and CSS | Good: proven, familiar values and names; everything stays tokens; Ingrid's primitives already come from Tailwind (the colour palettes and font weights) |
+| **B. Tailwind as the model** (recommended) | Adopt Tailwind v4's breakpoint values and its conventions (mobile-first, rem, container queries, t-shirt names) as Total Recall tokens and CSS | Good: proven, familiar values and names; everything stays tokens; Total Recall's primitives already come from Tailwind (the colour palettes and font weights) |
 | **C. A design-system grid model** (Material 3 window size classes, Spectrum's 12-column grid) | Named size classes (compact, medium, expanded…) with columns, gutters and margins per class | Good for the grid itself; combined with B below |
 
 The recommendation is **B for breakpoints and container sizes, plus a C-style column grid**
@@ -58,11 +58,11 @@ Sizes:
 
 | Token (Sizes) | Value | Primitive | CSS |
 | --- | --- | --- | --- |
-| `breakpoint/sm` | 40rem (640px) | `size/16000` | `--ingrid-breakpoint-sm` |
-| `breakpoint/md` | 48rem (768px) | `size/19200` | `--ingrid-breakpoint-md` |
-| `breakpoint/lg` | 64rem (1024px) | `size/25600` | `--ingrid-breakpoint-lg` |
-| `breakpoint/xl` | 80rem (1280px) | `size/32000` | `--ingrid-breakpoint-xl` |
-| `breakpoint/2xl` | 96rem (1536px) | `size/38400` | `--ingrid-breakpoint-2xl` |
+| `breakpoint/sm` | 40rem (640px) | `size/16000` | `--tr-breakpoint-sm` |
+| `breakpoint/md` | 48rem (768px) | `size/19200` | `--tr-breakpoint-md` |
+| `breakpoint/lg` | 64rem (1024px) | `size/25600` | `--tr-breakpoint-lg` |
+| `breakpoint/xl` | 80rem (1280px) | `size/32000` | `--tr-breakpoint-xl` |
+| `breakpoint/2xl` | 96rem (1536px) | `size/38400` | `--tr-breakpoint-2xl` |
 
 Scopes: none (Figma can't bind a breakpoint to a layer property); they exist for code and for
 the Figma layout grids (section 4).
@@ -72,11 +72,11 @@ var(--x))` doesn't work), so the token build also writes `breakpoints.css` with 
 queries, and the Vite config adds `postcss-custom-media` so they compile to plain media queries:
 
 ```css
-@custom-media --ingrid-md (width >= 48rem);
-@custom-media --ingrid-max-md (width < 48rem);
+@custom-media --tr-md (width >= 48rem);
+@custom-media --tr-max-md (width < 48rem);
 
 .layout { grid-template-columns: 1fr; }
-@media (--ingrid-md) { .layout { grid-template-columns: repeat(8, 1fr); } }
+@media (--tr-md) { .layout { grid-template-columns: repeat(8, 1fr); } }
 ```
 
 The build also exports the values to JavaScript (`breakpoints.md === '48rem'`) for code that needs
@@ -127,7 +127,7 @@ Thin components that only use the layout tokens, so pages don't hand-write grid 
 - **Container**: the page's max content width and side margins.
 
 They get contracts and stories like every component; their tokens live in a Layout category
-collection (`--ingrid-layout-…`).
+collection (`--tr-layout-…`).
 
 ### 5. Storybook
 
@@ -142,9 +142,9 @@ collection (`--ingrid-layout-…`).
 
 - Mobile-first: write the small-screen styles first, then `min-width` overrides.
 - Component CSS uses container queries only; media queries belong to layouts and pages.
-- No raw breakpoint or container widths: only the `--ingrid-…` custom media and container names.
+- No raw breakpoint or container widths: only the `--tr-…` custom media and container names.
   `check-css-tokens` flags a media or container query with a raw length.
-- Sizes are rem, as everywhere in Ingrid.
+- Sizes are rem, as everywhere in Total Recall.
 
 ## Steps
 

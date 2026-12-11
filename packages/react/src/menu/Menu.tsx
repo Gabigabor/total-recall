@@ -13,7 +13,7 @@ import {
 import { textStyles } from '@updown/tokens';
 import type { PropValue } from '@updown/contracts';
 import contract from './Menu.contract.json';
-import { Popover as IngridPopover } from '../popover/Popover.tsx';
+import { Popover as BasePopover } from '../popover/Popover.tsx';
 import styles from './Menu.module.css';
 
 export { MenuTrigger, SubmenuTrigger } from 'react-aria-components';
@@ -75,7 +75,7 @@ export interface MenuPopoverProps extends Omit<PopoverProps, 'className' | 'styl
 
 /** Positions a Menu or MenuListBox as an overlay next to its trigger: the Popover without its surface. */
 export function MenuPopover({ className, ...rest }: MenuPopoverProps) {
-  return <IngridPopover {...rest} hasSurface={false} className={[styles.popover, className].filter(Boolean).join(' ')} />;
+  return <BasePopover {...rest} hasSurface={false} className={[styles.popover, className].filter(Boolean).join(' ')} />;
 }
 
 export interface MenuSectionProps<T extends object> extends Omit<AriaMenuSectionProps<T>, 'className' | 'style'> {

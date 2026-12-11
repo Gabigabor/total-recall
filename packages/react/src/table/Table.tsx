@@ -55,7 +55,7 @@ export interface TableProps extends Omit<AriaTableProps, 'className' | 'style'> 
 }
 
 /**
- * React Aria's Table with Ingrid's styles: sorting (sortDescriptor, onSortChange), selection
+ * React Aria's Table with Total Recall's styles: sorting (sortDescriptor, onSortChange), selection
  * (selectionMode, selectedKeys, with a Checkbox column), row actions (onRowAction, Row href),
  * keyboard navigation, disabled rows (disabledKeys), column resizing (Column allowsResizing,
  * width, minWidth) and loading more (TableLoadMoreItem). The table sits in a scroll container.
@@ -69,7 +69,7 @@ export function Table({ size = contract.props.size.default, isStriped = false, o
     const el = ref.current;
     if (!el) return;
     const probe = document.createElement('div');
-    probe.style.cssText = `position:absolute;visibility:hidden;width:var(--ingrid-data-${size}-row-height)`;
+    probe.style.cssText = `position:absolute;visibility:hidden;width:var(--tr-data-${size}-row-height)`;
     el.appendChild(probe);
     setSelectionWidth(probe.getBoundingClientRect().width || undefined);
     probe.remove();

@@ -162,7 +162,7 @@ export interface Contract {
   figma: {
     componentSet: string;
     stateProperty: string;
-    /** Combinations that keep the Light Colors mode in both themes (Ingrid: inverse). */
+    /** Combinations that keep the Light Colors mode in both themes (Total Recall: inverse). */
     lockLightMode?: Readonly<Record<string, readonly string[]>>;
     /** Sample text Figma shows in a text part, e.g. { title: 'Title' }; "container" for a container that is itself text. Default: the component's name. */
     text?: Readonly<Record<string, string>>;

@@ -12,7 +12,7 @@
   display: inline-flex;
   flex-direction: column;
   gap: var(--_gap);
-  color: var(--ingrid-input-content-default);
+  color: var(--tr-input-content-default);
 }
 
 .header {
@@ -25,7 +25,7 @@
   flex: 1;
   margin: 0;
   text-align: center;
-  color: var(--ingrid-input-content-default);
+  color: var(--tr-input-content-default);
 }
 
 .grid {
@@ -37,7 +37,7 @@
   width: var(--_cell);
   height: var(--_cell);
   padding: 0;
-  color: var(--ingrid-input-content-subtle);
+  color: var(--tr-input-content-subtle);
   text-align: center;
 }
 
@@ -45,7 +45,7 @@
    selected), with its own state overlay and focus ring. */
 .cell {
   --_bg: transparent;
-  --_content: var(--ingrid-input-content-default);
+  --_content: var(--tr-input-content-default);
   --_overlay: transparent;
   --_border: transparent;
 
@@ -56,8 +56,8 @@
   justify-content: center;
   width: var(--_cell);
   height: var(--_cell);
-  border: var(--ingrid-input-border-width) solid var(--_border);
-  border-radius: var(--ingrid-input-border-radius);
+  border: var(--tr-input-border-width) solid var(--_border);
+  border-radius: var(--tr-input-border-radius);
   background: var(--_bg);
   color: var(--_content);
   cursor: pointer;
@@ -70,7 +70,7 @@
 
 .overlay {
   position: absolute;
-  inset: calc(var(--ingrid-input-border-width) * -1);
+  inset: calc(var(--tr-input-border-width) * -1);
   border-radius: inherit;
   background: var(--_overlay);
   pointer-events: none;
@@ -82,9 +82,9 @@
 
 .focusRing {
   position: absolute;
-  inset: calc((var(--ingrid-input-border-width) + var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width)) * -1);
-  border: var(--ingrid-focus-ring-width) solid var(--ingrid-color-focus-ring);
-  border-radius: calc(var(--ingrid-input-border-radius) + var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width));
+  inset: calc((var(--tr-input-border-width) + var(--tr-focus-ring-offset) + var(--tr-focus-ring-width)) * -1);
+  border: var(--tr-focus-ring-width) solid var(--tr-color-focus-ring);
+  border-radius: calc(var(--tr-input-border-radius) + var(--tr-focus-ring-offset) + var(--tr-focus-ring-width));
   pointer-events: none;
   display: none;
 }
@@ -92,48 +92,48 @@
   display: block;
 }
 
-.cell[data-today] { --_border: var(--ingrid-input-border-default); }
+.cell[data-today] { --_border: var(--tr-input-border-default); }
 
 /* The days between the first and the last: a band in the selected colour, with square corners. */
 .cell[data-selected] {
-  --_bg: var(--ingrid-input-selected-background);
+  --_bg: var(--tr-input-selected-background);
   border-radius: 0;
 }
 .cell[data-selection-start],
 .cell[data-selection-end] {
-  --_bg: var(--ingrid-input-primary-filled-background);
-  --_content: var(--ingrid-input-primary-filled-label);
-  border-radius: var(--ingrid-input-border-radius);
+  --_bg: var(--tr-input-primary-filled-background);
+  --_content: var(--tr-input-primary-filled-label);
+  border-radius: var(--tr-input-border-radius);
 }
 
 .cell[data-unavailable] {
-  --_content: var(--ingrid-input-content-subtle);
+  --_content: var(--tr-input-content-subtle);
   text-decoration: line-through;
   cursor: default;
 }
 
 /* ---- States (later rules win: focus < hover < pressed) ---------------------------------- */
-.cell[data-focus-visible] { --_overlay: var(--ingrid-color-state-focus); }
-.cell[data-hovered] { --_overlay: var(--ingrid-color-state-hover); }
-.cell[data-pressed] { --_overlay: var(--ingrid-color-state-pressed); }
+.cell[data-focus-visible] { --_overlay: var(--tr-color-state-focus); }
+.cell[data-hovered] { --_overlay: var(--tr-color-state-hover); }
+.cell[data-pressed] { --_overlay: var(--tr-color-state-pressed); }
 
 /* Disabled (the whole calendar, or days outside minValue / maxValue). */
 .cell[data-disabled] {
   --_overlay: transparent;
-  --_content: var(--ingrid-color-surface-on-surface-disabled);
+  --_content: var(--tr-color-surface-on-surface-disabled);
   cursor: default;
 }
 
 /* ---- Size ----------------------------------------------------------------------------- */
 .calendar[data-size='small'] {
-  --_cell: var(--ingrid-input-small-height);
-  --_gap: var(--ingrid-input-small-gap);
+  --_cell: var(--tr-input-small-height);
+  --_gap: var(--tr-input-small-gap);
 }
 .calendar[data-size='medium'] {
-  --_cell: var(--ingrid-input-medium-height);
-  --_gap: var(--ingrid-input-medium-gap);
+  --_cell: var(--tr-input-medium-height);
+  --_gap: var(--tr-input-medium-gap);
 }
 .calendar[data-size='large'] {
-  --_cell: var(--ingrid-input-large-height);
-  --_gap: var(--ingrid-input-large-gap);
+  --_cell: var(--tr-input-large-height);
+  --_gap: var(--tr-input-large-gap);
 }

@@ -43,7 +43,7 @@ nested set's `03` when it is up to date.
   (`{ color, opacity }`, Figma's composed colour). Never a raw RGBA.
 - **Colors has three modes in Figma: Light, Dark and Fixed.** Fixed is generated: every Colors
   variable's Light value, in both themes. It is not in the token JSON. Combinations listed in the
-  contract's `figma.lockLightMode` (Ingrid: `variant: inverse`) and the `surface/inverse` backgrounds
+  contract's `figma.lockLightMode` (Total Recall: `variant: inverse`) and the `surface/inverse` backgrounds
   behind them get the Fixed mode explicitly, so they look the same in a Dark frame. Code does the same
   with `data-theme="light"`.
 - **One variant per prop combination × state**, named `Prop=Value, …, State=Value` with the contract's

@@ -5,11 +5,11 @@
  */
 
 .label {
-  color: var(--ingrid-input-content-default);
+  color: var(--tr-input-content-default);
 }
 
 .label[data-disabled] {
-  color: var(--ingrid-color-surface-on-surface-disabled);
+  color: var(--tr-color-surface-on-surface-disabled);
 }
 
 /* Required: an asterisk after the text, in the label’s colour and text style (inherited). */

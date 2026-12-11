@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 40" width="190" height="40" role="img" aria-label="Total Recall">
+  <style>
+    .ink { fill: #111111; stroke: #111111; }
+    @media (prefers-color-scheme: dark) { .ink { fill: #f2f2f2; stroke: #f2f2f2; } }
+  </style>
+  <!-- The mark: a square on a 3 × 3 grid; the filled top row and middle column are the T of Total Recall. -->
+  <path class="ink" d="M2 5h28v10H21v20H11V15H2z" stroke="none"/>
+  <g class="ink" fill="none" style="fill: none">
+    <rect x="1.75" y="5.75" width="28.5" height="28.5" rx="2" stroke-width="1.5"/>
+    <path d="M1 24.75h10M21 24.75h10" stroke-width="0.8"/>
+  </g>
+  <text class="ink" x="42" y="28" stroke="none" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="600" letter-spacing="-0.2">Total Recall</text>
+</svg>

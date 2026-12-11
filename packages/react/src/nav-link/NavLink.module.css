@@ -9,7 +9,7 @@
 
 .link {
   --_bg: transparent;
-  --_content: var(--ingrid-nav-content-subtle);
+  --_content: var(--tr-nav-content-subtle);
   --_overlay: transparent;
   --_indicator: transparent;
 
@@ -21,7 +21,7 @@
   height: var(--_height);
   margin: 0;
   padding: 0 var(--_padding-x);
-  border-radius: var(--ingrid-nav-border-radius);
+  border-radius: var(--tr-nav-border-radius);
   background: var(--_bg);
   color: var(--_content);
   white-space: nowrap;
@@ -63,7 +63,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: var(--ingrid-nav-indicator-thickness);
+  height: var(--tr-nav-indicator-thickness);
   background: var(--_indicator);
   pointer-events: none;
 }
@@ -74,9 +74,9 @@
 /* Focus ring: its own layer outside the link, shown only on keyboard focus. */
 .focusRing {
   position: absolute;
-  inset: calc((var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width)) * -1);
-  border: var(--ingrid-focus-ring-width) solid var(--ingrid-color-focus-ring);
-  border-radius: calc(var(--ingrid-nav-border-radius) + var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width));
+  inset: calc((var(--tr-focus-ring-offset) + var(--tr-focus-ring-width)) * -1);
+  border: var(--tr-focus-ring-width) solid var(--tr-color-focus-ring);
+  border-radius: calc(var(--tr-nav-border-radius) + var(--tr-focus-ring-offset) + var(--tr-focus-ring-width));
   pointer-events: none;
   display: none;
 }
@@ -86,47 +86,47 @@
 
 /* ---- Size ----------------------------------------------------------------------------- */
 .link[data-size='small'] {
-  --_height: var(--ingrid-nav-small-height);
-  --_padding-x: var(--ingrid-nav-small-padding-x);
-  --_gap: var(--ingrid-nav-small-gap);
-  --_icon: var(--ingrid-nav-small-icon-size);
+  --_height: var(--tr-nav-small-height);
+  --_padding-x: var(--tr-nav-small-padding-x);
+  --_gap: var(--tr-nav-small-gap);
+  --_icon: var(--tr-nav-small-icon-size);
 }
 .link[data-size='medium'] {
-  --_height: var(--ingrid-nav-medium-height);
-  --_padding-x: var(--ingrid-nav-medium-padding-x);
-  --_gap: var(--ingrid-nav-medium-gap);
-  --_icon: var(--ingrid-nav-medium-icon-size);
+  --_height: var(--tr-nav-medium-height);
+  --_padding-x: var(--tr-nav-medium-padding-x);
+  --_gap: var(--tr-nav-medium-gap);
+  --_icon: var(--tr-nav-medium-icon-size);
 }
 .link[data-size='large'] {
-  --_height: var(--ingrid-nav-large-height);
-  --_padding-x: var(--ingrid-nav-large-padding-x);
-  --_gap: var(--ingrid-nav-large-gap);
-  --_icon: var(--ingrid-nav-large-icon-size);
+  --_height: var(--tr-nav-large-height);
+  --_padding-x: var(--tr-nav-large-padding-x);
+  --_gap: var(--tr-nav-large-gap);
+  --_icon: var(--tr-nav-large-icon-size);
 }
 
 /* ---- Current ---------------------------------------------------------------------------- */
 .link[data-current] {
-  --_content: var(--ingrid-nav-content-default);
-  --_indicator: var(--ingrid-nav-selected-indicator);
+  --_content: var(--tr-nav-content-default);
+  --_indicator: var(--tr-nav-selected-indicator);
 }
 .link[data-current][data-appearance='contained'] {
-  --_bg: var(--ingrid-nav-selected-background);
+  --_bg: var(--tr-nav-selected-background);
 }
 
 /* ---- States (later rules win: focus < hover < pressed) ---------------------------------- */
-.link[data-focus-visible] { --_overlay: var(--ingrid-color-state-focus); }
-.link[data-hovered] { --_overlay: var(--ingrid-color-state-hover); }
-.link[data-pressed] { --_overlay: var(--ingrid-color-state-pressed); }
+.link[data-focus-visible] { --_overlay: var(--tr-color-state-focus); }
+.link[data-hovered] { --_overlay: var(--tr-color-state-hover); }
+.link[data-pressed] { --_overlay: var(--tr-color-state-pressed); }
 
 /* Disabled: three attributes, so it outranks the rules above. */
 .link[data-disabled][data-size][data-appearance] {
   --_overlay: transparent;
-  --_content: var(--ingrid-color-surface-on-surface-disabled);
+  --_content: var(--tr-color-surface-on-surface-disabled);
   cursor: not-allowed;
 }
 .link[data-disabled][data-current][data-appearance] {
-  --_indicator: var(--ingrid-color-surface-on-surface-disabled);
+  --_indicator: var(--tr-color-surface-on-surface-disabled);
 }
 .link[data-disabled][data-current][data-appearance='contained'] {
-  --_bg: var(--ingrid-color-state-disabled);
+  --_bg: var(--tr-color-state-disabled);
 }

@@ -1,8 +1,8 @@
 // Builds the token outputs from the source of truth.
 //
-//   src/ingrid.tokens.json  ->  dist/tokens.css        CSS custom properties (Light + Dark)
+//   src/total-recall.tokens.json  ->  dist/tokens.css        CSS custom properties (Light + Dark)
 //                               dist/text-styles.css   one class per text style
-//                               dist/tokens.js/.d.ts   token paths -> var(--ingrid-…)
+//                               dist/tokens.js/.d.ts   token paths -> var(--tr-…)
 //
 // Code is the source of truth: edit the JSON, run this, and the Figma sync plugin later
 // writes the same values into Figma. Every CSS name is the token's WEB code syntax, and
@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { buildTokenFiles } from './build-core.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = path.join(root, 'src/ingrid.tokens.json');
+const SRC = path.join(root, 'src/total-recall.tokens.json');
 const DIST = path.join(root, 'dist');
 
 let result;

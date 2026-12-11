@@ -50,14 +50,14 @@ function check(el: Element, c: Contract, args: Record<string, unknown>, theme: s
   const cell = built.find((b) => b.name === c.name)?.matrix.find((m) => Object.entries(combo).every(([k, v]) => m.combo[k] === v));
   if (!cell) return null;
 
-  // Every --ingrid- token the CSS really applies, on the root and on each marked part (an open
+  // Every --tr- token the CSS really applies, on the root and on each marked part (an open
   // menu included).
   const parts = new Map<string, Element>([[c.anatomy[0] ?? 'container', el]]);
   for (const { part, el: node } of componentParts(el)) if (node !== el && !parts.has(part)) parts.set(part, node);
   const used = new Set<string>();
   for (const node of parts.values()) {
     for (const d of winningDeclarations(node).values()) {
-      for (const m of d.value.matchAll(/var\((--ingrid-[\w-]+)\)/g)) used.add(m[1] ?? '');
+      for (const m of d.value.matchAll(/var\((--tr-[\w-]+)\)/g)) used.add(m[1] ?? '');
     }
   }
 

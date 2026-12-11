@@ -7,7 +7,7 @@
 .tagGroup {
   display: flex;
   flex-direction: column;
-  gap: var(--ingrid-data-stack-gap);
+  gap: var(--tr-data-stack-gap);
 }
 
 .list {
@@ -17,6 +17,6 @@
   outline: none;
 }
 
-.tagGroup[data-size='small'] { --_gap: var(--ingrid-data-small-group-gap); }
-.tagGroup[data-size='medium'] { --_gap: var(--ingrid-data-medium-group-gap); }
-.tagGroup[data-size='large'] { --_gap: var(--ingrid-data-large-group-gap); }
+.tagGroup[data-size='small'] { --_gap: var(--tr-data-small-group-gap); }
+.tagGroup[data-size='medium'] { --_gap: var(--tr-data-medium-group-gap); }
+.tagGroup[data-size='large'] { --_gap: var(--tr-data-large-group-gap); }

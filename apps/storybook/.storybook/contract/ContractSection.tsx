@@ -9,15 +9,15 @@ import { argsFor, axisName, componentName, combinationCount, docsHref, isLockedL
 type Render = (args: Record<string, unknown>) => ReactNode;
 type Theme = 'light' | 'dark';
 
-// ---- look (Ingrid tokens; the Docs page itself stays light) -----------------------------
-const ink = 'var(--ingrid-color-surface-on-surface-default)';
-const quiet = 'var(--ingrid-color-surface-on-surface-subtle)';
-const line = 'var(--ingrid-color-border-subtle)';
-const card: CSSProperties = { border: `1px solid ${line}`, borderRadius: 12, overflow: 'hidden', background: 'var(--ingrid-color-surface-default)' };
+// ---- look (Total Recall tokens; the Docs page itself stays light) -----------------------------
+const ink = 'var(--tr-color-surface-on-surface-default)';
+const quiet = 'var(--tr-color-surface-on-surface-subtle)';
+const line = 'var(--tr-color-border-subtle)';
+const card: CSSProperties = { border: `1px solid ${line}`, borderRadius: 12, overflow: 'hidden', background: 'var(--tr-color-surface-default)' };
 const h3: CSSProperties = { margin: '32px 0 12px', fontSize: 16, fontWeight: 600, color: ink };
-const chip: CSSProperties = { display: 'inline-block', padding: '2px 8px', borderRadius: 6, background: 'var(--ingrid-color-surface-muted)', fontFamily: 'ui-monospace, monospace', fontSize: 12, color: ink };
+const chip: CSSProperties = { display: 'inline-block', padding: '2px 8px', borderRadius: 6, background: 'var(--tr-color-surface-muted)', fontFamily: 'ui-monospace, monospace', fontSize: 12, color: ink };
 const badge = (n: number): ReactNode => (
-  <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 22, height: 22, borderRadius: 11, background: 'var(--ingrid-color-primary-default)', color: 'var(--ingrid-color-primary-on-primary)', fontSize: 12, fontWeight: 600, flex: 'none' }}>{n}</span>
+  <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 22, height: 22, borderRadius: 11, background: 'var(--tr-color-primary-default)', color: 'var(--tr-color-primary-on-primary)', fontSize: 12, fontWeight: 600, flex: 'none' }}>{n}</span>
 );
 
 /** A stage for live examples: the chosen mode, or surface/inverse in Light for locked combinations. */
@@ -27,7 +27,7 @@ function Stage({ theme, inverse, height = 120, align = 'center', children }: { t
       data-theme={inverse ? 'light' : theme}
       style={{
         minHeight: height, display: 'flex', alignItems: 'center', justifyContent: align === 'start' ? 'flex-start' : 'center', flexWrap: 'wrap', gap: 12, padding: 16,
-        background: inverse ? 'var(--ingrid-color-surface-inverse)' : 'var(--ingrid-color-surface-muted)',
+        background: inverse ? 'var(--tr-color-surface-inverse)' : 'var(--tr-color-surface-muted)',
       }}
     >
       {children}
@@ -120,7 +120,7 @@ function Anatomy({ contract, theme, nested, children }: { contract: Contract; th
     // The stage is at least as wide as the component (plus room for the badges); when the parts
     // list no longer fits beside it, the list wraps below.
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'center' }}>
-      <div ref={stage} data-theme={theme} style={{ position: 'relative', flex: `1 1 ${width + 64}px`, minWidth: `min(100%, ${width + 64}px)`, height, borderRadius: 12, background: 'var(--ingrid-color-surface-muted)' }}>
+      <div ref={stage} data-theme={theme} style={{ position: 'relative', flex: `1 1 ${width + 64}px`, minWidth: `min(100%, ${width + 64}px)`, height, borderRadius: 12, background: 'var(--tr-color-surface-muted)' }}>
         <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <div ref={content}>{children}</div>
         </div>
@@ -166,8 +166,8 @@ function RuleCard({ rule, kind, contract, render, theme }: { rule: ContractRule;
           ))}
         </Stage>
       )}
-      <div style={{ borderTop: `3px solid ${ok ? 'var(--ingrid-color-success-default)' : 'var(--ingrid-color-error-default)'}`, padding: '10px 14px 12px' }}>
-        <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 4, color: ok ? 'var(--ingrid-color-success-default)' : 'var(--ingrid-color-error-default)' }}>
+      <div style={{ borderTop: `3px solid ${ok ? 'var(--tr-color-success-default)' : 'var(--tr-color-error-default)'}`, padding: '10px 14px 12px' }}>
+        <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 4, color: ok ? 'var(--tr-color-success-default)' : 'var(--tr-color-error-default)' }}>
           {ok ? '✓ Do' : '✕ Don’t'}
         </div>
         <div style={{ fontSize: 13, lineHeight: 1.5, color: ink }}>{rule.text}</div>
@@ -208,7 +208,7 @@ export function ContractSection() {
     const title = all.find((c) => c.name === name)?.storybook.title;
     const label = title?.split('/').at(-1) ?? name;
     return title ? (
-      <a href={docsHref(title)} target="_top" style={{ color: 'var(--ingrid-color-surface-on-surface-brand)' }}>{label}</a>
+      <a href={docsHref(title)} target="_top" style={{ color: 'var(--tr-color-surface-on-surface-brand)' }}>{label}</a>
     ) : (
       <span>{label}</span>
     );
@@ -248,7 +248,7 @@ export function ContractSection() {
           role="radio"
           aria-checked={theme === t}
           onClick={() => setTheme(t)}
-          style={{ border: 0, padding: '4px 12px', fontSize: 12, cursor: 'pointer', background: theme === t ? 'var(--ingrid-color-surface-muted)' : 'transparent', color: ink, fontWeight: theme === t ? 600 : 400 }}
+          style={{ border: 0, padding: '4px 12px', fontSize: 12, cursor: 'pointer', background: theme === t ? 'var(--tr-color-surface-muted)' : 'transparent', color: ink, fontWeight: theme === t ? 600 : 400 }}
         >
           {t === 'light' ? 'Light' : 'Dark'}
         </button>
@@ -260,11 +260,11 @@ export function ContractSection() {
     // The Docs page around this section is always light, so the section pins Light mode too;
     // otherwise a dark OS setting (prefers-color-scheme) would give dark tokens on a light page.
     // Only the example stages follow the Light/Dark switch.
-    <section data-theme="light" className="sb-unstyled" style={{ marginTop: 48, color: ink, fontFamily: 'var(--ingrid-font-family-sans)' }}>
+    <section data-theme="light" className="sb-unstyled" style={{ marginTop: 48, color: ink, fontFamily: 'var(--tr-font-family-sans)' }}>
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', borderBottom: `1px solid ${line}`, paddingBottom: 12 }}>
         <h2 style={{ margin: 0, fontSize: 22, fontWeight: 700 }}>Contract</h2>
-        <span style={{ padding: '2px 10px', borderRadius: 6, fontSize: 12, fontWeight: 600, background: 'var(--ingrid-color-warning-subtle)', color: 'var(--ingrid-color-warning-on-warning-subtle)' }}>{contract.status}</span>
+        <span style={{ padding: '2px 10px', borderRadius: 6, fontSize: 12, fontWeight: 600, background: 'var(--tr-color-warning-subtle)', color: 'var(--tr-color-warning-on-warning-subtle)' }}>{contract.status}</span>
         <span style={{ fontSize: 13, color: quiet }}>
           category: {contract.category} · {combinationCount(contract)} combinations{tokenCount ? ` · ${tokenCount} tokens` : ''} · source: <code>{contract.name}.contract.json</code>
           {Object.keys(components).length > 0 && (

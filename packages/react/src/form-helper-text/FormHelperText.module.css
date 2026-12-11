@@ -7,22 +7,22 @@
 
 .text {
   margin: 0;
-  color: var(--ingrid-input-content-subtle);
+  color: var(--tr-input-content-subtle);
 }
 
 .text[data-invalid] {
   display: flex;
   align-items: flex-start;
-  gap: var(--ingrid-input-small-gap);
-  color: var(--ingrid-input-content-error);
+  gap: var(--tr-input-small-gap);
+  color: var(--tr-input-content-error);
 }
 
 /* The error icon: the small input icon size, in the text colour (error, or disabled). */
 .icon {
   display: inline-flex;
   flex: none;
-  width: var(--ingrid-input-small-icon-size);
-  height: var(--ingrid-input-small-icon-size);
+  width: var(--tr-input-small-icon-size);
+  height: var(--tr-input-small-icon-size);
   color: inherit;
 }
 .icon > svg {
@@ -36,5 +36,5 @@
 
 /* Disabled wins over invalid (later rule, same specificity). */
 .text[data-disabled] {
-  color: var(--ingrid-color-surface-on-surface-disabled);
+  color: var(--tr-color-surface-on-surface-disabled);
 }

@@ -10,9 +10,9 @@
 .bar {
   display: block;
 }
-.bar[data-size='small'] { --_item-gap: var(--ingrid-nav-small-item-gap); }
-.bar[data-size='medium'] { --_item-gap: var(--ingrid-nav-medium-item-gap); }
-.bar[data-size='large'] { --_item-gap: var(--ingrid-nav-large-item-gap); }
+.bar[data-size='small'] { --_item-gap: var(--tr-nav-small-item-gap); }
+.bar[data-size='medium'] { --_item-gap: var(--tr-nav-medium-item-gap); }
+.bar[data-size='large'] { --_item-gap: var(--tr-nav-large-item-gap); }
 
 .list {
   display: flex;

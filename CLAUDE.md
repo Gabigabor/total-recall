@@ -5,7 +5,7 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
 
 ## Where things are
 
-- `packages/tokens/src/ingrid.tokens.json`: every token, in the Ingrid variable format
+- `packages/tokens/src/total-recall.tokens.json`: every token, in the Total Recall variable format
   (taxonomy: `docs/variable-taxonomy.md`).
   `dist/` is generated; never edit it.
 - `packages/icons/icons.json`: semantic icon names → the active set (Remix Icon). `sets/<set>/`
@@ -36,7 +36,7 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
   role-based Inputs names, a Containers collection, shared state/disabled tokens; Buttons stay
   in Inputs for now. Navigation (Tabs, Navigation Bar), Feedback (Badge, Alert,
   Toast) and Data Display (Tag, Tag Group, Table) have their own collections.
-  `multi-project-theming.md` (proposed): Ingrid as versioned packages for several project
+  `multi-project-theming.md` (proposed): Total Recall as versioned packages for several project
   repositories, with token-override themes and narrowing project contracts.
   `layout-grid-breakpoints.md` (decided, steps 1–4 done): Tailwind's breakpoints, a 4/8/12-column
   grid, the Layout collection and Container/Grid/Stack; Figma layout grids still open.
@@ -45,9 +45,9 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
 
 ## Rules
 
-- Components use only their category tokens (`--ingrid-input-…` for Inputs and Buttons,
-  `--ingrid-container-…` for Containers, `--ingrid-nav-…` for Navigation, `--ingrid-feedback-…` for Feedback, `--ingrid-data-…`
-  for Data Display, `--ingrid-layout-…` for Layout), text-style classes and
+- Components use only their category tokens (`--tr-input-…` for Inputs and Buttons,
+  `--tr-container-…` for Containers, `--tr-nav-…` for Navigation, `--tr-feedback-…` for Feedback, `--tr-data-…`
+  for Data Display, `--tr-layout-…` for Layout), text-style classes and
   the **shared semantic tokens** listed in the token JSON (`$extensions["io.updown"].sharedTokens`):
   the focus ring, the state overlays (`colors/state/hover|focus|pressed`, and `inverse/*`) and the
   disabled colours (`colors/state/disabled` fills, `colors/border/disabled` outlines,

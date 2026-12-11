@@ -11,7 +11,7 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   on one line, so the file reads like a table.
 - `pnpm contracts` validates it **(checked)** and generates `<Name>.contract.d.json.ts`, which
   gives the component exact prop types. Commit the generated file; never edit it.
-- **Props** use Ingrid's names where they fit: `appearance` (filled, outlined, text), `variant`
+- **Props** use Total Recall's names where they fit: `appearance` (filled, outlined, text), `variant`
   (primary, neutral, destructive, inverse), `size` (small, medium, large). `figma` is the Figma
   property name (Appearance, Variant, Size) and becomes the Storybook control name.
   `description` is one sentence; write sizes as rem with px: `Small 1.5rem (24px)`.
@@ -89,17 +89,17 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   - **Containers**: elements that hold other content (Card, Accordion, Accordion Item, Side
     Sheet, Modal, Popover, Menu). They use the Containers token collection (`category: containers`).
   - **Navigation**: elements that move between views or places (Tabs, Tab). They use the
-    Navigation token collection (`category: navigation`, `--ingrid-nav-…`).
+    Navigation token collection (`category: navigation`, `--tr-nav-…`).
   - **Feedback**: status marks and messages (Badge, Alert, Toast), with the variants neutral,
     info, success, warning, error. They use the Feedback collection (`category: feedback`,
-    `--ingrid-feedback-…`): `color/{variant}/subtle/*` (alerts), `color/{variant}/inverse/*`
+    `--tr-feedback-…`): `color/{variant}/subtle/*` (alerts), `color/{variant}/inverse/*`
     (toasts: an alert turned inside out, locked to Light mode so the inverse text Button and
     Icon Button read on it) and `color/{variant}/bold/*` (badges).
   - **Data Display**: components that show data (Tag, Tag Group, Table; later Avatar). They
-    use the Data Display collection (`category: data-display`, `--ingrid-data-…`).
+    use the Data Display collection (`category: data-display`, `--tr-data-…`).
   - **Layout** (in the sidebar under Foundation / Layout, next to the Overview page): page layout
     (Container, Grid, Stack). They use the Layout collection
-    (`category: layout`, `--ingrid-layout-…`) and are the only components with media queries.
+    (`category: layout`, `--tr-layout-…`) and are the only components with media queries.
     Their per-breakpoint token bindings name the breakpoint in the property (`gap@md`).
   A new group also goes into `storySort` in `.storybook/preview.tsx`.
 
@@ -139,7 +139,7 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   stories. The component passes `isRequired` to React Aria (required state and validation) and
   to its FormLabel or ControlLabel, which adds an asterisk in the label’s colour, hidden from
   assistive technology. Switches, toggles, buttons and single radios have no Required setting.
-- CSS uses only `var(--ingrid-…)` category tokens, text-style classes and the shared tokens;
+- CSS uses only `var(--tr-…)` category tokens, text-style classes and the shared tokens;
   no raw values **(checked by `pnpm lint:css`)**. Sizes come out of the tokens as rem.
 
 - **Icons** come from `@updown/icons` only: `<Icon name="chevron-down" />`, by semantic name,

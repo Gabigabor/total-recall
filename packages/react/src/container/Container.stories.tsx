@@ -56,7 +56,7 @@ export const Bleed: Story = {
   args: { width: 'bleed' },
   render: (args) => (
     <Container {...args}>
-      <div style={{ padding: '48px 0', background: 'color-mix(in srgb, var(--ingrid-color-primary-default) 18%, transparent)' }}>
+      <div style={{ padding: '48px 0', background: 'color-mix(in srgb, var(--tr-color-primary-default) 18%, transparent)' }}>
         <Container>
           <DemoBox>A full-width band; the text inside sits in a contained Container</DemoBox>
         </Container>

@@ -65,7 +65,7 @@ export function checkOnColours(doc) {
 
 // ---- CLI --------------------------------------------------------------------------------------
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const file = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/ingrid.tokens.json');
+  const file = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/total-recall.tokens.json');
   const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
   const results = checkOnColours(doc);
   const wrong = results.filter((r) => !r.ok);

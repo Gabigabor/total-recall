@@ -1,8 +1,8 @@
 // Checks every component stylesheet in packages/react/src:
-//   1. each var(--ingrid-…) exists in the token JSON;
+//   1. each var(--tr-…) exists in the token JSON;
 //   2. it is a category token (tier 3, e.g. Inputs) or one of the shared tokens (focus ring,
 //      state overlays, disabled colours, listed in the token JSON) —
-//      never a primitive or another semantic token (Ingrid taxonomy);
+//      never a primitive or another semantic token (Total Recall taxonomy);
 //   3. there are no raw design values (hex/rgb/hsl colours, px/rem/em sizes);
 //   4. media and container queries use only breakpoint and container sizes (Sizes
 //      breakpoint/* and container/*, written in rem), and media queries appear only in Layout
@@ -11,7 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const doc = JSON.parse(fs.readFileSync('packages/tokens/src/ingrid.tokens.json', 'utf8'));
+const doc = JSON.parse(fs.readFileSync('packages/tokens/src/total-recall.tokens.json', 'utf8'));
 const SEMANTIC_OR_PRIMITIVE = new Set(['primitives', 'colors', 'opacity', 'sizes', 'typography']);
 // Shared semantic tokens (focus ring, state overlays, disabled colours), from the token JSON.
 const SHARED = new Set(doc.$extensions['io.updown'].sharedTokens);
@@ -56,7 +56,7 @@ for (const file of files) {
   const css = fs.readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '));
   css.split('\n').forEach((line, i) => {
     const where = `${file}:${i + 1}`;
-    for (const [, name] of line.matchAll(/var\((--ingrid-[a-z0-9-]+)/g)) {
+    for (const [, name] of line.matchAll(/var\((--tr-[a-z0-9-]+)/g)) {
       const token = tokenByCss.get(name);
       if (!token) problems.push(`${where}  ${name} is not a token`);
       else if (SEMANTIC_OR_PRIMITIVE.has(token.split('.')[0]) && !SHARED.has(token)) {

@@ -9,25 +9,25 @@
 .container {
   box-sizing: border-box;
   width: 100%;
-  max-width: calc(var(--ingrid-layout-max-width) + var(--_margin) * 2);
+  max-width: calc(var(--tr-layout-max-width) + var(--_margin) * 2);
   margin-inline: auto;
   padding-inline: var(--_margin);
-  --_margin: var(--ingrid-layout-base-margin);
+  --_margin: var(--tr-layout-base-margin);
 }
 @media (width >= 40rem) {
-  .container { --_margin: var(--ingrid-layout-sm-margin); }
+  .container { --_margin: var(--tr-layout-sm-margin); }
 }
 @media (width >= 48rem) {
-  .container { --_margin: var(--ingrid-layout-md-margin); }
+  .container { --_margin: var(--tr-layout-md-margin); }
 }
 @media (width >= 64rem) {
-  .container { --_margin: var(--ingrid-layout-lg-margin); }
+  .container { --_margin: var(--tr-layout-lg-margin); }
 }
 @media (width >= 80rem) {
-  .container { --_margin: var(--ingrid-layout-xl-margin); }
+  .container { --_margin: var(--tr-layout-xl-margin); }
 }
 @media (width >= 96rem) {
-  .container { --_margin: var(--ingrid-layout-2xl-margin); }
+  .container { --_margin: var(--tr-layout-2xl-margin); }
 }
 
 /* Full: the page margins, no max width. Bleed: edge to edge. */

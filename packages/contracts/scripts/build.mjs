@@ -9,7 +9,7 @@
 //   3. only the category collection, text styles and the shared tokens (focus ring, state
 //      overlays, disabled colours) are used;
 //   4. every binding applies to at least one combination (no dead bindings);
-//   5. <Name>.module.css uses exactly the --ingrid- tokens the contract lists, no more, no less;
+//   5. <Name>.module.css uses exactly the --tr- tokens the contract lists, no more, no less;
 //   6. <Name>.stories.tsx exists, exports Playground and has the contract's title;
 //   7. every anatomy part is marked with data-part="<part>" in <Name>.tsx (or handed on as
 //      'data-part': '<part>'), and every rule
@@ -44,7 +44,7 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '../../..');
 const COMPONENTS = path.join(repo, 'packages/react/src');
-const TOKENS = path.join(repo, 'packages/tokens/src/ingrid.tokens.json');
+const TOKENS = path.join(repo, 'packages/tokens/src/total-recall.tokens.json');
 const OUT = path.resolve(here, '../dist/contracts.json');
 
 // ---- tokens ---------------------------------------------------------------------------------
@@ -57,7 +57,7 @@ const DISABLED = new Set(['colors.state.disabled', 'colors.border.disabled', 'co
 const meta = doc.$extensions['com.figma'];
 const collectionKeys = new Set(meta.collections.map((c) => c.key));
 const textStyles = new Set(meta.textStyles.map((s) => s.name));
-const cssOf = new Map(); // dotted path -> --ingrid-…
+const cssOf = new Map(); // dotted path -> --tr-…
 const walk = (node, trail) => {
   for (const [k, v] of Object.entries(node)) {
     if (k.startsWith('$') || !v || typeof v !== 'object') continue;
@@ -199,7 +199,7 @@ for (const file of files.sort()) {
   if (!fs.existsSync(cssFile)) err(`missing ${name}.module.css`);
   else {
     const css = fs.readFileSync(cssFile, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-    const inCss = new Set([...css.matchAll(/var\((--ingrid-[a-z0-9-]+)/g)].map((m) => m[1]));
+    const inCss = new Set([...css.matchAll(/var\((--tr-[a-z0-9-]+)/g)].map((m) => m[1]));
     for (const v of inCss) if (!resolved.has(v)) err(`${name}.module.css uses ${v}, which the contract does not list`);
     for (const v of resolved.keys()) if (!inCss.has(v)) err(`contract lists ${v} (${resolved.get(v)}), but ${name}.module.css never uses it`);
   }

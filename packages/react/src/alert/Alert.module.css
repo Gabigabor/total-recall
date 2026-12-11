@@ -8,10 +8,10 @@
   box-sizing: border-box;
   display: flex;
   align-items: flex-start;
-  gap: var(--ingrid-feedback-gap);
-  padding: var(--ingrid-feedback-padding);
-  border: var(--ingrid-feedback-border-width) solid var(--_border);
-  border-radius: var(--ingrid-feedback-border-radius);
+  gap: var(--tr-feedback-gap);
+  padding: var(--tr-feedback-padding);
+  border: var(--tr-feedback-border-width) solid var(--_border);
+  border-radius: var(--tr-feedback-border-radius);
   background: var(--_bg);
   color: var(--_content);
 }
@@ -19,8 +19,8 @@
 .icon {
   display: inline-flex;
   flex: none;
-  width: var(--ingrid-feedback-icon-size);
-  height: var(--ingrid-feedback-icon-size);
+  width: var(--tr-feedback-icon-size);
+  height: var(--tr-feedback-icon-size);
   color: var(--_content);
 }
 .icon > svg {
@@ -33,7 +33,7 @@
   flex: 1;
   min-width: 0;
   flex-direction: column;
-  gap: var(--ingrid-feedback-stack-gap);
+  gap: var(--tr-feedback-stack-gap);
 }
 
 .title,
@@ -47,27 +47,27 @@
 }
 
 .alert[data-variant='neutral'] {
-  --_bg: var(--ingrid-feedback-neutral-subtle-background);
-  --_border: var(--ingrid-feedback-neutral-subtle-border);
-  --_content: var(--ingrid-feedback-neutral-subtle-content);
+  --_bg: var(--tr-feedback-neutral-subtle-background);
+  --_border: var(--tr-feedback-neutral-subtle-border);
+  --_content: var(--tr-feedback-neutral-subtle-content);
 }
 .alert[data-variant='info'] {
-  --_bg: var(--ingrid-feedback-info-subtle-background);
-  --_border: var(--ingrid-feedback-info-subtle-border);
-  --_content: var(--ingrid-feedback-info-subtle-content);
+  --_bg: var(--tr-feedback-info-subtle-background);
+  --_border: var(--tr-feedback-info-subtle-border);
+  --_content: var(--tr-feedback-info-subtle-content);
 }
 .alert[data-variant='success'] {
-  --_bg: var(--ingrid-feedback-success-subtle-background);
-  --_border: var(--ingrid-feedback-success-subtle-border);
-  --_content: var(--ingrid-feedback-success-subtle-content);
+  --_bg: var(--tr-feedback-success-subtle-background);
+  --_border: var(--tr-feedback-success-subtle-border);
+  --_content: var(--tr-feedback-success-subtle-content);
 }
 .alert[data-variant='warning'] {
-  --_bg: var(--ingrid-feedback-warning-subtle-background);
-  --_border: var(--ingrid-feedback-warning-subtle-border);
-  --_content: var(--ingrid-feedback-warning-subtle-content);
+  --_bg: var(--tr-feedback-warning-subtle-background);
+  --_border: var(--tr-feedback-warning-subtle-border);
+  --_content: var(--tr-feedback-warning-subtle-content);
 }
 .alert[data-variant='error'] {
-  --_bg: var(--ingrid-feedback-error-subtle-background);
-  --_border: var(--ingrid-feedback-error-subtle-border);
-  --_content: var(--ingrid-feedback-error-subtle-content);
+  --_bg: var(--tr-feedback-error-subtle-background);
+  --_border: var(--tr-feedback-error-subtle-border);
+  --_content: var(--tr-feedback-error-subtle-content);
 }

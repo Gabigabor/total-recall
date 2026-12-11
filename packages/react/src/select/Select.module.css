@@ -9,15 +9,15 @@
  */
 
 .select {
-  --_border: var(--ingrid-input-border-default);
-  --_value: var(--ingrid-input-content-default);
-  --_placeholder: var(--ingrid-input-content-placeholder);
+  --_border: var(--tr-input-border-default);
+  --_value: var(--tr-input-content-default);
+  --_placeholder: var(--tr-input-content-placeholder);
   --_overlay: transparent;
 
   /* Label, field and helper text: FormLabel and FormHelperText bring their own colours. */
   display: inline-flex;
   flex-direction: column;
-  gap: var(--ingrid-input-stack-gap);
+  gap: var(--tr-input-stack-gap);
 }
 
 .field {
@@ -29,9 +29,9 @@
   height: var(--_height);
   margin: 0;
   padding: 0 var(--_padding-x);
-  border: var(--ingrid-input-border-width) solid var(--_border);
-  border-radius: var(--ingrid-input-border-radius);
-  background: var(--ingrid-input-surface-default);
+  border: var(--tr-input-border-width) solid var(--_border);
+  border-radius: var(--tr-input-border-radius);
+  background: var(--tr-input-surface-default);
   color: var(--_value);
   font: inherit;
   text-align: start;
@@ -43,7 +43,7 @@
 /* State overlay: its own layer over the field (border included). */
 .overlay {
   position: absolute;
-  inset: calc(var(--ingrid-input-border-width) * -1);
+  inset: calc(var(--tr-input-border-width) * -1);
   border-radius: inherit;
   background: var(--_overlay);
   pointer-events: none;
@@ -78,9 +78,9 @@
 /* Focus ring: its own layer outside the field, shown only on keyboard focus. */
 .focusRing {
   position: absolute;
-  inset: calc((var(--ingrid-input-border-width) + var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width)) * -1);
-  border: var(--ingrid-focus-ring-width) solid var(--ingrid-color-focus-ring);
-  border-radius: calc(var(--ingrid-input-border-radius) + var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width));
+  inset: calc((var(--tr-input-border-width) + var(--tr-focus-ring-offset) + var(--tr-focus-ring-width)) * -1);
+  border: var(--tr-focus-ring-width) solid var(--tr-color-focus-ring);
+  border-radius: calc(var(--tr-input-border-radius) + var(--tr-focus-ring-offset) + var(--tr-focus-ring-width));
   pointer-events: none;
   display: none;
 }
@@ -90,38 +90,38 @@
 
 /* ---- Size ---------------------------------------------------------------------------- */
 .select[data-size='small'] {
-  --_height: var(--ingrid-input-small-height);
-  --_padding-x: var(--ingrid-input-small-padding-x);
-  --_gap: var(--ingrid-input-small-gap);
-  --_icon: var(--ingrid-input-small-icon-size);
+  --_height: var(--tr-input-small-height);
+  --_padding-x: var(--tr-input-small-padding-x);
+  --_gap: var(--tr-input-small-gap);
+  --_icon: var(--tr-input-small-icon-size);
 }
 .select[data-size='medium'] {
-  --_height: var(--ingrid-input-medium-height);
-  --_padding-x: var(--ingrid-input-medium-padding-x);
-  --_gap: var(--ingrid-input-medium-gap);
-  --_icon: var(--ingrid-input-medium-icon-size);
+  --_height: var(--tr-input-medium-height);
+  --_padding-x: var(--tr-input-medium-padding-x);
+  --_gap: var(--tr-input-medium-gap);
+  --_icon: var(--tr-input-medium-icon-size);
 }
 .select[data-size='large'] {
-  --_height: var(--ingrid-input-large-height);
-  --_padding-x: var(--ingrid-input-large-padding-x);
-  --_gap: var(--ingrid-input-large-gap);
-  --_icon: var(--ingrid-input-large-icon-size);
+  --_height: var(--tr-input-large-height);
+  --_padding-x: var(--tr-input-large-padding-x);
+  --_gap: var(--tr-input-large-gap);
+  --_icon: var(--tr-input-large-icon-size);
 }
 
 /* ---- Invalid, states (later rules win: focus < hover < pressed) ------------------------- */
 .select[data-invalid] {
-  --_border: var(--ingrid-input-border-error);
+  --_border: var(--tr-input-border-error);
 }
-.field[data-focus-visible] { --_overlay: var(--ingrid-color-state-focus); }
-.field[data-hovered] { --_overlay: var(--ingrid-color-state-hover); }
-.field[data-pressed] { --_overlay: var(--ingrid-color-state-pressed); }
+.field[data-focus-visible] { --_overlay: var(--tr-color-state-focus); }
+.field[data-hovered] { --_overlay: var(--tr-color-state-hover); }
+.field[data-pressed] { --_overlay: var(--tr-color-state-pressed); }
 
 /* Disabled: two attributes, so it outranks the rules above. */
 .select[data-disabled][data-size] {
-  --_value: var(--ingrid-color-surface-on-surface-disabled);
-  --_placeholder: var(--ingrid-color-surface-on-surface-disabled);
-  --_icon-color: var(--ingrid-color-surface-on-surface-disabled);
-  --_border: var(--ingrid-color-border-disabled);
+  --_value: var(--tr-color-surface-on-surface-disabled);
+  --_placeholder: var(--tr-color-surface-on-surface-disabled);
+  --_icon-color: var(--tr-color-surface-on-surface-disabled);
+  --_border: var(--tr-color-border-disabled);
 }
 .select[data-disabled] .field {
   --_overlay: transparent;

@@ -12,9 +12,9 @@
   box-sizing: border-box;
   max-width: 100%;
   overflow: auto;
-  border: var(--ingrid-data-border-width) solid var(--ingrid-data-border-default);
-  border-radius: var(--ingrid-data-container-radius);
-  background: var(--ingrid-data-surface-default);
+  border: var(--tr-data-border-width) solid var(--tr-data-border-default);
+  border-radius: var(--tr-data-container-radius);
+  background: var(--tr-data-surface-default);
 }
 
 .table {
@@ -26,7 +26,7 @@
 
 /* ---- Header ---------------------------------------------------------------------------- */
 .header {
-  background: var(--ingrid-data-surface-header);
+  background: var(--tr-data-surface-header);
 }
 
 .column {
@@ -34,8 +34,8 @@
   box-sizing: border-box;
   height: var(--_row-height);
   padding: 0 var(--_padding-x);
-  border-bottom: var(--ingrid-data-border-width) solid var(--ingrid-data-border-default);
-  color: var(--ingrid-data-content-subtle);
+  border-bottom: var(--tr-data-border-width) solid var(--tr-data-border-default);
+  color: var(--tr-data-content-subtle);
   text-align: start;
   white-space: nowrap;
   outline: none;
@@ -44,8 +44,8 @@
   cursor: pointer;
 }
 .column[data-focus-visible] {
-  outline: var(--ingrid-focus-ring-width) solid var(--ingrid-color-focus-ring);
-  outline-offset: calc(var(--ingrid-focus-ring-width) * -1);
+  outline: var(--tr-focus-ring-width) solid var(--tr-color-focus-ring);
+  outline-offset: calc(var(--tr-focus-ring-width) * -1);
 }
 
 .columnInner {
@@ -65,7 +65,7 @@
   flex: none;
   width: var(--_icon);
   height: var(--_icon);
-  color: var(--ingrid-data-content-subtle);
+  color: var(--tr-data-content-subtle);
 }
 .sortIcon > svg {
   width: 100%;
@@ -78,16 +78,16 @@
   top: 0;
   bottom: 0;
   inset-inline-end: 0;
-  width: var(--ingrid-data-handle-width);
-  background: linear-gradient(var(--ingrid-data-border-default), var(--ingrid-data-border-default)) center / var(--ingrid-data-border-width) 60% no-repeat;
+  width: var(--tr-data-handle-width);
+  background: linear-gradient(var(--tr-data-border-default), var(--tr-data-border-default)) center / var(--tr-data-border-width) 60% no-repeat;
   cursor: col-resize;
   touch-action: none;
   outline: none;
 }
 .resizer[data-focus-visible],
 .resizer[data-resizing] {
-  background-image: linear-gradient(var(--ingrid-color-focus-ring), var(--ingrid-color-focus-ring));
-  background-size: var(--ingrid-focus-ring-width) 100%;
+  background-image: linear-gradient(var(--tr-color-focus-ring), var(--tr-color-focus-ring));
+  background-size: var(--tr-focus-ring-width) 100%;
 }
 
 /* The selection column: one row height wide, the Checkbox centred. Two classes, so it outranks
@@ -102,14 +102,14 @@
 
 /* ---- Rows and cells -------------------------------------------------------------------- */
 .row {
-  --_row-bg: var(--ingrid-data-surface-default);
+  --_row-bg: var(--tr-data-surface-default);
   --_overlay: transparent;
   --_highlight: transparent;
-  --_content: var(--ingrid-data-content-default);
+  --_content: var(--tr-data-content-default);
   outline: none;
 }
 .table[data-striped] .row:nth-child(even) {
-  --_row-bg: var(--ingrid-data-surface-striped);
+  --_row-bg: var(--tr-data-surface-striped);
 }
 .row[data-href],
 .row[data-selection-mode],
@@ -121,7 +121,7 @@
   box-sizing: border-box;
   height: var(--_row-height);
   padding: 0 var(--_padding-x);
-  border-bottom: var(--ingrid-data-border-width) solid var(--ingrid-data-border-default);
+  border-bottom: var(--tr-data-border-width) solid var(--tr-data-border-default);
   background-color: var(--_row-bg);
   background-image: linear-gradient(var(--_overlay), var(--_overlay)), linear-gradient(var(--_highlight), var(--_highlight));
   color: var(--_content);
@@ -131,20 +131,20 @@
   border-bottom: 0;
 }
 
-.row[data-selected] { --_highlight: var(--ingrid-data-highlight-background); }
-.row[data-focus-visible] { --_overlay: var(--ingrid-color-state-focus); }
-.row[data-hovered] { --_overlay: var(--ingrid-color-state-hover); }
+.row[data-selected] { --_highlight: var(--tr-data-highlight-background); }
+.row[data-focus-visible] { --_overlay: var(--tr-color-state-focus); }
+.row[data-hovered] { --_overlay: var(--tr-color-state-hover); }
 
 /* Focus ring: inside the row (or cell), so it isn't cut off by the scroll container. */
 .row[data-focus-visible],
 .cell[data-focus-visible] {
-  outline: var(--ingrid-focus-ring-width) solid var(--ingrid-color-focus-ring);
-  outline-offset: calc(var(--ingrid-focus-ring-width) * -1);
+  outline: var(--tr-focus-ring-width) solid var(--tr-color-focus-ring);
+  outline-offset: calc(var(--tr-focus-ring-width) * -1);
 }
 
 .row[data-disabled] {
   --_overlay: transparent;
-  --_content: var(--ingrid-color-surface-on-surface-disabled);
+  --_content: var(--tr-color-surface-on-surface-disabled);
   cursor: not-allowed;
 }
 
@@ -157,22 +157,22 @@
   justify-content: center;
   min-height: var(--_row-height);
   padding: 0 var(--_padding-x);
-  color: var(--ingrid-data-content-subtle);
+  color: var(--tr-data-content-subtle);
 }
 
 /* ---- Size ----------------------------------------------------------------------------- */
 .container[data-size='small'] {
-  --_row-height: var(--ingrid-data-small-row-height);
-  --_padding-x: var(--ingrid-data-small-cell-padding-x);
-  --_icon: var(--ingrid-data-small-icon-size);
+  --_row-height: var(--tr-data-small-row-height);
+  --_padding-x: var(--tr-data-small-cell-padding-x);
+  --_icon: var(--tr-data-small-icon-size);
 }
 .container[data-size='medium'] {
-  --_row-height: var(--ingrid-data-medium-row-height);
-  --_padding-x: var(--ingrid-data-medium-cell-padding-x);
-  --_icon: var(--ingrid-data-medium-icon-size);
+  --_row-height: var(--tr-data-medium-row-height);
+  --_padding-x: var(--tr-data-medium-cell-padding-x);
+  --_icon: var(--tr-data-medium-icon-size);
 }
 .container[data-size='large'] {
-  --_row-height: var(--ingrid-data-large-row-height);
-  --_padding-x: var(--ingrid-data-large-cell-padding-x);
-  --_icon: var(--ingrid-data-large-icon-size);
+  --_row-height: var(--tr-data-large-row-height);
+  --_padding-x: var(--tr-data-large-cell-padding-x);
+  --_icon: var(--tr-data-large-icon-size);
 }

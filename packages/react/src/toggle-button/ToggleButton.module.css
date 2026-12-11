@@ -9,8 +9,8 @@
 
 .toggle {
   --_bg: transparent;
-  --_border: var(--ingrid-input-neutral-outlined-border);
-  --_label: var(--ingrid-input-neutral-outlined-label);
+  --_border: var(--tr-input-neutral-outlined-border);
+  --_label: var(--tr-input-neutral-outlined-label);
   --_overlay: transparent;
 
   position: relative;
@@ -24,9 +24,9 @@
   margin: 0;
   padding: 0 var(--_padding-x);
   border: 0;
-  border-radius: var(--ingrid-input-border-radius);
+  border-radius: var(--tr-input-border-radius);
   /* Inside stroke, like Button: it doesn't change the size. */
-  box-shadow: inset 0 0 0 var(--ingrid-input-border-width) var(--_border);
+  box-shadow: inset 0 0 0 var(--tr-input-border-width) var(--_border);
   background: var(--_bg);
   color: var(--_label);
   white-space: nowrap;
@@ -68,9 +68,9 @@
 /* Focus ring: its own layer outside the border, shown only on keyboard focus. */
 .focusRing {
   position: absolute;
-  inset: calc((var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width)) * -1);
-  border: var(--ingrid-focus-ring-width) solid var(--ingrid-color-focus-ring);
-  border-radius: calc(var(--ingrid-input-border-radius) + var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width));
+  inset: calc((var(--tr-focus-ring-offset) + var(--tr-focus-ring-width)) * -1);
+  border: var(--tr-focus-ring-width) solid var(--tr-color-focus-ring);
+  border-radius: calc(var(--tr-input-border-radius) + var(--tr-focus-ring-offset) + var(--tr-focus-ring-width));
   pointer-events: none;
   display: none;
 }
@@ -80,44 +80,44 @@
 
 /* ---- Size ----------------------------------------------------------------------------- */
 .toggle[data-size='small'] {
-  --_height: var(--ingrid-input-small-height);
-  --_padding-x: var(--ingrid-input-small-padding-x);
-  --_gap: var(--ingrid-input-small-gap);
-  --_icon: var(--ingrid-input-small-icon-size);
+  --_height: var(--tr-input-small-height);
+  --_padding-x: var(--tr-input-small-padding-x);
+  --_gap: var(--tr-input-small-gap);
+  --_icon: var(--tr-input-small-icon-size);
 }
 .toggle[data-size='medium'] {
-  --_height: var(--ingrid-input-medium-height);
-  --_padding-x: var(--ingrid-input-medium-padding-x);
-  --_gap: var(--ingrid-input-medium-gap);
-  --_icon: var(--ingrid-input-medium-icon-size);
+  --_height: var(--tr-input-medium-height);
+  --_padding-x: var(--tr-input-medium-padding-x);
+  --_gap: var(--tr-input-medium-gap);
+  --_icon: var(--tr-input-medium-icon-size);
 }
 .toggle[data-size='large'] {
-  --_height: var(--ingrid-input-large-height);
-  --_padding-x: var(--ingrid-input-large-padding-x);
-  --_gap: var(--ingrid-input-large-gap);
-  --_icon: var(--ingrid-input-large-icon-size);
+  --_height: var(--tr-input-large-height);
+  --_padding-x: var(--tr-input-large-padding-x);
+  --_gap: var(--tr-input-large-gap);
+  --_icon: var(--tr-input-large-icon-size);
 }
 
 /* ---- Selected --------------------------------------------------------------------------- */
 .toggle[data-selected] {
-  --_bg: var(--ingrid-input-selected-background);
-  --_border: var(--ingrid-input-selected-border);
-  --_label: var(--ingrid-input-selected-label);
+  --_bg: var(--tr-input-selected-background);
+  --_border: var(--tr-input-selected-border);
+  --_label: var(--tr-input-selected-label);
 }
 
 /* ---- States (later rules win: focus < hover < pressed) ---------------------------------- */
-.toggle[data-focus-visible] { --_overlay: var(--ingrid-color-state-focus); }
-.toggle[data-hovered] { --_overlay: var(--ingrid-color-state-hover); }
-.toggle[data-pressed] { --_overlay: var(--ingrid-color-state-pressed); }
+.toggle[data-focus-visible] { --_overlay: var(--tr-color-state-focus); }
+.toggle[data-hovered] { --_overlay: var(--tr-color-state-hover); }
+.toggle[data-pressed] { --_overlay: var(--tr-color-state-pressed); }
 
 /* Disabled: two attributes, so it outranks the rules above. */
 .toggle[data-disabled][data-size] {
   --_overlay: transparent;
-  --_border: var(--ingrid-color-border-disabled);
-  --_label: var(--ingrid-color-surface-on-surface-disabled);
-  --_icon-color: var(--ingrid-color-surface-on-surface-disabled);
+  --_border: var(--tr-color-border-disabled);
+  --_label: var(--tr-color-surface-on-surface-disabled);
+  --_icon-color: var(--tr-color-surface-on-surface-disabled);
   cursor: not-allowed;
 }
 .toggle[data-disabled][data-selected] {
-  --_bg: var(--ingrid-color-state-disabled);
+  --_bg: var(--tr-color-state-disabled);
 }

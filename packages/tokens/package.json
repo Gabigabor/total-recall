@@ -2,7 +2,7 @@
   "name": "@updown/tokens",
   "version": "0.1.0",
   "private": true,
-  "description": "Design tokens in the Ingrid variable format. This JSON is the source of truth; Figma variables are generated from it.",
+  "description": "Design tokens in the Total Recall variable format. This JSON is the source of truth; Figma variables are generated from it.",
   "type": "module",
   "main": "dist/tokens.js",
   "types": "dist/tokens.d.ts",
@@ -13,7 +13,7 @@
     },
     "./tokens.css": "./dist/tokens.css",
     "./text-styles.css": "./dist/text-styles.css",
-    "./ingrid.tokens.json": "./src/ingrid.tokens.json"
+    "./total-recall.tokens.json": "./src/total-recall.tokens.json"
   },
   "files": [
     "dist",
