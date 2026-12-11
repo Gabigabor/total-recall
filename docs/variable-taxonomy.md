@@ -330,7 +330,7 @@ for now.
 A few roles are identical in every component and every category, so components use these
 semantic tokens directly instead of through a category alias. This is the only exception to
 "components use category tokens". No category collection repeats them. The list lives in the
-token JSON, in `$extensions["io.updown"].sharedTokens`.
+token JSON, in `$extensions["io.total-recall"].sharedTokens`.
 
 | Role | Token | Used for |
 | --- | --- | --- |

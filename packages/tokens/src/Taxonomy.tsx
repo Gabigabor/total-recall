@@ -9,7 +9,7 @@ type Leaf = { path: string[]; type: string; value: unknown; css: string; scopes:
 const figma = (doc as Json).$extensions['com.figma'];
 const collections: { key: string; name: string; modes: string[] }[] = figma.collections;
 const textStyleCount: number = figma.textStyles.length;
-const shared: string[] = (doc as Json).$extensions['io.updown'].sharedTokens;
+const shared: string[] = (doc as Json).$extensions['io.total-recall'].sharedTokens;
 
 const TIER: Record<string, 1 | 2 | 3> = { primitives: 1, colors: 2, opacity: 2, sizes: 2, typography: 2 };
 const tierOf = (key: string) => TIER[key] ?? 3;

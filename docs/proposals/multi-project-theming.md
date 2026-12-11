@@ -13,7 +13,7 @@ its own, narrower rules, including per component, but never break Total Recall's
 
 ## Terms
 
-- **Core**: this repository (`updown`): tokens, icons, contracts, React components, Storybook,
+- **Core**: this repository (`total-recall`): tokens, icons, contracts, React components, Storybook,
   validators, conventions and skills.
 - **Project**: a product repository that depends on the core.
 - **Theme**: a project's token overrides.
@@ -30,7 +30,7 @@ The core publishes its workspace packages as versioned npm packages (GitHub Pack
 | `@total-recall/icons` | The icon set and `<Icon>` |
 | `@total-recall/contracts` | The contract schema, the contracts of every component and the validators |
 | `@total-recall/react` | The components and their CSS Modules |
-| `@total-recall/devkit` (new) | The `updown` CLI (`updown check`, `updown theme …`), the Storybook preset, the conventions and the Claude skills |
+| `@total-recall/devkit` (new) | The `total-recall` CLI (`total-recall check`, `total-recall theme …`), the Storybook preset, the conventions and the Claude skills |
 
 Releases follow semantic versioning, decided by what a change does to a project:
 
@@ -89,7 +89,7 @@ may get a project note appended.
 
 ### Building
 
-`updown theme build` merges the core token JSON with the theme and writes the project's
+`total-recall theme build` merges the core token JSON with the theme and writes the project's
 `tokens.css` (and the merged JSON for Figma). Because the core's CSS is a chain of aliases
 (`--tr-input-primary-filled-background` → `--tr-color-primary-default` →
 `--tr-color-violet-600`), a theme that changes a primitive or a semantic alias reaches every component without
@@ -105,9 +105,9 @@ theme's `on-<group>` values follow, so labels and icons keep their contrast.
 | New component, prop or fix | Arrives with the package update and uses the project's values |
 | Changed value of a token the project overrides | The project's value stays |
 | Changed value of a token the project doesn't override | Follows the core (see decision A) |
-| Renamed or deleted token (major) | `updown check` names every override that no longer matches a token; the changelog says what replaced it |
+| Renamed or deleted token (major) | `total-recall check` names every override that no longer matches a token; the changelog says what replaced it |
 
-### Theme validation (`updown check`)
+### Theme validation (`total-recall check`)
 
 - Every override path exists in the core.
 - An override keeps the tier rule: a semantic token still aliases a primitive, a category token a
@@ -164,13 +164,13 @@ moves to the core.
 ## 4. Inheriting the rules and the tools
 
 - **Validators**: the core's checks (token taxonomy, contracts, component CSS) move into the
-  `updown` CLI in `@total-recall/devkit`. The core runs the same CLI, so a project and the core can't
+  `total-recall` CLI in `@total-recall/devkit`. The core runs the same CLI, so a project and the core can't
   drift apart.
 - **Storybook**: a preset from `@total-recall/devkit` loads the core's stories from `@total-recall/react`,
   the Tokens and Contract tabs and the Docs page layout, with the project's theme and project
   contracts applied. The project's own components and stories are added beside them.
 - **Template repository**: a GitHub template for new projects with the Storybook setup, an empty
-  `theme.tokens.json`, CI (`updown check`, typecheck, Storybook build, Pages deploy), Dependabot
+  `theme.tokens.json`, CI (`total-recall check`, typecheck, Storybook build, Pages deploy), Dependabot
   and a project `CLAUDE.md`.
 - **Claude rules**: the project's `CLAUDE.md` points to the core's rules (shipped in
   `@total-recall/devkit`) and holds only project rules. The core's skills (`ds-add-token`,
@@ -197,15 +197,15 @@ acme-app/
   src/components/         project components (contract, CSS Module, stories)
   .storybook/             the devkit preset plus project stories
   CLAUDE.md               "follow the Total Recall rules in @total-recall/devkit; project rules below"
-  .github/workflows/      updown check, typecheck, Storybook build and deploy
+  .github/workflows/      total-recall check, typecheck, Storybook build and deploy
 ```
 
 ## 7. Steps
 
 1. **Packages**: make the workspace packages publishable, add Changesets and a release workflow
    to GitHub Packages.
-2. **Devkit**: move the validators into the `updown` CLI; the core runs it in CI.
-3. **Themes**: the merge and `updown theme build`, theme validation, contrast on the merged result.
+2. **Devkit**: move the validators into the `total-recall` CLI; the core runs it in CI.
+3. **Themes**: the merge and `total-recall theme build`, theme validation, contrast on the merged result.
 4. **Project contracts**: the schema, the merge, the narrowing checks, Storybook support.
 5. **Template and a pilot project**: a small repository with a brand colour, one narrowing
    contract and one project component; then a core release to try the full update path.
@@ -214,7 +214,7 @@ acme-app/
 ## Open decisions
 
 - **A. Tokens a project doesn't override**: follow the core (default), or freeze them? Proposed:
-  follow the core, plus an `updown theme freeze` command that writes every current value into the
+  follow the core, plus an `total-recall theme freeze` command that writes every current value into the
   theme, so a project can opt in to freezing and take new tokens only.
 - **B. Registry**: GitHub Packages (private, needs a token in each project) or public npm.
 - **C. Override depth**: allow category overrides, or only primitives and semantic tokens?

@@ -231,7 +231,7 @@
         }
       ]
     },
-    "io.updown": {
+    "io.total-recall": {
       "$description": "Semantic tokens every component may bind directly, from any category collection: the focus ring, the interaction-state overlays and the disabled colours. Everything else a component uses comes from its own category collection.",
       "sharedTokens": [
         "colors.focus-ring",

@@ -14,7 +14,7 @@ import path from 'node:path';
 const doc = JSON.parse(fs.readFileSync('packages/tokens/src/total-recall.tokens.json', 'utf8'));
 const SEMANTIC_OR_PRIMITIVE = new Set(['primitives', 'colors', 'opacity', 'sizes', 'typography']);
 // Shared semantic tokens (focus ring, state overlays, disabled colours), from the token JSON.
-const SHARED = new Set(doc.$extensions['io.updown'].sharedTokens);
+const SHARED = new Set(doc.$extensions['io.total-recall'].sharedTokens);
 
 const tokenByCss = new Map();
 const walk = (node, trail) => {

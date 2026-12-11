@@ -48,7 +48,7 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
 - Components use only their category tokens (`--tr-input-…` for Inputs and Buttons,
   `--tr-container-…` for Containers, `--tr-nav-…` for Navigation, `--tr-feedback-…` for Feedback, `--tr-data-…`
   for Data Display, `--tr-layout-…` for Layout), text-style classes and
-  the **shared semantic tokens** listed in the token JSON (`$extensions["io.updown"].sharedTokens`):
+  the **shared semantic tokens** listed in the token JSON (`$extensions["io.total-recall"].sharedTokens`):
   the focus ring, the state overlays (`colors/state/hover|focus|pressed`, and `inverse/*`) and the
   disabled colours (`colors/state/disabled` fills, `colors/border/disabled` outlines,
   `colors/surface/on-surface/disabled` text and icons, `colors/state/inverse/disabled` on inverse).
@@ -99,7 +99,7 @@ before it whether Storybook must be stopped first (Ctrl+C) and restarted. Includ
 Stop Storybook first (Ctrl+C), then:
 
 ```sh
-cd ~/Documents/updown
+cd ~/Documents/total-recall
 git fetch
 git checkout <branch>
 git pull

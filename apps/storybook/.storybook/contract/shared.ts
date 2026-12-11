@@ -5,7 +5,7 @@ import type { AliasRef } from '../token-value';
 
 export type { Contract, ContractRule };
 
-export const ADDON_ID = 'updown/contract';
+export const ADDON_ID = 'total-recall/contract';
 export const PANEL_ID = `${ADDON_ID}/panel`;
 /** Story -> tab: the bindings for the current combination, or null. */
 export const RESULT_EVENT = `${ADDON_ID}/result`;
