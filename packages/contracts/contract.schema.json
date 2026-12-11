@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Gabigabor/updown/packages/contracts/contract.schema.json",
+  "$id": "https://github.com/Gabigabor/total-recall/packages/contracts/contract.schema.json",
   "title": "Component contract",
   "description": "One file per component (<Name>.contract.json): what the component is, its props and states, and exactly which token each part uses in each combination. Checked by `pnpm contracts`.",
   "type": "object",

@@ -9,7 +9,7 @@ const config: StorybookConfig = {
   staticDirs: ['../public'],
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y'],
   framework: { name: '@storybook/react-vite', options: {} },
-  // GitHub Pages serves the site from /updown/.
+  // GitHub Pages serves the site from /<repository name>/ (now /total-recall/); CI sets STORYBOOK_BASE.
   viteFinal: async (cfg, { configType }) =>
     configType === 'PRODUCTION' && process.env.STORYBOOK_BASE ? { ...cfg, base: process.env.STORYBOOK_BASE } : cfg,
 };
