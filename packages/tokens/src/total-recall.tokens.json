@@ -473,6 +473,23 @@
               }
             }
           }
+        },
+        "950": {
+          "$type": "color",
+          "$value": "#192c00",
+          "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography).",
+          "$extensions": {
+            "com.figma": {
+              "collection": "Primitives",
+              "codeSyntax": {
+                "WEB": "var(--tr-color-brand-950)"
+              },
+              "scopes": [],
+              "modes": {
+                "Value": "#192c00"
+              }
+            }
+          }
         }
       },
       "red": {

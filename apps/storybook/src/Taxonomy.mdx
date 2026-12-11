@@ -40,7 +40,7 @@ Raw values only, named by value. Never used by components; every semantic token 
 | Group | Contents | Naming rule |
 | --- | --- | --- |
 | `color/<palette>/<step>` | 26 Tailwind v4 palettes, converted to sRGB hex | Steps 50, 100–900, 950; 500 is the base |
-| `color/brand/<step>` | Supplementary ramp, only for a primary colour no Tailwind palette gives (unused today) | Steps 50–900 (no 950) |
+| `color/brand/<step>` | Supplementary ramp, only for a primary colour no Tailwind palette gives (unused today) | Steps 50, 100–900, 950 |
 | `color/black`, `white`, `transparent` | Single values | No steps |
 | `size/<step>` | One scale for every dimension: spacing, radius, border, font size, line height, icon and control size | Step = px × 25 (4px = `size/100`, 16px = `size/400`); `size/full` for pills |
 | `opacity/<n>` | 0 to 100 in steps of 5 | Name = the percentage |
@@ -266,7 +266,6 @@ component's CSS and contract, and every description that mentions the old name.
 - **Typography primitives' CSS names omit the group:** `--tr-font-weight-semibold`.
 - **Border width CSS names differ from the group:** `border/default` is
   `--tr-border-width-default`.
-- **The brand ramp has no 950,** so a primary built on it uses 700/800/900 for its faint tints in Dark.
 - **Error is built on 600, not 500,** so white text on it reaches 4.5:1.
 - **Primary is built on violet/600, not 500,** for the same reason (white on it is 5.89:1).
 - **`focus-ring/offset` has no scopes:** Figma can't bind position; it exists for CSS

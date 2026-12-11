@@ -32,12 +32,12 @@ Total Recall has 11 token collections and 15 text styles. Each collection belong
 
 | Collection | Tier | Modes | Groups | Tokens | CSS prefix |
 | --- | --- | --- | --- | --- | --- |
-| Primitives | 1 · Primitive | Value | `color`, `size`, `count`, `opacity`, `typography` | 392 | `--tr-` |
+| Primitives | 1 · Primitive | Value | `color`, `size`, `count`, `opacity`, `typography` | 393 | `--tr-` |
 | Colors | 2 · Semantic | Light, Dark | `surface`, `surface/on-surface`, `primary`, `accent/1`, `accent/2`, `semantic/*`, `border`, `state`, `focus-ring`, `scrim` | 86 | `--tr-color-` |
 | Opacity | 2 · Semantic | Value | `opacity` | 4 | `--tr-` |
 | Sizes | 2 · Semantic | Value | `border`, `border-radius`, `spacing`, `dimension`, `focus-ring`, `panel`, `breakpoint`, `container`, `grid` | 74 | `--tr-` |
 | Typography | 2 · Semantic | Value | `display`, `headline`, `title`, `body`, `label` | 75 | `--tr-` |
-| Inputs | 3 · Category | Value | `color`, `size` | 65 | `--tr-input-` |
+| Inputs | 3 · Category | Value | `color`, `size` | 69 | `--tr-input-` |
 | Containers | 3 · Category | Value | `color`, `opacity`, `size` | 29 | `--tr-container-` |
 | Navigation | 3 · Category | Value | `color`, `size` | 26 | `--tr-nav-` |
 | Feedback | 3 · Category | Value | `color`, `size` | 48 | `--tr-feedback-` |
@@ -58,7 +58,7 @@ Primitives hold raw values only. They are never applied in designs directly; eve
 | Group | Contents | Naming rule |
 | --- | --- | --- |
 | `color/<palette>/<step>` | 26 Tailwind v4 palettes (red … rose, slate … taupe), converted from OKLCH to sRGB hex | Steps 50, 100–900, 950; 500 is the base of each ramp |
-| `color/brand/<step>` | A supplementary ramp for a primary colour that no Tailwind palette gives. Only used when primary is built on it (today it isn’t: primary is violet) | Steps 50–900 (no 950) |
+| `color/brand/<step>` | A supplementary ramp for a primary colour that no Tailwind palette gives. Only used when primary is built on it (today it isn’t: primary is violet) | Steps 50, 100–900, 950, like the Tailwind palettes |
 | `color/black`, `color/white`, `color/transparent` | Solid black and white; fully transparent white | Single values, no steps |
 | `size/<step>` | One scale for every dimension: spacing, radius, border, font size, line height, icon and control size | Step = px × 25 (4px = `size/100`, 16px = `size/400`); `size/full` = 9999 for pills |
 | `opacity/<n>` | 0 to 100 in steps of 5 | Name = the percentage |
@@ -111,9 +111,9 @@ Every colour group (`primary`, `accent/*`, `semantic/*`) has the same six shades
 | `default` | 500 | 500 | The main colour |
 | `lighter` | 400 | 600 | Softer variant |
 | `darker` | 600 | 400 | Stronger variant |
-| `subtle` | 200 | 800 (brand ramp: 700) | Faint tint: selected containers |
-| `subtler` | 100 | 900 (brand ramp: 800) | Fainter tint: banners, alerts, tags |
-| `subtlest` | 50 | 950 (brand ramp: 900) | Faintest tint: large tinted areas |
+| `subtle` | 200 | 800 | Faint tint: selected containers |
+| `subtler` | 100 | 900 | Fainter tint: banners, alerts, tags |
+| `subtlest` | 50 | 950 | Faintest tint: large tinted areas |
 
 Dark-mode rules:
 
@@ -439,7 +439,6 @@ Known exceptions to the rules above:
 
 - **Typography primitives' CSS names omit the group.** `typography/font-weight/semibold` is `--tr-font-weight-semibold`, not `--tr-typography-font-weight-semibold` (15 variables).
 - **Border width CSS names differ from the Figma group.** `border/default` in Sizes is `--tr-border-width-default` (4 variables).
-- **The brand ramp has no 950,** so when primary is built on it, its faint tints in Dark mode use 700/800/900 instead of 800/900/950.
 - **Error is built on 600, not 500.** semantic/error/default is red/600 in both modes, lighter is 500/700 and darker is 700/500 (Light/Dark), and on-error is white. White on red/600 is 4.77:1; white on red/500 would only be 3.81:1. White on error/lighter (Light) and error/darker (Dark) is 3.81:1, so use those two for fills without text.
 - **Primary is built on violet/600, not 500.** primary/default is violet/600 in both modes, lighter is 500/700 and darker is 700/500 (Light/Dark), and on-primary is white. White on violet/600 is 5.89:1; on violet/500 it would only be 4.4:1. White on primary/lighter (Light) and primary/darker (Dark) is 4.4:1, so use those two for fills without text.
 - **The brand ramp is out of order at 300/400:** `brand/300` (#a9d354) is darker than `brand/400` (#a4df2b).
