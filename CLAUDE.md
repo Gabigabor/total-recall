@@ -76,6 +76,8 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
 - Every contract, story file and Docs page follows `docs/storybook-conventions.md` (Button is
   the reference implementation). Change that file first when a convention changes.
 - Never rename or delete a token, icon name, prop or variant without asking: both are breaking changes.
+- The Figma file is [Total Recall](https://www.figma.com/design/v6m6whiSZfEy1w948JjJBr/Total-Recall)
+  (file key `v6m6whiSZfEy1w948JjJBr`); `ds-sync-figma` builds into it.
 - Figma is on the Professional plan: no Variables REST API, no Code Connect. Figma writes go
   through the Plugin API only.
 
