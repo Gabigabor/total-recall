@@ -24,7 +24,7 @@ jobs:
         run: pnpm check
       - name: Generated contract types are up to date
         run: git diff --exit-code -- '*.contract.d.json.ts' || (echo "Run pnpm contracts and commit the generated .d.json.ts files." && exit 1)
-      - name: Generated zeroheight token files are up to date
+      - name: Generated zeroheight token file is up to date
         run: git diff --exit-code -- packages/tokens/zeroheight || (echo "Run pnpm tokens and commit packages/tokens/zeroheight." && exit 1)
       - name: Generated icon data is up to date
         run: git diff --exit-code -- packages/icons/src/generated || (echo "Run pnpm icons and commit packages/icons/src/generated." && exit 1)
