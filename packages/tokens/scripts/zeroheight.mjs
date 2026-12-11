@@ -1,21 +1,21 @@
-// Builds the token files zeroheight imports, from the source of truth.
+// Builds the token file zeroheight imports, from the source of truth.
 //
-//   src/total-recall.tokens.json  ->  zeroheight/total-recall.tokens.json       every token, Light mode
-//                                     zeroheight/total-recall.dark.tokens.json  Dark colours, with the
-//                                                                               primitives and opacities
-//                                                                               they alias
+//   src/total-recall.tokens.json  ->  zeroheight/total-recall.tokens.json   every token in Light mode, plus
+//                                                                           a colors-dark group: the Colors
+//                                                                           collection in Dark mode
 //
 // zeroheight reads plain W3C tokens: one value per token and no root $extensions. Our JSON keeps the
 // modes and the Figma data in $extensions["com.figma"], so zeroheight would see the Light value only.
-// These files resolve one mode each. Colours made of a colour and an opacity (the state overlays)
+// zeroheight's JSON import has no modes and our plan allows one token set, so this one file resolves
+// the Light mode everywhere and repeats the Colors collection, in Dark mode, as colors-dark. Colours made of a colour and an opacity (the state overlays)
 // can't be an alias in the W3C format, so they get the computed value and their recipe in the
 // description.
 //
-// The files are committed (zeroheight syncs them from GitHub); never edit them. `pnpm tokens`
-// writes them, and CI fails when they are out of date.
+// The file is committed (zeroheight syncs it from GitHub); never edit it. `pnpm tokens` writes it,
+// and CI fails when it is out of date.
 
 const MODE_COLLECTION = 'Colors';
-const DARK_GROUPS = ['primitives', 'opacity', 'colors'];
+const DARK_GROUP = 'colors-dark';
 
 const isToken = (node) => node && typeof node === 'object' && '$value' in node;
 const isRef = (v) => typeof v === 'string' && /^\{[^}]+\}$/.test(v);
@@ -99,16 +99,14 @@ function checkRefs(file, name) {
 }
 
 export function buildZeroheightFiles(doc) {
-  const groups = Object.keys(doc).filter((k) => !k.startsWith('$'));
-  const light = {};
-  const dark = {};
-  for (const g of groups) light[g] = convert(doc, doc[g], 'Light', [g]);
-  for (const g of DARK_GROUPS) dark[g] = convert(doc, doc[g], 'Dark', [g]);
-
-  const files = {
-    'total-recall.tokens.json': light,
-    'total-recall.dark.tokens.json': dark,
-  };
-  for (const [name, file] of Object.entries(files)) checkRefs(file, name);
-  return Object.fromEntries(Object.entries(files).map(([n, f]) => [n, `${JSON.stringify(f, null, 2)}\n`]));
+  if (DARK_GROUP in doc) throw new Error(`zeroheight: the token JSON already has a ${DARK_GROUP} group`);
+  const file = {};
+  for (const g of Object.keys(doc)) {
+    if (g.startsWith('$')) continue;
+    file[g] = convert(doc, doc[g], 'Light', [g]);
+    if (g === 'colors') file[DARK_GROUP] = convert(doc, doc[g], 'Dark', [DARK_GROUP]);
+  }
+  const name = 'total-recall.tokens.json';
+  checkRefs(file, name);
+  return { [name]: `${JSON.stringify(file, null, 2)}\n` };
 }
