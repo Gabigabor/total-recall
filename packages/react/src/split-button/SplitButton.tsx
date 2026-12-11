@@ -1,6 +1,6 @@
 import type { Key, ReactNode } from 'react';
-import type { PropValue } from '@updown/contracts';
-import type { IconSlot } from '@updown/icons';
+import type { PropValue } from '@total-recall/contracts';
+import type { IconSlot } from '@total-recall/icons';
 import contract from './SplitButton.contract.json';
 import { Button } from '../button/Button.tsx';
 import { IconButton } from '../icon-button/IconButton.tsx';

@@ -1,5 +1,5 @@
 {
-  "name": "@updown/storybook",
+  "name": "@total-recall/storybook",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -9,10 +9,10 @@
   },
   "dependencies": {
     "@fontsource/source-sans-pro": "^5.2.5",
-    "@updown/contracts": "workspace:*",
-    "@updown/icons": "workspace:*",
-    "@updown/react": "workspace:*",
-    "@updown/tokens": "workspace:*",
+    "@total-recall/contracts": "workspace:*",
+    "@total-recall/icons": "workspace:*",
+    "@total-recall/react": "workspace:*",
+    "@total-recall/tokens": "workspace:*",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

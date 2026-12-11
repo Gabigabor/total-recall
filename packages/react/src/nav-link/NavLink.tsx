@@ -1,8 +1,8 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components';
-import { textStyles } from '@updown/tokens';
-import type { PropValue } from '@updown/contracts';
-import { renderIconSlot, type IconSlot } from '@updown/icons';
+import { textStyles } from '@total-recall/tokens';
+import type { PropValue } from '@total-recall/contracts';
+import { renderIconSlot, type IconSlot } from '@total-recall/icons';
 import contract from './NavLink.contract.json';
 import styles from './NavLink.module.css';
 

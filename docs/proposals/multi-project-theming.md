@@ -22,15 +22,15 @@ its own, narrower rules, including per component, but never break Total Recall's
 ## 1. The core as versioned packages
 
 The core publishes its workspace packages as versioned npm packages (GitHub Packages, scoped
-`@updown/…`):
+`@total-recall/…`):
 
 | Package | What a project gets |
 | --- | --- |
-| `@updown/tokens` | The token JSON, the built CSS (`tokens.css`, text styles), the token build and merge script |
-| `@updown/icons` | The icon set and `<Icon>` |
-| `@updown/contracts` | The contract schema, the contracts of every component and the validators |
-| `@updown/react` | The components and their CSS Modules |
-| `@updown/devkit` (new) | The `updown` CLI (`updown check`, `updown theme …`), the Storybook preset, the conventions and the Claude skills |
+| `@total-recall/tokens` | The token JSON, the built CSS (`tokens.css`, text styles), the token build and merge script |
+| `@total-recall/icons` | The icon set and `<Icon>` |
+| `@total-recall/contracts` | The contract schema, the contracts of every component and the validators |
+| `@total-recall/react` | The components and their CSS Modules |
+| `@total-recall/devkit` (new) | The `updown` CLI (`updown check`, `updown theme …`), the Storybook preset, the conventions and the Claude skills |
 
 Releases follow semantic versioning, decided by what a change does to a project:
 
@@ -141,7 +141,7 @@ that it stays inside it.
 
 ```json
 {
-  "$schema": "../node_modules/@updown/contracts/project-contract.schema.json",
+  "$schema": "../node_modules/@total-recall/contracts/project-contract.schema.json",
   "extends": "Button",
   "props": {
     "variant": { "values": ["primary", "neutral", "destructive"] },
@@ -164,16 +164,16 @@ moves to the core.
 ## 4. Inheriting the rules and the tools
 
 - **Validators**: the core's checks (token taxonomy, contracts, component CSS) move into the
-  `updown` CLI in `@updown/devkit`. The core runs the same CLI, so a project and the core can't
+  `updown` CLI in `@total-recall/devkit`. The core runs the same CLI, so a project and the core can't
   drift apart.
-- **Storybook**: a preset from `@updown/devkit` loads the core's stories from `@updown/react`,
+- **Storybook**: a preset from `@total-recall/devkit` loads the core's stories from `@total-recall/react`,
   the Tokens and Contract tabs and the Docs page layout, with the project's theme and project
   contracts applied. The project's own components and stories are added beside them.
 - **Template repository**: a GitHub template for new projects with the Storybook setup, an empty
   `theme.tokens.json`, CI (`updown check`, typecheck, Storybook build, Pages deploy), Dependabot
   and a project `CLAUDE.md`.
 - **Claude rules**: the project's `CLAUDE.md` points to the core's rules (shipped in
-  `@updown/devkit`) and holds only project rules. The core's skills (`ds-add-token`,
+  `@total-recall/devkit`) and holds only project rules. The core's skills (`ds-add-token`,
   `ds-new-component`) ship in the package too, with a project mode: in a project they write
   themes, project contracts and project components, never core files.
 - **Conventions**: `docs/storybook-conventions.md` ships in the package; a project adds a short
@@ -191,12 +191,12 @@ plan limits the number of modes.)
 
 ```text
 acme-app/
-  package.json            @updown/* dependencies
+  package.json            @total-recall/* dependencies
   theme.tokens.json       the project's token overrides
   contracts/              project contracts (*.project.json)
   src/components/         project components (contract, CSS Module, stories)
   .storybook/             the devkit preset plus project stories
-  CLAUDE.md               "follow the Total Recall rules in @updown/devkit; project rules below"
+  CLAUDE.md               "follow the Total Recall rules in @total-recall/devkit; project rules below"
   .github/workflows/      updown check, typecheck, Storybook build and deploy
 ```
 

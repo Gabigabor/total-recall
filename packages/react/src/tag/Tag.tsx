@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { Button, Tag as AriaTag, type TagProps as AriaTagProps } from 'react-aria-components';
-import { textStyles } from '@updown/tokens';
-import type { PropValue } from '@updown/contracts';
-import { Icon, renderIconSlot, type IconSlot } from '@updown/icons';
+import { textStyles } from '@total-recall/tokens';
+import type { PropValue } from '@total-recall/contracts';
+import { Icon, renderIconSlot, type IconSlot } from '@total-recall/icons';
 import contract from './Tag.contract.json';
 import { useTagGroupContext } from '../tag-group/TagGroup.tsx';
 import styles from './Tag.module.css';

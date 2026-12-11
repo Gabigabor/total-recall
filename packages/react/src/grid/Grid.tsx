@@ -1,5 +1,5 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
-import type { PropValue } from '@updown/contracts';
+import type { PropValue } from '@total-recall/contracts';
 import contract from './Grid.contract.json';
 import styles from './Grid.module.css';
 

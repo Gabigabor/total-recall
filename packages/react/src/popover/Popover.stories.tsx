@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Dialog, DialogTrigger, Heading } from 'react-aria-components';
-import { textStyles } from '@updown/tokens';
+import { textStyles } from '@total-recall/tokens';
 import { POPOVER_PLACEMENTS, Popover, PopoverPanel, type PopoverPanelProps, type PopoverPlacement } from './Popover.tsx';
 import contract from './Popover.contract.json';
 import { Button } from '../button/Button.tsx';

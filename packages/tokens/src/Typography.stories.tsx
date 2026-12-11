@@ -170,11 +170,11 @@ function TypographyPage() {
           In React, take the class from <code style={{ fontFamily: mono }}>textStyles</code>; in plain HTML or CSS, use the
           class directly. Colour comes separately, from a colour token.
         </p>
-        <Code>{`import { textStyles } from '@updown/tokens';
+        <Code>{`import { textStyles } from '@total-recall/tokens';
 
 <h1 className={textStyles['Headline/Large']}>Account settings</h1>
 <p className={textStyles['Body/Medium']}>Changes are saved automatically.</p>`}</Code>
-        <Code>{`<!-- needs @updown/tokens/tokens.css and text-styles.css -->
+        <Code>{`<!-- needs @total-recall/tokens/tokens.css and text-styles.css -->
 <h2 class="${textStyles['Title/Large']}">Billing</h2>`}</Code>
         <p style={{ margin: '12px 0 0', fontSize: 14, lineHeight: 1.6, maxWidth: 720 }}>
           Components set their own text styles from their contracts, matched to their Size: a medium Button uses

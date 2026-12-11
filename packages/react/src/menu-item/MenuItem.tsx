@@ -5,9 +5,9 @@ import {
   type ListBoxItemProps,
   type MenuItemProps as AriaMenuItemProps,
 } from 'react-aria-components';
-import { textStyles } from '@updown/tokens';
-import type { PropValue } from '@updown/contracts';
-import { Icon, renderIconSlot, type IconSlot } from '@updown/icons';
+import { textStyles } from '@total-recall/tokens';
+import type { PropValue } from '@total-recall/contracts';
+import { Icon, renderIconSlot, type IconSlot } from '@total-recall/icons';
 import contract from './MenuItem.contract.json';
 import { useMenuContext } from '../menu/Menu.tsx';
 import styles from './MenuItem.module.css';

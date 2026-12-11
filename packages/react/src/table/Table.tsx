@@ -19,9 +19,9 @@ import {
   type TableLoadMoreItemProps as AriaTableLoadMoreItemProps,
   type TableProps as AriaTableProps,
 } from 'react-aria-components';
-import { textStyles } from '@updown/tokens';
-import type { PropValue } from '@updown/contracts';
-import { Icon } from '@updown/icons';
+import { textStyles } from '@total-recall/tokens';
+import type { PropValue } from '@total-recall/contracts';
+import { Icon } from '@total-recall/icons';
 import contract from './Table.contract.json';
 import { Checkbox } from '../checkbox/Checkbox.tsx';
 import styles from './Table.module.css';

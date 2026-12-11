@@ -262,7 +262,7 @@ for (const file of files.sort()) {
     const storyFile = path.join(dir, `${name}.stories.tsx`);
     if (fs.existsSync(storyFile) && !fs.readFileSync(storyFile, 'utf8').includes('iconSlotArgs(')) err(`${name}.stories.tsx must build its icon controls with iconSlotArgs(contract)`);
   }
-  if (tsxSource !== undefined && /<svg\b/.test(tsxSource)) err(`${name}.tsx draws its own <svg>; use <Icon name="…"> from @updown/icons and list it under "icons"`);
+  if (tsxSource !== undefined && /<svg\b/.test(tsxSource)) err(`${name}.tsx draws its own <svg>; use <Icon name="…"> from @total-recall/icons and list it under "icons"`);
 
   // 12. layout tree, sample text, repeated items
   const LAYOUT_VALUES = {

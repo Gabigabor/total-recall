@@ -6,8 +6,8 @@ import { ContractSection } from './contract/ContractSection';
 // The Total Recall typeface (the Typography tokens name Source Sans Pro), in the two weights it uses.
 import '@fontsource/source-sans-pro/400.css';
 import '@fontsource/source-sans-pro/600.css';
-import '@updown/tokens/tokens.css';
-import '@updown/tokens/text-styles.css';
+import '@total-recall/tokens/tokens.css';
+import '@total-recall/tokens/text-styles.css';
 
 // Controls and the property table follow parameters.controls.include. Without this, Storybook
 // lists the props it reads from the component's types first, in their source order

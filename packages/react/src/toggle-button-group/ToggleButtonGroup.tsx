@@ -1,6 +1,6 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import { ToggleButtonGroup as AriaToggleButtonGroup, type ToggleButtonGroupProps as AriaToggleButtonGroupProps } from 'react-aria-components';
-import type { PropValue } from '@updown/contracts';
+import type { PropValue } from '@total-recall/contracts';
 import contract from './ToggleButtonGroup.contract.json';
 import styles from './ToggleButtonGroup.module.css';
 

@@ -1,7 +1,7 @@
 import { useContext, type ReactNode } from 'react';
 import { Dialog, Heading, Modal, ModalOverlay, OverlayTriggerStateContext } from 'react-aria-components';
-import { textStyles } from '@updown/tokens';
-import type { PropValue } from '@updown/contracts';
+import { textStyles } from '@total-recall/tokens';
+import type { PropValue } from '@total-recall/contracts';
 import contract from './SideSheet.contract.json';
 import { IconButton } from '../icon-button/IconButton.tsx';
 import styles from './SideSheet.module.css';

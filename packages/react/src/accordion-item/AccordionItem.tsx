@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { Button, Disclosure, DisclosurePanel, Heading, type DisclosureProps } from 'react-aria-components';
-import { textStyles } from '@updown/tokens';
-import type { PropValue } from '@updown/contracts';
-import { Icon } from '@updown/icons';
+import { textStyles } from '@total-recall/tokens';
+import type { PropValue } from '@total-recall/contracts';
+import { Icon } from '@total-recall/icons';
 import contract from './AccordionItem.contract.json';
 import { useAccordionContext } from '../accordion/Accordion.tsx';
 import styles from './AccordionItem.module.css';

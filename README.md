@@ -1,4 +1,4 @@
-# updown
+# Total Recall
 
 A code-first design system proof of concept. **Code is the source of truth**: tokens, components and their contracts live here, and the Figma library is generated from them.
 
@@ -26,9 +26,9 @@ Requires Node 22 or later and pnpm 10.
 
 | Path | What it is |
 | --- | --- |
-| `packages/tokens` | `@updown/tokens`: the token JSON in the [Total Recall variable format](docs/variable-taxonomy.md) (881 tokens, 15 text styles), its build and its validator. |
-| `packages/contracts` | `@updown/contracts`: the contract types, `contract.schema.json` (editor checks for `*.contract.json`), and the validator that writes `contracts.json` and each contract's generated `.d.json.ts` types. |
-| `packages/react` | `@updown/react`: components on [React Aria Components](https://react-spectrum.adobe.com/react-aria/), styled only with tokens. |
+| `packages/tokens` | `@total-recall/tokens`: the token JSON in the [Total Recall variable format](docs/variable-taxonomy.md) (881 tokens, 15 text styles), its build and its validator. |
+| `packages/contracts` | `@total-recall/contracts`: the contract types, `contract.schema.json` (editor checks for `*.contract.json`), and the validator that writes `contracts.json` and each contract's generated `.d.json.ts` types. |
+| `packages/react` | `@total-recall/react`: components on [React Aria Components](https://react-spectrum.adobe.com/react-aria/), styled only with tokens. |
 | `apps/storybook` | Storybook 10 config: Light/Dark toolbar; a **Tokens** tab next to Controls that shows which token is behind each property of the selected component; a **Contract** section on every Docs page (usage do/don'ts with live examples, anatomy drawing, variants, states, accessibility, tokens) and a **Contract** tab that checks the current combination against the CSS. Stories live next to their code: `packages/*/src/**/*.stories.tsx`. |
 | `scripts/check-css-tokens.mjs` | Fails on raw values or non-category tokens in component CSS. |
 | `docs/storybook-conventions.md` | The rulebook for contracts, stories, Docs pages and how token values are shown. |

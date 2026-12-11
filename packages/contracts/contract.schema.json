@@ -402,7 +402,7 @@
     },
     "iconSlots": {
       "type": "object",
-      "description": "Icon slots the user can swap (an instance swap in Figma), keyed by anatomy part, e.g. { \"leading-icon\": { \"prop\": \"leadingIcon\", \"figma\": \"Leading icon\", \"toggle\": \"Show leading icon\", \"default\": \"add\" } }. The prop takes a semantic icon name (IconSlot from @updown/icons). Fixed icons go under \"icons\" instead.",
+      "description": "Icon slots the user can swap (an instance swap in Figma), keyed by anatomy part, e.g. { \"leading-icon\": { \"prop\": \"leadingIcon\", \"figma\": \"Leading icon\", \"toggle\": \"Show leading icon\", \"default\": \"add\" } }. The prop takes a semantic icon name (IconSlot from @total-recall/icons). Fixed icons go under \"icons\" instead.",
       "additionalProperties": {
         "type": "object",
         "required": [

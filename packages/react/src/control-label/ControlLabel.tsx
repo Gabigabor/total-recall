@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react';
-import { textStyles } from '@updown/tokens';
-import type { PropValue } from '@updown/contracts';
+import { textStyles } from '@total-recall/tokens';
+import type { PropValue } from '@total-recall/contracts';
 import contract from './ControlLabel.contract.json';
 import styles from './ControlLabel.module.css';
 

@@ -10,8 +10,8 @@ import {
   type MenuSectionProps as AriaMenuSectionProps,
   type PopoverProps,
 } from 'react-aria-components';
-import { textStyles } from '@updown/tokens';
-import type { PropValue } from '@updown/contracts';
+import { textStyles } from '@total-recall/tokens';
+import type { PropValue } from '@total-recall/contracts';
 import contract from './Menu.contract.json';
 import { Popover as BasePopover } from '../popover/Popover.tsx';
 import styles from './Menu.module.css';

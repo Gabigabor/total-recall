@@ -5,8 +5,8 @@
 //   - for optional slots, a switch named after the Figma boolean (e.g. "Show leading icon"),
 //     a story-only arg (showLeadingIcon); the select only shows while the switch is on.
 // pnpm contracts checks that every story file with icon slots uses iconSlotArgs.
-import type { IconSlotSpec } from '@updown/contracts';
-import { iconNames } from '@updown/icons';
+import type { IconSlotSpec } from '@total-recall/contracts';
+import { iconNames } from '@total-recall/icons';
 
 type ArgType = {
   name: string;

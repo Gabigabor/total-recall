@@ -69,7 +69,7 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   `iconSlots`, keyed by its part: `prop` (e.g. `leadingIcon`), `figma` (the instance-swap
   property, e.g. **Leading icon**), `toggle` for optional slots (the boolean, e.g. **Show
   leading icon**), `default` (an icon name) and `description`. The prop's type is `IconSlot`
-  from `@updown/icons`: an icon name, or a React element as an escape hatch; render it with
+  from `@total-recall/icons`: an icon name, or a React element as an escape hatch; render it with
   `renderIconSlot()`. The default must exist, the prop must be in `<Name>.tsx`, and a part is
   either fixed (`icons`) or swappable (`iconSlots`), not both **(checked)**. Swappable: icons
   that depend on the use (Button, Icon Button). Fixed: icons that are part of what the
@@ -142,7 +142,7 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
 - CSS uses only `var(--tr-…)` category tokens, text-style classes and the shared tokens;
   no raw values **(checked by `pnpm lint:css`)**. Sizes come out of the tokens as rem.
 
-- **Icons** come from `@updown/icons` only: `<Icon name="chevron-down" />`, by semantic name,
+- **Icons** come from `@total-recall/icons` only: `<Icon name="chevron-down" />`, by semantic name,
   never by the icon set's own name. A component never draws its own `<svg>` **(checked)**.
   Put the icon in a part span (`data-part="icon"`) whose CSS sets the size from the
   component's icon-size token (`width`/`height` on the span, `.icon > svg { width: 100%;
@@ -161,7 +161,7 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
 | `Menu` + `MenuItem` | any list that opens over the page: action menus (`MenuTrigger`, `MenuPopover`, `Menu`, `MenuItem`) and option lists (`MenuListBox`, `MenuOption`, as in Select) | the surface is the Menu element itself (renders in place too); `MenuPopover` only positions it; items take their size from the Menu; sections and separators via `MenuSection`, `MenuSeparator` |
 | Group context | items that sit in a group (Radio in Radio Group, Checkbox in Checkbox Group, Toggle Button in Toggle Button Group, Button / Icon Button in Button Group) | the group gives `size` (and Button Group appearance and variant) through React context; the item's own prop wins; a group marks its items `'data-part': 'item'` when they are its anatomy part |
 | `FormHelperText` | the hint under a field **and** its validation message | `isInvalid` switches to the error colour and the field's errorMessage slot; show the hint while valid, the message while invalid |
-| `Icon` (`@updown/icons`) | every icon, by semantic name | 1em square, `currentColor`; the slot sets the size |
+| `Icon` (`@total-recall/icons`) | every icon, by semantic name | 1em square, `currentColor`; the slot sets the size |
 
 New fields (Text Area, Combo Box, Radio Group…) and selection controls (Radio) use these instead
 of their own label or helper markup. Read `isInvalid` and `isDisabled` from React Aria's render props; while invalid, render

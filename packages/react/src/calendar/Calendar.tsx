@@ -11,8 +11,8 @@ import {
   type DateValue,
 } from 'react-aria-components';
 import { getLocalTimeZone, isToday, type CalendarDate } from '@internationalized/date';
-import { textStyles } from '@updown/tokens';
-import type { PropValue } from '@updown/contracts';
+import { textStyles } from '@total-recall/tokens';
+import type { PropValue } from '@total-recall/contracts';
 import contract from './Calendar.contract.json';
 import { IconButton } from '../icon-button/IconButton.tsx';
 import { FormHelperText } from '../form-helper-text/FormHelperText.tsx';

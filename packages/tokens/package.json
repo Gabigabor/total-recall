@@ -1,5 +1,5 @@
 {
-  "name": "@updown/tokens",
+  "name": "@total-recall/tokens",
   "version": "0.1.0",
   "private": true,
   "description": "Design tokens in the Total Recall variable format. This JSON is the source of truth; Figma variables are generated from it.",
