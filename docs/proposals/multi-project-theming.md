@@ -1,15 +1,15 @@
-# Proposal: Ingrid as a shared core for several projects
+# Proposal: Total Recall as a shared core for several projects
 
 Status: **proposed** (December 2026). Nothing is built yet; this records the plan so later work
 can refer to it. Open decisions are listed at the end.
 
 ## Goal
 
-Several products use Ingrid. Each lives in its own GitHub repository and may look different,
-by changing token values only. When Ingrid changes (a new component, a fix, a new token), every
+Several products use Total Recall. Each lives in its own GitHub repository and may look different,
+by changing token values only. When Total Recall changes (a new component, a fix, a new token), every
 project can take the change; the values a project has set for itself stay as they are. The rules
-(token taxonomy, contracts, Storybook conventions) are inherited from Ingrid; a project may add
-its own, narrower rules, including per component, but never break Ingrid's.
+(token taxonomy, contracts, Storybook conventions) are inherited from Total Recall; a project may add
+its own, narrower rules, including per component, but never break Total Recall's.
 
 ## Terms
 
@@ -48,7 +48,7 @@ versions and writes the changelog). Projects get updates as PRs from Dependabot 
 
 ### The theme file
 
-A project has `theme.tokens.json` in the Ingrid variable format, holding only the tokens whose
+A project has `theme.tokens.json` in the Total Recall variable format, holding only the tokens whose
 values it changes:
 
 ```json
@@ -86,8 +86,8 @@ may get a project note appended.
 
 `updown theme build` merges the core token JSON with the theme and writes the project's
 `tokens.css` (and the merged JSON for Figma). Because the core's CSS is a chain of aliases
-(`--ingrid-input-primary-filled-background` → `--ingrid-color-primary-default` →
-`--ingrid-color-brand-500`), a theme that changes a primitive reaches every component without
+(`--tr-input-primary-filled-background` → `--tr-color-primary-default` →
+`--tr-color-brand-500`), a theme that changes a primitive reaches every component without
 touching the components. The build also runs the on-colour rule (`packages/tokens/scripts/on-colours.mjs`): when a
 theme's brand colour makes white read better than `neutral/950` (or the other way round), the
 theme's `on-<group>` values follow, so labels and icons keep their contrast.
@@ -191,7 +191,7 @@ acme-app/
   contracts/              project contracts (*.project.json)
   src/components/         project components (contract, CSS Module, stories)
   .storybook/             the devkit preset plus project stories
-  CLAUDE.md               "follow the Ingrid rules in @updown/devkit; project rules below"
+  CLAUDE.md               "follow the Total Recall rules in @updown/devkit; project rules below"
   .github/workflows/      updown check, typecheck, Storybook build and deploy
 ```
 

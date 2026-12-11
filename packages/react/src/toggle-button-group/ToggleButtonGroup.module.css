@@ -17,9 +17,9 @@
 }
 
 /* ---- Size (spaced) --------------------------------------------------------------------- */
-.group[data-size='small'] { --_gap: var(--ingrid-input-small-group-gap); }
-.group[data-size='medium'] { --_gap: var(--ingrid-input-medium-group-gap); }
-.group[data-size='large'] { --_gap: var(--ingrid-input-large-group-gap); }
+.group[data-size='small'] { --_gap: var(--tr-input-small-group-gap); }
+.group[data-size='medium'] { --_gap: var(--tr-input-medium-group-gap); }
+.group[data-size='large'] { --_gap: var(--tr-input-large-group-gap); }
 
 /* ---- Attached --------------------------------------------------------------------------- */
 .group[data-attached] { --_gap: 0; }
@@ -29,7 +29,7 @@
 .group[data-attached] > [data-focus-visible] { z-index: 2; }
 
 .group[data-attached][data-orientation='horizontal'] > * + * {
-  margin-inline-start: calc(var(--ingrid-input-border-width) * -1);
+  margin-inline-start: calc(var(--tr-input-border-width) * -1);
 }
 .group[data-attached][data-orientation='horizontal'] > :not(:first-child) {
   border-start-start-radius: 0;
@@ -41,7 +41,7 @@
 }
 
 .group[data-attached][data-orientation='vertical'] > * + * {
-  margin-block-start: calc(var(--ingrid-input-border-width) * -1);
+  margin-block-start: calc(var(--tr-input-border-width) * -1);
 }
 .group[data-attached][data-orientation='vertical'] > :not(:first-child) {
   border-start-start-radius: 0;

@@ -6,8 +6,8 @@ import { Icon } from './Icon.tsx';
 import { icons, iconSet, type IconName } from './generated/icons.ts';
 
 const text = {
-  default: 'var(--ingrid-color-surface-on-surface-default)',
-  subtle: 'var(--ingrid-color-surface-on-surface-subtle)',
+  default: 'var(--tr-color-surface-on-surface-default)',
+  subtle: 'var(--tr-color-surface-on-surface-subtle)',
 };
 const rule = 'color-mix(in srgb, currentColor 15%, transparent)';
 const mono = 'ui-monospace, Menlo, monospace';

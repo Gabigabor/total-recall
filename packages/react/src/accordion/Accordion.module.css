@@ -8,7 +8,7 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  border: var(--ingrid-container-border-width) solid var(--ingrid-container-border-default);
-  border-radius: var(--ingrid-container-border-radius);
-  background: var(--ingrid-container-surface-default);
+  border: var(--tr-container-border-width) solid var(--tr-container-border-default);
+  border-radius: var(--tr-container-border-radius);
+  background: var(--tr-container-surface-default);
 }

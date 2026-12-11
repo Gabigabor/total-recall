@@ -48,7 +48,7 @@ export function whenText(c: Contract, when?: Readonly<Record<string, readonly st
   return parts.length ? parts.join(' · ') : 'always';
 }
 
-/** Whether a set of props falls under figma.lockLightMode (Ingrid: inverse sits on surface/inverse). */
+/** Whether a set of props falls under figma.lockLightMode (Total Recall: inverse sits on surface/inverse). */
 export function isLockedLight(c: Contract, props: Record<string, unknown>) {
   const lock = c.figma.lockLightMode;
   if (!lock) return false;

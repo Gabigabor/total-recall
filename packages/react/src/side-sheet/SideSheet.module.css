@@ -20,8 +20,8 @@
 .scrim {
   position: absolute;
   inset: 0;
-  background: var(--ingrid-container-scrim);
-  opacity: var(--ingrid-container-opacity-scrim);
+  background: var(--tr-container-scrim);
+  opacity: var(--tr-container-opacity-scrim);
 }
 
 .modal {
@@ -42,15 +42,15 @@
   flex-direction: column;
   width: min(100vw, var(--_width));
   height: 100%;
-  border: 0 solid var(--ingrid-container-border-default);
-  border-inline-start-width: var(--ingrid-container-border-width);
-  background: var(--ingrid-container-surface-overlay);
-  color: var(--ingrid-container-content-default);
+  border: 0 solid var(--tr-container-border-default);
+  border-inline-start-width: var(--tr-container-border-width);
+  background: var(--tr-container-surface-overlay);
+  color: var(--tr-container-content-default);
   outline: none;
 }
 .sheet[data-side='start'] {
   border-inline-start-width: 0;
-  border-inline-end-width: var(--ingrid-container-border-width);
+  border-inline-end-width: var(--tr-container-border-width);
 }
 /* Non-modal: fixed to the edge of the viewport (or of a transformed preview box). */
 .sheet:not([data-modal]) {
@@ -67,23 +67,23 @@
 .header {
   display: flex;
   align-items: center;
-  gap: var(--ingrid-container-large-gap);
-  padding: var(--ingrid-container-large-padding);
+  gap: var(--tr-container-large-gap);
+  padding: var(--tr-container-large-padding);
 }
 
 .title {
   flex: 1;
   min-width: 0;
   margin: 0;
-  color: var(--ingrid-container-content-default);
+  color: var(--tr-container-content-default);
 }
 
 .content {
   flex: 1;
   min-height: 0;
   overflow: auto;
-  padding: 0 var(--ingrid-container-large-padding);
-  color: var(--ingrid-container-content-default);
+  padding: 0 var(--tr-container-large-padding);
+  color: var(--tr-container-content-default);
 }
 .content > :first-child { margin-top: 0; }
 
@@ -91,12 +91,12 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--ingrid-container-medium-gap);
-  padding: var(--ingrid-container-large-padding);
-  border-top: var(--ingrid-container-border-width) solid var(--ingrid-container-border-default);
+  gap: var(--tr-container-medium-gap);
+  padding: var(--tr-container-large-padding);
+  border-top: var(--tr-container-border-width) solid var(--tr-container-border-default);
 }
 
 /* ---- Size ----------------------------------------------------------------------------- */
-.sheet[data-size='small'] { --_width: var(--ingrid-container-small-panel-width); }
-.sheet[data-size='medium'] { --_width: var(--ingrid-container-medium-panel-width); }
-.sheet[data-size='large'] { --_width: var(--ingrid-container-large-panel-width); }
+.sheet[data-size='small'] { --_width: var(--tr-container-small-panel-width); }
+.sheet[data-size='medium'] { --_width: var(--tr-container-medium-panel-width); }
+.sheet[data-size='large'] { --_width: var(--tr-container-large-panel-width); }

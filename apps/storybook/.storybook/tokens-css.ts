@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
-// What each Ingrid variable is declared as in tokens.css, per colour mode,
-// e.g. "--ingrid-color-surface-default" -> "var(--ingrid-color-white)".
+// What each Total Recall variable is declared as in tokens.css, per colour mode,
+// e.g. "--tr-color-surface-default" -> "var(--tr-color-white)".
 import tokensCss from '../../../packages/tokens/dist/tokens.css?raw';
 
 export type Theme = 'light' | 'dark';
@@ -14,15 +14,15 @@ export const declared: Record<Theme, Map<string, string>> = (() => {
     .replace(/@media[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, '');
   for (const [, selector = '', body = ''] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
     const target = selector.includes('data-theme="dark"') ? dark : light;
-    for (const [, name = '', value = ''] of body.matchAll(/(--ingrid-[\w-]+)\s*:\s*([^;]+);/g)) {
+    for (const [, name = '', value = ''] of body.matchAll(/(--tr-[\w-]+)\s*:\s*([^;]+);/g)) {
       target.set(name, value.trim());
     }
   }
   return { light, dark };
 })();
 
-/** "var(--ingrid-color-white)" -> "color-white"; anything else is returned as written. */
-export const shortValue = (value?: string) => value?.replace(/var\(--ingrid-([\w-]+)\)/g, '$1') ?? '';
+/** "var(--tr-color-white)" -> "color-white"; anything else is returned as written. */
+export const shortValue = (value?: string) => value?.replace(/var\(--tr-([\w-]+)\)/g, '$1') ?? '';
 
 /** Follows pure aliases: input-primary-filled-label -> color-primary-… -> color-neutral-900. */
 export function aliasChain(cssVar: string, theme: Theme): string[] {
@@ -30,7 +30,7 @@ export function aliasChain(cssVar: string, theme: Theme): string[] {
   let current = cssVar;
   for (let i = 0; i < 10; i++) {
     const value = declared[theme].get(current) ?? declared.light.get(current);
-    const next = value?.match(/^var\((--ingrid-[\w-]+)\)$/)?.[1];
+    const next = value?.match(/^var\((--tr-[\w-]+)\)$/)?.[1];
     if (!next) break;
     chain.push(next);
     current = next;
@@ -48,7 +48,7 @@ const collectionLabel = (key: string) => key.charAt(0).toUpperCase() + key.slice
 /** What a variable aliases in one mode, as Figma variable names (two for colour + opacity). */
 export function aliasRefs(cssVar: string, theme: Theme): AliasRef[] {
   const value = declared[theme].get(cssVar) ?? declared.light.get(cssVar) ?? '';
-  return [...value.matchAll(/var\((--ingrid-[\w-]+)\)/g)].map((m) => {
+  return [...value.matchAll(/var\((--tr-[\w-]+)\)/g)].map((m) => {
     const [collection = '', ...rest] = (pathByCss.get(m[1] ?? '') ?? m[1] ?? '').split('.');
     return { collection: collectionLabel(collection), name: rest.join('/') };
   });
@@ -58,10 +58,10 @@ export function aliasRefs(cssVar: string, theme: Theme): AliasRef[] {
 export function rawValue(cssVar: string, theme: Theme, depth = 0): string {
   const value = declared[theme].get(cssVar) ?? declared.light.get(cssVar);
   if (!value || depth > 10) return '';
-  const alias = value.match(/^var\((--ingrid-[\w-]+)\)$/)?.[1];
+  const alias = value.match(/^var\((--tr-[\w-]+)\)$/)?.[1];
   if (alias) return rawValue(alias, theme, depth + 1);
   // Colour + opacity (translucent colours): "#000000 at 5%".
-  const refs = [...value.matchAll(/var\((--ingrid-[\w-]+)\)/g)].map((m) => m[1] ?? '');
+  const refs = [...value.matchAll(/var\((--tr-[\w-]+)\)/g)].map((m) => m[1] ?? '');
   if (value.startsWith('color-mix') && refs.length === 2) {
     const opacity = Number(rawValue(refs[1] ?? '', theme, depth + 1));
     return `${rawValue(refs[0] ?? '', theme, depth + 1)} at ${Math.round(opacity * 100)}%`;

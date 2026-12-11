@@ -7,9 +7,9 @@
  */
 
 .checkbox {
-  --_bg: var(--ingrid-input-surface-default);
-  --_border: var(--ingrid-input-border-default);
-  --_mark: var(--ingrid-input-checked-content);
+  --_bg: var(--tr-input-surface-default);
+  --_border: var(--tr-input-border-default);
+  --_mark: var(--tr-input-checked-content);
   --_overlay: transparent;
 
   display: inline-flex;
@@ -27,8 +27,8 @@
   display: inline-flex;
   width: var(--_box);
   height: var(--_box);
-  border: var(--ingrid-input-border-width) solid var(--_border);
-  border-radius: var(--ingrid-input-border-radius);
+  border: var(--tr-input-border-width) solid var(--_border);
+  border-radius: var(--tr-input-border-radius);
   background: var(--_bg);
   color: var(--_mark);
 }
@@ -36,7 +36,7 @@
 /* State overlay: its own layer over the box (border included). */
 .overlay {
   position: absolute;
-  inset: calc(var(--ingrid-input-border-width) * -1);
+  inset: calc(var(--tr-input-border-width) * -1);
   border-radius: inherit;
   background: var(--_overlay);
   pointer-events: none;
@@ -57,9 +57,9 @@
 /* Focus ring: its own layer outside the box, shown only on keyboard focus. */
 .focusRing {
   position: absolute;
-  inset: calc((var(--ingrid-input-border-width) + var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width)) * -1);
-  border: var(--ingrid-focus-ring-width) solid var(--ingrid-color-focus-ring);
-  border-radius: calc(var(--ingrid-input-border-radius) + var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width));
+  inset: calc((var(--tr-input-border-width) + var(--tr-focus-ring-offset) + var(--tr-focus-ring-width)) * -1);
+  border: var(--tr-focus-ring-width) solid var(--tr-color-focus-ring);
+  border-radius: calc(var(--tr-input-border-radius) + var(--tr-focus-ring-offset) + var(--tr-focus-ring-width));
   pointer-events: none;
   display: none;
 }
@@ -69,48 +69,48 @@
 
 /* ---- Size ----------------------------------------------------------------------------- */
 .checkbox[data-size='small'] {
-  --_box: var(--ingrid-input-small-indicator-size);
-  --_gap: var(--ingrid-input-small-gap);
+  --_box: var(--tr-input-small-indicator-size);
+  --_gap: var(--tr-input-small-gap);
 }
 .checkbox[data-size='medium'] {
-  --_box: var(--ingrid-input-medium-indicator-size);
-  --_gap: var(--ingrid-input-medium-gap);
+  --_box: var(--tr-input-medium-indicator-size);
+  --_gap: var(--tr-input-medium-gap);
 }
 .checkbox[data-size='large'] {
-  --_box: var(--ingrid-input-large-indicator-size);
-  --_gap: var(--ingrid-input-large-gap);
+  --_box: var(--tr-input-large-indicator-size);
+  --_gap: var(--tr-input-large-gap);
 }
 
 /* ---- Checked, invalid ------------------------------------------------------------------ */
 .checkbox[data-selected],
 .checkbox[data-indeterminate] {
-  --_bg: var(--ingrid-input-checked-background);
-  --_border: var(--ingrid-input-checked-background);
+  --_bg: var(--tr-input-checked-background);
+  --_border: var(--tr-input-checked-background);
 }
 .checkbox[data-invalid] {
-  --_border: var(--ingrid-input-border-error);
+  --_border: var(--tr-input-border-error);
 }
 /* Checked and invalid: the box takes the error colour, and the mark the colour that reads on it. */
 .checkbox[data-invalid][data-selected],
 .checkbox[data-invalid][data-indeterminate] {
-  --_bg: var(--ingrid-input-invalid-background);
-  --_mark: var(--ingrid-input-invalid-content);
+  --_bg: var(--tr-input-invalid-background);
+  --_mark: var(--tr-input-invalid-content);
 }
 
 /* ---- States (later rules win: focus < hover < pressed) ---------------------------------- */
-.checkbox[data-focus-visible] { --_overlay: var(--ingrid-color-state-focus); }
-.checkbox[data-hovered] { --_overlay: var(--ingrid-color-state-hover); }
-.checkbox[data-pressed] { --_overlay: var(--ingrid-color-state-pressed); }
+.checkbox[data-focus-visible] { --_overlay: var(--tr-color-state-focus); }
+.checkbox[data-hovered] { --_overlay: var(--tr-color-state-hover); }
+.checkbox[data-pressed] { --_overlay: var(--tr-color-state-pressed); }
 
 /* Disabled: two attributes, so it outranks the rules above. */
 .checkbox[data-disabled][data-size] {
   --_overlay: transparent;
-  --_border: var(--ingrid-color-border-disabled);
+  --_border: var(--tr-color-border-disabled);
   cursor: not-allowed;
 }
 .checkbox[data-disabled][data-selected],
 .checkbox[data-disabled][data-indeterminate] {
-  --_bg: var(--ingrid-color-state-disabled);
-  --_border: var(--ingrid-color-state-disabled);
-  --_mark: var(--ingrid-color-surface-on-surface-disabled);
+  --_bg: var(--tr-color-state-disabled);
+  --_border: var(--tr-color-state-disabled);
+  --_mark: var(--tr-color-surface-on-surface-disabled);
 }

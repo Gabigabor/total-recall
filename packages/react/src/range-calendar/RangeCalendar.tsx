@@ -42,7 +42,7 @@ const DAY_STYLE: Record<RangeCalendarSize, string> = {
 };
 
 /**
- * React Aria's RangeCalendar with Ingrid's styles: value / defaultValue / onChange, minValue and
+ * React Aria's RangeCalendar with Total Recall's styles: value / defaultValue / onChange, minValue and
  * maxValue, isDateUnavailable, isDisabled, isReadOnly, isInvalid, focusedValue, visibleDuration
  * and firstDayOfWeek, allowsNonContiguousRanges work as in React Aria. The month and weekday
  * names, and the first day of the week, follow the locale (I18nProvider, or the browser).

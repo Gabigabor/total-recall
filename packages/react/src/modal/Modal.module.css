@@ -19,8 +19,8 @@
 .scrim {
   position: absolute;
   inset: 0;
-  background: var(--ingrid-container-scrim);
-  opacity: var(--ingrid-container-opacity-scrim);
+  background: var(--tr-container-scrim);
+  opacity: var(--tr-container-opacity-scrim);
 }
 
 .modal {
@@ -34,13 +34,13 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  width: min(calc(100vw - var(--ingrid-container-large-padding) * 2), var(--_width));
-  max-height: calc(100vh - var(--ingrid-container-large-padding) * 2);
-  margin: var(--ingrid-container-large-padding);
-  border: var(--ingrid-container-border-width) solid var(--ingrid-container-border-default);
-  border-radius: var(--ingrid-container-overlay-border-radius);
-  background: var(--ingrid-container-surface-overlay);
-  color: var(--ingrid-container-content-default);
+  width: min(calc(100vw - var(--tr-container-large-padding) * 2), var(--_width));
+  max-height: calc(100vh - var(--tr-container-large-padding) * 2);
+  margin: var(--tr-container-large-padding);
+  border: var(--tr-container-border-width) solid var(--tr-container-border-default);
+  border-radius: var(--tr-container-overlay-border-radius);
+  background: var(--tr-container-surface-overlay);
+  color: var(--tr-container-content-default);
   outline: none;
   overflow: hidden;
 }
@@ -48,39 +48,39 @@
 .header {
   display: flex;
   align-items: center;
-  gap: var(--ingrid-container-large-gap);
-  padding: var(--ingrid-container-large-padding);
+  gap: var(--tr-container-large-gap);
+  padding: var(--tr-container-large-padding);
 }
 
 .title {
   flex: 1;
   min-width: 0;
   margin: 0;
-  color: var(--ingrid-container-content-default);
+  color: var(--tr-container-content-default);
 }
 
 .content {
   flex: 1;
   min-height: 0;
   overflow: auto;
-  padding: 0 var(--ingrid-container-large-padding);
-  color: var(--ingrid-container-content-default);
+  padding: 0 var(--tr-container-large-padding);
+  color: var(--tr-container-content-default);
 }
 .content > :first-child { margin-top: 0; }
 .content > :last-child { margin-bottom: 0; }
 /* Without a footer, the content still keeps the padding from the bottom edge. */
-.content:last-child { padding-bottom: var(--ingrid-container-large-padding); }
+.content:last-child { padding-bottom: var(--tr-container-large-padding); }
 
 .footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--ingrid-container-medium-gap);
-  padding: var(--ingrid-container-large-padding);
+  gap: var(--tr-container-medium-gap);
+  padding: var(--tr-container-large-padding);
 }
 
 /* ---- Size ----------------------------------------------------------------------------- */
-.dialog[data-size='small'] { --_width: var(--ingrid-container-small-panel-width); }
-.dialog[data-size='medium'] { --_width: var(--ingrid-container-medium-panel-width); }
-.dialog[data-size='large'] { --_width: var(--ingrid-container-large-panel-width); }
+.dialog[data-size='small'] { --_width: var(--tr-container-small-panel-width); }
+.dialog[data-size='medium'] { --_width: var(--tr-container-medium-panel-width); }
+.dialog[data-size='large'] { --_width: var(--tr-container-large-panel-width); }

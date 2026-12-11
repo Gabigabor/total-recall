@@ -15,13 +15,13 @@ disagree, the file wins.
 
 ## 1. Agree the definition (ask, don't guess)
 
-1. **Category collection.** List the category collections in `packages/tokens/src/ingrid.tokens.json`
+1. **Category collection.** List the category collections in `packages/tokens/src/total-recall.tokens.json`
    (today: `inputs`, `containers`, `navigation`, `feedback`, `data-display`) and ask which one
    the component belongs to, and which sidebar group (Buttons, Inputs, Containers, Navigation,
    Feedback, Data Display) its `storybook.title` goes in, or whether it needs a new one.
 2. **Anatomy:** named parts (container, label, icons, indicator, helper text, state overlay, focus ring…).
    These become Figma layer names, and each is a real element marked `data-part="<name>"`.
-3. **Variant props.** Reuse Ingrid's names where they fit: `appearance` (filled, outlined, text),
+3. **Variant props.** Reuse Total Recall's names where they fit: `appearance` (filled, outlined, text),
    `variant` (primary, neutral, destructive, inverse), `size` (small, medium, large).
 4. **States:** default, hovered, pressed, focused, disabled (plus selected, invalid… if needed).
 5. **The React Aria component** it builds on (Button, Checkbox, Switch, TextField, Select…).
@@ -58,7 +58,7 @@ fits. Missing ones go through the `ds-add-token` skill. Show the plan and wait f
    `textStyles` in `@updown/tokens`. Inverse variants set `data-theme="light"`. Every anatomy
    part is a real element with `data-part="<name>"` (the root is `container`; the state overlay
    and focus ring are their own spans, like the Figma layers); `pnpm contracts` checks this.
-3. **`<Name>.module.css`**: only `var(--ingrid-…)` tokens that the contract lists, and every
+3. **`<Name>.module.css`**: only `var(--tr-…)` tokens that the contract lists, and every
    one of them. No raw values. The state overlay is a layer covering the container, the focus
    ring a layer outside the border shown on `[data-focus-visible]`. Disabled uses the shared
    disabled tokens, like Button: fills → `colors/state/disabled`, outlines →

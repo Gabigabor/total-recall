@@ -83,7 +83,7 @@ const meta = {
       {isModal && (
         <div
           aria-hidden="true"
-          style={{ position: 'absolute', inset: 0, background: 'var(--ingrid-container-scrim)', opacity: 'var(--ingrid-container-opacity-scrim)' }}
+          style={{ position: 'absolute', inset: 0, background: 'var(--tr-container-scrim)', opacity: 'var(--tr-container-opacity-scrim)' }}
         />
       )}
       <SideSheet {...args} isModal={false} isOpen />

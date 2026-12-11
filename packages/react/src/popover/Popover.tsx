@@ -41,7 +41,7 @@ export interface PopoverProps extends Omit<AriaPopoverProps, 'className' | 'styl
 }
 
 /**
- * React Aria's Popover with Ingrid's surface. Open it with a DialogTrigger (a Button and the
+ * React Aria's Popover with Total Recall's surface. Open it with a DialogTrigger (a Button and the
  * Popover, with a Dialog inside), or as part of a Select, ComboBox, Menu or Date Picker.
  * placement, offset, crossOffset, shouldFlip, containerPadding, isOpen and onOpenChange are
  * React Aria's; React Aria sets data-placement to the side it actually opened on. placement is

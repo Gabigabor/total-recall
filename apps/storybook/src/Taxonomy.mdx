@@ -6,14 +6,14 @@ import { TierDiagram, CollectionTable, GroupTable, SharedTokenTable, CssSyntaxTa
 
 # Token taxonomy
 
-How Ingrid's tokens are structured, named and changed. The tokens live in
-`packages/tokens/src/ingrid.tokens.json`, in the Figma variable format, and Figma is rebuilt
+How Total Recall's tokens are structured, named and changed. The tokens live in
+`packages/tokens/src/total-recall.tokens.json`, in the Figma variable format, and Figma is rebuilt
 from that file alone. The tables on this page are read from the same file, so counts, groups
 and examples are always current. `pnpm tokens:validate` checks the rules that can be checked
 mechanically.
 
 The full reference (with the Figma side) is the
-[Ingrid token taxonomy](https://github.com/Gabigabor/updown/blob/main/docs/variable-taxonomy.md).
+[Total Recall token taxonomy](https://github.com/Gabigabor/updown/blob/main/docs/variable-taxonomy.md).
 
 ## At a glance
 
@@ -131,7 +131,7 @@ token: `pnpm tokens:validate` fails on it.
 ### Inputs
 
 Shared by every input-type component: buttons, icon, toggle and split buttons, text fields, textareas, autocompletes,
-selects, checkboxes, radios, switches and menu items. CSS prefix `--ingrid-input-`.
+selects, checkboxes, radios, switches and menu items. CSS prefix `--tr-input-`.
 
 <GroupTable collection="inputs" />
 
@@ -144,14 +144,14 @@ selects, checkboxes, radios, switches and menu items. CSS prefix `--ingrid-input
 
 Shared by components that hold other content: Card, Accordion, Side Sheet, Modal, Popover and
 Menu. CSS prefix
-`--ingrid-container-`.
+`--tr-container-`.
 
 <GroupTable collection="containers" />
 
 ### Navigation
 
 Shared by components that move between views or places: Tabs today; breadcrumbs, pagination
-and navigation bars later. CSS prefix `--ingrid-nav-`.
+and navigation bars later. CSS prefix `--tr-nav-`.
 
 <GroupTable collection="navigation" />
 
@@ -161,7 +161,7 @@ and navigation bars later. CSS prefix `--ingrid-nav-`.
 
 ### Feedback
 
-Shared by status marks and messages: Badge, Alert and Toast. CSS prefix `--ingrid-feedback-`.
+Shared by status marks and messages: Badge, Alert and Toast. CSS prefix `--tr-feedback-`.
 Five variants, each in three appearances: **subtle** (a tinted background, border and content:
 alerts), **inverse** (the subtle colours swapped: toasts, locked to Light mode) and **bold** (a
 strong background with its on-colour: badges). Neutral uses
@@ -172,7 +172,7 @@ the surface colours; the others the semantic `info`, `success`, `warning` and `e
 ### Data Display
 
 Shared by components that show data: Tag, Tag Group and Table; Avatar later. CSS prefix
-`--ingrid-data-`. Tags have the same five variants, and a selected tag uses `color/selected/*`
+`--tr-data-`. Tags have the same five variants, and a selected tag uses `color/selected/*`
 (primary) whatever its variant. Tables use `color/surface/*`, `color/content/*`,
 `color/border/default` and `color/highlight/background` (a selected row).
 
@@ -180,7 +180,7 @@ Shared by components that show data: Tag, Tag Group and Table; Avatar later. CSS
 
 ### Layout
 
-Shared by the page layout components: Container, Grid and Stack. CSS prefix `--ingrid-layout-`.
+Shared by the page layout components: Container, Grid and Stack. CSS prefix `--tr-layout-`.
 The grid values per breakpoint alias Sizes `grid/*`; the gaps alias `spacing/*`. See Foundation /
 Layout for the breakpoints and the grid.
 
@@ -188,7 +188,7 @@ Layout for the breakpoints and the grid.
 
 ### Adding a category
 
-A new family of components gets its own collection (prefix `--ingrid-<category>-`) instead of
+A new family of components gets its own collection (prefix `--tr-<category>-`) instead of
 growing an existing one. Buttons stay in Inputs for now.
 
 ## Shared semantic tokens
@@ -216,7 +216,7 @@ collection repeats them. The list lives in the token JSON
 
 ## CSS names
 
-Every token has a WEB code syntax `var(--ingrid-<name>)`: the Figma name with slashes turned
+Every token has a WEB code syntax `var(--tr-<name>)`: the Figma name with slashes turned
 into hyphens and the collection's prefix rule applied. Every CSS name is unique.
 
 <CssSyntaxTable />
@@ -254,9 +254,9 @@ component's CSS and contract, and every description that mentions the old name.
 
 ## Known exceptions
 
-- **Typography primitives' CSS names omit the group:** `--ingrid-font-weight-semibold`.
+- **Typography primitives' CSS names omit the group:** `--tr-font-weight-semibold`.
 - **Border width CSS names differ from the group:** `border/default` is
-  `--ingrid-border-width-default`.
+  `--tr-border-width-default`.
 - **The brand ramp has no 950,** so its faint tints in Dark use 700/800/900.
 - **Error is built on 600, not 500,** so white text on it reaches 4.5:1.
 - **`focus-ring/offset` has no scopes:** Figma can't bind position; it exists for CSS

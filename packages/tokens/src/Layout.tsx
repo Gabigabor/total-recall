@@ -1,6 +1,6 @@
-// Blocks for the Foundation/Layout/Overview Docs page, read from src/ingrid.tokens.json, so the page
+// Blocks for the Foundation/Layout/Overview Docs page, read from src/total-recall.tokens.json, so the page
 // can't drift from the tokens.
-import doc from './ingrid.tokens.json';
+import doc from './total-recall.tokens.json';
 
 type Json = Record<string, any>;
 const d = doc as Json;
@@ -105,7 +105,7 @@ export function GridTable() {
               <td>
                 <div style={{ display: 'grid', gridTemplateColumns: `repeat(${cols}, 1fr)`, gap: 2 }} aria-hidden>
                   {Array.from({ length: cols }, (_, i) => (
-                    <span key={i} style={{ height: 16, borderRadius: 2, background: 'color-mix(in srgb, var(--ingrid-color-primary-default) 35%, transparent)' }} />
+                    <span key={i} style={{ height: 16, borderRadius: 2, background: 'color-mix(in srgb, var(--tr-color-primary-default) 35%, transparent)' }} />
                   ))}
                 </div>
               </td>

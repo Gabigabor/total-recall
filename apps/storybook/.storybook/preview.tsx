@@ -3,7 +3,7 @@ import { Controls, Description, Primary, Stories, Subtitle, Title } from '@story
 import { withTokenInspector } from './token-inspector/decorator';
 import { withContract } from './contract/decorator';
 import { ContractSection } from './contract/ContractSection';
-// The Ingrid typeface (the Typography tokens name Source Sans Pro), in the two weights it uses.
+// The Total Recall typeface (the Typography tokens name Source Sans Pro), in the two weights it uses.
 import '@fontsource/source-sans-pro/400.css';
 import '@fontsource/source-sans-pro/600.css';
 import '@updown/tokens/tokens.css';
@@ -51,11 +51,11 @@ const preview: Preview = {
       // (menus, popovers) follow it too, instead of the operating system's colour scheme.
       const root = document.documentElement;
       root.setAttribute('data-theme', globals.theme);
-      document.body.style.background = viewMode === 'story' ? 'var(--ingrid-color-surface-default)' : '';
+      document.body.style.background = viewMode === 'story' ? 'var(--tr-color-surface-default)' : '';
       return (
         <div
           data-theme={globals.theme}
-          style={{ background: 'var(--ingrid-color-surface-default)', padding: 'var(--ingrid-spacing-lg)' }}
+          style={{ background: 'var(--tr-color-surface-default)', padding: 'var(--tr-spacing-lg)' }}
         >
           <Story />
         </div>
@@ -69,7 +69,7 @@ const preview: Preview = {
     // data: tags, tables). The layout components (Container, Grid, Stack) live in Foundation /
     // Layout, next to its Overview page.
     options: { storySort: { order: ['About', 'Foundation', ['Tokens', 'Typography', 'Icons', 'Layout', ['Overview', 'Container', 'Grid', 'Stack']], 'Buttons', 'Inputs', 'Containers', 'Navigation', 'Feedback', 'Data Display'] } },
-    // Viewport toolbar: one preset per Ingrid breakpoint (Sizes breakpoint/*, Tailwind's values),
+    // Viewport toolbar: one preset per Total Recall breakpoint (Sizes breakpoint/*, Tailwind's values),
     // plus a phone below sm, so every story can be checked at each layout.
     viewport: {
       options: {

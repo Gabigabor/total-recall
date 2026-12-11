@@ -1,6 +1,6 @@
 ---
 name: ds-add-token
-description: Use when a component or design needs a token that doesn't exist yet (a colour, size, radius, spacing or type value). Adds it to packages/tokens/src/ingrid.tokens.json following the Ingrid taxonomy, then builds and validates.
+description: Use when a component or design needs a token that doesn't exist yet (a colour, size, radius, spacing or type value). Adds it to packages/tokens/src/total-recall.tokens.json following the Total Recall taxonomy, then builds and validates.
 ---
 
 # Add a token
@@ -8,7 +8,7 @@ description: Use when a component or design needs a token that doesn't exist yet
 The token JSON is the source of truth. Figma variables are generated from it later, so
 everything Figma needs (collection, modes, scopes, code syntax, description) must be in the JSON.
 
-The rules are the Ingrid taxonomy: `docs/variable-taxonomy.md` in this repository.
+The rules are the Total Recall taxonomy: `docs/variable-taxonomy.md` in this repository.
 `packages/tokens/scripts/validate.mjs` enforces the mechanical ones.
 
 ## 1. Check you really need one
@@ -46,7 +46,7 @@ Place it in the existing group order. Shape (example from Inputs):
   "$extensions": {
     "com.figma": {
       "collection": "Inputs",
-      "codeSyntax": { "WEB": "var(--ingrid-input-primary-filled-background)" },
+      "codeSyntax": { "WEB": "var(--tr-input-primary-filled-background)" },
       "scopes": ["FRAME_FILL"],
       "modes": { "Value": "{colors.primary.default}" }
     }
@@ -56,8 +56,8 @@ Place it in the existing group order. Shape (example from Inputs):
 
 - **modes:** one entry per mode of the collection. Colors needs both `Light` and `Dark`
   (follow the dark-mode rules in the taxonomy). `$value` equals the default mode's value.
-- **codeSyntax.WEB:** `var(--ingrid-<name>)` with the collection's prefix rule
-  (Colors: `--ingrid-color-…` with `semantic/` dropped; Inputs: `--ingrid-input-…` with
+- **codeSyntax.WEB:** `var(--tr-<name>)` with the collection's prefix rule
+  (Colors: `--tr-color-…` with `semantic/` dropped; Inputs: `--tr-input-…` with
   `color/` and `size/` dropped). It must be unique. Never change an existing one without asking:
   it is a breaking change for code.
 - **scopes:** from the taxonomy's scope table; primitives get `[]`; never `ALL_SCOPES`.

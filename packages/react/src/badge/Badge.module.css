@@ -12,7 +12,7 @@
   height: var(--_height);
   min-width: var(--_height);
   padding: 0 var(--_padding-x);
-  border-radius: var(--ingrid-feedback-indicator-radius);
+  border-radius: var(--tr-feedback-indicator-radius);
   background: var(--_bg);
   color: var(--_content);
   white-space: nowrap;
@@ -24,38 +24,38 @@
 }
 
 .badge[data-type='dot'] {
-  width: var(--ingrid-feedback-dot-size);
-  height: var(--ingrid-feedback-dot-size);
+  width: var(--tr-feedback-dot-size);
+  height: var(--tr-feedback-dot-size);
   min-width: 0;
   padding: 0;
 }
 
 .badge[data-size='small'] {
-  --_height: var(--ingrid-feedback-small-indicator-height);
-  --_padding-x: var(--ingrid-feedback-small-indicator-padding-x);
+  --_height: var(--tr-feedback-small-indicator-height);
+  --_padding-x: var(--tr-feedback-small-indicator-padding-x);
 }
 .badge[data-size='medium'] {
-  --_height: var(--ingrid-feedback-medium-indicator-height);
-  --_padding-x: var(--ingrid-feedback-medium-indicator-padding-x);
+  --_height: var(--tr-feedback-medium-indicator-height);
+  --_padding-x: var(--tr-feedback-medium-indicator-padding-x);
 }
 
 .badge[data-variant='neutral'] {
-  --_bg: var(--ingrid-feedback-neutral-bold-background);
-  --_content: var(--ingrid-feedback-neutral-bold-content);
+  --_bg: var(--tr-feedback-neutral-bold-background);
+  --_content: var(--tr-feedback-neutral-bold-content);
 }
 .badge[data-variant='info'] {
-  --_bg: var(--ingrid-feedback-info-bold-background);
-  --_content: var(--ingrid-feedback-info-bold-content);
+  --_bg: var(--tr-feedback-info-bold-background);
+  --_content: var(--tr-feedback-info-bold-content);
 }
 .badge[data-variant='success'] {
-  --_bg: var(--ingrid-feedback-success-bold-background);
-  --_content: var(--ingrid-feedback-success-bold-content);
+  --_bg: var(--tr-feedback-success-bold-background);
+  --_content: var(--tr-feedback-success-bold-content);
 }
 .badge[data-variant='warning'] {
-  --_bg: var(--ingrid-feedback-warning-bold-background);
-  --_content: var(--ingrid-feedback-warning-bold-content);
+  --_bg: var(--tr-feedback-warning-bold-background);
+  --_content: var(--tr-feedback-warning-bold-content);
 }
 .badge[data-variant='error'] {
-  --_bg: var(--ingrid-feedback-error-bold-background);
-  --_content: var(--ingrid-feedback-error-bold-content);
+  --_bg: var(--tr-feedback-error-bold-background);
+  --_content: var(--tr-feedback-error-bold-content);
 }

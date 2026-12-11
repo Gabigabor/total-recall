@@ -1,10 +1,10 @@
-// Story side of the "Tokens" tab (ported from Ingrid): works out which tokens the rendered component is using
+// Story side of the "Tokens" tab: works out which tokens the rendered component is using
 // right now (current props, interaction state and colour mode) and sends them to the tab. It reads
 // the root and every part (data-part), so tokens set on an inner element show up too.
 //
 // The browser only exposes final values (#7fbd00), so the token names come from the CSS rules
 // themselves: we find every rule that matches the element, pick the winning declaration the way
-// the cascade does (specificity, then source order) and read the var(--ingrid-…) it points to.
+// the cascade does (specificity, then source order) and read the var(--tr-…) it points to.
 import React, { useLayoutEffect, useRef } from 'react';
 import type { Decorator } from '@storybook/react-vite';
 import { addons } from 'storybook/preview-api';
@@ -85,7 +85,7 @@ export function winningDeclarations(el: Element) {
           const prop = name + pseudo;
           // Kept: private properties, token uses, and uses of a private property (var(--_x)),
           // which tell which part a private property ends up on.
-          if (SKIP.has(name) || (!name.startsWith('--_') && !value.includes('var(--ingrid-') && !value.includes('var(--_'))) continue;
+          if (SKIP.has(name) || (!name.startsWith('--_') && !value.includes('var(--tr-') && !value.includes('var(--_'))) continue;
           const current = winners.get(prop);
           if (!current || spec > current.specificity || (spec === current.specificity && order >= current.order)) {
             winners.set(prop, { prop, value, selector: matching.join(', '), specificity: spec, order });
@@ -147,7 +147,7 @@ function inspect(root: Element, theme: Theme): TokenResult {
       const part = d.prop.startsWith('--_') ? (consumer.get(d.prop) ?? ownPart) : ownPart;
       const key = `${part}|${d.prop}`;
       if (seen.has(key)) continue;
-      const names = [...d.value.matchAll(/var\((--ingrid-[\w-]+)\)/g)].map((m) => m[1] ?? '');
+      const names = [...d.value.matchAll(/var\((--tr-[\w-]+)\)/g)].map((m) => m[1] ?? '');
       // Only properties a token sets are listed: a value without a token (transparent, 0) and a
       // plain use of a private property (color: var(--_value), shown through that property) are not.
       if (!names.length) continue;

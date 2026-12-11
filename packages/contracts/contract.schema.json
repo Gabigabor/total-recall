@@ -284,7 +284,7 @@
         },
         "lockLightMode": {
           "type": "object",
-          "description": "Combinations that keep the Light Colors mode in both themes (Ingrid: inverse).",
+          "description": "Combinations that keep the Light Colors mode in both themes (Total Recall: inverse).",
           "additionalProperties": {
             "type": "array",
             "items": {

@@ -19,10 +19,10 @@
 }
 
 .split[data-appearance='filled'] {
-  gap: var(--ingrid-input-border-width);
+  gap: var(--tr-input-border-width);
 }
 .split[data-appearance='outlined'] > * + * {
-  margin-inline-start: calc(var(--ingrid-input-border-width) * -1);
+  margin-inline-start: calc(var(--tr-input-border-width) * -1);
 }
 
 .split > :first-child {

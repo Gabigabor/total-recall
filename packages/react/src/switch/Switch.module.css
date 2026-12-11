@@ -7,9 +7,9 @@
  */
 
 .switch {
-  --_track-bg: var(--ingrid-input-surface-default);
-  --_track-border: var(--ingrid-input-border-default);
-  --_thumb: var(--ingrid-input-border-default);
+  --_track-bg: var(--tr-input-surface-default);
+  --_track-border: var(--tr-input-border-default);
+  --_thumb: var(--tr-input-border-default);
   --_overlay: transparent;
   --_shift: 0;
 
@@ -27,15 +27,15 @@
   flex: none;
   width: var(--_track-width);
   height: var(--_track-height);
-  border: var(--ingrid-input-border-width) solid var(--_track-border);
-  border-radius: var(--ingrid-input-border-radius-full);
+  border: var(--tr-input-border-width) solid var(--_track-border);
+  border-radius: var(--tr-input-border-radius-full);
   background: var(--_track-bg);
 }
 
 /* State overlay: its own layer over the track (border included). */
 .overlay {
   position: absolute;
-  inset: calc(var(--ingrid-input-border-width) * -1);
+  inset: calc(var(--tr-input-border-width) * -1);
   border-radius: inherit;
   background: var(--_overlay);
   pointer-events: none;
@@ -44,11 +44,11 @@
 /* Thumb: indicator-inset from the track's outer edge; slides to the other end when on. */
 .thumb {
   position: absolute;
-  top: calc(var(--ingrid-input-indicator-inset) - var(--ingrid-input-border-width));
-  left: calc(var(--ingrid-input-indicator-inset) - var(--ingrid-input-border-width));
+  top: calc(var(--tr-input-indicator-inset) - var(--tr-input-border-width));
+  left: calc(var(--tr-input-indicator-inset) - var(--tr-input-border-width));
   width: var(--_thumb-size);
   height: var(--_thumb-size);
-  border-radius: var(--ingrid-input-border-radius-full);
+  border-radius: var(--tr-input-border-radius-full);
   background: var(--_thumb);
   transform: translateX(var(--_shift));
 }
@@ -56,9 +56,9 @@
 /* Focus ring: its own layer outside the track, shown only on keyboard focus. */
 .focusRing {
   position: absolute;
-  inset: calc((var(--ingrid-input-border-width) + var(--ingrid-focus-ring-offset) + var(--ingrid-focus-ring-width)) * -1);
-  border: var(--ingrid-focus-ring-width) solid var(--ingrid-color-focus-ring);
-  border-radius: var(--ingrid-input-border-radius-full);
+  inset: calc((var(--tr-input-border-width) + var(--tr-focus-ring-offset) + var(--tr-focus-ring-width)) * -1);
+  border: var(--tr-focus-ring-width) solid var(--tr-color-focus-ring);
+  border-radius: var(--tr-input-border-radius-full);
   pointer-events: none;
   display: none;
 }
@@ -68,46 +68,46 @@
 
 /* ---- Size ----------------------------------------------------------------------------- */
 .switch[data-size='small'] {
-  --_track-width: var(--ingrid-input-small-indicator-width);
-  --_track-height: var(--ingrid-input-small-indicator-size);
-  --_thumb-size: var(--ingrid-input-small-knob-size);
-  --_gap: var(--ingrid-input-small-gap);
+  --_track-width: var(--tr-input-small-indicator-width);
+  --_track-height: var(--tr-input-small-indicator-size);
+  --_thumb-size: var(--tr-input-small-knob-size);
+  --_gap: var(--tr-input-small-gap);
 }
 .switch[data-size='medium'] {
-  --_track-width: var(--ingrid-input-medium-indicator-width);
-  --_track-height: var(--ingrid-input-medium-indicator-size);
-  --_thumb-size: var(--ingrid-input-medium-knob-size);
-  --_gap: var(--ingrid-input-medium-gap);
+  --_track-width: var(--tr-input-medium-indicator-width);
+  --_track-height: var(--tr-input-medium-indicator-size);
+  --_thumb-size: var(--tr-input-medium-knob-size);
+  --_gap: var(--tr-input-medium-gap);
 }
 .switch[data-size='large'] {
-  --_track-width: var(--ingrid-input-large-indicator-width);
-  --_track-height: var(--ingrid-input-large-indicator-size);
-  --_thumb-size: var(--ingrid-input-large-knob-size);
-  --_gap: var(--ingrid-input-large-gap);
+  --_track-width: var(--tr-input-large-indicator-width);
+  --_track-height: var(--tr-input-large-indicator-size);
+  --_thumb-size: var(--tr-input-large-knob-size);
+  --_gap: var(--tr-input-large-gap);
 }
 
 /* ---- Selected ------------------------------------------------------------------------- */
 .switch[data-selected] {
-  --_track-bg: var(--ingrid-input-checked-background);
-  --_track-border: var(--ingrid-input-checked-background);
-  --_thumb: var(--ingrid-input-checked-content);
-  --_shift: calc(var(--_track-width) - var(--_thumb-size) - var(--ingrid-input-indicator-inset) * 2);
+  --_track-bg: var(--tr-input-checked-background);
+  --_track-border: var(--tr-input-checked-background);
+  --_thumb: var(--tr-input-checked-content);
+  --_shift: calc(var(--_track-width) - var(--_thumb-size) - var(--tr-input-indicator-inset) * 2);
 }
 
 /* ---- States (later rules win: focus < hover < pressed) ---------------------------------- */
-.switch[data-focus-visible] { --_overlay: var(--ingrid-color-state-focus); }
-.switch[data-hovered] { --_overlay: var(--ingrid-color-state-hover); }
-.switch[data-pressed] { --_overlay: var(--ingrid-color-state-pressed); }
+.switch[data-focus-visible] { --_overlay: var(--tr-color-state-focus); }
+.switch[data-hovered] { --_overlay: var(--tr-color-state-hover); }
+.switch[data-pressed] { --_overlay: var(--tr-color-state-pressed); }
 
 /* Disabled: two attributes, so it outranks the rules above. */
 .switch[data-disabled][data-size] {
   --_overlay: transparent;
-  --_track-border: var(--ingrid-color-border-disabled);
-  --_thumb: var(--ingrid-color-surface-on-surface-disabled);
+  --_track-border: var(--tr-color-border-disabled);
+  --_thumb: var(--tr-color-surface-on-surface-disabled);
   cursor: not-allowed;
 }
 .switch[data-disabled][data-selected] {
-  --_track-bg: var(--ingrid-color-state-disabled);
-  --_track-border: var(--ingrid-color-state-disabled);
-  --_thumb: var(--ingrid-color-surface-on-surface-disabled);
+  --_track-bg: var(--tr-color-state-disabled);
+  --_track-border: var(--tr-color-state-disabled);
+  --_thumb: var(--tr-color-surface-on-surface-disabled);
 }

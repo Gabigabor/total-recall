@@ -7,16 +7,16 @@ import { ADDON_ID, PANEL_ID, isTokenInspectorOff } from './token-inspector/share
 import { ContractPanel } from './contract/Panel';
 import { ADDON_ID as CONTRACT_ADDON_ID, PANEL_ID as CONTRACT_PANEL_ID } from './contract/shared';
 
-// Ingrid branding: the logo in the sidebar. The UI follows the OS colour scheme, and so does the
+// Total Recall branding: the logo in the sidebar. The UI follows the OS colour scheme, and so does the
 // logo (its SVG switches ink with prefers-color-scheme). Paths are relative for GitHub Pages.
 const dark = window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
 addons.setConfig({
   theme: create({
     base: dark ? 'dark' : 'light',
-    brandTitle: 'Ingrid design system',
+    brandTitle: 'Total Recall design system',
     brandUrl: './',
     brandTarget: '_self',
-    brandImage: './ingrid-logo.svg',
+    brandImage: './total-recall-logo.svg',
   }),
 });
 

@@ -1,5 +1,5 @@
-// Storybook pages for browsing every Ingrid token. Everything is read from the generated
-// dist files, so these pages always match src/ingrid.tokens.json (run `pnpm tokens`).
+// Storybook pages for browsing every Total Recall token. Everything is read from the generated
+// dist files, so these pages always match src/total-recall.tokens.json (run `pnpm tokens`).
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { tokens, textStyles } from '../dist/tokens.js';
@@ -7,7 +7,7 @@ import { aliasRefs, rawValue } from '../../../apps/storybook/.storybook/tokens-c
 import { TokenValueView } from '../../../apps/storybook/.storybook/token-value';
 import { withPx } from '../../../apps/storybook/.storybook/units';
 
-const PREFIX = '--ingrid-';
+const PREFIX = '--tr-';
 
 type Token = { path: string; cssVar: string; group: string; name: string };
 
@@ -29,8 +29,8 @@ function TokenValue({ cssVar, mode }: { cssVar: string; mode: Mode }) {
 }
 
 const text = {
-  default: 'var(--ingrid-color-surface-on-surface-default)',
-  subtle: 'var(--ingrid-color-surface-on-surface-subtle)',
+  default: 'var(--tr-color-surface-on-surface-default)',
+  subtle: 'var(--tr-color-surface-on-surface-subtle)',
 };
 const rule = 'color-mix(in srgb, currentColor 15%, transparent)';
 const checker =
@@ -62,7 +62,7 @@ function Preview({ token, value }: { token: Token; value: string }) {
   if (/^-?[\d.]+(px|rem)$/.test(value)) {
     return (
       <div
-        style={{ height: 12, width: `min(${v}, 240px)`, minWidth: 1, background: 'var(--ingrid-color-primary-default)', borderRadius: 2 }}
+        style={{ height: 12, width: `min(${v}, 240px)`, minWidth: 1, background: 'var(--tr-color-primary-default)', borderRadius: 2 }}
       />
     );
   }

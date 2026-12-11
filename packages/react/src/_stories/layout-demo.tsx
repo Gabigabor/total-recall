@@ -9,10 +9,10 @@ export function DemoBox({ children, tall }: { children?: ReactNode; tall?: boole
         minHeight: tall ? 96 : 48,
         padding: 8,
         borderRadius: 4,
-        background: 'color-mix(in srgb, var(--ingrid-color-primary-default) 18%, transparent)',
-        border: '1px dashed var(--ingrid-color-primary-default)',
-        color: 'var(--ingrid-color-surface-on-surface-default)',
-        font: '600 12px/16px var(--ingrid-font-family-sans, sans-serif)',
+        background: 'color-mix(in srgb, var(--tr-color-primary-default) 18%, transparent)',
+        border: '1px dashed var(--tr-color-primary-default)',
+        color: 'var(--tr-color-surface-on-surface-default)',
+        font: '600 12px/16px var(--tr-font-family-sans, sans-serif)',
       }}
     >
       {children}

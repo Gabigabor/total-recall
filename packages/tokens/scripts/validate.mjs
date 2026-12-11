@@ -1,4 +1,4 @@
-// Checks src/ingrid.tokens.json against the Ingrid variable taxonomy, so the JSON alone is
+// Checks src/total-recall.tokens.json against the Total Recall variable taxonomy, so the JSON alone is
 // enough to rebuild the Figma variables. Fails (exit 1) on any rule break; contrast results
 // are warnings unless run with --strict-contrast.
 //
@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url';
 import { checkOnColours } from './on-colours.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const doc = JSON.parse(fs.readFileSync(path.join(root, 'src/ingrid.tokens.json'), 'utf8'));
+const doc = JSON.parse(fs.readFileSync(path.join(root, 'src/total-recall.tokens.json'), 'utf8'));
 const strictContrast = process.argv.includes('--strict-contrast');
 
 const TIER = { primitives: 1, colors: 2, opacity: 2, sizes: 2, typography: 2 }; // everything else: 3 (category)
@@ -79,7 +79,7 @@ for (const [p, t] of tokens) {
   if (!fig) { errors.push(`${p}: no $extensions["com.figma"]`); continue; }
   if (!col) { errors.push(`${p}: top-level group "${t.path[0]}" is not a declared collection`); continue; }
   if (fig.collection !== col.name) errors.push(`${p}: collection "${fig.collection}" but lives under "${col.name}"`);
-  if (!/^var\(--ingrid-[a-z0-9-]+\)$/.test(fig.codeSyntax?.WEB ?? '')) errors.push(`${p}: WEB code syntax must be var(--ingrid-…), got ${fig.codeSyntax?.WEB}`);
+  if (!/^var\(--tr-[a-z0-9-]+\)$/.test(fig.codeSyntax?.WEB ?? '')) errors.push(`${p}: WEB code syntax must be var(--tr-…), got ${fig.codeSyntax?.WEB}`);
   if (!Array.isArray(fig.scopes)) errors.push(`${p}: scopes missing`);
   else if (fig.scopes.includes('ALL_SCOPES')) errors.push(`${p}: uses ALL_SCOPES`);
   else if (tierOf(t.path[0]) === 1 && fig.scopes.length) errors.push(`${p}: primitives must have no scopes`);

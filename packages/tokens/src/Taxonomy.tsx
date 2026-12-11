@@ -1,7 +1,7 @@
 // Blocks for the Foundation/Tokens › Taxonomy Docs page. Everything that can be counted or
-// listed is read from src/ingrid.tokens.json, so the page can't drift from the tokens.
+// listed is read from src/total-recall.tokens.json, so the page can't drift from the tokens.
 import React from 'react';
-import doc from './ingrid.tokens.json';
+import doc from './total-recall.tokens.json';
 
 type Json = Record<string, any>;
 type Leaf = { path: string[]; type: string; value: unknown; css: string; scopes: string[]; description: string };
@@ -125,16 +125,16 @@ export function CollectionTable() {
           <td>—</td>
           <td>{list(['Display', 'Headline', 'Title', 'Body', 'Label'])}</td>
           <td>{textStyleCount}</td>
-          <td>{code('.ingrid-text-…')}</td>
+          <td>{code('.tr-text-…')}</td>
         </tr>
       </tbody>
     </table>
   );
 }
 
-/** The CSS prefix a collection's tokens share, e.g. "--ingrid-input-". */
+/** The CSS prefix a collection's tokens share, e.g. "--tr-input-". */
 function cssPrefix(key: string, t: Leaf[]): string {
-  if (tierOf(key) !== 3) return key === 'colors' ? '--ingrid-color-' : '--ingrid-';
+  if (tierOf(key) !== 3) return key === 'colors' ? '--tr-color-' : '--tr-';
   const first = t[0]?.css ?? '';
   return first.split('-').slice(0, 4).join('-') + '-';
 }
@@ -206,11 +206,11 @@ export function SharedTokenTable() {
 /** One example per collection: Figma name → CSS name. */
 export function CssSyntaxTable() {
   const rules: Record<string, string> = {
-    primitives: '`--ingrid-<name>`',
-    colors: '`--ingrid-color-<name>`, `semantic/` dropped',
-    opacity: '`--ingrid-<name>`',
-    sizes: '`--ingrid-<name>`',
-    typography: '`--ingrid-<name>`',
+    primitives: '`--tr-<name>`',
+    colors: '`--tr-color-<name>`, `semantic/` dropped',
+    opacity: '`--tr-<name>`',
+    sizes: '`--tr-<name>`',
+    typography: '`--tr-<name>`',
   };
   const pick: Record<string, (l: Leaf) => boolean> = {
     colors: (l) => l.path[0] === 'semantic',

@@ -23,10 +23,10 @@
 .stack[data-justify='end'] { justify-content: flex-end; }
 .stack[data-justify='between'] { justify-content: space-between; }
 
-.stack[data-gap='none'] { --_gap: var(--ingrid-layout-gap-none); }
-.stack[data-gap='2xs'] { --_gap: var(--ingrid-layout-gap-2xs); }
-.stack[data-gap='xs'] { --_gap: var(--ingrid-layout-gap-xs); }
-.stack[data-gap='sm'] { --_gap: var(--ingrid-layout-gap-sm); }
-.stack[data-gap='md'] { --_gap: var(--ingrid-layout-gap-md); }
-.stack[data-gap='lg'] { --_gap: var(--ingrid-layout-gap-lg); }
-.stack[data-gap='xl'] { --_gap: var(--ingrid-layout-gap-xl); }
+.stack[data-gap='none'] { --_gap: var(--tr-layout-gap-none); }
+.stack[data-gap='2xs'] { --_gap: var(--tr-layout-gap-2xs); }
+.stack[data-gap='xs'] { --_gap: var(--tr-layout-gap-xs); }
+.stack[data-gap='sm'] { --_gap: var(--tr-layout-gap-sm); }
+.stack[data-gap='md'] { --_gap: var(--tr-layout-gap-md); }
+.stack[data-gap='lg'] { --_gap: var(--tr-layout-gap-lg); }
+.stack[data-gap='xl'] { --_gap: var(--tr-layout-gap-xl); }

@@ -20,7 +20,7 @@ const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const arg = process.argv[2];
 if (!arg) { console.error('Usage: node scripts/figma/build.mjs <Component>'); process.exit(1); }
 
-const tokens = JSON.parse(fs.readFileSync(path.join(repo, 'packages/tokens/src/ingrid.tokens.json'), 'utf8'));
+const tokens = JSON.parse(fs.readFileSync(path.join(repo, 'packages/tokens/src/total-recall.tokens.json'), 'utf8'));
 const meta = tokens.$extensions['com.figma'];
 const COLL = Object.fromEntries(meta.collections.map((c) => [c.key, c]));
 const SEMANTIC = new Set(['colors', 'sizes', 'opacity', 'typography']);

@@ -28,7 +28,7 @@ const meta = {
   decorators: [
     (Story, { args }) =>
       args.variant === 'inverse' ? (
-        <div data-theme="light" style={{ display: 'inline-block', padding: 16, background: 'var(--ingrid-color-surface-inverse)' }}>
+        <div data-theme="light" style={{ display: 'inline-block', padding: 16, background: 'var(--tr-color-surface-inverse)' }}>
           <Story />
         </div>
       ) : (
@@ -132,7 +132,7 @@ export const AllVariants: Story = {
               data-theme={v === 'inverse' ? 'light' : undefined}
               style={{
                 display: 'grid', gap: 8, justifyItems: 'start', padding: 8,
-                background: v === 'inverse' ? 'var(--ingrid-color-surface-inverse)' : undefined,
+                background: v === 'inverse' ? 'var(--tr-color-surface-inverse)' : undefined,
               }}
             >
               {size.values.map((s) => (

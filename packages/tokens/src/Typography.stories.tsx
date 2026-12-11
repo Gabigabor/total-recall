@@ -4,18 +4,18 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { textStyles } from '../dist/tokens.js';
-import doc from './ingrid.tokens.json';
+import doc from './total-recall.tokens.json';
 import contractsData from '../../contracts/dist/contracts.json';
 import { rawValue } from '../../../apps/storybook/.storybook/tokens-css';
 import { withPx } from '../../../apps/storybook/.storybook/units';
 
 const text = {
-  default: 'var(--ingrid-color-surface-on-surface-default)',
-  subtle: 'var(--ingrid-color-surface-on-surface-subtle)',
+  default: 'var(--tr-color-surface-on-surface-default)',
+  subtle: 'var(--tr-color-surface-on-surface-subtle)',
 };
 const rule = 'color-mix(in srgb, currentColor 15%, transparent)';
 const mono = 'ui-monospace, Menlo, monospace';
-const sans = 'var(--ingrid-font-family-sans)';
+const sans = 'var(--tr-font-family-sans)';
 
 type TextStyleMeta = { name: string; description: string };
 const styleMeta = (doc as unknown as { $extensions: { 'com.figma': { textStyles: TextStyleMeta[] } } }).$extensions['com.figma']
@@ -34,7 +34,7 @@ const usedBy = (name: string) =>
   );
 
 const slug = (name: string) => name.toLowerCase().replace(/\//g, '-');
-const metric = (name: string, prop: string) => rawValue(`--ingrid-${slug(name)}-${prop}`, 'light');
+const metric = (name: string, prop: string) => rawValue(`--tr-${slug(name)}-${prop}`, 'light');
 const weightName: Record<string, string> = { '400': 'Regular', '600': 'Semibold', '700': 'Bold' };
 
 const ROLES: { role: string; use: string }[] = [
@@ -112,13 +112,13 @@ function StyleRow({ name }: { name: keyof typeof textStyles }) {
 }
 
 function TypographyPage() {
-  const family = rawValue('--ingrid-font-family-sans', 'light').replace(/,.*$/, '').replace(/"/g, '');
+  const family = rawValue('--tr-font-family-sans', 'light').replace(/,.*$/, '').replace(/"/g, '');
   const weights = [...new Set(styleNames.map((n) => metric(n, 'font-weight')))].sort();
   return (
     <div style={{ padding: '32px 40px', maxWidth: 1040, color: text.default, fontFamily: sans }}>
       <h1 style={{ fontSize: 32, fontWeight: 600, margin: '0 0 8px' }}>Typography</h1>
       <p style={{ margin: '0 0 40px', fontSize: 15, lineHeight: 1.6, maxWidth: 720 }}>
-        Ingrid uses one typeface and {styleNames.length} text styles in {ROLES.length} roles. A text style bundles the font
+        Total Recall uses one typeface and {styleNames.length} text styles in {ROLES.length} roles. A text style bundles the font
         family, size, line height, weight and letter spacing, and has the same name in code and in Figma. Always apply a
         whole text style; never set a font size or weight on its own.
       </p>
@@ -137,7 +137,7 @@ function TypographyPage() {
               ))}
             </span>
             <span style={{ color: text.subtle }}>
-              Token: <code style={{ fontFamily: mono }}>--ingrid-font-family-sans</code>
+              Token: <code style={{ fontFamily: mono }}>--tr-font-family-sans</code>
             </span>
           </div>
         </div>

@@ -1,18 +1,17 @@
-// Pure token builder: turns src/ingrid.tokens.json (the source of truth) into the dist/ files.
+// Pure token builder: turns src/total-recall.tokens.json (the source of truth) into the dist/ files.
 //
-// Ported from Ingrid's packages/tokens/scripts/build-core.mjs. No Node APIs and no
-// dependencies, so the same code can later run inside the Figma sync plugin.
+// No Node APIs and no dependencies, so the same code can later run inside the Figma sync plugin.
 
-const HEADER = '/* Generated from packages/tokens/src/ingrid.tokens.json by scripts/build.mjs. Do not edit by hand. */\n';
+const HEADER = '/* Generated from packages/tokens/src/total-recall.tokens.json by scripts/build.mjs. Do not edit by hand. */\n';
 
 /**
- * @param {object} doc parsed ingrid.tokens.json
+ * @param {object} doc parsed total-recall.tokens.json
  * @returns {{ files: Record<string, string>, tokenCount: number, textStyleCount: number }}
  *   files is keyed by file name inside dist/. Throws if the export has problems.
  */
 export function buildTokenFiles(doc) {
   const meta = doc.$extensions?.['com.figma'];
-  if (!meta) throw new Error('ingrid.tokens.json has no $extensions["com.figma"] block (collections, modes, text styles).');
+  if (!meta) throw new Error('total-recall.tokens.json has no $extensions["com.figma"] block (collections, modes, text styles).');
   const errors = [];
   const fail = () => {
     if (!errors.length) return;
@@ -33,7 +32,7 @@ export function buildTokenFiles(doc) {
   };
   walk(doc, []);
 
-  const cssName = new Map(); // dotted path -> --ingrid-…
+  const cssName = new Map(); // dotted path -> --tr-…
   const seen = new Map();
   for (const [p, t] of tokens) {
     const web = t.$extensions?.['com.figma']?.codeSyntax?.WEB;
@@ -135,7 +134,7 @@ export function buildTokenFiles(doc) {
   let textCss = HEADER + '\n/* One class per text style. All values come from the Typography collection. */\n';
   const props = { fontFamily: 'font-family', fontSize: 'font-size', lineHeight: 'line-height', fontWeight: 'font-weight', letterSpacing: 'letter-spacing' };
   for (const s of meta.textStyles) {
-    const cls = `.ingrid-text-${slug(s.name)}`;
+    const cls = `.tr-text-${slug(s.name)}`;
     const decls = Object.entries(props).filter(([k]) => s[k]).map(([k, prop]) => `  ${prop}: ${varOf(s[k], s.name)};`);
     textCss += `\n/* ${s.name}${s.description ? ': ' + s.description : ''} */\n${cls} {\n${decls.join('\n')}\n}\n`;
   }
@@ -143,12 +142,12 @@ export function buildTokenFiles(doc) {
 
   // ---- tokens.js / tokens.d.ts ------------------------------------------------------------
   const entries = [...cssName.entries()].map(([p, n]) => [p, `var(${n})`]);
-  const js = `// Generated from packages/tokens/src/ingrid.tokens.json by scripts/build.mjs. Do not edit by hand.\n` +
+  const js = `// Generated from packages/tokens/src/total-recall.tokens.json by scripts/build.mjs. Do not edit by hand.\n` +
     `/** Every token, keyed by its path (collection.group.name), as a CSS var() reference. */\n` +
     `export const tokens = Object.freeze({\n${entries.map(([p, v]) => `  ${JSON.stringify(p)}: ${JSON.stringify(v)},`).join('\n')}\n});\n` +
     `\n/** Text style class names, keyed by text style name. */\n` +
-    `export const textStyles = Object.freeze({\n${meta.textStyles.map((s) => `  ${JSON.stringify(s.name)}: ${JSON.stringify('ingrid-text-' + slug(s.name))},`).join('\n')}\n});\n`;
-  const dts = `// Generated from packages/tokens/src/ingrid.tokens.json by scripts/build.mjs. Do not edit by hand.\n` +
+    `export const textStyles = Object.freeze({\n${meta.textStyles.map((s) => `  ${JSON.stringify(s.name)}: ${JSON.stringify('tr-text-' + slug(s.name))},`).join('\n')}\n});\n`;
+  const dts = `// Generated from packages/tokens/src/total-recall.tokens.json by scripts/build.mjs. Do not edit by hand.\n` +
     `export type TokenPath =\n${entries.map(([p]) => `  | ${JSON.stringify(p)}`).join('\n')};\n` +
     `export declare const tokens: Readonly<Record<TokenPath, string>>;\n` +
     `export type TextStyleName =\n${meta.textStyles.map((s) => `  | ${JSON.stringify(s.name)}`).join('\n')};\n` +

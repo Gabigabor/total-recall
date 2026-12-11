@@ -10,7 +10,7 @@ type TabsStoryArgs = ComponentProps<typeof Tabs>;
 
 const union = (values: readonly string[]) => values.map((v) => `'${v}'`).join(' | ');
 
-const panelText = { color: 'var(--ingrid-color-surface-on-surface-default)', margin: 0 } as const;
+const panelText = { color: 'var(--tr-color-surface-on-surface-default)', margin: 0 } as const;
 
 /** The sections of an account’s settings page. */
 const settings = (props: { disabledLast?: boolean } = {}) => (

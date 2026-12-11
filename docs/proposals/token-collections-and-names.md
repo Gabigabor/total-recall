@@ -8,7 +8,7 @@ Status: **decided and done** (December 2026).
   `color/selected/*` toggle and menu highlight), and `color/menu/selected` merged into
   `color/selected/background`. The three pairs were merged. `pnpm tokens:validate` (rule 7)
   now fails on a category token named after a component.
-- Part 2 is done for Containers (`--ingrid-container-…`: Card, Accordion, Side Sheet, Menu).
+- Part 2 is done for Containers (`--tr-container-…`: Card, Accordion, Side Sheet, Menu).
   Buttons stay in Inputs for now (decided). State overlays and disabled colours are shared
   semantic tokens.
 
@@ -47,12 +47,12 @@ Guard: `pnpm tokens:validate` fails when a category token path contains a compon
 ## 2. One token collection per component group
 
 Navigation groups already exist (Buttons, Inputs, Containers; see the conventions), but every
-component still uses the Inputs collection (`--ingrid-input-…`, contract `category: inputs`).
+component still uses the Inputs collection (`--tr-input-…`, contract `category: inputs`).
 With the first container, consider collections per group:
 
-- **Buttons** (`--ingrid-button-…`): variant × appearance colours, state overlays, sizes.
-- **Inputs** (`--ingrid-input-…`): content, surface, border, selection, indicator sizes.
-- **Containers** (`--ingrid-container-…`): surface/overlay, border, radius, padding (Menu moves
+- **Buttons** (`--tr-button-…`): variant × appearance colours, state overlays, sizes.
+- **Inputs** (`--tr-input-…`): content, surface, border, selection, indicator sizes.
+- **Containers** (`--tr-container-…`): surface/overlay, border, radius, padding (Menu moves
   here; Card and Dialog join). Matches the rule that surface tokens are for containers.
 
 Decided (December 2026): state overlays and disabled colours are **shared semantic tokens**,
