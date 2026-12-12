@@ -145,7 +145,7 @@ const checkDocs = (contract, dir, name, err) => {
       ? [...fs.readFileSync(storiesPath, 'utf8').matchAll(/export const (\w+)/g)].map((m) => kebab(m[1]))
       : [];
     for (const { key, text } of stories) {
-      if (!['example', 'all'].includes(key)) at(`## Stories: unknown "${key}" (example, all)`);
+      if (key !== 'example') at(`## Stories: unknown "${key}" (example)`);
       else if (!exports.includes(text)) at(`## Stories: "${text}" is not a story in ${name}.stories.tsx (${exports.join(', ')})`);
     }
   }
