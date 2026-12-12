@@ -5,7 +5,7 @@ owners and stakeholders first; the Code, Tokens and Accessibility tabs serve dev
 
 | Source | What it gives the page |
 |---|---|
-| `<Name>.docs.md` | Every plain-language word: summary, principles, what it does, parts, when to pick each option, guidance, behaviour, label writing, related components |
+| `<Name>.docs.md` | Every plain-language word: summary, what it does, parts, when to pick each option, guidance, behaviour, label writing, related components |
 | `<Name>.contract.json` | Props and values, states, tokens, do’s and don’ts (with examples), accessibility |
 | `<Name>.stories.tsx` | The live Storybook embeds |
 | Total Recall Docs (Figma) | The images: anatomy, one frame per property, content variants, states, one per do/don’t |
@@ -23,7 +23,6 @@ components and stories are errors.
 
 One or two sentences: what it is for. (The page introduction.)
 
-## Principles            optional; ### one per principle, a short paragraph each
 ## What it does          required; a bullet list
 ## Anatomy               optional; - <part>: text, parts from the contract's anatomy
 ## Properties            required; ### <prop>, a summary line, then - <value>: when to pick it
@@ -33,7 +32,7 @@ One or two sentences: what it is for. (The page introduction.)
 ## Behavior              optional; ### free-form: width, long labels, keyboard…
 ## Content               optional; ### free-form: how to write labels (its own tab)
 ## Related               optional; - <ContractName>: when to use it instead
-## Stories               optional; - example: <story>, - all: <story> (kebab-case export names)
+## Stories               optional; - example: <story> (kebab-case export name)
 ```
 
 Write only what the component really does: behaviour sections describe the code, not wishes.
@@ -43,13 +42,16 @@ Inline Markdown allowed: `**bold**`, `` `code` ``, `[link](url)`.
 
 | Tab | Content |
 |---|---|
-| Usage | Summary, status, example, principles, anatomy (image + parts), properties (one image + table each), content variants, states, guidance, do’s and don’ts (with images), behaviour, related |
+| Usage | Summary, status, example, anatomy (image + parts), properties (one image + table each), content variants, states, guidance, do’s and don’ts (with images), behaviour, related |
 | Content | The `## Content` sections |
-| Code | Playground, import, props table, examples |
+| Code | Playground, a copyable code block (import and the component with its options at their defaults), props table |
 | Tokens | Live token tables (size, colour per variant, states, disabled, focus) |
 | Accessibility | Role, accessible name, keyboard |
 
 ## Generating
+
+Generate only from `main`: the page must describe the component as it can be used today, so never
+from a branch, and never for props, options or behaviour that aren't merged yet.
 
 ```sh
 node scripts/figma-docs/build.mjs Button      # Plugin API script for the Docs file's frames
@@ -61,6 +63,10 @@ node scripts/zeroheight/build-page.mjs Button # the zeroheight page (editor XML)
    frames on the `<Name>` page in place (found by name), so zeroheight's links survive. The frames
    are instances of the published Total Recall library: publish the library after `ds-sync-figma`
    first, and add new component or icon keys to `library.json`.
+   Frames are 848 px wide (zeroheight's content column), do/don't frames 424 px; the page shows
+   them at full width (`preview-percent="11"`).
+   After the frames change, sync the Total Recall Docs library in zeroheight, so it picks up the new
+   versions: pages always show a design's latest synced version.
 2. **Design ids.** zeroheight lists the Docs file's frames (Zeroheight MCP `get-designs`, library
    `4UiSw2aCPvoKNVofcXczzX`). Write `scripts/zeroheight/out/<Name>.designs.json`: frame name →
    `{ "version_id", "item_id" }`. Without it the page is built without images.

@@ -2,20 +2,6 @@
 
 Buttons let people take an action: save a form, send a message, confirm a choice or move to the next step.
 
-## Principles
-
-### Says what happens
-
-The label names the action, so people know what will happen before they press it: “Save changes”, not “OK”.
-
-### One clear next step
-
-Each view has one main action that stands out. Everything else steps back, so the next step is easy to find.
-
-### Calm by default
-
-Strong colour is kept for the actions that need it. Most buttons are quieter, so the important ones are noticed.
-
 ## What it does
 
 - Starts an action when someone clicks or taps it, or presses Enter or Space while it has keyboard focus.
@@ -91,7 +77,7 @@ Prefer to keep the button enabled and explain what’s missing when people press
 
 If the button has to be disabled, say why next to it, in supporting text or a helper message.
 
-### Dark backgrounds
+### On dark backgrounds
 
 On a dark background, such as a banner or a dark panel, use the inverse variant. It keeps its look in both light and dark mode. Never use inverse buttons on normal, light surfaces.
 
@@ -134,4 +120,3 @@ People can reach every button with the Tab key and press it with Enter or Space.
 ## Stories
 
 - example: filled
-- all: all-variants

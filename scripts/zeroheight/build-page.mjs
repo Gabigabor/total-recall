@@ -99,7 +99,7 @@ const missingDesigns = [];
 const design = (frame) => {
   const d = designs[`${name} / ${frame}`];
   if (!d?.version_id) { missingDesigns.push(`${name} / ${frame}`); return ''; }
-  return `<design-uploads display-natural-height="true" component-alignment="left"><design version-id="${d.version_id}"/></design-uploads>`;
+  return `<design-uploads preview-percent="11"><design version-id="${d.version_id}"/></design-uploads>`;
 };
 const ruleItem = (frame) => designs[`${name} / ${frame}`]?.item_id;
 
@@ -158,20 +158,11 @@ const STATUS = {
 };
 const storyChoice = Object.fromEntries(items(sec('Stories')?.body ?? []).map((i) => [i.key, i.text]));
 const exampleId = storyChoice.example ?? storyIds.find((s) => s.id !== 'playground')?.id;
-const allId = storyChoice.all ?? 'all-variants';
 const fp = (prop) => c.props[prop].figma ?? cap(prop);
 
 const usage = [];
 usage.push(`<callout background="2">${p(`<strong>Status:</strong> ${esc(STATUS[c.status] ?? c.status)}`)}</callout>`);
 usage.push(h(2, 'Example'), storybook(exampleId, { height: 120, code: false, controls: false }));
-
-const principles = sec('Principles')?.subs ?? [];
-if (principles.length) {
-  usage.push(h(2, 'Principles'));
-  const col = (s) => `<column>${h(3, s.title)}${p(md(paragraphs(s.body).join(' ')))}</column>`;
-  if (principles.length >= 2 && principles.length <= 4) usage.push(`<columns>${principles.map(col).join('')}</columns>`);
-  else for (const s of principles) usage.push(h(3, s.title), p(md(paragraphs(s.body).join(' '))));
-}
 
 usage.push(h(2, 'What it does'), ul(bullets(sec('What it does').body).map(md)));
 
@@ -224,8 +215,6 @@ if (behavior.length) {
   for (const sub of behavior) usage.push(h(3, sub.title), freeForm(sub.body));
 }
 
-if (storyIds.some((s) => s.id === allId)) usage.push(h(2, 'All options'), storybook(allId, { height: 520, code: false, controls: false }));
-
 const related = items(sec('Related')?.body ?? []);
 if (related.length) usage.push(h(2, 'Related components'), table([['Component', 'When to use it instead'], ...related.map((r) => [`<strong>${esc(displayName(r.key))}</strong>`, md(r.text)])]));
 
@@ -237,9 +226,18 @@ for (const sub of sec('Content')?.subs ?? []) content.push(h(2, sub.title), free
 const code = [];
 code.push(`<callout>${p(`Generated from <code>${esc(name)}.docs.md</code>, <code>${esc(name)}.contract.json</code> and the Storybook stories. Change the code, not this page.`)}</callout>`);
 if (storyIds.some((s) => s.id === 'playground')) {
-  code.push(h(2, 'Playground'), p('Change the controls to try every property. Select <strong>Show code</strong> to copy the snippet.'), storybook('playground', { height: 320 }));
+  code.push(h(2, 'Playground'), p('Change the controls to try every property. Select <strong>Show code</strong> to copy the snippet.'), storybook('playground', { height: 146 }));
 }
-code.push(h(2, 'Import'), p(`<code>import { ${esc(name)} } from '@total-recall/react';</code>`));
+// A copyable code block (zeroheight's code-only jsx livecode): the import and the component with
+// every prop at its default, the first icon slot with its Figma icon (optional: no icon by default in
+// code) and the stories' label.
+const label = storiesSrc.match(/children:\s*'([^']*)'/)?.[1] ?? name;
+const slot = Object.values(c.iconSlots ?? {}).find((s) => s.default);
+const attrs = [...Object.entries(c.props ?? {}).map(([prop, def]) => `${prop}="${def.default}"`), ...(slot ? [`${slot.prop}="${slot.default}"`] : [])];
+const snippet = `import { ${name} } from '@total-recall/react';\n\n<${name}\n${attrs.map((a) => `  ${a}\n`).join('')}>\n  ${label}\n</${name}>`;
+if (snippet.includes(']]>')) fail('the code snippet can\'t contain "]]>"');
+code.push(h(2, 'Usage'), p(`The options are at their default values${slot ? `; <code>${esc(slot.prop)}</code> is optional` : ''}. Select the copy button to copy the code.`),
+  `<livecode template="jsx"><code-file name="/main.jsx"><![CDATA[${snippet}]]></code-file></livecode>`);
 const propTable = [['Prop', 'Values', 'Default', 'Description']];
 for (const [prop, def] of Object.entries(c.props ?? {})) {
   propTable.push([`<code>${esc(prop)}</code>`, def.values.map((v) => `<code>${esc(v)}</code>`).join(', '), `<code>${esc(def.default)}</code>`, md(def.description ?? '')]);
@@ -252,8 +250,6 @@ if (interactive.length) {
   const joined = names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
   code.push(p(`${joined} aren’t props: React Aria tracks them. Every other React Aria prop passes through.`));
 }
-const examples = storyIds.filter((s) => s.id !== 'playground' && s.id !== allId);
-if (examples.length) code.push(h(2, 'Examples'), ...examples.map((s) => storybook(s.id, { height: 120 })));
 
 // ---- Tokens -----------------------------------------------------------------------------------
 const tokens = [];

@@ -2,7 +2,6 @@
 //
 // The file is Markdown with fixed headings (see docs/component-docs.md):
 //   # <Name>                 then the summary paragraph
-//   ## Principles            ### one per principle, a paragraph each            (optional)
 //   ## What it does          a bullet list                                       (required)
 //   ## Anatomy               - <part>: text, parts from the contract's anatomy   (optional)
 //   ## Properties            ### <prop>, a summary line, then - <value>: text    (required)
@@ -12,10 +11,10 @@
 //   ## Behavior              ### free-form sections                               (optional)
 //   ## Content               ### free-form sections about writing labels          (optional)
 //   ## Related               - <ContractName>: when to use it instead             (optional)
-//   ## Stories               - example: <story>, - all: <story>                   (optional)
+//   ## Stories               - example: <story>                                  (optional)
 // No dependencies; used by the contract check and scripts/zeroheight/build-page.mjs.
 
-export const SECTIONS = ['Principles', 'What it does', 'Anatomy', 'Properties', 'Icons', 'States', 'Guidance', 'Behavior', 'Content', 'Related', 'Stories'];
+export const SECTIONS = ['What it does', 'Anatomy', 'Properties', 'Icons', 'States', 'Guidance', 'Behavior', 'Content', 'Related', 'Stories'];
 
 export function parseDocs(text) {
   const doc = { title: null, summary: '', sections: {}, order: [], problems: [] };
