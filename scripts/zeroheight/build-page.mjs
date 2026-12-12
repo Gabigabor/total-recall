@@ -59,6 +59,8 @@ const displayName = (contractName) => {
 // ---- helpers ----------------------------------------------------------------------------------
 const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+// A prop value as people read it: xsmall and xlarge as words.
+const valueLabel = (v) => ({ xsmall: 'Extra small', xlarge: 'Extra large' })[v] ?? cap(v);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // Inline Markdown: `code`, **bold**, [text](url).
 const md = (s) =>
@@ -176,15 +178,16 @@ usage.push(h(2, 'Properties'), p('The same names are used in Figma, in Storybook
 for (const sub of sec('Properties').subs) {
   const def = c.props[sub.title];
   usage.push(h(3, fp(sub.title)));
-  usage.push(p(`${md(paragraphs(sub.body).join(' '))} ${esc(cap(def.default))} is the default.`));
+  usage.push(p(`${md(paragraphs(sub.body).join(' '))} ${esc(valueLabel(def.default))} is the default.`));
   usage.push(design(fp(sub.title)));
   const byValue = Object.fromEntries(items(sub.body).map((i) => [i.key, i.text]));
-  usage.push(table([['Option', 'When to use it'], ...def.values.map((v) => [`<strong>${esc(cap(v))}</strong>`, md(byValue[v])])]));
+  usage.push(table([['Option', 'When to use it'], ...def.values.map((v) => [`<strong>${esc(valueLabel(v))}</strong>`, md(byValue[v])])]));
 }
 
 const icons = items(sec('Icons')?.body ?? []);
 if (icons.length) {
-  usage.push(h(2, 'Icons'), design('Content'));
+  // The Content frame shows the optional icons; a component whose only icon is always shown has none.
+  usage.push(h(2, 'Icons'), Object.values(c.iconSlots ?? {}).some((s) => s.toggle) ? design('Content') : '');
   usage.push(table([['Icon', 'When to use it'], ...icons.map((i) => [`<strong>${esc(c.iconSlots[i.key]?.figma ?? cap(i.key))}</strong>`, md(i.text)])]));
 }
 
@@ -229,20 +232,30 @@ if (storyIds.some((s) => s.id === 'playground')) {
   code.push(h(2, 'Playground'), p('Change the controls to try every property. Select <strong>Show code</strong> to copy the snippet.'), storybook('playground', { height: 146 }));
 }
 // A copyable code block (zeroheight's code-only jsx livecode): the import and the component with
-// every prop at its default, the first icon slot with its Figma icon (optional: no icon by default in
-// code) and the stories' label.
-const label = storiesSrc.match(/children:\s*'([^']*)'/)?.[1] ?? name;
+// every prop at its default, the first icon slot with its Figma icon and the stories' label: the
+// children, or the aria-label of a component that shows no text. An icon slot with a toggle is
+// optional (no icon by default in code); one without is required.
+const label = storiesSrc.match(/children:\s*'([^']*)'/)?.[1];
+const ariaLabel = storiesSrc.match(/'aria-label':\s*'([^']*)'/)?.[1];
 const slot = Object.values(c.iconSlots ?? {}).find((s) => s.default);
-const attrs = [...Object.entries(c.props ?? {}).map(([prop, def]) => `${prop}="${def.default}"`), ...(slot ? [`${slot.prop}="${slot.default}"`] : [])];
-const snippet = `import { ${name} } from '@total-recall/react';\n\n<${name}\n${attrs.map((a) => `  ${a}\n`).join('')}>\n  ${label}\n</${name}>`;
+const attrs = [
+  ...(label === undefined && ariaLabel !== undefined ? [`aria-label="${ariaLabel}"`] : []),
+  ...Object.entries(c.props ?? {}).map(([prop, def]) => `${prop}="${def.default}"`),
+  ...(slot ? [`${slot.prop}="${slot.default}"`] : []),
+];
+const open = `<${name}\n${attrs.map((a) => `  ${a}\n`).join('')}`;
+const snippet = `import { ${name} } from '@total-recall/react';\n\n${label === undefined ? `${open}/>` : `${open}>\n  ${label}\n</${name}>`}`;
 if (snippet.includes(']]>')) fail('the code snippet can\'t contain "]]>"');
-code.push(h(2, 'Usage'), p(`The options are at their default values${slot ? `; <code>${esc(slot.prop)}</code> is optional` : ''}. Select the copy button to copy the code.`),
+code.push(h(2, 'Usage'), p(`The options are at their default values${slot?.toggle ? `; <code>${esc(slot.prop)}</code> is optional` : ''}. Select the copy button to copy the code.`),
   `<livecode template="jsx"><code-file name="/main.jsx"><![CDATA[${snippet}]]></code-file></livecode>`);
 const propTable = [['Prop', 'Values', 'Default', 'Description']];
+if ((c.a11y?.requires ?? []).some((x) => x.startsWith('aria-label'))) {
+  propTable.push(['<code>aria-label</code>', 'Text', 'required', `${md(c.a11y.requires.find((x) => x.startsWith('aria-label')).replace(/^aria-label:\s*/, ''))}.`.replace(/^./, (ch) => ch.toUpperCase())]);
+}
 for (const [prop, def] of Object.entries(c.props ?? {})) {
   propTable.push([`<code>${esc(prop)}</code>`, def.values.map((v) => `<code>${esc(v)}</code>`).join(', '), `<code>${esc(def.default)}</code>`, md(def.description ?? '')]);
 }
-for (const slot of Object.values(c.iconSlots ?? {})) propTable.push([`<code>${esc(slot.prop)}</code>`, 'Icon name from the Icons page', 'none', md(slot.description ?? '')]);
+for (const slot of Object.values(c.iconSlots ?? {})) propTable.push([`<code>${esc(slot.prop)}</code>`, 'Icon name from the Icons page', slot.toggle ? 'none' : 'required', md(slot.description ?? '')]);
 if (states.includes('disabled')) propTable.push(['<code>isDisabled</code>', '<code>true</code>, <code>false</code>', '<code>false</code>', 'Uses the shared disabled colours and ignores presses.']);
 code.push(h(2, 'Props'), table(propTable));
 if (interactive.length) {

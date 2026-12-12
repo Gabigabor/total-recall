@@ -12,6 +12,70 @@ owners and stakeholders first; the Code, Tokens and Accessibility tabs serve dev
 
 Nothing on the page is written by hand in zeroheight: change the sources, then regenerate.
 
+## Principles
+
+These decide what goes on a component page and how. Change this list first when one changes.
+
+**Source of truth**
+
+1. **Code is the source.** Every word, value and image comes from the repository: `<Name>.docs.md`,
+   the contract, the stories, the token JSON. zeroheight and Figma only show it. Figma is never
+   an input: the Docs frames are generated from the contract.
+2. **Only what can be used today.** A page describes the component as it is on `main`: generate
+   only from `main`, never from a branch, and never describe props, options or behaviour that
+   aren't merged yet. No plans, wishes or "coming soon".
+3. **Write only what the component really does.** Every sentence must be true of the code:
+   behaviour sections describe what the component does, guidance describes how to use what
+   exists. `pnpm contracts` checks the names (props, values, icon slots, parts, related
+   components, stories) against the contract.
+4. **Nothing by hand in zeroheight.** Fix the source and regenerate. A layout tweak made in
+   zeroheight (an embed's height, say) is copied into the generator, so the next run keeps it.
+
+**Audience and language**
+
+5. **For people who don't write code first.** The Usage and Content tabs are for designers,
+   product owners and stakeholders: plain words, no prop names, no token names, no jargon. Code,
+   Tokens and Accessibility are for developers.
+6. **The same names everywhere.** Options are called what Figma, Storybook and code call them
+   (Appearance, Variant, Size; Filled, Outlined…), so people can find them in every tool.
+7. **Plain, short English.** Sentence case, active voice, one idea per sentence. Say when to use
+   an option, not what it is made of. Do’s and don’ts are one sentence each and say why.
+8. **Depth like a mature design system** (the [Base Button page](https://base.uber.com/6d2425e9f/p/756216-button/b/336373)
+   is the reference): what it does, anatomy, every option with when to pick it, states, guidance,
+   do’s and don’ts with images, behaviour, writing, related components.
+
+**Page structure**
+
+9. **One fixed template for every component** (the tabs and sections below), filled from the
+   sources. A section with nothing to say is left out, never filled with filler.
+10. **Not on the page:** principles of the component, an "all options" grid, and a gallery of
+    example stories on the Code tab. One example story on the Usage tab, one playground on the
+    Code tab.
+11. **Code people can copy.** The Code tab has a copyable code block generated from the contract:
+    the import and the component with its options at their defaults (the aria-label of a
+    component that shows no text, a required icon, an optional icon marked as optional), then
+    the props table.
+12. **Tokens are live.** Token tables come from the zeroheight token set, never typed values; the
+    page shows the Light theme. After a token change is merged, re-import the token set in
+    zeroheight.
+
+**Images**
+
+13. **Images come from the Total Recall Docs Figma file**, never from the component library file:
+    frames built from instances of the published library, one per anatomy, property, content
+    variant, states and do/don’t.
+14. **Images are full width and alike.** Frames are 848 px wide (zeroheight's content column),
+    do/don’t frames 424 px; every tile in a frame has the same width, every frame uses the
+    library's surfaces, and the page shows them at full width.
+15. **Update in place.** Frames are updated by name and pages by block, so zeroheight's links and
+    the page's block ids stay. After the frames change, sync the Docs library in zeroheight.
+
+**Status and review**
+
+16. **Every page shows the component's status** from the contract (Beta, Stable…).
+17. **A new text is a draft** until design has reviewed it; changes to the plain-language text go
+    through a pull request like code.
+
 ## `<Name>.docs.md`
 
 Markdown with fixed `##` sections, in this order. `pnpm contracts` checks the file against the
