@@ -32,7 +32,7 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
   in the Total Recall Docs Figma file (`4UiSw2aCPvoKNVofcXczzX`) from library instances; frames are
   updated in place by name. `library.json` holds the published library keys it uses.
 - `scripts/zeroheight/`: `build-page.mjs <Name>` (`pnpm zeroheight:page <Name>`) builds the component's
-  zeroheight page (editor XML: Usage, Content, Code, Tokens, Accessibility) from the docs file, the
+  zeroheight page (editor XML: Usage, Content, Code, Accessibility; the Tokens tab is hidden for now) from the docs file, the
   contract, the stories and `out/<Name>.designs.json` (the Docs frames' zeroheight design ids) into
   `out/` (git-ignored); `config.json` holds the zeroheight ids.
 - `apps/storybook/.storybook`: Storybook 10 config; the Tokens tab (`token-inspector/`); the

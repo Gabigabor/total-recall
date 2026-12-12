@@ -1,7 +1,7 @@
 # Component documentation (zeroheight)
 
 Each component's zeroheight page is generated from code. It is written for designers, product
-owners and stakeholders first; the Code, Tokens and Accessibility tabs serve developers.
+owners and stakeholders first; the Code and Accessibility tabs serve developers.
 
 | Source | What it gives the page |
 |---|---|
@@ -34,8 +34,8 @@ These decide what goes on a component page and how. Change this list first when 
 **Audience and language**
 
 5. **For people who don't write code first.** The Usage and Content tabs are for designers,
-   product owners and stakeholders: plain words, no prop names, no token names, no jargon. Code,
-   Tokens and Accessibility are for developers.
+   product owners and stakeholders: plain words, no prop names, no token names, no jargon. Code and
+   Accessibility are for developers.
 6. **The same names everywhere.** Options are called what Figma, Storybook and code call them
    (Appearance, Variant, Size; Filled, Outlined…), so people can find them in every tool.
 7. **Plain, short English.** Sentence case, active voice, one idea per sentence. Say when to use
@@ -55,9 +55,12 @@ These decide what goes on a component page and how. Change this list first when 
     the import and the component with its options at their defaults (the aria-label of a
     component that shows no text, a required icon, an optional icon marked as optional), then
     the props table.
-12. **Tokens are live.** Token tables come from the zeroheight token set, never typed values; the
-    page shows the Light theme. After a token change is merged, re-import the token set in
-    zeroheight.
+12. **Tokens are live, or not shown.** Token tables come from the zeroheight token set, never typed
+    values; the page shows the Light theme. After a token change is merged, re-import the token set
+    in zeroheight. The Tokens tab is hidden from viewers for now (`TOKENS_TAB` in `build-page.mjs`): zeroheight
+    draws translucent colours (`#00000040`) as solid swatches, and its import refuses `rgba()`
+    (tried in #58, reverted). Show it again when zeroheight shows alpha; the token files stay
+    8-digit hex until then.
 
 **Images**
 
@@ -109,7 +112,7 @@ Inline Markdown allowed: `**bold**`, `` `code` ``, `[link](url)`.
 | Usage | Summary, status, example, anatomy (image + parts), properties (one image + table each), content variants, states, guidance, do’s and don’ts (with images), behaviour, related |
 | Content | The `## Content` sections |
 | Code | Playground, a copyable code block (import and the component with its options at their defaults), props table |
-| Tokens | Live token tables (size, colour per variant, states, disabled, focus) |
+| Tokens | Hidden for now (see principle 12): live token tables (size, colour per variant, states, disabled, focus) |
 | Accessibility | Role, accessible name, keyboard |
 
 ## Generating
