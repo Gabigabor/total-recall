@@ -12,6 +12,8 @@
 //   <Name> / Content          label only, leading icon, trailing icon, both (when it has icon slots)
 //   <Name> / States           one tile per state
 //   <Name> / Do 1, Don't 1…   one per contract rule with an example
+// An item's icons are { part: true } for the slot's default icon, or { part: '<icon name>' } for
+// another one (its key must be in library.json).
 // Re-running updates the frames in place, found by name, so their node ids (and zeroheight's
 // links to them) stay the same. Code is the source of truth: nothing here reads Figma.
 import fs from 'node:fs';
@@ -162,11 +164,13 @@ const instance = (it) => {
   const over = {};
   if (labelKey) over[labelKey] = it.label;
   for (const [part, slot] of Object.entries(SPEC.slots)) {
-    const on = !!it.icons[part];
+    const want = it.icons[part];
     const tk = propKey(slot.toggle);
     const sk = propKey(slot.swap);
-    if (tk) over[tk] = on;
-    if (on && sk && icons[slot.icon]) over[sk] = icons[slot.icon].id;
+    if (tk) over[tk] = !!want;
+    // Swap only to a different icon: setting the slot to its own default icon drops the icon's
+    // colour override (the label colour) and leaves the icon's own default colour.
+    if (typeof want === 'string' && want !== slot.icon && sk && icons[want]) over[sk] = icons[want].id;
   }
   inst.setProperties(over);
   return inst;
