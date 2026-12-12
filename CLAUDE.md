@@ -34,7 +34,8 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
 - `scripts/zeroheight/`: `build-page.mjs <Name>` (`pnpm zeroheight:page <Name>`) builds the component's
   zeroheight page (editor XML: Usage, Content, Code, Accessibility; the Tokens tab is hidden for now) from the docs file, the
   contract, the stories and `out/<Name>.designs.json` (the Docs frames' zeroheight design ids) into
-  `out/` (git-ignored); `config.json` holds the zeroheight ids.
+  `out/` (git-ignored); `config.json` holds the zeroheight ids. It builds from `main` only (`--preview`
+  for a look from a branch) and writes the commit into the Code tab, so the next sync knows what changed.
 - `apps/storybook/.storybook`: Storybook 10 config; the Tokens tab (`token-inspector/`); the
   Contract section of Docs pages and the Contract tab (`contract/`), both drawn from contracts.
 - `packages/tokens/src/Tokens.stories.tsx`: the Foundation/Tokens pages (one per collection).
@@ -52,7 +53,9 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
 - `docs/storybook-conventions.md`: the rulebook for every contract, story file and Docs page,
   and for how token values are shown in Storybook.
 - `.claude/skills/`: `ds-add-token`, `ds-new-component`, `ds-sync-figma` (builds a component in Figma
-  from its contract with the generator in `scripts/figma/`; its output, `scripts/figma/out/`, is git-ignored).
+  from its contract with the generator in `scripts/figma/`; its output, `scripts/figma/out/`, is git-ignored),
+  `ds-sync-zeroheight` (on request, after a merge: rebuilds the changed Docs frames and updates the
+  zeroheight pages in place from `main`; `scripts/zeroheight/config.json` → `pages` maps components to pages).
 - `docs/proposals/`: proposals and their decisions. `token-collections-and-names.md` is done:
   role-based Inputs names, a Containers collection, shared state/disabled tokens; Buttons stay
   in Inputs for now. Navigation (Tabs, Navigation Bar), Feedback (Badge, Alert,

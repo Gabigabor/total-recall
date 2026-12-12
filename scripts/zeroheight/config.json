@@ -2,5 +2,9 @@
   "styleguideId": 121484,
   "componentsCategoryId": 1626778,
   "tokenSetId": 26834,
-  "storybookId": "1797020204016"
+  "storybookId": "1797020204016",
+  "pages": {
+    "Button": 9297874,
+    "IconButton": 9297982
+  }
 }
