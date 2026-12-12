@@ -1558,355 +1558,535 @@
     },
     "size": {
       "0": {
-        "$type": "number",
-        "$value": 0,
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "25": {
-        "$type": "number",
-        "$value": 1,
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "50": {
-        "$type": "number",
-        "$value": 2,
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "100": {
-        "$type": "number",
-        "$value": 4,
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "150": {
-        "$type": "number",
-        "$value": 6,
+        "$type": "dimension",
+        "$value": {
+          "value": 6,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "200": {
-        "$type": "number",
-        "$value": 8,
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "250": {
-        "$type": "number",
-        "$value": 10,
+        "$type": "dimension",
+        "$value": {
+          "value": 10,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "300": {
-        "$type": "number",
-        "$value": 12,
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "350": {
-        "$type": "number",
-        "$value": 14,
+        "$type": "dimension",
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "400": {
-        "$type": "number",
-        "$value": 16,
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "450": {
-        "$type": "number",
-        "$value": 18,
+        "$type": "dimension",
+        "$value": {
+          "value": 18,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "500": {
-        "$type": "number",
-        "$value": 20,
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "550": {
-        "$type": "number",
-        "$value": 22,
+        "$type": "dimension",
+        "$value": {
+          "value": 22,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "600": {
-        "$type": "number",
-        "$value": 24,
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "650": {
-        "$type": "number",
-        "$value": 26,
+        "$type": "dimension",
+        "$value": {
+          "value": 26,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "700": {
-        "$type": "number",
-        "$value": 28,
+        "$type": "dimension",
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "750": {
-        "$type": "number",
-        "$value": 30,
+        "$type": "dimension",
+        "$value": {
+          "value": 30,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "800": {
-        "$type": "number",
-        "$value": 32,
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "900": {
-        "$type": "number",
-        "$value": 36,
+        "$type": "dimension",
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "1000": {
-        "$type": "number",
-        "$value": 40,
+        "$type": "dimension",
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "1100": {
-        "$type": "number",
-        "$value": 44,
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "1200": {
-        "$type": "number",
-        "$value": 48,
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "1300": {
-        "$type": "number",
-        "$value": 52,
+        "$type": "dimension",
+        "$value": {
+          "value": 52,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "1400": {
-        "$type": "number",
-        "$value": 56,
+        "$type": "dimension",
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "1600": {
-        "$type": "number",
-        "$value": 64,
+        "$type": "dimension",
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "1800": {
-        "$type": "number",
-        "$value": 72,
+        "$type": "dimension",
+        "$value": {
+          "value": 72,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "2000": {
-        "$type": "number",
-        "$value": 80,
+        "$type": "dimension",
+        "$value": {
+          "value": 80,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "2400": {
-        "$type": "number",
-        "$value": 96,
+        "$type": "dimension",
+        "$value": {
+          "value": 96,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "2800": {
-        "$type": "number",
-        "$value": 112,
+        "$type": "dimension",
+        "$value": {
+          "value": 112,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "3200": {
-        "$type": "number",
-        "$value": 128,
+        "$type": "dimension",
+        "$value": {
+          "value": 128,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "3600": {
-        "$type": "number",
-        "$value": 144,
+        "$type": "dimension",
+        "$value": {
+          "value": 144,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "4000": {
-        "$type": "number",
-        "$value": 160,
+        "$type": "dimension",
+        "$value": {
+          "value": 160,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "4400": {
-        "$type": "number",
-        "$value": 176,
+        "$type": "dimension",
+        "$value": {
+          "value": 176,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "4800": {
-        "$type": "number",
-        "$value": 192,
+        "$type": "dimension",
+        "$value": {
+          "value": 192,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "5200": {
-        "$type": "number",
-        "$value": 208,
+        "$type": "dimension",
+        "$value": {
+          "value": 208,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "5600": {
-        "$type": "number",
-        "$value": 224,
+        "$type": "dimension",
+        "$value": {
+          "value": 224,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "6000": {
-        "$type": "number",
-        "$value": 240,
+        "$type": "dimension",
+        "$value": {
+          "value": 240,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "6400": {
-        "$type": "number",
-        "$value": 256,
+        "$type": "dimension",
+        "$value": {
+          "value": 256,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "7200": {
-        "$type": "number",
-        "$value": 288,
+        "$type": "dimension",
+        "$value": {
+          "value": 288,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "8000": {
-        "$type": "number",
-        "$value": 320,
+        "$type": "dimension",
+        "$value": {
+          "value": 320,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "9600": {
-        "$type": "number",
-        "$value": 384,
+        "$type": "dimension",
+        "$value": {
+          "value": 384,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "11200": {
-        "$type": "number",
-        "$value": 448,
+        "$type": "dimension",
+        "$value": {
+          "value": 448,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "12000": {
-        "$type": "number",
-        "$value": 480,
+        "$type": "dimension",
+        "$value": {
+          "value": 480,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "12800": {
-        "$type": "number",
-        "$value": 512,
+        "$type": "dimension",
+        "$value": {
+          "value": 512,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "14400": {
-        "$type": "number",
-        "$value": 576,
+        "$type": "dimension",
+        "$value": {
+          "value": 576,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "16000": {
-        "$type": "number",
-        "$value": 640,
+        "$type": "dimension",
+        "$value": {
+          "value": 640,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "16800": {
-        "$type": "number",
-        "$value": 672,
+        "$type": "dimension",
+        "$value": {
+          "value": 672,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "19200": {
-        "$type": "number",
-        "$value": 768,
+        "$type": "dimension",
+        "$value": {
+          "value": 768,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "22400": {
-        "$type": "number",
-        "$value": 896,
+        "$type": "dimension",
+        "$value": {
+          "value": 896,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "25600": {
-        "$type": "number",
-        "$value": 1024,
+        "$type": "dimension",
+        "$value": {
+          "value": 1024,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "28800": {
-        "$type": "number",
-        "$value": 1152,
+        "$type": "dimension",
+        "$value": {
+          "value": 1152,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "32000": {
-        "$type": "number",
-        "$value": 1280,
+        "$type": "dimension",
+        "$value": {
+          "value": 1280,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "38400": {
-        "$type": "number",
-        "$value": 1536,
+        "$type": "dimension",
+        "$value": {
+          "value": 1536,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "full": {
-        "$type": "number",
-        "$value": 9999,
+        "$type": "dimension",
+        "$value": {
+          "value": 9999,
+          "unit": "px"
+        },
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       }
     },
     "typography": {
       "font-family": {
         "sans": {
-          "$type": "string",
+          "$type": "fontFamily",
           "$value": "Source Sans Pro",
           "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
         }
       },
       "font-weight": {
         "extralight": {
-          "$type": "number",
+          "$type": "fontWeight",
           "$value": 200,
           "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
         },
         "light": {
-          "$type": "number",
+          "$type": "fontWeight",
           "$value": 300,
           "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
         },
         "regular": {
-          "$type": "number",
+          "$type": "fontWeight",
           "$value": 400,
           "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
         },
         "medium": {
-          "$type": "number",
+          "$type": "fontWeight",
           "$value": 500,
           "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
         },
         "semibold": {
-          "$type": "number",
+          "$type": "fontWeight",
           "$value": 600,
           "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
         },
         "bold": {
-          "$type": "number",
+          "$type": "fontWeight",
           "$value": 700,
           "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
         },
         "extrabold": {
-          "$type": "number",
+          "$type": "fontWeight",
           "$value": 800,
           "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
         },
         "black": {
-          "$type": "number",
+          "$type": "fontWeight",
           "$value": 900,
           "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
         }
       },
       "letter-spacing": {
         "300": {
-          "$type": "number",
-          "$value": -0.8,
+          "$type": "dimension",
+          "$value": {
+            "value": -0.8,
+            "unit": "px"
+          },
           "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
         },
         "400": {
-          "$type": "number",
-          "$value": -0.4,
+          "$type": "dimension",
+          "$value": {
+            "value": -0.4,
+            "unit": "px"
+          },
           "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
         },
         "500": {
-          "$type": "number",
-          "$value": 0,
+          "$type": "dimension",
+          "$value": {
+            "value": 0,
+            "unit": "px"
+          },
           "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
         },
         "600": {
-          "$type": "number",
-          "$value": 0.4,
+          "$type": "dimension",
+          "$value": {
+            "value": 0.4,
+            "unit": "px"
+          },
           "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
         },
         "700": {
-          "$type": "number",
-          "$value": 0.8,
+          "$type": "dimension",
+          "$value": {
+            "value": 0.8,
+            "unit": "px"
+          },
           "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
         },
         "800": {
-          "$type": "number",
-          "$value": 1.6,
+          "$type": "dimension",
+          "$value": {
+            "value": 1.6,
+            "unit": "px"
+          },
           "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
         }
       }
@@ -2037,466 +2217,6 @@
     }
   },
   "colors": {
-    "surface": {
-      "default": {
-        "$type": "color",
-        "$value": "{primitives.color.white}",
-        "$description": "Default page and app background. Put text and icons from surface/on-surface/* on it."
-      },
-      "subtle": {
-        "$type": "color",
-        "$value": "{primitives.color.gray.50}",
-        "$description": "Slightly recessed background for sidebars, section bands and table stripes. Use surface/on-surface/* for content."
-      },
-      "muted": {
-        "$type": "color",
-        "$value": "{primitives.color.gray.100}",
-        "$description": "Background for secondary containers such as input fields, code blocks and grouped content. Use surface/on-surface/* for content."
-      },
-      "strong": {
-        "$type": "color",
-        "$value": "{primitives.color.gray.200}",
-        "$description": "Strongest neutral background: skeleton loaders, slider and progress tracks, selected neutral rows. Use surface/on-surface/* for content."
-      },
-      "inverse": {
-        "$type": "color",
-        "$value": "{primitives.color.gray.900}",
-        "$description": "Inverted background (dark in Light mode, light in Dark mode) for tooltips, snackbars and inverse buttons. Use surface/on-surface/inverse for content and state/inverse/* for interaction states."
-      },
-      "disabled": {
-        "$type": "color",
-        "$value": "#00000040",
-        "$description": "Background for large disabled areas, such as a disabled input field. For disabled components (buttons, chips) use state/disabled. Light: primitives/color/black at primitives/opacity/25 opacity."
-      },
-      "overlay": {
-        "$type": "color",
-        "$value": "{primitives.color.white}",
-        "$description": "Background of overlay components: dialogs, side sheets, popovers and menus. Use surface/on-surface/* for content."
-      },
-      "on-surface": {
-        "default": {
-          "$type": "color",
-          "$value": "{primitives.color.neutral.900}",
-          "$description": "Primary text and icons on surface/default, subtle, muted, strong and overlay backgrounds."
-        },
-        "subtle": {
-          "$type": "color",
-          "$value": "{primitives.color.neutral.600}",
-          "$description": "Secondary text and icons (descriptions, captions, metadata) on surface backgrounds."
-        },
-        "muted": {
-          "$type": "color",
-          "$value": "{primitives.color.neutral.500}",
-          "$description": "Placeholder and helper text on surface backgrounds."
-        },
-        "disabled": {
-          "$type": "color",
-          "$value": "#00000040",
-          "$description": "Text and icons of disabled elements, on surface backgrounds or on state/disabled. Light: primitives/color/black at primitives/opacity/25 opacity."
-        },
-        "inverse": {
-          "$type": "color",
-          "$value": "{primitives.color.white}",
-          "$description": "Text and icons on surface/inverse only."
-        },
-        "brand": {
-          "$type": "color",
-          "$value": "{primitives.color.violet.700}",
-          "$description": "Brand-coloured text and icons (highlights, prices) on surface backgrounds. Not for content on primary backgrounds — use primary/on-primary there."
-        }
-      }
-    },
-    "primary": {
-      "default": {
-        "$type": "color",
-        "$value": "{primitives.color.violet.600}",
-        "$description": "Main primary colour, used for primary actions: main buttons, active toggles, selected indicators. Use as background, icon or border colour. Text and icons on it: primary/on-primary."
-      },
-      "lighter": {
-        "$type": "color",
-        "$value": "{primitives.color.violet.500}",
-        "$description": "Lighter variant of primary/default (violet/500 in Light, violet/700 in Dark). Use where a softer primary fill or stroke is needed next to the default. Text and icons on it: primary/on-primary."
-      },
-      "darker": {
-        "$type": "color",
-        "$value": "{primitives.color.violet.700}",
-        "$description": "Darker variant of primary/default (violet/700 in Light, violet/500 in Dark). Use for primary text, borders or fills that need more emphasis than the default. Text and icons on it: primary/on-primary."
-      },
-      "subtle": {
-        "$type": "color",
-        "$value": "{primitives.color.violet.200}",
-        "$description": "Strongest faint primary tint. Background of selected or emphasised primary containers, e.g. a selected chip. Text and icons on it: primary/on-primary-subtle."
-      },
-      "subtler": {
-        "$type": "color",
-        "$value": "{primitives.color.violet.100}",
-        "$description": "Medium faint primary tint. Background of primary banners, alerts and tags. Text and icons on it: primary/on-primary-subtle."
-      },
-      "subtlest": {
-        "$type": "color",
-        "$value": "{primitives.color.violet.50}",
-        "$description": "Faintest primary tint. Background of large primary-tinted areas. Text and icons on it: primary/on-primary-subtle."
-      },
-      "on-primary": {
-        "$type": "color",
-        "$value": "{primitives.color.white}",
-        "$description": "Text and icons placed only on primary/default, primary/lighter or primary/darker backgrounds."
-      },
-      "on-primary-subtle": {
-        "$type": "color",
-        "$value": "{primitives.color.violet.800}",
-        "$description": "Text and icons placed only on primary/subtle, primary/subtler or primary/subtlest backgrounds."
-      }
-    },
-    "accent": {
-      "1": {
-        "default": {
-          "$type": "color",
-          "$value": "{primitives.color.indigo.500}",
-          "$description": "Main accent/1 colour, used for secondary emphasis: secondary buttons, links, badges and highlights. Use as background, icon or border colour. Text and icons on it: accent/1/on-accent-1."
-        },
-        "lighter": {
-          "$type": "color",
-          "$value": "{primitives.color.indigo.400}",
-          "$description": "Lighter variant of accent/1/default (400 in Light, 600 in Dark). Use where a softer accent/1 fill or stroke is needed next to the default. Text and icons on it: accent/1/on-accent-1."
-        },
-        "darker": {
-          "$type": "color",
-          "$value": "{primitives.color.indigo.600}",
-          "$description": "Darker variant of accent/1/default (600 in Light, 400 in Dark). Use for accent/1 text, borders or fills that need more emphasis than the default. Text and icons on it: accent/1/on-accent-1."
-        },
-        "subtle": {
-          "$type": "color",
-          "$value": "{primitives.color.indigo.200}",
-          "$description": "Strongest faint accent/1 tint. Background of selected or emphasised accent/1 containers, e.g. a selected chip. Text and icons on it: accent/1/on-accent-1-subtle."
-        },
-        "subtler": {
-          "$type": "color",
-          "$value": "{primitives.color.indigo.100}",
-          "$description": "Medium faint accent/1 tint. Background of accent/1 banners, alerts and tags. Text and icons on it: accent/1/on-accent-1-subtle."
-        },
-        "subtlest": {
-          "$type": "color",
-          "$value": "{primitives.color.indigo.50}",
-          "$description": "Faintest accent/1 tint. Background of large accent/1-tinted areas. Text and icons on it: accent/1/on-accent-1-subtle."
-        },
-        "on-accent-1": {
-          "$type": "color",
-          "$value": "{primitives.color.white}",
-          "$description": "Text and icons placed only on accent/1/default, accent/1/lighter or accent/1/darker backgrounds."
-        },
-        "on-accent-1-subtle": {
-          "$type": "color",
-          "$value": "{primitives.color.indigo.800}",
-          "$description": "Text and icons placed only on accent/1/subtle, accent/1/subtler or accent/1/subtlest backgrounds."
-        }
-      },
-      "2": {
-        "default": {
-          "$type": "color",
-          "$value": "{primitives.color.rose.500}",
-          "$description": "Main accent/2 colour, used for tertiary emphasis: promotions, sale badges and decorative highlights. Use as background, icon or border colour. Text and icons on it: accent/2/on-accent-2."
-        },
-        "lighter": {
-          "$type": "color",
-          "$value": "{primitives.color.rose.400}",
-          "$description": "Lighter variant of accent/2/default (400 in Light, 600 in Dark). Use where a softer accent/2 fill or stroke is needed next to the default. Text and icons on it: accent/2/on-accent-2."
-        },
-        "darker": {
-          "$type": "color",
-          "$value": "{primitives.color.rose.600}",
-          "$description": "Darker variant of accent/2/default (600 in Light, 400 in Dark). Use for accent/2 text, borders or fills that need more emphasis than the default. Text and icons on it: accent/2/on-accent-2."
-        },
-        "subtle": {
-          "$type": "color",
-          "$value": "{primitives.color.rose.200}",
-          "$description": "Strongest faint accent/2 tint. Background of selected or emphasised accent/2 containers, e.g. a selected chip. Text and icons on it: accent/2/on-accent-2-subtle."
-        },
-        "subtler": {
-          "$type": "color",
-          "$value": "{primitives.color.rose.100}",
-          "$description": "Medium faint accent/2 tint. Background of accent/2 banners, alerts and tags. Text and icons on it: accent/2/on-accent-2-subtle."
-        },
-        "subtlest": {
-          "$type": "color",
-          "$value": "{primitives.color.rose.50}",
-          "$description": "Faintest accent/2 tint. Background of large accent/2-tinted areas. Text and icons on it: accent/2/on-accent-2-subtle."
-        },
-        "on-accent-2": {
-          "$type": "color",
-          "$value": "{primitives.color.neutral.950}",
-          "$description": "Text and icons placed only on accent/2/default, accent/2/lighter or accent/2/darker backgrounds."
-        },
-        "on-accent-2-subtle": {
-          "$type": "color",
-          "$value": "{primitives.color.rose.800}",
-          "$description": "Text and icons placed only on accent/2/subtle, accent/2/subtler or accent/2/subtlest backgrounds."
-        }
-      }
-    },
-    "semantic": {
-      "error": {
-        "default": {
-          "$type": "color",
-          "$value": "{primitives.color.red.600}",
-          "$description": "Main error colour (red/600 in both modes, one step darker than other groups so a white label passes contrast), used for errors and destructive actions. Use as background, icon or border colour. Text and icons on it: semantic/error/on-error."
-        },
-        "lighter": {
-          "$type": "color",
-          "$value": "{primitives.color.red.500}",
-          "$description": "Lighter variant of semantic/error/default (500 in Light, 700 in Dark). Use where a softer error fill or stroke is needed next to the default. Text and icons on it: semantic/error/on-error."
-        },
-        "darker": {
-          "$type": "color",
-          "$value": "{primitives.color.red.700}",
-          "$description": "Darker variant of semantic/error/default (700 in Light, 500 in Dark). Use for error text, borders or fills that need more emphasis than the default. Text and icons on it: semantic/error/on-error."
-        },
-        "subtle": {
-          "$type": "color",
-          "$value": "{primitives.color.red.200}",
-          "$description": "Strongest faint semantic/error tint. Background of selected or emphasised semantic/error containers, e.g. a selected chip. Text and icons on it: semantic/error/on-error-subtle."
-        },
-        "subtler": {
-          "$type": "color",
-          "$value": "{primitives.color.red.100}",
-          "$description": "Medium faint semantic/error tint. Background of semantic/error banners, alerts and tags. Text and icons on it: semantic/error/on-error-subtle."
-        },
-        "subtlest": {
-          "$type": "color",
-          "$value": "{primitives.color.red.50}",
-          "$description": "Faintest semantic/error tint. Background of large semantic/error-tinted areas. Text and icons on it: semantic/error/on-error-subtle."
-        },
-        "on-error": {
-          "$type": "color",
-          "$value": "{primitives.color.white}",
-          "$description": "Text and icons placed only on semantic/error/default, semantic/error/lighter or semantic/error/darker backgrounds."
-        },
-        "on-error-subtle": {
-          "$type": "color",
-          "$value": "{primitives.color.red.800}",
-          "$description": "Text and icons placed only on semantic/error/subtle, semantic/error/subtler or semantic/error/subtlest backgrounds."
-        }
-      },
-      "warning": {
-        "default": {
-          "$type": "color",
-          "$value": "{primitives.color.amber.500}",
-          "$description": "Main semantic/warning colour, used for warnings and caution states. Use as background, icon or border colour. Text and icons on it: semantic/warning/on-warning."
-        },
-        "lighter": {
-          "$type": "color",
-          "$value": "{primitives.color.amber.400}",
-          "$description": "Lighter variant of semantic/warning/default (400 in Light, 600 in Dark). Use where a softer semantic/warning fill or stroke is needed next to the default. Text and icons on it: semantic/warning/on-warning."
-        },
-        "darker": {
-          "$type": "color",
-          "$value": "{primitives.color.amber.600}",
-          "$description": "Darker variant of semantic/warning/default (600 in Light, 400 in Dark). Use for semantic/warning text, borders or fills that need more emphasis than the default. Text and icons on it: semantic/warning/on-warning."
-        },
-        "subtle": {
-          "$type": "color",
-          "$value": "{primitives.color.amber.200}",
-          "$description": "Strongest faint semantic/warning tint. Background of selected or emphasised semantic/warning containers, e.g. a selected chip. Text and icons on it: semantic/warning/on-warning-subtle."
-        },
-        "subtler": {
-          "$type": "color",
-          "$value": "{primitives.color.amber.100}",
-          "$description": "Medium faint semantic/warning tint. Background of semantic/warning banners, alerts and tags. Text and icons on it: semantic/warning/on-warning-subtle."
-        },
-        "subtlest": {
-          "$type": "color",
-          "$value": "{primitives.color.amber.50}",
-          "$description": "Faintest semantic/warning tint. Background of large semantic/warning-tinted areas. Text and icons on it: semantic/warning/on-warning-subtle."
-        },
-        "on-warning": {
-          "$type": "color",
-          "$value": "{primitives.color.neutral.950}",
-          "$description": "Text and icons placed only on semantic/warning/default, semantic/warning/lighter or semantic/warning/darker backgrounds."
-        },
-        "on-warning-subtle": {
-          "$type": "color",
-          "$value": "{primitives.color.amber.800}",
-          "$description": "Text and icons placed only on semantic/warning/subtle, semantic/warning/subtler or semantic/warning/subtlest backgrounds."
-        }
-      },
-      "success": {
-        "default": {
-          "$type": "color",
-          "$value": "{primitives.color.green.500}",
-          "$description": "Main semantic/success colour, used for success and confirmation states. Use as background, icon or border colour. Text and icons on it: semantic/success/on-success."
-        },
-        "lighter": {
-          "$type": "color",
-          "$value": "{primitives.color.green.400}",
-          "$description": "Lighter variant of semantic/success/default (400 in Light, 600 in Dark). Use where a softer semantic/success fill or stroke is needed next to the default. Text and icons on it: semantic/success/on-success."
-        },
-        "darker": {
-          "$type": "color",
-          "$value": "{primitives.color.green.600}",
-          "$description": "Darker variant of semantic/success/default (600 in Light, 400 in Dark). Use for semantic/success text, borders or fills that need more emphasis than the default. Text and icons on it: semantic/success/on-success."
-        },
-        "subtle": {
-          "$type": "color",
-          "$value": "{primitives.color.green.200}",
-          "$description": "Strongest faint semantic/success tint. Background of selected or emphasised semantic/success containers, e.g. a selected chip. Text and icons on it: semantic/success/on-success-subtle."
-        },
-        "subtler": {
-          "$type": "color",
-          "$value": "{primitives.color.green.100}",
-          "$description": "Medium faint semantic/success tint. Background of semantic/success banners, alerts and tags. Text and icons on it: semantic/success/on-success-subtle."
-        },
-        "subtlest": {
-          "$type": "color",
-          "$value": "{primitives.color.green.50}",
-          "$description": "Faintest semantic/success tint. Background of large semantic/success-tinted areas. Text and icons on it: semantic/success/on-success-subtle."
-        },
-        "on-success": {
-          "$type": "color",
-          "$value": "{primitives.color.neutral.950}",
-          "$description": "Text and icons placed only on semantic/success/default, semantic/success/lighter or semantic/success/darker backgrounds."
-        },
-        "on-success-subtle": {
-          "$type": "color",
-          "$value": "{primitives.color.green.800}",
-          "$description": "Text and icons placed only on semantic/success/subtle, semantic/success/subtler or semantic/success/subtlest backgrounds."
-        }
-      },
-      "info": {
-        "default": {
-          "$type": "color",
-          "$value": "{primitives.color.blue.500}",
-          "$description": "Main semantic/info colour, used for informational messages and notices. Use as background, icon or border colour. Text and icons on it: semantic/info/on-info."
-        },
-        "lighter": {
-          "$type": "color",
-          "$value": "{primitives.color.blue.400}",
-          "$description": "Lighter variant of semantic/info/default (400 in Light, 600 in Dark). Use where a softer semantic/info fill or stroke is needed next to the default. Text and icons on it: semantic/info/on-info."
-        },
-        "darker": {
-          "$type": "color",
-          "$value": "{primitives.color.blue.600}",
-          "$description": "Darker variant of semantic/info/default (600 in Light, 400 in Dark). Use for semantic/info text, borders or fills that need more emphasis than the default. Text and icons on it: semantic/info/on-info."
-        },
-        "subtle": {
-          "$type": "color",
-          "$value": "{primitives.color.blue.200}",
-          "$description": "Strongest faint semantic/info tint. Background of selected or emphasised semantic/info containers, e.g. a selected chip. Text and icons on it: semantic/info/on-info-subtle."
-        },
-        "subtler": {
-          "$type": "color",
-          "$value": "{primitives.color.blue.100}",
-          "$description": "Medium faint semantic/info tint. Background of semantic/info banners, alerts and tags. Text and icons on it: semantic/info/on-info-subtle."
-        },
-        "subtlest": {
-          "$type": "color",
-          "$value": "{primitives.color.blue.50}",
-          "$description": "Faintest semantic/info tint. Background of large semantic/info-tinted areas. Text and icons on it: semantic/info/on-info-subtle."
-        },
-        "on-info": {
-          "$type": "color",
-          "$value": "{primitives.color.neutral.950}",
-          "$description": "Text and icons placed only on semantic/info/default, semantic/info/lighter or semantic/info/darker backgrounds."
-        },
-        "on-info-subtle": {
-          "$type": "color",
-          "$value": "{primitives.color.blue.800}",
-          "$description": "Text and icons placed only on semantic/info/subtle, semantic/info/subtler or semantic/info/subtlest backgrounds."
-        }
-      }
-    },
-    "state": {
-      "hover": {
-        "$type": "color",
-        "$value": "#0000000d",
-        "$description": "Hover overlay. Place on top of an interactive component’s background (any colour) while hovered. On surface/inverse use state/inverse/hover. Light: primitives/color/black at primitives/opacity/5 opacity."
-      },
-      "focus": {
-        "$type": "color",
-        "$value": "#0000001a",
-        "$description": "Focus overlay. Place on top of an interactive component’s background while it has keyboard focus. On surface/inverse use state/inverse/focus. Light: primitives/color/black at primitives/opacity/10 opacity."
-      },
-      "selected": {
-        "$type": "color",
-        "$value": "#0000001a",
-        "$description": "Selected overlay. Place on top of the background of a selected item (list row, chip, tab). On surface/inverse use state/inverse/selected. Light: primitives/color/black at primitives/opacity/10 opacity."
-      },
-      "pressed": {
-        "$type": "color",
-        "$value": "#00000033",
-        "$description": "Pressed overlay. Place on top of an interactive component’s background while pressed. On surface/inverse use state/inverse/pressed. Light: primitives/color/black at primitives/opacity/20 opacity."
-      },
-      "inverse": {
-        "hover": {
-          "$type": "color",
-          "$value": "#ffffff0d",
-          "$description": "Hover overlay for components on surface/inverse (e.g. tooltips, inverse buttons). Light: primitives/color/white at primitives/opacity/5 opacity."
-        },
-        "focus": {
-          "$type": "color",
-          "$value": "#ffffff1a",
-          "$description": "Focus overlay for components on surface/inverse. Light: primitives/color/white at primitives/opacity/10 opacity."
-        },
-        "selected": {
-          "$type": "color",
-          "$value": "#ffffff1a",
-          "$description": "Selected overlay for components on surface/inverse. Light: primitives/color/white at primitives/opacity/10 opacity."
-        },
-        "pressed": {
-          "$type": "color",
-          "$value": "#ffffff33",
-          "$description": "Pressed overlay for components on surface/inverse. Light: primitives/color/white at primitives/opacity/20 opacity."
-        },
-        "disabled": {
-          "$type": "color",
-          "$value": "#ffffff40",
-          "$description": "Disabled colour for anything on surface/inverse (backgrounds, borders, text and icons). Same 25% as every disabled colour, mirrored so it shows on dark surfaces. Light: primitives/color/white at primitives/opacity/25 opacity."
-        }
-      },
-      "disabled": {
-        "$type": "color",
-        "$value": "#00000040",
-        "$description": "Background of disabled components (buttons, chips, toggles). Replaces the component background instead of overlaying it; the same for every component colour. Use surface/on-surface/disabled for content. Light: primitives/color/black at primitives/opacity/25 opacity."
-      }
-    },
-    "border": {
-      "subtle": {
-        "$type": "color",
-        "$value": "{primitives.color.neutral.200}",
-        "$description": "Dividers and separators between content; outlines of cards on surface/default."
-      },
-      "default": {
-        "$type": "color",
-        "$value": "{primitives.color.neutral.300}",
-        "$description": "Standard border width (0.0625rem, 1px) for inputs, cards and dividers. Pair with a border/* colour."
-      },
-      "strong": {
-        "$type": "color",
-        "$value": "{primitives.color.neutral.400}",
-        "$description": "Emphasised border width (0.125rem, 2px) for focus rings and selected outlines."
-      },
-      "bold": {
-        "$type": "color",
-        "$value": "{primitives.color.neutral.600}",
-        "$description": "Highest-contrast neutral border for checkboxes, radio buttons and selected outlines where at least 3:1 contrast is required."
-      },
-      "disabled": {
-        "$type": "color",
-        "$value": "#00000040",
-        "$description": "Border of disabled components (e.g. a disabled outlined button or input). Translucent, so it works on any background. Light: primitives/color/black at primitives/opacity/25 opacity."
-      }
-    },
-    "focus-ring": {
-      "$type": "color",
-      "$value": "{primitives.color.blue.600}",
-      "$description": "Colour of the keyboard focus ring. The same for every interactive component; draw it as a stroke outside the component, with focus-ring/width."
-    },
-    "scrim": {
-      "$type": "color",
-      "$value": "{primitives.color.black}",
-      "$description": "Backdrop behind modal overlays (dialogs, modal side sheets): black in both modes, dimmed with the layer opacity opacity/overlay. Not for text or surfaces."
-    }
-  },
-  "colors-dark": {
     "surface": {
       "default": {
         "$type": "color",
@@ -2983,291 +2703,291 @@
   "sizes": {
     "border": {
       "none": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.0}",
         "$description": "No border."
       },
       "default": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.25}",
         "$description": "Standard border width (0.0625rem, 1px) for inputs, cards and dividers. Pair with a border/* colour."
       },
       "strong": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.50}",
         "$description": "Emphasised border width (0.125rem, 2px) for focus rings and selected outlines."
       },
       "heavy": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.100}",
         "$description": "Heaviest border width (0.25rem, 4px) for active tab indicators and accent bars."
       }
     },
     "spacing": {
       "none": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.0}",
         "$description": "Spacing 0 — no gap or padding. Use for padding and gaps (auto layout)."
       },
       "3xs": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.50}",
         "$description": "Spacing 0.125rem (2px) — minimal offsets, e.g. badge to icon. Use for padding and gaps (auto layout)."
       },
       "2xs": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.100}",
         "$description": "Spacing 0.25rem (4px) — tight gaps inside compact components. Use for padding and gaps (auto layout)."
       },
       "xs": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.200}",
         "$description": "Spacing 0.5rem (8px) — gap between an icon and its label; small paddings. Use for padding and gaps (auto layout)."
       },
       "sm": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.300}",
         "$description": "Spacing 0.75rem (12px) — inner padding of compact components and gaps in lists. Use for padding and gaps (auto layout)."
       },
       "md": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.400}",
         "$description": "Spacing 1rem (16px) — default padding of cards and containers. Use for padding and gaps (auto layout)."
       },
       "lg": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.600}",
         "$description": "Spacing 1.5rem (24px) — gaps between cards; section padding on mobile. Use for padding and gaps (auto layout)."
       },
       "xl": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.800}",
         "$description": "Spacing 2rem (32px) — section padding. Use for padding and gaps (auto layout)."
       },
       "2xl": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.900}",
         "$description": "Spacing 2.25rem (36px) — large section padding. Use for padding and gaps (auto layout)."
       },
       "3xl": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.1000}",
         "$description": "Spacing 2.5rem (40px) — spacing between page sections. Use for padding and gaps (auto layout)."
       },
       "4xl": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.1200}",
         "$description": "Spacing 3rem (48px) — largest spacing between page sections. Use for padding and gaps (auto layout)."
       }
     },
     "dimension": {
       "2xs": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.300}",
         "$description": "Fixed width/height 0.75rem (12px) — smallest icons (inline indicators)."
       },
       "xs": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.400}",
         "$description": "Fixed width/height 1rem (16px) — small icons."
       },
       "sm": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.500}",
         "$description": "Fixed width/height 1.25rem (20px) — default icons in dense UI."
       },
       "md": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.600}",
         "$description": "Fixed width/height 1.5rem (24px) — default icon size."
       },
       "lg": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.800}",
         "$description": "Fixed width/height 2rem (32px) — small control height and small avatars."
       },
       "xl": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.900}",
         "$description": "Fixed width/height 2.25rem (36px) — medium control height."
       },
       "2xl": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.1000}",
         "$description": "Fixed width/height 2.5rem (40px) — default control height (buttons, inputs)."
       },
       "3xl": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.1100}",
         "$description": "Fixed width/height 2.75rem (44px) — minimum touch target."
       },
       "4xl": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.1200}",
         "$description": "Fixed width/height 3rem (48px) — large control height and medium avatars."
       },
       "5xl": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.1400}",
         "$description": "Fixed width/height 3.5rem (56px) — extra-large controls."
       },
       "6xl": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.1600}",
         "$description": "Fixed width/height 4rem (64px) — large avatars and thumbnails."
       }
     },
     "border-radius": {
       "square": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.0}",
         "$description": "No rounding (0). Full-bleed images, tables and edge-to-edge sections."
       },
       "subtle": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.100}",
         "$description": "Subtle rounding (0.25rem, 4px). Small controls: buttons, inputs, checkboxes and tags."
       },
       "soft": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.200}",
         "$description": "Soft rounding (0.5rem, 8px). Cards, dropdown menus and tooltips."
       },
       "rounded": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.400}",
         "$description": "Rounded (1rem, 16px). Large containers, panels and bottom sheets."
       },
       "extra-rounded": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.600}",
         "$description": "Extra rounded (1.5rem, 24px). Overlay components: dialogs and side sheets (with surface/overlay)."
       },
       "pill": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.full}",
         "$description": "Fully rounded. Pill buttons, chips, badges, avatars and toggles."
       }
     },
     "focus-ring": {
       "width": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.50}",
         "$description": "Width (0.125rem, 2px) of the keyboard focus ring. The same for every interactive component; use with the focus-ring colour."
       },
       "offset": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.50}",
         "$description": "Gap (0.125rem, 2px) between a component and its focus ring. Figma can’t bind a variable to position, so in components the ring layer is placed this far outside the component; in code use it as outline-offset."
       }
     },
     "panel": {
       "sm": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.8000}",
         "$description": "Fixed width 20rem (320px) — narrow side panels and sheets."
       },
       "md": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.9600}",
         "$description": "Fixed width 24rem (384px) — default side panels and sheets."
       },
       "lg": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.12000}",
         "$description": "Fixed width 30rem (480px) — wide side panels and sheets."
       }
     },
     "breakpoint": {
       "sm": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.16000}",
         "$description": "Breakpoint sm: layouts change from a viewport width of 40rem (640px) up (mobile-first, Tailwind’s values). For media queries in page layouts; components use container sizes."
       },
       "md": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.19200}",
         "$description": "Breakpoint md: layouts change from a viewport width of 48rem (768px) up (mobile-first, Tailwind’s values). For media queries in page layouts; components use container sizes."
       },
       "lg": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.25600}",
         "$description": "Breakpoint lg: layouts change from a viewport width of 64rem (1024px) up (mobile-first, Tailwind’s values). For media queries in page layouts; components use container sizes."
       },
       "xl": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.32000}",
         "$description": "Breakpoint xl: layouts change from a viewport width of 80rem (1280px) up (mobile-first, Tailwind’s values). For media queries in page layouts; components use container sizes."
       },
       "2xl": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.38400}",
         "$description": "Breakpoint 2xl: layouts change from a viewport width of 96rem (1536px) up (mobile-first, Tailwind’s values). For media queries in page layouts; components use container sizes."
       }
     },
     "container": {
       "3xs": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.6400}",
         "$description": "Container size 3xs: a component changes its layout when its container is at least 16rem (256px) wide (container queries, Tailwind’s values)."
       },
       "2xs": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.7200}",
         "$description": "Container size 2xs: a component changes its layout when its container is at least 18rem (288px) wide (container queries, Tailwind’s values)."
       },
       "xs": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.8000}",
         "$description": "Container size xs: a component changes its layout when its container is at least 20rem (320px) wide (container queries, Tailwind’s values)."
       },
       "sm": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.9600}",
         "$description": "Container size sm: a component changes its layout when its container is at least 24rem (384px) wide (container queries, Tailwind’s values)."
       },
       "md": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.11200}",
         "$description": "Container size md: a component changes its layout when its container is at least 28rem (448px) wide (container queries, Tailwind’s values)."
       },
       "lg": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.12800}",
         "$description": "Container size lg: a component changes its layout when its container is at least 32rem (512px) wide (container queries, Tailwind’s values)."
       },
       "xl": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.14400}",
         "$description": "Container size xl: a component changes its layout when its container is at least 36rem (576px) wide (container queries, Tailwind’s values)."
       },
       "2xl": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.16800}",
         "$description": "Container size 2xl: a component changes its layout when its container is at least 42rem (672px) wide (container queries, Tailwind’s values)."
       },
       "3xl": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.19200}",
         "$description": "Container size 3xl: a component changes its layout when its container is at least 48rem (768px) wide (container queries, Tailwind’s values)."
       },
       "4xl": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.22400}",
         "$description": "Container size 4xl: a component changes its layout when its container is at least 56rem (896px) wide (container queries, Tailwind’s values)."
       },
       "5xl": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.25600}",
         "$description": "Container size 5xl: a component changes its layout when its container is at least 64rem (1024px) wide (container queries, Tailwind’s values)."
       },
       "6xl": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.28800}",
         "$description": "Container size 6xl: a component changes its layout when its container is at least 72rem (1152px) wide (container queries, Tailwind’s values)."
       },
       "7xl": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.32000}",
         "$description": "Container size 7xl: a component changes its layout when its container is at least 80rem (1280px) wide (container queries, Tailwind’s values)."
       }
@@ -3280,12 +3000,12 @@
           "$description": "Layout grid below sm: 4 columns."
         },
         "gutter": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.400}",
           "$description": "Layout grid below sm: 1rem (16px) between columns."
         },
         "margin": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.400}",
           "$description": "Layout grid below sm: 1rem (16px) page margin on each side."
         }
@@ -3297,12 +3017,12 @@
           "$description": "Layout grid from sm up: 8 columns."
         },
         "gutter": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.400}",
           "$description": "Layout grid from sm up: 1rem (16px) between columns."
         },
         "margin": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.600}",
           "$description": "Layout grid from sm up: 1.5rem (24px) page margin on each side."
         }
@@ -3314,12 +3034,12 @@
           "$description": "Layout grid from md up: 8 columns."
         },
         "gutter": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.600}",
           "$description": "Layout grid from md up: 1.5rem (24px) between columns."
         },
         "margin": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.800}",
           "$description": "Layout grid from md up: 2rem (32px) page margin on each side."
         }
@@ -3331,12 +3051,12 @@
           "$description": "Layout grid from lg up: 12 columns."
         },
         "gutter": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.600}",
           "$description": "Layout grid from lg up: 1.5rem (24px) between columns."
         },
         "margin": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.800}",
           "$description": "Layout grid from lg up: 2rem (32px) page margin on each side."
         }
@@ -3348,12 +3068,12 @@
           "$description": "Layout grid from xl up: 12 columns."
         },
         "gutter": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.600}",
           "$description": "Layout grid from xl up: 1.5rem (24px) between columns."
         },
         "margin": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.1200}",
           "$description": "Layout grid from xl up: 3rem (48px) page margin on each side."
         }
@@ -3365,18 +3085,18 @@
           "$description": "Layout grid from 2xl up: 12 columns."
         },
         "gutter": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.600}",
           "$description": "Layout grid from 2xl up: 1.5rem (24px) between columns."
         },
         "margin": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.1200}",
           "$description": "Layout grid from 2xl up: 3rem (48px) page margin on each side."
         }
       },
       "max-width": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{primitives.size.32000}",
         "$description": "Layout grid: the widest the content gets, 80rem (1280px); wider screens get wider margins."
       }
@@ -3386,81 +3106,81 @@
     "display": {
       "large": {
         "font-family": {
-          "$type": "string",
+          "$type": "fontFamily",
           "$value": "{primitives.typography.font-family.sans}",
           "$description": "Font family of the Display/Large text style, used for the largest text, for short hero and marketing lines. Apply the text style rather than this variable on its own."
         },
         "font-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.1200}",
           "$description": "Font size of the Display/Large text style, used for the largest text, for short hero and marketing lines. Apply the text style rather than this variable on its own."
         },
         "line-height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.1400}",
           "$description": "Line height of the Display/Large text style, used for the largest text, for short hero and marketing lines. Apply the text style rather than this variable on its own."
         },
         "font-weight": {
-          "$type": "number",
+          "$type": "fontWeight",
           "$value": "{primitives.typography.font-weight.regular}",
           "$description": "Font weight of the Display/Large text style, used for the largest text, for short hero and marketing lines. Apply the text style rather than this variable on its own."
         },
         "letter-spacing": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.typography.letter-spacing.500}",
           "$description": "Letter spacing of the Display/Large text style, used for the largest text, for short hero and marketing lines. Apply the text style rather than this variable on its own."
         }
       },
       "medium": {
         "font-family": {
-          "$type": "string",
+          "$type": "fontFamily",
           "$value": "{primitives.typography.font-family.sans}",
           "$description": "Font family of the Display/Medium text style, used for the largest text, for short hero and marketing lines. Apply the text style rather than this variable on its own."
         },
         "font-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.1000}",
           "$description": "Font size of the Display/Medium text style, used for the largest text, for short hero and marketing lines. Apply the text style rather than this variable on its own."
         },
         "line-height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.1200}",
           "$description": "Line height of the Display/Medium text style, used for the largest text, for short hero and marketing lines. Apply the text style rather than this variable on its own."
         },
         "font-weight": {
-          "$type": "number",
+          "$type": "fontWeight",
           "$value": "{primitives.typography.font-weight.regular}",
           "$description": "Font weight of the Display/Medium text style, used for the largest text, for short hero and marketing lines. Apply the text style rather than this variable on its own."
         },
         "letter-spacing": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.typography.letter-spacing.500}",
           "$description": "Letter spacing of the Display/Medium text style, used for the largest text, for short hero and marketing lines. Apply the text style rather than this variable on its own."
         }
       },
       "small": {
         "font-family": {
-          "$type": "string",
+          "$type": "fontFamily",
           "$value": "{primitives.typography.font-family.sans}",
           "$description": "Font family of the Display/Small text style, used for the largest text, for short hero and marketing lines. Apply the text style rather than this variable on its own."
         },
         "font-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.800}",
           "$description": "Font size of the Display/Small text style, used for the largest text, for short hero and marketing lines. Apply the text style rather than this variable on its own."
         },
         "line-height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.1000}",
           "$description": "Line height of the Display/Small text style, used for the largest text, for short hero and marketing lines. Apply the text style rather than this variable on its own."
         },
         "font-weight": {
-          "$type": "number",
+          "$type": "fontWeight",
           "$value": "{primitives.typography.font-weight.regular}",
           "$description": "Font weight of the Display/Small text style, used for the largest text, for short hero and marketing lines. Apply the text style rather than this variable on its own."
         },
         "letter-spacing": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.typography.letter-spacing.500}",
           "$description": "Letter spacing of the Display/Small text style, used for the largest text, for short hero and marketing lines. Apply the text style rather than this variable on its own."
         }
@@ -3469,81 +3189,81 @@
     "headline": {
       "large": {
         "font-family": {
-          "$type": "string",
+          "$type": "fontFamily",
           "$value": "{primitives.typography.font-family.sans}",
           "$description": "Font family of the Headline/Large text style, used for page and section headings. Apply the text style rather than this variable on its own."
         },
         "font-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.700}",
           "$description": "Font size of the Headline/Large text style, used for page and section headings. Apply the text style rather than this variable on its own."
         },
         "line-height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.900}",
           "$description": "Line height of the Headline/Large text style, used for page and section headings. Apply the text style rather than this variable on its own."
         },
         "font-weight": {
-          "$type": "number",
+          "$type": "fontWeight",
           "$value": "{primitives.typography.font-weight.semibold}",
           "$description": "Font weight of the Headline/Large text style, used for page and section headings. Apply the text style rather than this variable on its own."
         },
         "letter-spacing": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.typography.letter-spacing.500}",
           "$description": "Letter spacing of the Headline/Large text style, used for page and section headings. Apply the text style rather than this variable on its own."
         }
       },
       "medium": {
         "font-family": {
-          "$type": "string",
+          "$type": "fontFamily",
           "$value": "{primitives.typography.font-family.sans}",
           "$description": "Font family of the Headline/Medium text style, used for page and section headings. Apply the text style rather than this variable on its own."
         },
         "font-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.600}",
           "$description": "Font size of the Headline/Medium text style, used for page and section headings. Apply the text style rather than this variable on its own."
         },
         "line-height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.800}",
           "$description": "Line height of the Headline/Medium text style, used for page and section headings. Apply the text style rather than this variable on its own."
         },
         "font-weight": {
-          "$type": "number",
+          "$type": "fontWeight",
           "$value": "{primitives.typography.font-weight.semibold}",
           "$description": "Font weight of the Headline/Medium text style, used for page and section headings. Apply the text style rather than this variable on its own."
         },
         "letter-spacing": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.typography.letter-spacing.500}",
           "$description": "Letter spacing of the Headline/Medium text style, used for page and section headings. Apply the text style rather than this variable on its own."
         }
       },
       "small": {
         "font-family": {
-          "$type": "string",
+          "$type": "fontFamily",
           "$value": "{primitives.typography.font-family.sans}",
           "$description": "Font family of the Headline/Small text style, used for page and section headings. Apply the text style rather than this variable on its own."
         },
         "font-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.500}",
           "$description": "Font size of the Headline/Small text style, used for page and section headings. Apply the text style rather than this variable on its own."
         },
         "line-height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.700}",
           "$description": "Line height of the Headline/Small text style, used for page and section headings. Apply the text style rather than this variable on its own."
         },
         "font-weight": {
-          "$type": "number",
+          "$type": "fontWeight",
           "$value": "{primitives.typography.font-weight.semibold}",
           "$description": "Font weight of the Headline/Small text style, used for page and section headings. Apply the text style rather than this variable on its own."
         },
         "letter-spacing": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.typography.letter-spacing.500}",
           "$description": "Letter spacing of the Headline/Small text style, used for page and section headings. Apply the text style rather than this variable on its own."
         }
@@ -3552,81 +3272,81 @@
     "title": {
       "large": {
         "font-family": {
-          "$type": "string",
+          "$type": "fontFamily",
           "$value": "{primitives.typography.font-family.sans}",
           "$description": "Font family of the Title/Large text style, used for titles of components such as cards, dialogs and list items. Apply the text style rather than this variable on its own."
         },
         "font-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.450}",
           "$description": "Font size of the Title/Large text style, used for titles of components such as cards, dialogs and list items. Apply the text style rather than this variable on its own."
         },
         "line-height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.650}",
           "$description": "Line height of the Title/Large text style, used for titles of components such as cards, dialogs and list items. Apply the text style rather than this variable on its own."
         },
         "font-weight": {
-          "$type": "number",
+          "$type": "fontWeight",
           "$value": "{primitives.typography.font-weight.semibold}",
           "$description": "Font weight of the Title/Large text style, used for titles of components such as cards, dialogs and list items. Apply the text style rather than this variable on its own."
         },
         "letter-spacing": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.typography.letter-spacing.500}",
           "$description": "Letter spacing of the Title/Large text style, used for titles of components such as cards, dialogs and list items. Apply the text style rather than this variable on its own."
         }
       },
       "medium": {
         "font-family": {
-          "$type": "string",
+          "$type": "fontFamily",
           "$value": "{primitives.typography.font-family.sans}",
           "$description": "Font family of the Title/Medium text style, used for titles of components such as cards, dialogs and list items. Apply the text style rather than this variable on its own."
         },
         "font-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.400}",
           "$description": "Font size of the Title/Medium text style, used for titles of components such as cards, dialogs and list items. Apply the text style rather than this variable on its own."
         },
         "line-height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.600}",
           "$description": "Line height of the Title/Medium text style, used for titles of components such as cards, dialogs and list items. Apply the text style rather than this variable on its own."
         },
         "font-weight": {
-          "$type": "number",
+          "$type": "fontWeight",
           "$value": "{primitives.typography.font-weight.semibold}",
           "$description": "Font weight of the Title/Medium text style, used for titles of components such as cards, dialogs and list items. Apply the text style rather than this variable on its own."
         },
         "letter-spacing": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.typography.letter-spacing.500}",
           "$description": "Letter spacing of the Title/Medium text style, used for titles of components such as cards, dialogs and list items. Apply the text style rather than this variable on its own."
         }
       },
       "small": {
         "font-family": {
-          "$type": "string",
+          "$type": "fontFamily",
           "$value": "{primitives.typography.font-family.sans}",
           "$description": "Font family of the Title/Small text style, used for titles of components such as cards, dialogs and list items. Apply the text style rather than this variable on its own."
         },
         "font-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.350}",
           "$description": "Font size of the Title/Small text style, used for titles of components such as cards, dialogs and list items. Apply the text style rather than this variable on its own."
         },
         "line-height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.500}",
           "$description": "Line height of the Title/Small text style, used for titles of components such as cards, dialogs and list items. Apply the text style rather than this variable on its own."
         },
         "font-weight": {
-          "$type": "number",
+          "$type": "fontWeight",
           "$value": "{primitives.typography.font-weight.semibold}",
           "$description": "Font weight of the Title/Small text style, used for titles of components such as cards, dialogs and list items. Apply the text style rather than this variable on its own."
         },
         "letter-spacing": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.typography.letter-spacing.500}",
           "$description": "Letter spacing of the Title/Small text style, used for titles of components such as cards, dialogs and list items. Apply the text style rather than this variable on its own."
         }
@@ -3635,81 +3355,81 @@
     "body": {
       "large": {
         "font-family": {
-          "$type": "string",
+          "$type": "fontFamily",
           "$value": "{primitives.typography.font-family.sans}",
           "$description": "Font family of the Body/Large text style, used for running text and paragraphs. Apply the text style rather than this variable on its own."
         },
         "font-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.400}",
           "$description": "Font size of the Body/Large text style, used for running text and paragraphs. Apply the text style rather than this variable on its own."
         },
         "line-height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.600}",
           "$description": "Line height of the Body/Large text style, used for running text and paragraphs. Apply the text style rather than this variable on its own."
         },
         "font-weight": {
-          "$type": "number",
+          "$type": "fontWeight",
           "$value": "{primitives.typography.font-weight.regular}",
           "$description": "Font weight of the Body/Large text style, used for running text and paragraphs. Apply the text style rather than this variable on its own."
         },
         "letter-spacing": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.typography.letter-spacing.500}",
           "$description": "Letter spacing of the Body/Large text style, used for running text and paragraphs. Apply the text style rather than this variable on its own."
         }
       },
       "medium": {
         "font-family": {
-          "$type": "string",
+          "$type": "fontFamily",
           "$value": "{primitives.typography.font-family.sans}",
           "$description": "Font family of the Body/Medium text style, used for running text and paragraphs. Apply the text style rather than this variable on its own."
         },
         "font-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.350}",
           "$description": "Font size of the Body/Medium text style, used for running text and paragraphs. Apply the text style rather than this variable on its own."
         },
         "line-height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.500}",
           "$description": "Line height of the Body/Medium text style, used for running text and paragraphs. Apply the text style rather than this variable on its own."
         },
         "font-weight": {
-          "$type": "number",
+          "$type": "fontWeight",
           "$value": "{primitives.typography.font-weight.regular}",
           "$description": "Font weight of the Body/Medium text style, used for running text and paragraphs. Apply the text style rather than this variable on its own."
         },
         "letter-spacing": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.typography.letter-spacing.500}",
           "$description": "Letter spacing of the Body/Medium text style, used for running text and paragraphs. Apply the text style rather than this variable on its own."
         }
       },
       "small": {
         "font-family": {
-          "$type": "string",
+          "$type": "fontFamily",
           "$value": "{primitives.typography.font-family.sans}",
           "$description": "Font family of the Body/Small text style, used for running text and paragraphs. Apply the text style rather than this variable on its own."
         },
         "font-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.300}",
           "$description": "Font size of the Body/Small text style, used for running text and paragraphs. Apply the text style rather than this variable on its own."
         },
         "line-height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.450}",
           "$description": "Line height of the Body/Small text style, used for running text and paragraphs. Apply the text style rather than this variable on its own."
         },
         "font-weight": {
-          "$type": "number",
+          "$type": "fontWeight",
           "$value": "{primitives.typography.font-weight.regular}",
           "$description": "Font weight of the Body/Small text style, used for running text and paragraphs. Apply the text style rather than this variable on its own."
         },
         "letter-spacing": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.typography.letter-spacing.500}",
           "$description": "Letter spacing of the Body/Small text style, used for running text and paragraphs. Apply the text style rather than this variable on its own."
         }
@@ -3718,81 +3438,81 @@
     "label": {
       "large": {
         "font-family": {
-          "$type": "string",
+          "$type": "fontFamily",
           "$value": "{primitives.typography.font-family.sans}",
           "$description": "Font family of the Label/Large text style, used for text inside components: buttons, tabs, chips and form labels. Apply the text style rather than this variable on its own."
         },
         "font-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.400}",
           "$description": "Font size of the Label/Large text style, used for text inside components: buttons, tabs, chips and form labels. Apply the text style rather than this variable on its own."
         },
         "line-height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.500}",
           "$description": "Line height of the Label/Large text style, used for text inside components: buttons, tabs, chips and form labels. Apply the text style rather than this variable on its own."
         },
         "font-weight": {
-          "$type": "number",
+          "$type": "fontWeight",
           "$value": "{primitives.typography.font-weight.semibold}",
           "$description": "Font weight of the Label/Large text style, used for text inside components: buttons, tabs, chips and form labels. Apply the text style rather than this variable on its own."
         },
         "letter-spacing": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.typography.letter-spacing.500}",
           "$description": "Letter spacing of the Label/Large text style, used for text inside components: buttons, tabs, chips and form labels. Apply the text style rather than this variable on its own."
         }
       },
       "medium": {
         "font-family": {
-          "$type": "string",
+          "$type": "fontFamily",
           "$value": "{primitives.typography.font-family.sans}",
           "$description": "Font family of the Label/Medium text style, used for text inside components: buttons, tabs, chips and form labels. Apply the text style rather than this variable on its own."
         },
         "font-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.350}",
           "$description": "Font size of the Label/Medium text style, used for text inside components: buttons, tabs, chips and form labels. Apply the text style rather than this variable on its own."
         },
         "line-height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.400}",
           "$description": "Line height of the Label/Medium text style, used for text inside components: buttons, tabs, chips and form labels. Apply the text style rather than this variable on its own."
         },
         "font-weight": {
-          "$type": "number",
+          "$type": "fontWeight",
           "$value": "{primitives.typography.font-weight.semibold}",
           "$description": "Font weight of the Label/Medium text style, used for text inside components: buttons, tabs, chips and form labels. Apply the text style rather than this variable on its own."
         },
         "letter-spacing": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.typography.letter-spacing.500}",
           "$description": "Letter spacing of the Label/Medium text style, used for text inside components: buttons, tabs, chips and form labels. Apply the text style rather than this variable on its own."
         }
       },
       "small": {
         "font-family": {
-          "$type": "string",
+          "$type": "fontFamily",
           "$value": "{primitives.typography.font-family.sans}",
           "$description": "Font family of the Label/Small text style, used for text inside components: buttons, tabs, chips and form labels. Apply the text style rather than this variable on its own."
         },
         "font-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.300}",
           "$description": "Font size of the Label/Small text style, used for text inside components: buttons, tabs, chips and form labels. Apply the text style rather than this variable on its own."
         },
         "line-height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.size.400}",
           "$description": "Line height of the Label/Small text style, used for text inside components: buttons, tabs, chips and form labels. Apply the text style rather than this variable on its own."
         },
         "font-weight": {
-          "$type": "number",
+          "$type": "fontWeight",
           "$value": "{primitives.typography.font-weight.semibold}",
           "$description": "Font weight of the Label/Small text style, used for text inside components: buttons, tabs, chips and form labels. Apply the text style rather than this variable on its own."
         },
         "letter-spacing": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{primitives.typography.letter-spacing.500}",
           "$description": "Letter spacing of the Label/Small text style, used for text inside components: buttons, tabs, chips and form labels. Apply the text style rather than this variable on its own."
         }
@@ -4018,185 +3738,185 @@
     },
     "size": {
       "border-radius": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.border-radius.subtle}",
         "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Corner radius of inputs (all sizes and styles)."
       },
       "border-width": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.border.default}",
         "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Border width of outlined inputs."
       },
       "border-width-heavy": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.border.heavy}",
         "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Heavy border width, 0.25rem (4px): the thick ring of a selected indicator (the selected radio’s border around its dot)."
       },
       "xsmall": {
         "height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.sm}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Height (and width) of extra-small icon buttons, the size used inside small fields: 1.25rem (20px)."
         },
         "icon-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.xs}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Icon size of extra-small icon buttons: 1rem (16px)."
         }
       },
       "small": {
         "height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.md}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Height (1.5rem, 24px) of small inputs; square inputs such as icon buttons use it as width too."
         },
         "padding-x": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.xs}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Left and right padding of small inputs."
         },
         "padding-y": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.2xs}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Vertical padding of small multi-line fields (textarea): 0.25rem (4px)."
         },
         "gap": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.2xs}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Gap between icon and label in small inputs."
         },
         "icon-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.xs}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Icon size in small inputs."
         },
         "indicator-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.xs}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Size of a selection indicator: checkbox box, radio circle and switch track height (1rem, 16px) of small controls."
         },
         "knob-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.2xs}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Size of the knob inside a selection indicator: the switch thumb (0.75rem, 12px) of small switches."
         },
         "indicator-width": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.lg}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Width of a wide selection indicator: the switch track (2rem, 32px) of small switches."
         },
         "group-gap": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.xs}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Gap between the items of a group in small inputs (radio and checkbox groups, spaced button groups): 0.5rem (8px)."
         }
       },
       "medium": {
         "height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.lg}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Height (2rem, 32px) of medium inputs; square inputs such as icon buttons use it as width too."
         },
         "padding-x": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.sm}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Left and right padding of medium inputs."
         },
         "padding-y": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.xs}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Vertical padding of medium multi-line fields (textarea): 0.5rem (8px)."
         },
         "gap": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.xs}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Gap between icon and label in medium inputs."
         },
         "icon-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.sm}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Icon size in medium inputs."
         },
         "indicator-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.sm}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Size of a selection indicator: checkbox box, radio circle and switch track height (1.25rem, 20px) of medium controls."
         },
         "knob-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.xs}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Size of the knob inside a selection indicator: the switch thumb (1rem, 16px) of medium switches."
         },
         "indicator-width": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.2xl}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Width of a wide selection indicator: the switch track (2.5rem, 40px) of medium switches."
         },
         "group-gap": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.sm}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Gap between the items of a group in medium inputs (radio and checkbox groups, spaced button groups): 0.75rem (12px)."
         }
       },
       "large": {
         "height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.3xl}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Height (2.75rem, 44px) of large inputs; square inputs such as icon buttons use it as width too."
         },
         "padding-x": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.md}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Left and right padding of large inputs."
         },
         "padding-y": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.sm}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Vertical padding of large multi-line fields (textarea): 0.75rem (12px)."
         },
         "gap": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.xs}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Gap between icon and label in large inputs."
         },
         "icon-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.md}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Icon size in large inputs."
         },
         "indicator-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.md}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Size of a selection indicator: checkbox box, radio circle and switch track height (1.5rem, 24px) of large controls."
         },
         "knob-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.sm}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Size of the knob inside a selection indicator: the switch thumb (1.25rem, 20px) of large switches."
         },
         "indicator-width": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.4xl}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Width of a wide selection indicator: the switch track (3rem, 48px) of large switches."
         },
         "group-gap": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.md}",
           "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Gap between the items of a group in large inputs (radio and checkbox groups, spaced button groups): 1rem (16px)."
         }
       },
       "indicator-inset": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.spacing.3xs}",
         "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Gap (0.125rem, 2px) between a knob and the edge of its indicator (switch thumb and track)."
       },
       "border-radius-full": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.border-radius.pill}",
         "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Fully rounded corners for switch tracks and thumbs."
       },
       "stack-gap": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.spacing.2xs}",
         "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Gap (0.25rem, 4px) between stacked parts of a field or group: the label, the field or options, and the helper or error text."
       }
@@ -4250,119 +3970,119 @@
     },
     "size": {
       "border-width": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.border.default}",
         "$description": "Shared by all container components (card, accordion, side sheet, menu…). Border width of containers and dividers: 0.0625rem (1px)."
       },
       "border-radius": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.border-radius.soft}",
         "$description": "Shared by all container components (card, accordion, side sheet, menu…). Corner radius of containers on the page (card, accordion): 0.5rem (8px)."
       },
       "overlay": {
         "border-radius": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.border-radius.soft}",
           "$description": "Shared by all container components (card, accordion, side sheet, menu…). Corner radius of containers that open over the page (menu, modal): 0.5rem (8px)."
         },
         "padding": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.2xs}",
           "$description": "Shared by all container components (card, accordion, side sheet, menu…). Padding of compact overlay containers (menu) around their rows: 0.25rem (4px)."
         }
       },
       "small": {
         "padding": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.sm}",
           "$description": "Shared by all container components (card, accordion, side sheet, menu…). Padding of small containers (card, accordion header and panel, side sheet): 0.75rem (12px)."
         },
         "gap": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.xs}",
           "$description": "Shared by all container components (card, accordion, side sheet, menu…). Gap between the stacked parts of small containers (title, text, actions): 0.5rem (8px)."
         },
         "inset": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.xs}",
           "$description": "Shared by all container components (card, accordion, side sheet, menu…). Horizontal inset of rows in small compact containers (menu section headings), in line with their items: 0.5rem (8px)."
         },
         "row-height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.md}",
           "$description": "Shared by all container components (card, accordion, side sheet, menu…). Minimum height of a header row in small containers (accordion header, menu section heading): 1.5rem (24px)."
         },
         "icon-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.xs}",
           "$description": "Shared by all container components (card, accordion, side sheet, menu…). Icon size in small containers (accordion chevron): 1rem (16px)."
         },
         "panel-width": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.panel.sm}",
           "$description": "Shared by all container components (card, accordion, side sheet, menu…). Width of a small panel that opens over the page (side sheet, modal): 20rem (320px)."
         }
       },
       "medium": {
         "padding": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.md}",
           "$description": "Shared by all container components (card, accordion, side sheet, menu…). Padding of medium containers (card, accordion header and panel, side sheet): 1rem (16px)."
         },
         "gap": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.sm}",
           "$description": "Shared by all container components (card, accordion, side sheet, menu…). Gap between the stacked parts of medium containers (title, text, actions): 0.75rem (12px)."
         },
         "inset": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.sm}",
           "$description": "Shared by all container components (card, accordion, side sheet, menu…). Horizontal inset of rows in medium compact containers (menu section headings), in line with their items: 0.75rem (12px)."
         },
         "row-height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.lg}",
           "$description": "Shared by all container components (card, accordion, side sheet, menu…). Minimum height of a header row in medium containers (accordion header, menu section heading): 2rem (32px)."
         },
         "icon-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.sm}",
           "$description": "Shared by all container components (card, accordion, side sheet, menu…). Icon size in medium containers (accordion chevron): 1.25rem (20px)."
         },
         "panel-width": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.panel.md}",
           "$description": "Shared by all container components (card, accordion, side sheet, menu…). Width of a medium panel that opens over the page (side sheet, modal): 24rem (384px)."
         }
       },
       "large": {
         "padding": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.lg}",
           "$description": "Shared by all container components (card, accordion, side sheet, menu…). Padding of large containers (card, accordion header and panel, side sheet): 1.5rem (24px)."
         },
         "gap": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.md}",
           "$description": "Shared by all container components (card, accordion, side sheet, menu…). Gap between the stacked parts of large containers (title, text, actions): 1rem (16px)."
         },
         "inset": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.md}",
           "$description": "Shared by all container components (card, accordion, side sheet, menu…). Horizontal inset of rows in large compact containers (menu section headings), in line with their items: 1rem (16px)."
         },
         "row-height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.3xl}",
           "$description": "Shared by all container components (card, accordion, side sheet, menu…). Minimum height of a header row in large containers (accordion header, menu section heading): 2.75rem (44px)."
         },
         "icon-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.md}",
           "$description": "Shared by all container components (card, accordion, side sheet, menu…). Icon size in large containers (accordion chevron): 1.5rem (24px)."
         },
         "panel-width": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.panel.lg}",
           "$description": "Shared by all container components (card, accordion, side sheet, menu…). Width of a large panel that opens over the page (side sheet, modal): 30rem (480px)."
         }
@@ -4405,112 +4125,112 @@
     },
     "size": {
       "border-width": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.border.default}",
         "$description": "Shared by all navigation components (tabs…). Width of the divider along a list of items: 0.0625rem (1px)."
       },
       "indicator-thickness": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.border.strong}",
         "$description": "Shared by all navigation components (tabs…). Thickness of the selected-item indicator line: 0.125rem (2px)."
       },
       "border-radius": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.border-radius.subtle}",
         "$description": "Shared by all navigation components (tabs…). Corner radius of an item’s state overlay, contained background and focus ring: 0.25rem (4px)."
       },
       "small": {
         "height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.lg}",
           "$description": "Shared by all navigation components (tabs…). Height of small items, e.g. tabs: 2rem (32px)."
         },
         "padding-x": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.sm}",
           "$description": "Shared by all navigation components (tabs…). Horizontal padding of small items: 0.75rem (12px)."
         },
         "gap": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.2xs}",
           "$description": "Shared by all navigation components (tabs…). Gap between the icon and the label of small items: 0.25rem (4px)."
         },
         "icon-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.xs}",
           "$description": "Shared by all navigation components (tabs…). Icon size of small items: 1rem (16px)."
         },
         "content-gap": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.sm}",
           "$description": "Shared by all navigation components (tabs…). Gap between a small list of items and the content it shows, e.g. a tab list and its panel: 0.75rem (12px)."
         },
         "item-gap": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.2xs}",
           "$description": "Shared by all navigation components (navigation bar…). Gap between small items in a list of links: 0.25rem (4px)."
         }
       },
       "medium": {
         "height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.2xl}",
           "$description": "Shared by all navigation components (tabs…). Height of medium items, e.g. tabs: 2.5rem (40px)."
         },
         "padding-x": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.md}",
           "$description": "Shared by all navigation components (tabs…). Horizontal padding of medium items: 1rem (16px)."
         },
         "gap": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.xs}",
           "$description": "Shared by all navigation components (tabs…). Gap between the icon and the label of medium items: 0.5rem (8px)."
         },
         "icon-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.sm}",
           "$description": "Shared by all navigation components (tabs…). Icon size of medium items: 1.25rem (20px)."
         },
         "content-gap": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.md}",
           "$description": "Shared by all navigation components (tabs…). Gap between a medium list of items and the content it shows, e.g. a tab list and its panel: 1rem (16px)."
         },
         "item-gap": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.2xs}",
           "$description": "Shared by all navigation components (navigation bar…). Gap between medium items in a list of links: 0.25rem (4px)."
         }
       },
       "large": {
         "height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.4xl}",
           "$description": "Shared by all navigation components (tabs…). Height of large items, e.g. tabs: 3rem (48px)."
         },
         "padding-x": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.lg}",
           "$description": "Shared by all navigation components (tabs…). Horizontal padding of large items: 1.5rem (24px)."
         },
         "gap": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.xs}",
           "$description": "Shared by all navigation components (tabs…). Gap between the icon and the label of large items: 0.5rem (8px)."
         },
         "icon-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.md}",
           "$description": "Shared by all navigation components (tabs…). Icon size of large items: 1.5rem (24px)."
         },
         "content-gap": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.lg}",
           "$description": "Shared by all navigation components (tabs…). Gap between a large list of items and the content it shows, e.g. a tab list and its panel: 1.5rem (24px)."
         },
         "item-gap": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.xs}",
           "$description": "Shared by all navigation components (navigation bar…). Gap between large items in a list of links: 0.5rem (8px)."
         }
@@ -4737,70 +4457,70 @@
     },
     "size": {
       "border-width": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.border.default}",
         "$description": "Shared by all feedback components (badges, alerts, toasts…). Border width of subtle feedback (alerts): 0.0625rem (1px)."
       },
       "border-radius": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.border-radius.soft}",
         "$description": "Shared by all feedback components (badges, alerts, toasts…). Corner radius of messages (alerts, toasts): 0.5rem (8px)."
       },
       "indicator-radius": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.border-radius.pill}",
         "$description": "Shared by all feedback components (badges, alerts, toasts…). Corner radius of indicators (badges, dots): fully rounded."
       },
       "padding": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.spacing.md}",
         "$description": "Shared by all feedback components (badges, alerts, toasts…). Padding inside messages (alerts, toasts): 1rem (16px)."
       },
       "gap": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.spacing.sm}",
         "$description": "Shared by all feedback components (badges, alerts, toasts…). Gap between the icon, the text, the action and the close button of a message: 0.75rem (12px)."
       },
       "stack-gap": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.spacing.2xs}",
         "$description": "Shared by all feedback components (badges, alerts, toasts…). Gap between the title and the description of a message: 0.25rem (4px)."
       },
       "icon-size": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.dimension.sm}",
         "$description": "Shared by all feedback components (badges, alerts, toasts…). Icon size in messages: 1.25rem (20px)."
       },
       "message-width": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.panel.md}",
         "$description": "Shared by all feedback components (badges, alerts, toasts…). Width of a message that floats over the page (toast): 24rem (384px)."
       },
       "dot-size": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.spacing.xs}",
         "$description": "Shared by all feedback components (badges, alerts, toasts…). Size of a dot indicator (a badge without text): 0.5rem (8px)."
       },
       "small": {
         "indicator-height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.xs}",
           "$description": "Shared by all feedback components (badges, alerts, toasts…). Height (and minimum width) of small indicators (badges): 1rem (16px)."
         },
         "indicator-padding-x": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.2xs}",
           "$description": "Shared by all feedback components (badges, alerts, toasts…). Horizontal padding of small indicators with text: 0.25rem (4px)."
         }
       },
       "medium": {
         "indicator-height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.sm}",
           "$description": "Shared by all feedback components (badges, alerts, toasts…). Height (and minimum width) of medium indicators (badges): 1.25rem (20px)."
         },
         "indicator-padding-x": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.xs}",
           "$description": "Shared by all feedback components (badges, alerts, toasts…). Horizontal padding of medium indicators with text: 0.5rem (8px)."
         }
@@ -4957,137 +4677,137 @@
     },
     "size": {
       "border-width": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.border.default}",
         "$description": "Shared by all data display components (tags…). Border width of items (tags): 0.0625rem (1px)."
       },
       "border-radius": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.border-radius.pill}",
         "$description": "Shared by all data display components (tags…). Corner radius of items (tags), their state overlay and focus ring: fully rounded."
       },
       "stack-gap": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.spacing.2xs}",
         "$description": "Shared by all data display components (tags…). Gap between a group’s label, its items and its helper text: 0.25rem (4px)."
       },
       "container-radius": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.border-radius.soft}",
         "$description": "Shared by all data display components (tags, tables…). Corner radius of the data area (table): 0.5rem (8px)."
       },
       "handle-width": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.spacing.xs}",
         "$description": "Shared by all data display components (tags, tables…). Width of a drag handle, e.g. the column resizer’s hit area: 0.5rem (8px)."
       },
       "small": {
         "height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.sm}",
           "$description": "Shared by all data display components (tags…). Height of small items (tags): 1.25rem (20px)."
         },
         "padding-x": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.xs}",
           "$description": "Shared by all data display components (tags…). Horizontal padding of small items: 0.5rem (8px)."
         },
         "gap": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.2xs}",
           "$description": "Shared by all data display components (tags…). Gap between the icon, the label and the remove button of small items: 0.25rem (4px)."
         },
         "icon-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.2xs}",
           "$description": "Shared by all data display components (tags…). Icon size of small items, also the remove button: 0.75rem (12px)."
         },
         "group-gap": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.2xs}",
           "$description": "Shared by all data display components (tags…). Gap between small items in a group: 0.25rem (4px)."
         },
         "row-height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.lg}",
           "$description": "Shared by all data display components (tags, tables…). Minimum height of small rows, the header row included (table): 2rem (32px)."
         },
         "cell-padding-x": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.xs}",
           "$description": "Shared by all data display components (tags, tables…). Horizontal padding of small cells: 0.5rem (8px)."
         }
       },
       "medium": {
         "height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.md}",
           "$description": "Shared by all data display components (tags…). Height of medium items (tags): 1.5rem (24px)."
         },
         "padding-x": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.xs}",
           "$description": "Shared by all data display components (tags…). Horizontal padding of medium items: 0.5rem (8px)."
         },
         "gap": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.2xs}",
           "$description": "Shared by all data display components (tags…). Gap between the icon, the label and the remove button of medium items: 0.25rem (4px)."
         },
         "icon-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.xs}",
           "$description": "Shared by all data display components (tags…). Icon size of medium items, also the remove button: 1rem (16px)."
         },
         "group-gap": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.xs}",
           "$description": "Shared by all data display components (tags…). Gap between medium items in a group: 0.5rem (8px)."
         },
         "row-height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.2xl}",
           "$description": "Shared by all data display components (tags, tables…). Minimum height of medium rows, the header row included (table): 2.5rem (40px)."
         },
         "cell-padding-x": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.sm}",
           "$description": "Shared by all data display components (tags, tables…). Horizontal padding of medium cells: 0.75rem (12px)."
         }
       },
       "large": {
         "height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.lg}",
           "$description": "Shared by all data display components (tags…). Height of large items (tags): 2rem (32px)."
         },
         "padding-x": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.sm}",
           "$description": "Shared by all data display components (tags…). Horizontal padding of large items: 0.75rem (12px)."
         },
         "gap": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.xs}",
           "$description": "Shared by all data display components (tags…). Gap between the icon, the label and the remove button of large items: 0.5rem (8px)."
         },
         "icon-size": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.sm}",
           "$description": "Shared by all data display components (tags…). Icon size of large items, also the remove button: 1.25rem (20px)."
         },
         "group-gap": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.xs}",
           "$description": "Shared by all data display components (tags…). Gap between large items in a group: 0.5rem (8px)."
         },
         "row-height": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.dimension.4xl}",
           "$description": "Shared by all data display components (tags, tables…). Minimum height of large rows, the header row included (table): 3rem (48px)."
         },
         "cell-padding-x": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.md}",
           "$description": "Shared by all data display components (tags, tables…). Horizontal padding of large cells: 1rem (16px)."
         }
@@ -5097,7 +4817,7 @@
   "layout": {
     "size": {
       "max-width": {
-        "$type": "number",
+        "$type": "dimension",
         "$value": "{sizes.grid.max-width}",
         "$description": "Shared by all layout components (container, grid, stack). The widest a page’s content gets: 80rem (1280px)."
       },
@@ -5108,12 +4828,12 @@
           "$description": "Shared by all layout components (container, grid, stack). The layout grid below sm: number of columns."
         },
         "gutter": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.grid.base.gutter}",
           "$description": "Shared by all layout components (container, grid, stack). The layout grid below sm: gap between columns."
         },
         "margin": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.grid.base.margin}",
           "$description": "Shared by all layout components (container, grid, stack). The layout grid below sm: page margin on each side."
         }
@@ -5125,12 +4845,12 @@
           "$description": "Shared by all layout components (container, grid, stack). The layout grid from sm up: number of columns."
         },
         "gutter": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.grid.sm.gutter}",
           "$description": "Shared by all layout components (container, grid, stack). The layout grid from sm up: gap between columns."
         },
         "margin": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.grid.sm.margin}",
           "$description": "Shared by all layout components (container, grid, stack). The layout grid from sm up: page margin on each side."
         }
@@ -5142,12 +4862,12 @@
           "$description": "Shared by all layout components (container, grid, stack). The layout grid from md up: number of columns."
         },
         "gutter": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.grid.md.gutter}",
           "$description": "Shared by all layout components (container, grid, stack). The layout grid from md up: gap between columns."
         },
         "margin": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.grid.md.margin}",
           "$description": "Shared by all layout components (container, grid, stack). The layout grid from md up: page margin on each side."
         }
@@ -5159,12 +4879,12 @@
           "$description": "Shared by all layout components (container, grid, stack). The layout grid from lg up: number of columns."
         },
         "gutter": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.grid.lg.gutter}",
           "$description": "Shared by all layout components (container, grid, stack). The layout grid from lg up: gap between columns."
         },
         "margin": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.grid.lg.margin}",
           "$description": "Shared by all layout components (container, grid, stack). The layout grid from lg up: page margin on each side."
         }
@@ -5176,12 +4896,12 @@
           "$description": "Shared by all layout components (container, grid, stack). The layout grid from xl up: number of columns."
         },
         "gutter": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.grid.xl.gutter}",
           "$description": "Shared by all layout components (container, grid, stack). The layout grid from xl up: gap between columns."
         },
         "margin": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.grid.xl.margin}",
           "$description": "Shared by all layout components (container, grid, stack). The layout grid from xl up: page margin on each side."
         }
@@ -5193,49 +4913,49 @@
           "$description": "Shared by all layout components (container, grid, stack). The layout grid from 2xl up: number of columns."
         },
         "gutter": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.grid.2xl.gutter}",
           "$description": "Shared by all layout components (container, grid, stack). The layout grid from 2xl up: gap between columns."
         },
         "margin": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.grid.2xl.margin}",
           "$description": "Shared by all layout components (container, grid, stack). The layout grid from 2xl up: page margin on each side."
         }
       },
       "gap": {
         "none": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.none}",
           "$description": "Shared by all layout components (container, grid, stack). Gap none between the items of a stack or a grid (spacing/none)."
         },
         "2xs": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.2xs}",
           "$description": "Shared by all layout components (container, grid, stack). Gap 2xs between the items of a stack or a grid (spacing/2xs)."
         },
         "xs": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.xs}",
           "$description": "Shared by all layout components (container, grid, stack). Gap xs between the items of a stack or a grid (spacing/xs)."
         },
         "sm": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.sm}",
           "$description": "Shared by all layout components (container, grid, stack). Gap sm between the items of a stack or a grid (spacing/sm)."
         },
         "md": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.md}",
           "$description": "Shared by all layout components (container, grid, stack). Gap md between the items of a stack or a grid (spacing/md)."
         },
         "lg": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.lg}",
           "$description": "Shared by all layout components (container, grid, stack). Gap lg between the items of a stack or a grid (spacing/lg)."
         },
         "xl": {
-          "$type": "number",
+          "$type": "dimension",
           "$value": "{sizes.spacing.xl}",
           "$description": "Shared by all layout components (container, grid, stack). Gap xl between the items of a stack or a grid (spacing/xl)."
         }
