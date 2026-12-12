@@ -13,7 +13,9 @@ same pull request. The diagram labels are in Hungarian, like the board.
 
 ## Tools
 
-What Total Recall uses today, and what each one is for.
+What Total Recall uses today, and what each one is for. The board shows the same list as a table
+(section "Eszközök: mit használ a Total Recall", in Hungarian, left of the diagrams): when a tool
+changes here, update that table too (a FigJam table, edited with `use_figma`).
 
 ### Code and build
 
