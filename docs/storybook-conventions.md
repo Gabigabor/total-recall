@@ -11,6 +11,20 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   on one line, so the file reads like a table.
 - `pnpm contracts` validates it **(checked)** and generates `<Name>.contract.d.json.ts`, which
   gives the component exact prop types. Commit the generated file; never edit it.
+- **Status** says how far a component can be relied on. It is a decision, not a default: each
+  step up is made on purpose, in a pull request. The checked parts fail `pnpm contracts`.
+
+  | Status | Means | Needs |
+  | --- | --- | --- |
+  | `alpha` | Being built. Not for products. | A contract and code; stories or the Figma set may be missing. |
+  | `beta` | Complete and usable; props and options can still change. | Everything a contract needs: stories, the Figma set, tokens, rules **(checked)**. |
+  | `stable` | Safe to build on. A prop, value or variant is removed or renamed only after a deprecation period. | Beta, plus `<Name>.docs.md` reviewed by design **(file checked)** and a zeroheight page in `scripts/zeroheight/config.json` → `pages` **(checked)**; no breaking change in the last release. |
+  | `deprecated` | Don't use it in new work. | `"deprecation": {"reason", "removal", "replacedBy"?}`: why, when it goes (a version or a date), and the contract to use instead **(checked)**. Only deprecated contracts have it **(checked)**. |
+
+  A new component starts at `alpha` or `beta`. Design's review of the docs text and the
+  "no breaking change" condition can't be checked: say in the pull request that they hold.
+  zeroheight and Storybook show the status; a deprecated page also shows the reason, the
+  replacement and the removal.
 - **Props** use Total Recall's names where they fit: `appearance` (filled, outlined, text), `variant`
   (primary, neutral, destructive, inverse), `size` (small, medium, large). `figma` is the Figma
   property name (Appearance, Variant, Size) and becomes the Storybook control name.

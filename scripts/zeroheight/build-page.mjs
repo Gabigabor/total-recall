@@ -164,18 +164,25 @@ const colourProp = Object.keys(c.props ?? {})
 const conditions = (b) => Object.entries(b.when ?? {}).filter(([k]) => k !== 'state').map(([k, v]) => `${cap(k)}: ${v.join(', ')}`).join('; ') || 'Always';
 
 // ---- Usage (non-technical) --------------------------------------------------------------------
+// One line per contract status (docs/storybook-conventions.md, "Status").
 const STATUS = {
+  alpha: 'Alpha. Being built: don’t use it in products yet.',
   beta: 'Beta. Ready to use, but its options can still change.',
-  stable: 'Stable. Ready to use.',
+  stable: 'Stable. Ready to use. Its options change only after a deprecation period.',
   deprecated: 'Deprecated. Don’t use it in new work.',
-  draft: 'Draft. Not ready to use yet.',
 };
+if (!STATUS[c.status]) fail(`no status line for "${c.status}"`);
 const storyChoice = Object.fromEntries(items(sec('Stories')?.body ?? []).map((i) => [i.key, i.text]));
 const exampleId = storyChoice.example ?? storyIds.find((s) => s.id !== 'playground')?.id;
 const fp = (prop) => c.props[prop].figma ?? cap(prop);
 
 const usage = [];
-usage.push(`<callout background="2">${p(`<strong>Status:</strong> ${esc(STATUS[c.status] ?? c.status)}`)}</callout>`);
+const dep = c.status === 'deprecated' && c.deprecation;
+const statusLine = [
+  esc(STATUS[c.status]),
+  ...(dep ? [md(dep.reason), ...(dep.replacedBy ? [`Use <strong>${esc(displayName(dep.replacedBy))}</strong> instead.`] : []), `It will be removed: ${esc(dep.removal)}.`] : []),
+].join(' ');
+usage.push(`<callout background="2">${p(`<strong>Status:</strong> ${statusLine}`)}</callout>`);
 usage.push(h(2, 'Example'), storybook(exampleId, { height: 120, code: false, controls: false }));
 
 usage.push(h(2, 'What it does'), ul(bullets(sec('What it does').body).map(md)));

@@ -15,7 +15,22 @@
  * each one, so importing the JSON gives these types with their exact literal values.
  */
 
+/**
+ * alpha: being built, not for products. beta: complete and usable; props can still change.
+ * stable: beta + reviewed docs and a zeroheight page; breaking changes only through deprecation.
+ * deprecated: don't use in new work; needs `deprecation`. See docs/storybook-conventions.md.
+ */
 export type ContractStatus = 'alpha' | 'beta' | 'stable' | 'deprecated';
+
+/** Required when status is deprecated, and only then. */
+export interface Deprecation {
+  /** Why, in one sentence. */
+  reason: string;
+  /** Contract name of the component to use instead, when there is one. */
+  replacedBy?: string;
+  /** When it will be removed: a version or a date (YYYY-MM-DD). */
+  removal: string;
+}
 
 /** One variant property, e.g. appearance: filled | outlined | text. */
 export interface VariantProp {
@@ -118,6 +133,7 @@ export interface LayoutNode {
 export interface Contract {
   name: string;
   status: ContractStatus;
+  deprecation?: Deprecation;
   description: string;
   /** Token collection key of the component's category, e.g. 'inputs'. */
   category: string;
