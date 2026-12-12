@@ -11,7 +11,10 @@
 // Total Recall Docs frames (frame name -> { version_id, item_id }), for the images. Without it the
 // page is built without images and the missing frames are listed.
 //
-// Tabs: Usage (non-technical), Content, Code, Tokens, Accessibility. No dependencies.
+// Tabs: Usage (non-technical), Content, Code, Accessibility. No dependencies.
+// The Tokens tab is built but hidden from viewers (TOKENS_TAB): zeroheight's token tables draw a
+// translucent colour (#00000040) as a solid swatch, and its import refuses rgba(). Set TOKENS_TAB
+// to true when zeroheight shows alpha.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -296,13 +299,15 @@ if (groups.focus.length) accItems.push('The focus ring appears only for keyboard
 if (Object.keys(c.iconSlots ?? {}).length) accItems.push('Icons are decorative and hidden from assistive technology.');
 
 // ---- page -------------------------------------------------------------------------------------
+const TOKENS_TAB = false;
 const tabs = [['Usage', usage], ['Content', content], ['Code', code], ['Tokens', tokens], ['Accessibility', [h(2, 'Accessibility'), ul(accItems)]]]
   .filter(([, b]) => b.length);
-const xml = `<zh-doc><zh-intro>${p(md(doc.summary))}</zh-intro>${tabs.map(([label, b], i) => `<doc-tab name="${label}" order="${i + 1}">${b.join('')}</doc-tab>`).join('')}</zh-doc>\n`;
+const hidden = (label) => (label === 'Tokens' && !TOKENS_TAB ? ' hidden="true"' : '');
+const xml = `<zh-doc><zh-intro>${p(md(doc.summary))}</zh-intro>${tabs.map(([label, b], i) => `<doc-tab name="${label}" order="${i + 1}"${hidden(label)}>${b.join('')}</doc-tab>`).join('')}</zh-doc>\n`;
 
 const outDir = path.join(here, 'out');
 fs.mkdirSync(outDir, { recursive: true });
 const outPath = path.join(outDir, `${name}.xml`);
 fs.writeFileSync(outPath, xml);
-console.log(`Wrote ${path.relative(process.cwd(), outPath)} (${xml.length} chars, tabs: ${tabs.map(([l]) => l).join(', ')})`);
+console.log(`Wrote ${path.relative(process.cwd(), outPath)} (${xml.length} chars, tabs: ${tabs.map(([l]) => l + (hidden(l) ? ' (hidden)' : '')).join(', ')})`);
 if (missingDesigns.length) console.warn(`No zeroheight design ids for ${missingDesigns.length} frame(s), so no image there: ${missingDesigns.join(', ')}. Write ${path.relative(process.cwd(), designsPath)} (docs/component-docs.md).`);
