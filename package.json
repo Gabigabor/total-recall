@@ -14,6 +14,7 @@
     "tokens:validate": "node packages/tokens/scripts/validate.mjs",
     "tokens:on-colours": "node packages/tokens/scripts/on-colours.mjs",
     "contracts": "node packages/contracts/scripts/build.mjs",
+    "zeroheight:page": "node scripts/zeroheight/build-page.mjs",
     "contracts:format": "node packages/contracts/scripts/format.mjs",
     "lint:css": "node scripts/check-css-tokens.mjs",
     "check": "pnpm icons && pnpm tokens && pnpm tokens:validate && pnpm contracts && pnpm lint:css",

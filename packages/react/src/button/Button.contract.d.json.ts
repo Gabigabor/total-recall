@@ -294,7 +294,7 @@ declare const contract: {
   };
   readonly "rules": {
     readonly "do": readonly [{
-      readonly "text": "Use filled primary for the single main action in a view; pair it with outlined or text buttons.";
+      readonly "text": "Use a filled primary button for the single main action in a view, and pair it with outlined or text buttons.";
       readonly "example": readonly [{
         readonly "appearance": "filled";
         readonly "variant": "primary";
@@ -305,7 +305,7 @@ declare const contract: {
         readonly "children": "Cancel";
       }];
     }, {
-      readonly "text": "Use destructive only for actions that delete or can’t be undone.";
+      readonly "text": "Use destructive only for actions that delete something or can’t be undone.";
       readonly "example": readonly [{
         readonly "appearance": "text";
         readonly "variant": "neutral";
@@ -316,7 +316,7 @@ declare const contract: {
         readonly "children": "Delete project";
       }];
     }, {
-      readonly "text": "Put inverse buttons only on surface/inverse backgrounds.";
+      readonly "text": "Use inverse buttons only on dark backgrounds (surface/inverse).";
       readonly "example": readonly [{
         readonly "appearance": "filled";
         readonly "variant": "inverse";
@@ -327,7 +327,7 @@ declare const contract: {
         readonly "children": "Later";
       }];
     }, {
-      readonly "text": "Disable with isDisabled: the disabled tokens give the 25 % look.";
+      readonly "text": "Use the Disabled option (isDisabled) when an action isn’t available yet.";
       readonly "example": readonly [{
         readonly "appearance": "filled";
         readonly "variant": "primary";
@@ -341,7 +341,7 @@ declare const contract: {
       }];
     }];
     readonly "dont": readonly [{
-      readonly "text": "Don’t put two filled primary buttons side by side: nothing tells the user which is the main action.";
+      readonly "text": "Don’t put two filled primary buttons side by side: nobody can tell which is the main action.";
       readonly "example": readonly [{
         readonly "appearance": "filled";
         readonly "variant": "primary";
@@ -359,7 +359,7 @@ declare const contract: {
         readonly "children": "Archive";
       }];
     }, {
-      readonly "text": "Don’t use inverse on normal surfaces; use primary or neutral.";
+      readonly "text": "Don’t use inverse on light backgrounds; use primary or neutral there.";
       readonly "background": "surface";
       readonly "example": readonly [{
         readonly "appearance": "filled";
@@ -367,7 +367,7 @@ declare const contract: {
         readonly "children": "Got it";
       }];
     }, {
-      readonly "text": "Don’t dim a disabled button with opacity; the disabled tokens already do it.";
+      readonly "text": "Don’t make a button look faded by hand; the Disabled option already does it.";
     }];
   };
   readonly "figma": {

@@ -1,7 +1,8 @@
 // Validates every component contract, writes dist/contracts.json and generates the type
 // file next to each contract.
 //
-// For each packages/react/src/**/<Name>.contract.json it checks that:
+// For each packages/react/src/**/<Name>.contract.json it checks that (and, when <Name>.docs.json
+// exists, that it covers the contract: see checkDocs):
 //   1. the contract is valid JSON with every required field and no unknown ones
 //      (contract.schema.json describes them), and each prop default is one of its values;
 //   2. for every combination of props × states, each token binding that applies resolves to
@@ -96,6 +97,55 @@ const fill = (template, combo, contract) =>
 
 const ICONS = new Set(Object.keys(JSON.parse(fs.readFileSync(path.resolve(repo, 'packages/icons/icons.json'), 'utf8')).icons));
 const KNOWN = new Set(Object.keys(JSON.parse(fs.readFileSync(path.resolve(here, '../contract.schema.json'), 'utf8')).properties));
+
+// <Name>.docs.json: the plain-language text for the zeroheight page (docs.schema.json). Optional;
+// when it exists it must cover every prop, value and icon slot of the contract and name nothing else.
+const DOCS_KEYS = new Set(Object.keys(JSON.parse(fs.readFileSync(path.resolve(here, '../docs.schema.json'), 'utf8')).properties));
+const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+const sameKeys = (have, want, where, err) => {
+  for (const k of want) if (!(k in have)) err(`${where}: missing "${k}"`);
+  for (const k of Object.keys(have)) if (!want.includes(k)) err(`${where}: "${k}" isn't in the contract`);
+};
+const checkDocs = (contract, dir, name, err) => {
+  const docsPath = path.join(dir, `${name}.docs.json`);
+  if (!fs.existsSync(docsPath)) return;
+  const at = (m) => err(`${name}.docs.json: ${m}`);
+  let docs;
+  try {
+    docs = JSON.parse(fs.readFileSync(docsPath, 'utf8'));
+  } catch (e) {
+    at(`not valid JSON: ${e.message}`);
+    return;
+  }
+  for (const k of Object.keys(docs)) if (!DOCS_KEYS.has(k)) at(`unknown field "${k}"`);
+  const text = (v) => typeof v === 'string' && v.trim() !== '';
+  if (docs.component !== contract.name) at(`component is "${docs.component}"; the contract is "${contract.name}"`);
+  if (!text(docs.summary)) at('summary is missing or empty');
+  if (!Array.isArray(docs.does) || docs.does.length === 0 || !docs.does.every(text)) at('does needs at least one non-empty sentence');
+  const props = docs.props ?? {};
+  sameKeys(props, Object.keys(contract.props ?? {}), 'props', at);
+  for (const [prop, def] of Object.entries(contract.props ?? {})) {
+    const d = props[prop];
+    if (!d) continue;
+    for (const k of Object.keys(d)) if (!['summary', 'values'].includes(k)) at(`props.${prop}: unknown key "${k}"`);
+    if (!text(d.summary)) at(`props.${prop}.summary is missing or empty`);
+    sameKeys(d.values ?? {}, def.values, `props.${prop}.values`, at);
+    for (const [v, t] of Object.entries(d.values ?? {})) if (!text(t)) at(`props.${prop}.values.${v} is empty`);
+  }
+  sameKeys(docs.iconSlots ?? {}, Object.keys(contract.iconSlots ?? {}), 'iconSlots', at);
+  for (const k of Object.keys(docs.states ?? {})) if (!['disabled', 'interaction'].includes(k)) at(`states: unknown key "${k}"`);
+  if (contract.states?.includes('disabled') && !text(docs.states?.disabled)) at('states.disabled is required: the contract has a disabled state');
+  if (docs.stories) {
+    const storiesPath = path.join(dir, `${name}.stories.tsx`);
+    const exports = fs.existsSync(storiesPath)
+      ? [...fs.readFileSync(storiesPath, 'utf8').matchAll(/export const (\w+)/g)].map((m) => kebab(m[1]))
+      : [];
+    for (const [k, story] of Object.entries(docs.stories)) {
+      if (!['example', 'all'].includes(k)) at(`stories: unknown key "${k}"`);
+      else if (!exports.includes(story)) at(`stories.${k}: "${story}" is not a story in ${name}.stories.tsx (${exports.join(', ')})`);
+    }
+  }
+};
 
 // Literal TypeScript type of a JSON value, readonly all the way down.
 const typeOf = (v, indent = 0) => {
@@ -340,6 +390,8 @@ for (const file of files.sort()) {
     const title = src.match(/\btitle:\s*(['"])(.+?)\1/)?.[2];
     if (title !== contract.storybook.title) err(`${name}.stories.tsx title is ${title ? `"${title}"` : 'not a string literal'}; the contract says "${contract.storybook.title}"`);
   }
+
+  checkDocs(contract, dir, name, err);
 
   const typesPath = path.join(dir, `${name}.contract.d.json.ts`);
   const types = typeFile(name, contract);
