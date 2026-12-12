@@ -1,0 +1,29 @@
+{
+  "$comment": "Keys of the published Total Recall library (Figma file v6m6whiSZfEy1w948JjJBr), as seen from the Total Recall Docs file. Find new ones with the Figma MCP search_design_system tool, scoped to the Total Recall library.",
+  "docsFileKey": "4UiSw2aCPvoKNVofcXczzX",
+  "componentSets": {
+    "Button": "c4dac74c16e0953d980d9a16fa063d76f2569a30",
+    "Icon Button": "5261721360bd1c5bf4ab68eb65f6f8852ac06234",
+    "Split Button": "b474597306b7071adf6576ca8716f304ed1c8e12"
+  },
+  "icons": {
+    "add": "628792ed020d142f1c6a540589453a38342688ca",
+    "chevron-down": "e3c66b0a5562578760d6fcf84df1c8e6fdc025c1"
+  },
+  "textStyles": {
+    "caption": "60e81983fcd0c0a57fe31db26a8922017e03d2f5",
+    "label": "0157f688800dc1d36f33b6ff74f0bb76e42bee7b"
+  },
+  "variables": {
+    "surface": "73857c9ad9d652b3844fab9306d64339acf691c4",
+    "surfaceMuted": "6d312f97de7844fa8338f57d473edb4bb9a510e4",
+    "surfaceInverse": "065294ccf69d33419635e8e712a290b23e11afc5",
+    "text": "dec6fada149995de742afafa0c388cd0b459b36f",
+    "textSubtle": "254a35563b3a086d0388efe436599a4aea907515",
+    "textInverse": "6f8ae1ad3be898265838fdebc02fe7ed9c93ca83",
+    "accent": "10297532295761ff8ae45aaa2e6f058baaf6cb59",
+    "gapSmall": "96fa89536454b0bfed9a2bba5829e70e0fa2b8d0",
+    "gapMedium": "9b29e4bc808033016995975beb15a4a99dd147c6",
+    "padding": "36dbc9de5e7a554f357c5d7319d02ed36191dde3"
+  }
+}

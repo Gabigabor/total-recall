@@ -1,7 +1,7 @@
 // Validates every component contract, writes dist/contracts.json and generates the type
 // file next to each contract.
 //
-// For each packages/react/src/**/<Name>.contract.json it checks that (and, when <Name>.docs.json
+// For each packages/react/src/**/<Name>.contract.json it checks that (and, when <Name>.docs.md
 // exists, that it covers the contract: see checkDocs):
 //   1. the contract is valid JSON with every required field and no unknown ones
 //      (contract.schema.json describes them), and each prop default is one of its values;
@@ -41,6 +41,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseDocs, items, bullets, paragraphs, SECTIONS as DOC_SECTIONS } from './docs-md.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '../../..');
@@ -98,51 +99,54 @@ const fill = (template, combo, contract) =>
 const ICONS = new Set(Object.keys(JSON.parse(fs.readFileSync(path.resolve(repo, 'packages/icons/icons.json'), 'utf8')).icons));
 const KNOWN = new Set(Object.keys(JSON.parse(fs.readFileSync(path.resolve(here, '../contract.schema.json'), 'utf8')).properties));
 
-// <Name>.docs.json: the plain-language text for the zeroheight page (docs.schema.json). Optional;
-// when it exists it must cover every prop, value and icon slot of the contract and name nothing else.
-const DOCS_KEYS = new Set(Object.keys(JSON.parse(fs.readFileSync(path.resolve(here, '../docs.schema.json'), 'utf8')).properties));
+// <Name>.docs.md: the plain-language text for the zeroheight page (see docs/component-docs.md).
+// Optional; when it exists it must cover every prop, value and icon slot of the contract, name
+// only parts, components and stories that exist, and use only the known sections.
 const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 const sameKeys = (have, want, where, err) => {
-  for (const k of want) if (!(k in have)) err(`${where}: missing "${k}"`);
-  for (const k of Object.keys(have)) if (!want.includes(k)) err(`${where}: "${k}" isn't in the contract`);
+  for (const k of want) if (!have.includes(k)) err(`${where}: missing "${k}"`);
+  for (const k of have) if (!want.includes(k)) err(`${where}: "${k}" isn't in the contract`);
 };
+const contractNames = new Set(files.map((f) => path.basename(f, '.contract.json')));
 const checkDocs = (contract, dir, name, err) => {
-  const docsPath = path.join(dir, `${name}.docs.json`);
+  if (fs.existsSync(path.join(dir, `${name}.docs.json`))) err(`${name}.docs.json is the old format: move its text to ${name}.docs.md`);
+  const docsPath = path.join(dir, `${name}.docs.md`);
   if (!fs.existsSync(docsPath)) return;
-  const at = (m) => err(`${name}.docs.json: ${m}`);
-  let docs;
-  try {
-    docs = JSON.parse(fs.readFileSync(docsPath, 'utf8'));
-  } catch (e) {
-    at(`not valid JSON: ${e.message}`);
-    return;
+  const at = (m) => err(`${name}.docs.md: ${m}`);
+  const doc = parseDocs(fs.readFileSync(docsPath, 'utf8'));
+  doc.problems.forEach(at);
+  if (doc.title !== contract.name) at(`the title is "# ${doc.title}"; the contract is "${contract.name}"`);
+  if (!doc.summary) at('needs a summary paragraph under the title');
+  for (const s of doc.order) if (!DOC_SECTIONS.includes(s)) at(`unknown section "## ${s}" (known: ${DOC_SECTIONS.join(', ')})`);
+  const sec = (s) => doc.sections[s];
+  if (!sec('What it does') || bullets(sec('What it does').body).length === 0) at('"## What it does" needs at least one bullet');
+  const props = sec('Properties');
+  if (!props) at('"## Properties" is missing');
+  else {
+    sameKeys(props.subs.map((s) => s.title), Object.keys(contract.props ?? {}), '## Properties', at);
+    for (const sub of props.subs) {
+      const def = contract.props?.[sub.title];
+      if (!def) continue;
+      if (!paragraphs(sub.body).length) at(`### ${sub.title} needs a summary line`);
+      sameKeys(items(sub.body).map((i) => i.key), def.values, `### ${sub.title} values`, at);
+    }
   }
-  for (const k of Object.keys(docs)) if (!DOCS_KEYS.has(k)) at(`unknown field "${k}"`);
-  const text = (v) => typeof v === 'string' && v.trim() !== '';
-  if (docs.component !== contract.name) at(`component is "${docs.component}"; the contract is "${contract.name}"`);
-  if (!text(docs.summary)) at('summary is missing or empty');
-  if (!Array.isArray(docs.does) || docs.does.length === 0 || !docs.does.every(text)) at('does needs at least one non-empty sentence');
-  const props = docs.props ?? {};
-  sameKeys(props, Object.keys(contract.props ?? {}), 'props', at);
-  for (const [prop, def] of Object.entries(contract.props ?? {})) {
-    const d = props[prop];
-    if (!d) continue;
-    for (const k of Object.keys(d)) if (!['summary', 'values'].includes(k)) at(`props.${prop}: unknown key "${k}"`);
-    if (!text(d.summary)) at(`props.${prop}.summary is missing or empty`);
-    sameKeys(d.values ?? {}, def.values, `props.${prop}.values`, at);
-    for (const [v, t] of Object.entries(d.values ?? {})) if (!text(t)) at(`props.${prop}.values.${v} is empty`);
-  }
-  sameKeys(docs.iconSlots ?? {}, Object.keys(contract.iconSlots ?? {}), 'iconSlots', at);
-  for (const k of Object.keys(docs.states ?? {})) if (!['disabled', 'interaction'].includes(k)) at(`states: unknown key "${k}"`);
-  if (contract.states?.includes('disabled') && !text(docs.states?.disabled)) at('states.disabled is required: the contract has a disabled state');
-  if (docs.stories) {
+  const slotParts = Object.keys(contract.iconSlots ?? {});
+  if (slotParts.length || sec('Icons')) sameKeys(items(sec('Icons')?.body ?? []).map((i) => i.key), slotParts, '## Icons', at);
+  const stateItems = items(sec('States')?.body ?? []);
+  for (const i of stateItems) if (!['disabled', 'interaction'].includes(i.key)) at(`## States: unknown "${i.key}" (disabled, interaction)`);
+  if (contract.states?.includes('disabled') && !stateItems.some((i) => i.key === 'disabled')) at('## States needs "- disabled:": the contract has a disabled state');
+  for (const i of items(sec('Anatomy')?.body ?? [])) if (!(contract.anatomy ?? []).includes(i.key)) at(`## Anatomy: "${i.key}" isn't a part in the contract's anatomy`);
+  for (const i of items(sec('Related')?.body ?? [])) if (!contractNames.has(i.key)) at(`## Related: "${i.key}" has no contract`);
+  const stories = items(sec('Stories')?.body ?? []);
+  if (stories.length) {
     const storiesPath = path.join(dir, `${name}.stories.tsx`);
     const exports = fs.existsSync(storiesPath)
       ? [...fs.readFileSync(storiesPath, 'utf8').matchAll(/export const (\w+)/g)].map((m) => kebab(m[1]))
       : [];
-    for (const [k, story] of Object.entries(docs.stories)) {
-      if (!['example', 'all'].includes(k)) at(`stories: unknown key "${k}"`);
-      else if (!exports.includes(story)) at(`stories.${k}: "${story}" is not a story in ${name}.stories.tsx (${exports.join(', ')})`);
+    for (const { key, text } of stories) {
+      if (!['example', 'all'].includes(key)) at(`## Stories: unknown "${key}" (example, all)`);
+      else if (!exports.includes(text)) at(`## Stories: "${text}" is not a story in ${name}.stories.tsx (${exports.join(', ')})`);
     }
   }
 };

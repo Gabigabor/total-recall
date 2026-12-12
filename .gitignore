@@ -5,3 +5,4 @@ storybook-static/
 .DS_Store
 scripts/figma/out/
 scripts/zeroheight/out/
+scripts/figma-docs/out/
