@@ -118,7 +118,13 @@ Inline Markdown allowed: `**bold**`, `` `code` ``, `[link](url)`.
 ## Generating
 
 Generate only from `main`: the page must describe the component as it can be used today, so never
-from a branch, and never for props, options or behaviour that aren't merged yet.
+from a branch, and never for props, options or behaviour that aren't merged yet. `build-page.mjs`
+refuses another branch or uncommitted changes (`--preview` builds a look from a branch; never publish
+it), and writes the commit into the Code tab's callout.
+
+The `ds-sync-zeroheight` skill runs the steps below on request, after a merge: it finds what changed
+since each page's commit, rebuilds only the frames that changed and updates the pages in place.
+`scripts/zeroheight/config.json` → `pages` maps each component to its zeroheight page.
 
 ```sh
 node scripts/figma-docs/build.mjs Button      # Plugin API script for the Docs file's frames

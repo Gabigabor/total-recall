@@ -1,0 +1,141 @@
+---
+name: ds-sync-zeroheight
+description: Use when the zeroheight documentation should be brought up to date with the code ("sync the docs", "update zeroheight", "document <Component> in zeroheight"), after a merge to main. Rebuilds the Total Recall Docs Figma frames that changed, builds each component page from its docs.md, contract and stories, and updates the zeroheight pages in place.
+---
+
+# Sync the zeroheight documentation from code
+
+zeroheight shows what the code says, nothing more. Every page is generated from the repository
+(`<Name>.docs.md`, `<Name>.contract.json`, `<Name>.stories.tsx`, the token files) and from the
+Total Recall Docs Figma frames, which are generated from the contract too. Follow the Principles in
+`docs/component-docs.md`; the steps below are how.
+
+**Run on request only**, after the change is merged. Nothing here runs on a schedule.
+
+| What | Where |
+| --- | --- |
+| Styleguide | https://total-recall.zeroheight.com (`scripts/zeroheight/config.json`: `styleguideId`) |
+| Component pages | `config.json` → `pages` (component name → zeroheight page id), in category `componentsCategoryId` |
+| Docs Figma file | Total Recall Docs, `4UiSw2aCPvoKNVofcXczzX` (`scripts/figma-docs/library.json` → `docsFileKey`) |
+| Page builder | `node scripts/zeroheight/build-page.mjs <Name>` → `scripts/zeroheight/out/<Name>.xml` |
+| Frame builder | `node scripts/figma-docs/build.mjs <Name>` → `scripts/figma-docs/out/<Name>.js` |
+
+Tools: the Zeroheight MCP (`get-page`, `edit-page`, `create-page`, `get-designs`), the Figma MCP
+(`create_session`, `use_figma`, `get_screenshot`; load `figma:figma-use` and
+`figma:figma-generate-design` first and pass them as `skillNames`).
+
+## 1. Start from main
+
+```sh
+git checkout main
+git pull
+pnpm check
+```
+
+`build-page.mjs` refuses any other branch, and uncommitted changes (`--preview` builds from a branch
+for a look; never publish that output). If `pnpm check` fails, stop: the docs.md and the contract
+disagree, and that is fixed in the repo first.
+
+## 2. Decide what to sync
+
+- **Named components**: what the user asked for.
+- **"Everything"**: every component with a `<Name>.docs.md`. A component without one has no page:
+  say which ones, don't write a docs.md unasked (writing one is its own task, reviewed by design).
+
+For each component with a page, read it (`get-page`, `format: "editor"`) and find the commit it was
+built from: the Code tab's callout says `at commit <sha> on main`. Then:
+
+```sh
+git diff --stat <sha>..HEAD -- packages/react/src/<dir>/ scripts/zeroheight/ scripts/figma-docs/ packages/tokens/zeroheight/
+```
+
+- Nothing changed: the page is current. Say so and skip it.
+- Only `<Name>.docs.md`, the stories or `scripts/zeroheight/` changed: the page, not the frames.
+- The contract's props, values, anatomy, icon slots, states or rule examples changed, or
+  `scripts/figma-docs/`, `library.json` or the Figma library itself did: the frames as well.
+- `packages/tokens/zeroheight/` changed: the user re-imports the token set (step 6).
+
+A page with no commit in its callout predates this skill: treat it as changed.
+
+## 3. Frames (only when they changed)
+
+```sh
+node scripts/figma-docs/build.mjs <Name>
+```
+
+1. `create_session` on the Docs file, then pass the whole of `scripts/figma-docs/out/<Name>.js` as the
+   `code` of one `use_figma` call. It updates the frames on the `<Name>` page in place, by name, so
+   their node ids (and zeroheight's links) stay.
+2. One `get_screenshot` of the page (the id the script returns). Look for: icons in the label colour
+   (not the icon's own default), inverse tiles on the dark surface, nothing clipped, every tile the
+   same width.
+3. A new component or icon key it needs goes in `library.json` (from `search_design_system`, scoped
+   to the Total Recall library); the library must be published after `ds-sync-figma`.
+4. **Ask the user to sync the Total Recall Docs library in zeroheight** and wait: zeroheight takes
+   new frame versions only then, and this server can't trigger it. Existing pages pick up the new
+   versions by themselves; new frames need step 4.
+
+## 4. Design ids
+
+`get-designs` with `libraryUid: "4UiSw2aCPvoKNVofcXczzX"` and `search: "<Name>"`. Write
+`scripts/zeroheight/out/<Name>.designs.json` (git-ignored) from the top-level frames
+(`<Name> / Anatomy`, `/ Appearance`…, `/ Do 1`…):
+
+```json
+{ "<Name> / Anatomy": { "node_id": "11:796", "version_id": 1000243776, "item_id": 653996052 } }
+```
+
+Never invent an id. A frame zeroheight doesn't list yet means the library sync hasn't happened.
+
+## 5. Page
+
+```sh
+node scripts/zeroheight/build-page.mjs <Name>
+```
+
+It lists frames without ids: fix those first (no page goes out with a missing image).
+
+**New page** (no entry in `config.json` → `pages`): `create-page` in `componentsCategoryId`, named
+after the Storybook title's last part (`Icon Button`), with the whole XML. Add the returned page id
+to `config.json` → `pages`.
+
+**Existing page**: update it in place, never by replacing the whole content, so block ids,
+comments and links survive. Read it (`get-page`, `format: "editor"`), compare it with the new XML
+section by section, and send `edit-page` one small find/replace per changed block, all in one
+call, with the `version_id` you just read:
+
+- changed text → replace that block's text, keeping its `block-id`;
+- a new section → insert it after the block it follows;
+- a removed section → delete its blocks;
+- the Code tab callout → the new commit, always.
+
+Keep what an editor set in zeroheight that the generator doesn't write: table `colwidth`s, a
+`preview-height` someone resized. If a tweak should hold for every page, move it into the generator
+(a repo change, see step 7). On a version conflict, read the page again and redo the edits.
+
+The Tokens tab stays hidden (`TOKENS_TAB` in `build-page.mjs`, principle 12).
+
+## 6. Check
+
+- `get-page` (viewer format): every image is there (a `design` per frame), the do's and don'ts have
+  their images, no `{"unit"=>…}` sizes, the callout shows today's commit.
+- Tell the user what still needs them, if anything:
+  - **Sync the Total Recall Docs library** in zeroheight, when frames changed (step 3).
+  - **Re-import the token set** in zeroheight, when `packages/tokens/zeroheight/` changed.
+
+## 7. Hand off
+
+Report per component: synced, skipped as current (with its commit), or not documented yet; the
+frames rebuilt; the page link; the manual steps left.
+
+Changes to the repo (a new `pages` entry, a new `library.json` key, a generator fix) go through the
+usual flow: commit on a branch, `pnpm check`, then ask whether to open a pull request (in the
+user's language). The zeroheight and Figma changes themselves are not committed anywhere.
+
+## Don't
+
+- Publish from a branch, from uncommitted work, or for something not merged.
+- Write or change plain-language text while syncing: it comes from `<Name>.docs.md`, through a pull
+  request.
+- Edit a zeroheight page by hand to fix content: fix the source and sync again.
+- Read anything back from Figma or zeroheight as a source.

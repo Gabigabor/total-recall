@@ -19,6 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { parseDocs, items, bullets, paragraphs, blocks } from '../../packages/contracts/scripts/docs-md.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -33,7 +34,15 @@ function fail(msg) {
 
 // ---- find the component -----------------------------------------------------------------------
 const name = process.argv[2];
-if (!name) fail('Usage: node scripts/zeroheight/build-page.mjs <ComponentName>');
+if (!name) fail('Usage: node scripts/zeroheight/build-page.mjs <ComponentName> [--preview]');
+// Pages are published only from main (docs/component-docs.md, principle 2). --preview builds from any
+// branch, for a look; never publish its output.
+const preview = process.argv.includes('--preview');
+const git = (...args) => execFileSync('git', args, { cwd: path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), encoding: 'utf8' }).trim();
+const branch = git('branch', '--show-current');
+if (!preview && branch !== 'main') fail(`on branch "${branch}": pages are published from main only. Check out main (git pull), or pass --preview for a look`);
+if (!preview && git('status', '--porcelain', '--untracked-files=no')) fail('main has uncommitted changes: publish only what is committed');
+const commit = git('rev-parse', '--short', 'HEAD');
 const contractFiles = [];
 const walkDir = (dir) => {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -230,7 +239,8 @@ for (const sub of sec('Content')?.subs ?? []) content.push(h(2, sub.title), free
 
 // ---- Code -------------------------------------------------------------------------------------
 const code = [];
-code.push(`<callout>${p(`Generated from <code>${esc(name)}.docs.md</code>, <code>${esc(name)}.contract.json</code> and the Storybook stories. Change the code, not this page.`)}</callout>`);
+// The commit tells ds-sync-zeroheight what the page was built from (the next sync diffs from it).
+code.push(`<callout>${p(`Generated from <code>${esc(name)}.docs.md</code>, <code>${esc(name)}.contract.json</code> and the Storybook stories${preview ? '' : ` at commit <code>${commit}</code> on main`}. Change the code, not this page.`)}</callout>`);
 if (storyIds.some((s) => s.id === 'playground')) {
   code.push(h(2, 'Playground'), p('Change the controls to try every property. Select <strong>Show code</strong> to copy the snippet.'), storybook('playground', { height: 146 }));
 }
