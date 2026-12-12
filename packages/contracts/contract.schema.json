@@ -34,7 +34,19 @@
         "beta",
         "stable",
         "deprecated"
-      ]
+      ],
+      "description": "alpha: being built, not for products. beta: complete and usable; props can still change. stable: beta + reviewed docs and a zeroheight page; breaking changes only through deprecation. deprecated: don't use in new work (needs \"deprecation\"). See docs/storybook-conventions.md."
+    },
+    "deprecation": {
+      "type": "object",
+      "description": "Required when status is deprecated, and only then.",
+      "required": ["reason", "removal"],
+      "additionalProperties": false,
+      "properties": {
+        "reason": { "type": "string", "minLength": 1, "description": "Why, in one sentence." },
+        "replacedBy": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$", "description": "The contract name of the component to use instead, when there is one." },
+        "removal": { "type": "string", "minLength": 1, "description": "When it will be removed: a version or a date (YYYY-MM-DD)." }
+      }
     },
     "description": {
       "type": "string",

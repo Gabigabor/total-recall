@@ -75,7 +75,9 @@ These decide what goes on a component page and how. Change this list first when 
 
 **Status and review**
 
-16. **Every page shows the component's status** from the contract (Beta, Stable…).
+16. **Every page shows the component's status** from the contract (Alpha, Beta, Stable,
+    Deprecated: what each means and needs is in `docs/storybook-conventions.md`, "Status"). A
+    deprecated page also shows why, what to use instead and when it goes.
 17. **A new text is a draft** until design has reviewed it; changes to the plain-language text go
     through a pull request like code.
 

@@ -107,7 +107,6 @@ const sameKeys = (have, want, where, err) => {
   for (const k of want) if (!have.includes(k)) err(`${where}: missing "${k}"`);
   for (const k of have) if (!want.includes(k)) err(`${where}: "${k}" isn't in the contract`);
 };
-const contractNames = new Set(files.map((f) => path.basename(f, '.contract.json')));
 const checkDocs = (contract, dir, name, err) => {
   if (fs.existsSync(path.join(dir, `${name}.docs.json`))) err(`${name}.docs.json is the old format: move its text to ${name}.docs.md`);
   const docsPath = path.join(dir, `${name}.docs.md`);
@@ -172,6 +171,9 @@ export default contract;
 
 const problems = [];
 const out = [];
+// For the status rules: every contract name, and the components with a zeroheight page.
+const contractNames = new Set(files.map((f) => path.basename(f, '.contract.json')));
+const zeroheightPages = JSON.parse(fs.readFileSync(path.join(repo, 'scripts/zeroheight/config.json'), 'utf8')).pages ?? {};
 
 for (const file of files.sort()) {
   const rel = path.relative(repo, file);
@@ -194,6 +196,18 @@ for (const file of files.sort()) {
   if (missing.length) continue;
   if (contract.name !== name) err(`name "${contract.name}" does not match the file name "${name}"`);
   if (!['alpha', 'beta', 'stable', 'deprecated'].includes(contract.status)) err(`unknown status "${contract.status}"`);
+  // Status rules (docs/storybook-conventions.md, "Status"). beta's requirements (stories, Figma
+  // set, tokens) are checked for every contract below; stable adds the docs and the page.
+  if (contract.status === 'stable') {
+    if (!fs.existsSync(path.join(dir, `${name}.docs.md`))) err(`status "stable" needs ${name}.docs.md (reviewed by design)`);
+    if (!zeroheightPages[name]) err(`status "stable" needs a zeroheight page: sync it (ds-sync-zeroheight) and add it to scripts/zeroheight/config.json → pages`);
+  }
+  if (contract.status === 'deprecated') {
+    const d = contract.deprecation;
+    if (!d?.reason || !d?.removal) err('status "deprecated" needs "deprecation" with "reason" and "removal"');
+    if (d?.replacedBy && !contractNames.has(d.replacedBy)) err(`deprecation.replacedBy "${d.replacedBy}" is not a contract`);
+    if (d?.replacedBy === name) err('deprecation.replacedBy names the component itself');
+  } else if (contract.deprecation) err(`"deprecation" is only for status "deprecated" (this one is "${contract.status}")`);
   if (!collectionKeys.has(contract.category)) err(`category "${contract.category}" is not a token collection`);
   if (contract.states[0] !== 'default') err(`states must start with "default"`);
   for (const [prop, def] of Object.entries(contract.props)) {
