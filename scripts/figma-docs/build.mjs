@@ -9,7 +9,7 @@
 // copies, and sit on a page named after the component:
 //   <Name> / Anatomy          the component with numbered parts and a legend
 //   <Name> / <Figma prop>     one tile per value of each variant prop (e.g. Button / Appearance)
-//   <Name> / Content          label only, leading icon, trailing icon, both (when it has icon slots)
+//   <Name> / Content          label only, leading icon, trailing icon, both (when it has optional icon slots)
 //   <Name> / States           one tile per state
 //   <Name> / Do 1, Don't 1…   one per contract rule with an example
 // An item's icons are { part: true } for the slot's default icon, or { part: '<icon name>' } for
@@ -42,15 +42,19 @@ const findContract = (dir) => {
 const contractPath = findContract(path.join(repo, 'packages/react/src'));
 if (!contractPath) fail(`no ${name}.contract.json under packages/react/src`);
 const c = JSON.parse(fs.readFileSync(contractPath, 'utf8'));
-const figmaName = c.figma?.name ?? c.name;
+const figmaName = c.figma?.componentSet ?? c.figma?.name ?? c.name;
 const setKey = lib.componentSets[figmaName] ?? fail(`library.json has no component set key for "${figmaName}"`);
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const human = (s) => cap(s.replace(/-/g, ' '));
+// Caption of a value: xsmall and xlarge read as words; the Figma variant value stays cap(value).
+const label = (v) => ({ xsmall: 'Extra small', xlarge: 'Extra large' })[v] ?? cap(v);
 const props = c.props ?? {};
 const fp = (prop) => props[prop].figma ?? cap(prop);
 const states = c.states ?? ['default'];
 const slots = Object.entries(c.iconSlots ?? {});
+// An icon slot with a toggle can be switched off (optional); one without is always shown.
+const optional = slots.filter(([, s]) => s.toggle);
 for (const [, slot] of slots) if (!lib.icons[slot.default]) fail(`library.json has no key for icon "${slot.default}"`);
 
 // The showcase defaults: every prop at its default, medium size when there is one.
@@ -72,24 +76,24 @@ const RULE = 424;
 const frames = [];
 
 // Anatomy: large, every icon slot on, numbered parts.
-const anatomyItem = item(props.size?.values.includes('large') ? { [fp('size')]: 'Large' } : {}, 'Button', Object.fromEntries(slots.map(([part]) => [part, true])));
+const anatomyItem = item(props.size?.values.includes('large') ? { [fp('size')]: 'Large' } : {}, 'Button', Object.fromEntries(optional.map(([part]) => [part, true])));
 const layers = ['container', 'label', ...slots.map(([part]) => part)];
 const parts = (c.anatomy ?? []).filter((p) => layers.includes(p)).map((p) => ({
   layer: p,
-  label: `${human(p)}${slots.some(([s]) => s === p) ? ' (optional)' : ''}`,
+  label: `${human(p)}${optional.some(([s]) => s === p) ? ' (optional)' : ''}`,
 }));
 frames.push({ name: `${name} / Anatomy`, kind: 'anatomy', width: WIDE, item: anatomyItem, parts });
 
 // One frame per variant prop: a tile per value.
 for (const [prop, def] of Object.entries(props)) {
-  frames.push({ name: `${name} / ${fp(prop)}`, kind: 'row', width: WIDE, tiles: def.values.map((v) => tile(cap(v), [item({ [fp(prop)]: cap(v) }, cap(v))])) });
+  frames.push({ name: `${name} / ${fp(prop)}`, kind: 'row', width: WIDE, tiles: def.values.map((v) => tile(label(v), [item({ [fp(prop)]: cap(v) }, label(v))])) });
 }
 
-// Content variants: label only, each icon, all icons.
-if (slots.length) {
+// Content variants: label only, each optional icon, all of them.
+if (optional.length) {
   const tiles = [tile('Label only', [item()])];
-  for (const [part] of slots) tiles.push(tile(`With ${human(part).toLowerCase()}`, [item({}, 'Button', { [part]: true })]));
-  if (slots.length > 1) tiles.push(tile('With both icons', [item({}, 'Button', Object.fromEntries(slots.map(([p]) => [p, true])))]));
+  for (const [part] of optional) tiles.push(tile(`With ${human(part).toLowerCase()}`, [item({}, 'Button', { [part]: true })]));
+  if (optional.length > 1) tiles.push(tile('With both icons', [item({}, 'Button', Object.fromEntries(optional.map(([p]) => [p, true])))]));
   frames.push({ name: `${name} / Content`, kind: 'row', width: WIDE, tiles });
 }
 
@@ -119,7 +123,7 @@ const spec = {
   page: name,
   setKey,
   iconKeys: Object.fromEntries(slots.map(([, s]) => [s.default, lib.icons[s.default]])),
-  slots: Object.fromEntries(slots.map(([part, s]) => [part, { toggle: s.toggle ?? `Show ${human(part).toLowerCase()}`, swap: s.figma ?? human(part), icon: s.default }])),
+  slots: Object.fromEntries(slots.map(([part, s]) => [part, { toggle: s.toggle ?? null, swap: s.figma ?? human(part), icon: s.default }])),
   textStyles: lib.textStyles,
   variables: lib.variables,
   frames,
@@ -170,7 +174,7 @@ const instance = (it) => {
   if (labelKey) over[labelKey] = it.label;
   for (const [part, slot] of Object.entries(SPEC.slots)) {
     const want = it.icons[part];
-    const tk = propKey(slot.toggle);
+    const tk = slot.toggle && propKey(slot.toggle);
     const sk = propKey(slot.swap);
     if (tk) over[tk] = !!want;
     // Swap only to a different icon: setting the slot to its own default icon drops the icon's
