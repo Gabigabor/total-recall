@@ -11,7 +11,10 @@
 //     does: sizes and letter spacing are dimensions in px (written "16px"), font weights fontWeight, the font family
 //     fontFamily, opacities and column counts number. An alias and its target always share a type;
 //   - writes colours made of a colour and an opacity (the state overlays), which can't be an alias
-//     in DTCG, as their computed value with the recipe in the description.
+//     in DTCG, as their computed value with the recipe in the description;
+//   - writes every translucent colour as rgba(r, g, b, a): zeroheight's colour swatches ignore the
+//     alpha of an 8-digit hex (#00000040 shows solid black), so the value is written in the RGBA
+//     string form its import guide also names.
 //
 // The files are committed (zeroheight syncs them from GitHub); never edit them. `pnpm tokens`
 // writes them, and CI fails when they are out of date.
@@ -78,6 +81,14 @@ function hexWithAlpha(hex, percent) {
   return `#${h}${a}`.toLowerCase();
 }
 
+// #rrggbbaa with an alpha below ff -> rgba(r, g, b, a); opaque colours stay hex.
+function rgbaIfTranslucent(value) {
+  const m = typeof value === 'string' && /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(value);
+  if (!m || m[4].toLowerCase() === 'ff') return value;
+  const [r, g, b, a] = m.slice(1).map((x) => parseInt(x, 16));
+  return `rgba(${r}, ${g}, ${b}, ${Number((a / 255).toFixed(2))})`;
+}
+
 function tokenFor(doc, token, mode, path) {
   const figma = token.$extensions?.['com.figma'] ?? {};
   const type = typeOf(doc, token, path);
@@ -98,7 +109,7 @@ function tokenFor(doc, token, mode, path) {
     }
   }
 
-  const out = { $type: type, $value: isRef(value) ? value : literal(type, value) };
+  const out = { $type: type, $value: isRef(value) ? value : type === 'color' ? rgbaIfTranslucent(value) : literal(type, value) };
   if (description) out.$description = description;
   return out;
 }
