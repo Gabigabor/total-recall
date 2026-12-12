@@ -13,7 +13,7 @@
       },
       "transparent": {
         "$type": "color",
-        "$value": "#ffffff00",
+        "$value": "rgba(255, 255, 255, 0)",
         "$description": "Primitive value. Do not apply directly in designs; reference it through a semantic token (Colors, Sizes, Opacity, Typography)."
       },
       "brand": {
@@ -2065,7 +2065,7 @@
       },
       "disabled": {
         "$type": "color",
-        "$value": "#ffffff40",
+        "$value": "rgba(255, 255, 255, 0.25)",
         "$description": "Background for large disabled areas, such as a disabled input field. For disabled components (buttons, chips) use state/disabled. Dark: primitives/color/white at primitives/opacity/25 opacity."
       },
       "overlay": {
@@ -2091,7 +2091,7 @@
         },
         "disabled": {
           "$type": "color",
-          "$value": "#ffffff40",
+          "$value": "rgba(255, 255, 255, 0.25)",
           "$description": "Text and icons of disabled elements, on surface backgrounds or on state/disabled. Dark: primitives/color/white at primitives/opacity/25 opacity."
         },
         "inverse": {
@@ -2407,54 +2407,54 @@
     "state": {
       "hover": {
         "$type": "color",
-        "$value": "#ffffff0d",
+        "$value": "rgba(255, 255, 255, 0.05)",
         "$description": "Hover overlay. Place on top of an interactive component’s background (any colour) while hovered. On surface/inverse use state/inverse/hover. Dark: primitives/color/white at primitives/opacity/5 opacity."
       },
       "focus": {
         "$type": "color",
-        "$value": "#ffffff1a",
+        "$value": "rgba(255, 255, 255, 0.1)",
         "$description": "Focus overlay. Place on top of an interactive component’s background while it has keyboard focus. On surface/inverse use state/inverse/focus. Dark: primitives/color/white at primitives/opacity/10 opacity."
       },
       "selected": {
         "$type": "color",
-        "$value": "#ffffff1a",
+        "$value": "rgba(255, 255, 255, 0.1)",
         "$description": "Selected overlay. Place on top of the background of a selected item (list row, chip, tab). On surface/inverse use state/inverse/selected. Dark: primitives/color/white at primitives/opacity/10 opacity."
       },
       "pressed": {
         "$type": "color",
-        "$value": "#ffffff33",
+        "$value": "rgba(255, 255, 255, 0.2)",
         "$description": "Pressed overlay. Place on top of an interactive component’s background while pressed. On surface/inverse use state/inverse/pressed. Dark: primitives/color/white at primitives/opacity/20 opacity."
       },
       "inverse": {
         "hover": {
           "$type": "color",
-          "$value": "#0000000d",
+          "$value": "rgba(0, 0, 0, 0.05)",
           "$description": "Hover overlay for components on surface/inverse (e.g. tooltips, inverse buttons). Dark: primitives/color/black at primitives/opacity/5 opacity."
         },
         "focus": {
           "$type": "color",
-          "$value": "#0000001a",
+          "$value": "rgba(0, 0, 0, 0.1)",
           "$description": "Focus overlay for components on surface/inverse. Dark: primitives/color/black at primitives/opacity/10 opacity."
         },
         "selected": {
           "$type": "color",
-          "$value": "#0000001a",
+          "$value": "rgba(0, 0, 0, 0.1)",
           "$description": "Selected overlay for components on surface/inverse. Dark: primitives/color/black at primitives/opacity/10 opacity."
         },
         "pressed": {
           "$type": "color",
-          "$value": "#00000033",
+          "$value": "rgba(0, 0, 0, 0.2)",
           "$description": "Pressed overlay for components on surface/inverse. Dark: primitives/color/black at primitives/opacity/20 opacity."
         },
         "disabled": {
           "$type": "color",
-          "$value": "#00000040",
+          "$value": "rgba(0, 0, 0, 0.25)",
           "$description": "Disabled colour for anything on surface/inverse (backgrounds, borders, text and icons). Same 25% as every disabled colour, mirrored so it shows on dark surfaces. Dark: primitives/color/black at primitives/opacity/25 opacity."
         }
       },
       "disabled": {
         "$type": "color",
-        "$value": "#ffffff40",
+        "$value": "rgba(255, 255, 255, 0.25)",
         "$description": "Background of disabled components (buttons, chips, toggles). Replaces the component background instead of overlaying it; the same for every component colour. Use surface/on-surface/disabled for content. Dark: primitives/color/white at primitives/opacity/25 opacity."
       }
     },
@@ -2481,7 +2481,7 @@
       },
       "disabled": {
         "$type": "color",
-        "$value": "#ffffff40",
+        "$value": "rgba(255, 255, 255, 0.25)",
         "$description": "Border of disabled components (e.g. a disabled outlined button or input). Translucent, so it works on any background. Dark: primitives/color/white at primitives/opacity/25 opacity."
       }
     },
