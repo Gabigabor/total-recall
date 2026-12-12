@@ -266,7 +266,7 @@ if (interactive.length) {
 
 // ---- Tokens -----------------------------------------------------------------------------------
 const tokens = [];
-tokens.push(p(`${esc(name)} uses only the <strong>${esc(cap(c.category))}</strong> tokens and the shared tokens. The tables show the Light theme values.`));
+tokens.push(p(`${esc(displayName(name))} uses only the <strong>${esc(cap(c.category))}</strong> tokens and the shared tokens. The tables show the Light theme values.`));
 if (sizePaths.length || sizeRest.length) tokens.push(h(2, 'Size'), tokenTable([...new Set([...sizePaths, ...sizeRest])]));
 const textStyles = (c.tokens ?? []).filter((b) => b.property === 'textStyle');
 if (textStyles.length) tokens.push(p(`Text style: ${textStyles.map((b) => `${esc(Object.values(b.when ?? {}).flat().map(cap).join(', ') || 'All')} <code>${esc(b.token)}</code>`).join(', ')}.`));
