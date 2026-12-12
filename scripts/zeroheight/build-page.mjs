@@ -1,0 +1,299 @@
+// Builds a component's zeroheight page (editor XML) from code. See docs/component-docs.md.
+//
+//   node scripts/zeroheight/build-page.mjs Button      ->  scripts/zeroheight/out/Button.xml
+//
+// Sources, in packages/react/src/<component>/:
+//   <Name>.docs.md        every plain-language word (Usage and Content tabs)
+//   <Name>.contract.json  props, states, tokens, rules, accessibility
+//   <Name>.stories.tsx    the stories embedded from Storybook
+// plus the zeroheight token file (every token the page shows must exist there), config.json
+// (zeroheight ids) and, when present, out/<Name>.designs.json: the zeroheight design ids of the
+// Total Recall Docs frames (frame name -> { version_id, item_id }), for the images. Without it the
+// page is built without images and the missing frames are listed.
+//
+// Tabs: Usage (non-technical), Content, Code, Tokens, Accessibility. No dependencies.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseDocs, items, bullets, paragraphs, blocks } from '../../packages/contracts/scripts/docs-md.mjs';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const repo = path.resolve(here, '../..');
+const config = JSON.parse(fs.readFileSync(path.join(here, 'config.json'), 'utf8'));
+const ZH_TOKENS = JSON.parse(fs.readFileSync(path.join(repo, 'packages/tokens/zeroheight/total-recall.zeroheight.light.tokens.json'), 'utf8'));
+
+function fail(msg) {
+  console.error(`build-page: ${msg}`);
+  process.exit(1);
+}
+
+// ---- find the component -----------------------------------------------------------------------
+const name = process.argv[2];
+if (!name) fail('Usage: node scripts/zeroheight/build-page.mjs <ComponentName>');
+const contractFiles = [];
+const walkDir = (dir) => {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) walkDir(p);
+    else if (e.name.endsWith('.contract.json')) contractFiles.push(p);
+  }
+};
+walkDir(path.join(repo, 'packages/react/src'));
+const contractPath = contractFiles.find((f) => path.basename(f) === `${name}.contract.json`) ?? fail(`no ${name}.contract.json under packages/react/src`);
+const dir = path.dirname(contractPath);
+const c = JSON.parse(fs.readFileSync(contractPath, 'utf8'));
+const docsPath = path.join(dir, `${name}.docs.md`);
+if (!fs.existsSync(docsPath)) fail(`${name} has no ${name}.docs.md: write its plain-language text first (docs/component-docs.md)`);
+const doc = parseDocs(fs.readFileSync(docsPath, 'utf8'));
+const sec = (s) => doc.sections[s];
+const storiesSrc = fs.readFileSync(path.join(dir, `${name}.stories.tsx`), 'utf8');
+const designsPath = path.join(here, 'out', `${name}.designs.json`);
+const designs = fs.existsSync(designsPath) ? JSON.parse(fs.readFileSync(designsPath, 'utf8')) : {};
+const displayName = (contractName) => {
+  const f = contractFiles.find((p) => path.basename(p) === `${contractName}.contract.json`);
+  const title = f && JSON.parse(fs.readFileSync(f, 'utf8')).storybook?.title;
+  return title ? title.split('/').at(-1) : contractName;
+};
+
+// ---- helpers ----------------------------------------------------------------------------------
+const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// Inline Markdown: `code`, **bold**, [text](url).
+const md = (s) =>
+  String(s)
+    .split('`')
+    .map((part, i) => {
+      if (i % 2) return `<code>${esc(part)}</code>`;
+      return esc(part)
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2">$1</a>');
+    })
+    .join('');
+const p = (inner) => `<p>${inner}</p>`;
+const h = (level, text) => `<heading level="${level}">${esc(text)}</heading>`;
+const ul = (list) => `<ul>${list.map((i) => `<li>${i}</li>`).join('')}</ul>`;
+const cell = (content) => (/^<(ul|ol|p|table)\b/.test(content) ? content : p(content));
+const table = (rows) => `<table show-header="true" full-width="true">${rows.map((r) => `<tr>${r.map((x) => `<td>${cell(x)}</td>`).join('')}</tr>`).join('')}</table>`;
+const freeForm = (lines) => blocks(lines).map((b) => (b.type === 'p' ? p(md(b.text)) : ul(b.items.map(md)))).join('');
+
+const storyTitle = c.storybook.title;
+const storyBase = storyTitle.toLowerCase().replace(/\//g, '-').replace(/\s+/g, '-');
+const storyIds = [...storiesSrc.matchAll(/export const (\w+)/g)].map((m) => ({ id: kebab(m[1]), name: m[1].replace(/([a-z0-9])([A-Z])/g, '$1 $2') }));
+const story = (id) => storyIds.find((s) => s.id === id) ?? fail(`${name}.stories.tsx has no story "${id}"`);
+const storybook = (id, { height, code = true, controls = true } = {}) => {
+  const s = story(id);
+  const attrs = [
+    `storybook-id="${config.storybookId}"`, `story-id="${storyBase}--${s.id}"`, `story-name="${esc(s.name)}"`,
+    `story-title="${esc(storyTitle)}"`, 'story-type="story"', 'has-docs-as-stories="true"',
+  ];
+  if (height) attrs.push(`preview-height="${height}"`);
+  if (!code) attrs.push('is-code-enabled="false"');
+  if (!controls) attrs.push('storybook-controls-presentation="no-controls"');
+  return `<storybook ${attrs.join(' ')}/>`;
+};
+
+// Images: Total Recall Docs frames, by the names scripts/figma-docs/build.mjs gives them.
+const missingDesigns = [];
+const design = (frame) => {
+  const d = designs[`${name} / ${frame}`];
+  if (!d?.version_id) { missingDesigns.push(`${name} / ${frame}`); return ''; }
+  return `<design-uploads display-natural-height="true" component-alignment="left"><design version-id="${d.version_id}"/></design-uploads>`;
+};
+const ruleItem = (frame) => designs[`${name} / ${frame}`]?.item_id;
+
+// ---- tokens: expand the contract's bindings over its props and states --------------------------
+const SHARED_ROOTS = ['colors', 'sizes', 'opacity', 'typography'];
+const states = c.states ?? ['default'];
+const interactive = states.filter((s) => !['default', 'disabled'].includes(s));
+let combos = [{}];
+for (const [prop, def] of Object.entries(c.props ?? {})) combos = combos.flatMap((x) => def.values.map((v) => ({ ...x, [prop]: v })));
+combos = combos.flatMap((x) => states.map((s) => ({ ...x, state: s })));
+const applies = (b, combo) => Object.entries(b.when ?? {}).every(([k, allowed]) => allowed.includes(combo[k]));
+const fill = (t, combo) => t.replace(/\{(\w+)\}/g, (_, k) => (k === 'state' ? (c.stateTokenNames?.[combo.state] ?? combo.state) : combo[k]));
+const dotted = (t) => (SHARED_ROOTS.includes(t.split('/')[0]) ? t : `${c.category}/${t}`).replace(/\//g, '.');
+const exists = (dottedPath) => {
+  let node = ZH_TOKENS;
+  for (const k of dottedPath.split('.')) { node = node?.[k]; if (node === undefined) return false; }
+  return '$value' in node;
+};
+const tokenBindings = (c.tokens ?? []).filter((b) => b.property !== 'textStyle');
+const pathsOf = (bindings) => {
+  const out = [];
+  for (const b of bindings) for (const combo of combos) if (applies(b, combo)) out.push(dotted(fill(b.token, combo)));
+  return [...new Set(out)];
+};
+const missingTokens = pathsOf(tokenBindings).filter((t) => !exists(t));
+if (missingTokens.length) fail(`these tokens aren't in the zeroheight token file (run pnpm tokens): ${missingTokens.join(', ')}`);
+const tokenTable = (paths) =>
+  `<tokens-management-v2 show-resolved-alias-values="true"><column name="Light"/>${paths.map((t) => `<token path="${esc(t)}" token-set-id="${config.tokenSetId}"/>`).join('')}</tokens-management-v2>`;
+const isShared = (b) => SHARED_ROOTS.includes(b.token.split('/')[0]);
+const stateOf = (b) => b.when?.state;
+const groups = {
+  size: tokenBindings.filter((b) => !isShared(b) && b.token.startsWith('size/')),
+  colour: tokenBindings.filter((b) => !isShared(b) && !b.token.startsWith('size/')),
+  interaction: tokenBindings.filter((b) => isShared(b) && b.part !== 'focus-ring' && stateOf(b)?.every((s) => interactive.includes(s))),
+  disabled: tokenBindings.filter((b) => isShared(b) && stateOf(b)?.length === 1 && stateOf(b)[0] === 'disabled'),
+  focus: tokenBindings.filter((b) => isShared(b) && b.part === 'focus-ring'),
+};
+groups.otherShared = tokenBindings.filter((b) => isShared(b) && ![...groups.interaction, ...groups.disabled, ...groups.focus].includes(b));
+const sizeProp = Object.keys(c.props ?? {}).find((k) => groups.size.some((b) => b.token.includes(`{${k}}`)));
+const sizePaths = sizeProp
+  ? c.props[sizeProp].values.flatMap((v) => pathsOf(groups.size.filter((b) => b.token.includes(`{${sizeProp}}`))).filter((t) => t.split('.').includes(v)))
+  : [];
+const sizeRest = pathsOf(groups.size.filter((b) => !sizeProp || !b.token.includes(`{${sizeProp}}`)));
+const colourProp = Object.keys(c.props ?? {})
+  .map((k) => [k, groups.colour.filter((b) => b.token.includes(`{${k}}`)).length])
+  .filter(([, n]) => n > 0)
+  .sort((a, b) => b[1] - a[1])[0]?.[0];
+const conditions = (b) => Object.entries(b.when ?? {}).filter(([k]) => k !== 'state').map(([k, v]) => `${cap(k)}: ${v.join(', ')}`).join('; ') || 'Always';
+
+// ---- Usage (non-technical) --------------------------------------------------------------------
+const STATUS = {
+  beta: 'Beta. Ready to use, but its options can still change.',
+  stable: 'Stable. Ready to use.',
+  deprecated: 'Deprecated. Don’t use it in new work.',
+  draft: 'Draft. Not ready to use yet.',
+};
+const storyChoice = Object.fromEntries(items(sec('Stories')?.body ?? []).map((i) => [i.key, i.text]));
+const exampleId = storyChoice.example ?? storyIds.find((s) => s.id !== 'playground')?.id;
+const allId = storyChoice.all ?? 'all-variants';
+const fp = (prop) => c.props[prop].figma ?? cap(prop);
+
+const usage = [];
+usage.push(`<callout background="2">${p(`<strong>Status:</strong> ${esc(STATUS[c.status] ?? c.status)}`)}</callout>`);
+usage.push(h(2, 'Example'), storybook(exampleId, { height: 120, code: false, controls: false }));
+
+const principles = sec('Principles')?.subs ?? [];
+if (principles.length) {
+  usage.push(h(2, 'Principles'));
+  const col = (s) => `<column>${h(3, s.title)}${p(md(paragraphs(s.body).join(' ')))}</column>`;
+  if (principles.length >= 2 && principles.length <= 4) usage.push(`<columns>${principles.map(col).join('')}</columns>`);
+  else for (const s of principles) usage.push(h(3, s.title), p(md(paragraphs(s.body).join(' '))));
+}
+
+usage.push(h(2, 'What it does'), ul(bullets(sec('What it does').body).map(md)));
+
+const anatomy = items(sec('Anatomy')?.body ?? []);
+if (anatomy.length) {
+  usage.push(h(2, 'Anatomy'), design('Anatomy'));
+  usage.push(table([['Part', 'What it is'], ...anatomy.map((a) => [`<strong>${esc(cap(a.key.replace(/-/g, ' ')))}</strong>`, md(a.text)])]));
+}
+
+usage.push(h(2, 'Properties'), p('The same names are used in Figma, in Storybook and in code.'));
+for (const sub of sec('Properties').subs) {
+  const def = c.props[sub.title];
+  usage.push(h(3, fp(sub.title)));
+  usage.push(p(`${md(paragraphs(sub.body).join(' '))} ${esc(cap(def.default))} is the default.`));
+  usage.push(design(fp(sub.title)));
+  const byValue = Object.fromEntries(items(sub.body).map((i) => [i.key, i.text]));
+  usage.push(table([['Option', 'When to use it'], ...def.values.map((v) => [`<strong>${esc(cap(v))}</strong>`, md(byValue[v])])]));
+}
+
+const icons = items(sec('Icons')?.body ?? []);
+if (icons.length) {
+  usage.push(h(2, 'Icons'), design('Content'));
+  usage.push(table([['Icon', 'When to use it'], ...icons.map((i) => [`<strong>${esc(c.iconSlots[i.key]?.figma ?? cap(i.key))}</strong>`, md(i.text)])]));
+}
+
+if (states.length > 1) {
+  usage.push(h(2, 'States'), design('States'));
+  const st = Object.fromEntries(items(sec('States')?.body ?? []).map((i) => [i.key, i.text]));
+  if (st.interaction) usage.push(p(md(st.interaction)));
+  if (st.disabled) usage.push(p(`<strong>Disabled:</strong> ${md(st.disabled)}`));
+}
+
+for (const sub of sec('Guidance')?.subs ?? []) usage.push(h(2, sub.title), freeForm(sub.body));
+
+if (c.rules) {
+  const rules = [];
+  for (const [type, label] of [['do', 'Do'], ['dont', 'Don’t']]) {
+    (c.rules[type] ?? []).forEach((r, i) => {
+      const itemId = r.example?.length ? ruleItem(`${label} ${i + 1}`) : undefined;
+      if (r.example?.length && !itemId) missingDesigns.push(`${name} / ${label} ${i + 1}`);
+      rules.push(`<rule type="${type}"${itemId ? ` item-id="${itemId}"` : ''}>${md(r.text)}</rule>`);
+    });
+  }
+  usage.push(h(2, 'Do’s and don’ts'), `<rules>${rules.join('')}</rules>`);
+}
+
+const behavior = sec('Behavior')?.subs ?? [];
+if (behavior.length) {
+  usage.push(h(2, 'Behavior'));
+  for (const sub of behavior) usage.push(h(3, sub.title), freeForm(sub.body));
+}
+
+if (storyIds.some((s) => s.id === allId)) usage.push(h(2, 'All options'), storybook(allId, { height: 520, code: false, controls: false }));
+
+const related = items(sec('Related')?.body ?? []);
+if (related.length) usage.push(h(2, 'Related components'), table([['Component', 'When to use it instead'], ...related.map((r) => [`<strong>${esc(displayName(r.key))}</strong>`, md(r.text)])]));
+
+// ---- Content (writing) ------------------------------------------------------------------------
+const content = [];
+for (const sub of sec('Content')?.subs ?? []) content.push(h(2, sub.title), freeForm(sub.body));
+
+// ---- Code -------------------------------------------------------------------------------------
+const code = [];
+code.push(`<callout>${p(`Generated from <code>${esc(name)}.docs.md</code>, <code>${esc(name)}.contract.json</code> and the Storybook stories. Change the code, not this page.`)}</callout>`);
+if (storyIds.some((s) => s.id === 'playground')) {
+  code.push(h(2, 'Playground'), p('Change the controls to try every property. Select <strong>Show code</strong> to copy the snippet.'), storybook('playground', { height: 320 }));
+}
+code.push(h(2, 'Import'), p(`<code>import { ${esc(name)} } from '@total-recall/react';</code>`));
+const propTable = [['Prop', 'Values', 'Default', 'Description']];
+for (const [prop, def] of Object.entries(c.props ?? {})) {
+  propTable.push([`<code>${esc(prop)}</code>`, def.values.map((v) => `<code>${esc(v)}</code>`).join(', '), `<code>${esc(def.default)}</code>`, md(def.description ?? '')]);
+}
+for (const slot of Object.values(c.iconSlots ?? {})) propTable.push([`<code>${esc(slot.prop)}</code>`, 'Icon name from the Icons page', 'none', md(slot.description ?? '')]);
+if (states.includes('disabled')) propTable.push(['<code>isDisabled</code>', '<code>true</code>, <code>false</code>', '<code>false</code>', 'Uses the shared disabled colours and ignores presses.']);
+code.push(h(2, 'Props'), table(propTable));
+if (interactive.length) {
+  const names = interactive.map(cap);
+  const joined = names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+  code.push(p(`${joined} aren’t props: React Aria tracks them. Every other React Aria prop passes through.`));
+}
+const examples = storyIds.filter((s) => s.id !== 'playground' && s.id !== allId);
+if (examples.length) code.push(h(2, 'Examples'), ...examples.map((s) => storybook(s.id, { height: 120 })));
+
+// ---- Tokens -----------------------------------------------------------------------------------
+const tokens = [];
+tokens.push(p(`${esc(name)} uses only the <strong>${esc(cap(c.category))}</strong> tokens and the shared tokens. The tables show the Light theme values.`));
+if (sizePaths.length || sizeRest.length) tokens.push(h(2, 'Size'), tokenTable([...new Set([...sizePaths, ...sizeRest])]));
+const textStyles = (c.tokens ?? []).filter((b) => b.property === 'textStyle');
+if (textStyles.length) tokens.push(p(`Text style: ${textStyles.map((b) => `${esc(Object.values(b.when ?? {}).flat().map(cap).join(', ') || 'All')} <code>${esc(b.token)}</code>`).join(', ')}.`));
+if (groups.colour.length) {
+  tokens.push(h(2, 'Colour'));
+  if (colourProp) {
+    tokens.push(`<tabs>${c.props[colourProp].values.map((v) => `<tab name="${esc(cap(v))}">${tokenTable(pathsOf(groups.colour).filter((t) => t.split('.').includes(v)))}</tab>`).join('')}</tabs>`);
+  } else tokens.push(tokenTable(pathsOf(groups.colour)));
+}
+if (groups.interaction.length) {
+  tokens.push(h(2, 'Interaction states'));
+  tokens.push(table([['When', 'Part', 'Token'], ...groups.interaction.map((b) => [esc(conditions(b)), `<code>${esc(b.part)}</code>`, `<code>${esc(b.token.replace('{state}', '*'))}</code>`])]));
+  tokens.push(tokenTable(pathsOf(groups.interaction)));
+}
+if (groups.disabled.length) tokens.push(h(2, 'Disabled'), tokenTable(pathsOf(groups.disabled)));
+if (groups.focus.length) tokens.push(h(2, 'Focus ring'), tokenTable(pathsOf(groups.focus)));
+if (groups.otherShared.length) tokens.push(h(2, 'Shared'), tokenTable(pathsOf(groups.otherShared)));
+
+// ---- Accessibility ----------------------------------------------------------------------------
+const a11y = c.a11y ?? {};
+const accItems = [];
+if (a11y.role) accItems.push(`Role: <code>${esc(a11y.role)}</code>. Built on React Aria, so it works with a keyboard, touch and screen readers.`);
+for (const r of a11y.requires ?? []) accItems.push(`Needs ${md(r.charAt(0).toLowerCase() + r.slice(1))}.`);
+if (a11y.keyboard?.length) accItems.push(`Keyboard: ${a11y.keyboard.map((k) => `<code>${esc(k)}</code>`).join(', ')}.`);
+for (const n of a11y.notes ?? []) accItems.push(md(n));
+if (groups.focus.length) accItems.push('The focus ring appears only for keyboard focus.');
+if (Object.keys(c.iconSlots ?? {}).length) accItems.push('Icons are decorative and hidden from assistive technology.');
+
+// ---- page -------------------------------------------------------------------------------------
+const tabs = [['Usage', usage], ['Content', content], ['Code', code], ['Tokens', tokens], ['Accessibility', [h(2, 'Accessibility'), ul(accItems)]]]
+  .filter(([, b]) => b.length);
+const xml = `<zh-doc><zh-intro>${p(md(doc.summary))}</zh-intro>${tabs.map(([label, b], i) => `<doc-tab name="${label}" order="${i + 1}">${b.join('')}</doc-tab>`).join('')}</zh-doc>\n`;
+
+const outDir = path.join(here, 'out');
+fs.mkdirSync(outDir, { recursive: true });
+const outPath = path.join(outDir, `${name}.xml`);
+fs.writeFileSync(outPath, xml);
+console.log(`Wrote ${path.relative(process.cwd(), outPath)} (${xml.length} chars, tabs: ${tabs.map(([l]) => l).join(', ')})`);
+if (missingDesigns.length) console.warn(`No zeroheight design ids for ${missingDesigns.length} frame(s), so no image there: ${missingDesigns.join(', ')}. Write ${path.relative(process.cwd(), designsPath)} (docs/component-docs.md).`);

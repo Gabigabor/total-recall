@@ -1,7 +1,8 @@
 // Validates every component contract, writes dist/contracts.json and generates the type
 // file next to each contract.
 //
-// For each packages/react/src/**/<Name>.contract.json it checks that:
+// For each packages/react/src/**/<Name>.contract.json it checks that (and, when <Name>.docs.md
+// exists, that it covers the contract: see checkDocs):
 //   1. the contract is valid JSON with every required field and no unknown ones
 //      (contract.schema.json describes them), and each prop default is one of its values;
 //   2. for every combination of props × states, each token binding that applies resolves to
@@ -40,6 +41,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseDocs, items, bullets, paragraphs, SECTIONS as DOC_SECTIONS } from './docs-md.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '../../..');
@@ -96,6 +98,58 @@ const fill = (template, combo, contract) =>
 
 const ICONS = new Set(Object.keys(JSON.parse(fs.readFileSync(path.resolve(repo, 'packages/icons/icons.json'), 'utf8')).icons));
 const KNOWN = new Set(Object.keys(JSON.parse(fs.readFileSync(path.resolve(here, '../contract.schema.json'), 'utf8')).properties));
+
+// <Name>.docs.md: the plain-language text for the zeroheight page (see docs/component-docs.md).
+// Optional; when it exists it must cover every prop, value and icon slot of the contract, name
+// only parts, components and stories that exist, and use only the known sections.
+const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+const sameKeys = (have, want, where, err) => {
+  for (const k of want) if (!have.includes(k)) err(`${where}: missing "${k}"`);
+  for (const k of have) if (!want.includes(k)) err(`${where}: "${k}" isn't in the contract`);
+};
+const contractNames = new Set(files.map((f) => path.basename(f, '.contract.json')));
+const checkDocs = (contract, dir, name, err) => {
+  if (fs.existsSync(path.join(dir, `${name}.docs.json`))) err(`${name}.docs.json is the old format: move its text to ${name}.docs.md`);
+  const docsPath = path.join(dir, `${name}.docs.md`);
+  if (!fs.existsSync(docsPath)) return;
+  const at = (m) => err(`${name}.docs.md: ${m}`);
+  const doc = parseDocs(fs.readFileSync(docsPath, 'utf8'));
+  doc.problems.forEach(at);
+  if (doc.title !== contract.name) at(`the title is "# ${doc.title}"; the contract is "${contract.name}"`);
+  if (!doc.summary) at('needs a summary paragraph under the title');
+  for (const s of doc.order) if (!DOC_SECTIONS.includes(s)) at(`unknown section "## ${s}" (known: ${DOC_SECTIONS.join(', ')})`);
+  const sec = (s) => doc.sections[s];
+  if (!sec('What it does') || bullets(sec('What it does').body).length === 0) at('"## What it does" needs at least one bullet');
+  const props = sec('Properties');
+  if (!props) at('"## Properties" is missing');
+  else {
+    sameKeys(props.subs.map((s) => s.title), Object.keys(contract.props ?? {}), '## Properties', at);
+    for (const sub of props.subs) {
+      const def = contract.props?.[sub.title];
+      if (!def) continue;
+      if (!paragraphs(sub.body).length) at(`### ${sub.title} needs a summary line`);
+      sameKeys(items(sub.body).map((i) => i.key), def.values, `### ${sub.title} values`, at);
+    }
+  }
+  const slotParts = Object.keys(contract.iconSlots ?? {});
+  if (slotParts.length || sec('Icons')) sameKeys(items(sec('Icons')?.body ?? []).map((i) => i.key), slotParts, '## Icons', at);
+  const stateItems = items(sec('States')?.body ?? []);
+  for (const i of stateItems) if (!['disabled', 'interaction'].includes(i.key)) at(`## States: unknown "${i.key}" (disabled, interaction)`);
+  if (contract.states?.includes('disabled') && !stateItems.some((i) => i.key === 'disabled')) at('## States needs "- disabled:": the contract has a disabled state');
+  for (const i of items(sec('Anatomy')?.body ?? [])) if (!(contract.anatomy ?? []).includes(i.key)) at(`## Anatomy: "${i.key}" isn't a part in the contract's anatomy`);
+  for (const i of items(sec('Related')?.body ?? [])) if (!contractNames.has(i.key)) at(`## Related: "${i.key}" has no contract`);
+  const stories = items(sec('Stories')?.body ?? []);
+  if (stories.length) {
+    const storiesPath = path.join(dir, `${name}.stories.tsx`);
+    const exports = fs.existsSync(storiesPath)
+      ? [...fs.readFileSync(storiesPath, 'utf8').matchAll(/export const (\w+)/g)].map((m) => kebab(m[1]))
+      : [];
+    for (const { key, text } of stories) {
+      if (!['example', 'all'].includes(key)) at(`## Stories: unknown "${key}" (example, all)`);
+      else if (!exports.includes(text)) at(`## Stories: "${text}" is not a story in ${name}.stories.tsx (${exports.join(', ')})`);
+    }
+  }
+};
 
 // Literal TypeScript type of a JSON value, readonly all the way down.
 const typeOf = (v, indent = 0) => {
@@ -340,6 +394,8 @@ for (const file of files.sort()) {
     const title = src.match(/\btitle:\s*(['"])(.+?)\1/)?.[2];
     if (title !== contract.storybook.title) err(`${name}.stories.tsx title is ${title ? `"${title}"` : 'not a string literal'}; the contract says "${contract.storybook.title}"`);
   }
+
+  checkDocs(contract, dir, name, err);
 
   const typesPath = path.join(dir, `${name}.contract.d.json.ts`);
   const types = typeFile(name, contract);

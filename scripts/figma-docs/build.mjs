@@ -1,0 +1,292 @@
+#!/usr/bin/env node
+// Figma docs generator: builds the documentation frames of one component in the Total Recall Docs
+// Figma file, from its contract. zeroheight shows these frames as images on the component's page.
+//
+//   node scripts/figma-docs/build.mjs Button      ->  scripts/figma-docs/out/Button.js
+//
+// Run the output with the Figma MCP use_figma tool on the Docs file (library.json docsFileKey).
+// The frames are instances of the published Total Recall library (library.json keys), never
+// copies, and sit on a page named after the component:
+//   <Name> / Anatomy          the component with numbered parts and a legend
+//   <Name> / <Figma prop>     one tile per value of each variant prop (e.g. Button / Appearance)
+//   <Name> / Content          label only, leading icon, trailing icon, both (when it has icon slots)
+//   <Name> / States           one tile per state
+//   <Name> / Do 1, Don't 1…   one per contract rule with an example
+// An item's icons are { part: true } for the slot's default icon, or { part: '<icon name>' } for
+// another one (its key must be in library.json).
+// Re-running updates the frames in place, found by name, so their node ids (and zeroheight's
+// links to them) stay the same. Code is the source of truth: nothing here reads Figma.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const repo = path.resolve(here, '../..');
+const lib = JSON.parse(fs.readFileSync(path.join(here, 'library.json'), 'utf8'));
+const name = process.argv[2];
+if (!name) fail('Usage: node scripts/figma-docs/build.mjs <ComponentName>');
+
+function fail(msg) {
+  console.error(`figma-docs: ${msg}`);
+  process.exit(1);
+}
+
+const findContract = (dir) => {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) { const hit = findContract(p); if (hit) return hit; }
+    else if (e.name === `${name}.contract.json`) return p;
+  }
+  return null;
+};
+const contractPath = findContract(path.join(repo, 'packages/react/src'));
+if (!contractPath) fail(`no ${name}.contract.json under packages/react/src`);
+const c = JSON.parse(fs.readFileSync(contractPath, 'utf8'));
+const figmaName = c.figma?.name ?? c.name;
+const setKey = lib.componentSets[figmaName] ?? fail(`library.json has no component set key for "${figmaName}"`);
+
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const human = (s) => cap(s.replace(/-/g, ' '));
+const props = c.props ?? {};
+const fp = (prop) => props[prop].figma ?? cap(prop);
+const states = c.states ?? ['default'];
+const slots = Object.entries(c.iconSlots ?? {});
+for (const [, slot] of slots) if (!lib.icons[slot.default]) fail(`library.json has no key for icon "${slot.default}"`);
+
+// The showcase defaults: every prop at its default, medium size when there is one.
+const base = Object.fromEntries(Object.entries(props).map(([k, d]) => [fp(k), cap(k === 'size' && d.values.includes('medium') ? 'medium' : d.default)]));
+if (states.length > 1) base.State = 'Default';
+// A tile shows on the inverse surface when its instances are inverse.
+const bgFor = (variantProps) => (Object.values(variantProps).includes('Inverse') ? 'surfaceInverse' : 'surfaceMuted');
+const item = (over = {}, label = 'Button', icons = {}) => {
+  const variant = { ...base, ...over };
+  return { variant, label, icons };
+};
+const tile = (caption, items) => ({ caption, bg: bgFor(Object.assign({}, ...items.map((i) => i.variant))), items });
+
+const frames = [];
+
+// Anatomy: large, every icon slot on, numbered parts.
+const anatomyItem = item(props.size?.values.includes('large') ? { [fp('size')]: 'Large' } : {}, 'Button', Object.fromEntries(slots.map(([part]) => [part, true])));
+const layers = ['container', 'label', ...slots.map(([part]) => part)];
+const parts = (c.anatomy ?? []).filter((p) => layers.includes(p)).map((p) => ({
+  layer: p,
+  label: `${human(p)}${slots.some(([s]) => s === p) ? ' (optional)' : ''}`,
+}));
+frames.push({ name: `${name} / Anatomy`, kind: 'anatomy', item: anatomyItem, parts });
+
+// One frame per variant prop: a tile per value.
+for (const [prop, def] of Object.entries(props)) {
+  frames.push({ name: `${name} / ${fp(prop)}`, kind: 'row', tiles: def.values.map((v) => tile(cap(v), [item({ [fp(prop)]: cap(v) }, cap(v))])) });
+}
+
+// Content variants: label only, each icon, all icons.
+if (slots.length) {
+  const tiles = [tile('Label only', [item()])];
+  for (const [part] of slots) tiles.push(tile(`With ${human(part).toLowerCase()}`, [item({}, 'Button', { [part]: true })]));
+  if (slots.length > 1) tiles.push(tile('With both icons', [item({}, 'Button', Object.fromEntries(slots.map(([p]) => [p, true])))]));
+  frames.push({ name: `${name} / Content`, kind: 'row', tiles });
+}
+
+// States.
+if (states.length > 1) {
+  frames.push({ name: `${name} / States`, kind: 'row', tiles: states.map((s) => tile(cap(s), [item({ State: cap(s) }, 'Button')])) });
+}
+
+// Rules with an example: one frame each, the example's buttons side by side.
+const toVariant = (ex) => {
+  const over = {};
+  for (const [k, v] of Object.entries(ex)) if (props[k]) over[fp(k)] = cap(v);
+  if (ex.isDisabled) over.State = 'Disabled';
+  return item(over, ex.children ?? 'Button');
+};
+for (const [type, label] of [['do', 'Do'], ['dont', 'Don’t']]) {
+  (c.rules?.[type] ?? []).forEach((r, i) => {
+    if (!r.example?.length) return;
+    const items = r.example.map(toVariant);
+    // A don't shows the mistake as it would look: an inverse button on a normal surface.
+    const bg = type === 'do' ? bgFor(Object.assign({}, ...items.map((x) => x.variant))) : 'surfaceMuted';
+    frames.push({ name: `${name} / ${label} ${i + 1}`, kind: 'row', tiles: [{ caption: null, bg, items }] });
+  });
+}
+
+const spec = {
+  page: name,
+  setKey,
+  iconKeys: Object.fromEntries(slots.map(([, s]) => [s.default, lib.icons[s.default]])),
+  slots: Object.fromEntries(slots.map(([part, s]) => [part, { toggle: s.toggle ?? `Show ${human(part).toLowerCase()}`, swap: s.figma ?? human(part), icon: s.default }])),
+  textStyles: lib.textStyles,
+  variables: lib.variables,
+  frames,
+};
+
+const runtime = String.raw`
+const SPEC = __SPEC__;
+let page = figma.root.children.find((p) => p.name === SPEC.page);
+if (!page) { page = figma.createPage(); page.name = SPEC.page; }
+await figma.setCurrentPageAsync(page);
+
+const varEntries = Object.entries(SPEC.variables);
+const [set, iconList, styleList, varList] = await Promise.all([
+  figma.importComponentSetByKeyAsync(SPEC.setKey),
+  Promise.all(Object.entries(SPEC.iconKeys).map(async ([n, k]) => [n, await figma.importComponentByKeyAsync(k)])),
+  Promise.all(Object.entries(SPEC.textStyles).map(async ([n, k]) => [n, await figma.importStyleByKeyAsync(k)])),
+  Promise.all(varEntries.map(async ([n, k]) => [n, await figma.variables.importVariableByKeyAsync(k)])),
+]);
+const icons = Object.fromEntries(iconList);
+const styles = Object.fromEntries(styleList);
+const vars = Object.fromEntries(varList);
+for (const s of Object.values(styles)) await figma.loadFontAsync(s.fontName);
+await figma.loadFontAsync({ family: 'Inter', style: 'Regular' });
+
+const defs = set.componentPropertyDefinitions;
+const propKey = (prefix) => Object.keys(defs).find((k) => k.split('#')[0] === prefix);
+const labelKey = propKey('Label');
+// Bind a fill to a variable, with the resolved colour as the paint's own colour: some exports
+// (and node screenshots) show that colour instead of resolving the variable.
+const fill = (node, v) => {
+  const { r, g, b } = vars[v].resolveForConsumer(node).value;
+  node.fills = [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r, g, b } }, 'color', vars[v])];
+};
+const bindPad = (f, v) => { for (const side of ['paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft']) f.setBoundVariable(side, vars[v]); };
+const text = (str, style, color) => {
+  const t = figma.createText();
+  t.textStyleId = styles[style].id;
+  t.characters = str;
+  fill(t, color);
+  return t;
+};
+const findVariant = (want) => set.children.find((c) => Object.entries(want).every(([k, v]) => c.variantProperties[k] === v));
+const instance = (it) => {
+  const comp = findVariant(it.variant);
+  if (!comp) throw new Error('No variant ' + JSON.stringify(it.variant));
+  const inst = comp.createInstance();
+  const over = {};
+  if (labelKey) over[labelKey] = it.label;
+  for (const [part, slot] of Object.entries(SPEC.slots)) {
+    const want = it.icons[part];
+    const tk = propKey(slot.toggle);
+    const sk = propKey(slot.swap);
+    if (tk) over[tk] = !!want;
+    // Swap only to a different icon: setting the slot to its own default icon drops the icon's
+    // colour override (the label colour) and leaves the icon's own default colour.
+    if (typeof want === 'string' && want !== slot.icon && sk && icons[want]) over[sk] = icons[want].id;
+  }
+  inst.setProperties(over);
+  return inst;
+};
+const autoLayout = (dir, gap) => {
+  const f = figma.createAutoLayout(dir);
+  f.fills = [];
+  f.clipsContent = false;
+  if (gap) f.setBoundVariable('itemSpacing', vars[gap]);
+  return f;
+};
+
+const ids = {};
+let y = 0;
+for (const spec of SPEC.frames) {
+  let frame = page.children.find((n) => n.type === 'FRAME' && n.name === spec.name);
+  if (frame) { for (const ch of [...frame.children]) ch.remove(); }
+  else { frame = figma.createAutoLayout('HORIZONTAL'); page.appendChild(frame); }
+  frame.name = spec.name;
+  frame.layoutMode = spec.kind === 'anatomy' ? 'VERTICAL' : 'HORIZONTAL';
+  frame.primaryAxisSizingMode = 'AUTO';
+  frame.counterAxisSizingMode = 'AUTO';
+  frame.counterAxisAlignItems = 'MIN';
+  fill(frame, 'surface');
+  frame.cornerRadius = 0;
+  frame.clipsContent = false;
+  bindPad(frame, 'padding');
+  frame.setBoundVariable('itemSpacing', vars.gapMedium);
+
+  if (spec.kind === 'row') {
+    for (const t of spec.tiles) {
+      const tileFrame = autoLayout('VERTICAL', 'gapMedium');
+      tileFrame.name = t.caption ?? 'Example';
+      tileFrame.counterAxisAlignItems = 'CENTER';
+      fill(tileFrame, t.bg);
+      tileFrame.cornerRadius = 8;
+      bindPad(tileFrame, 'padding');
+      const row = autoLayout('HORIZONTAL', 'gapSmall');
+      row.name = 'Items';
+      row.counterAxisAlignItems = 'CENTER';
+      for (const it of t.items) row.appendChild(instance(it));
+      tileFrame.appendChild(row);
+      if (t.caption) tileFrame.appendChild(text(t.caption, 'caption', t.bg === 'surfaceInverse' ? 'textInverse' : 'textSubtle'));
+      frame.appendChild(tileFrame);
+      if (tileFrame.width < 160) tileFrame.resize(160, tileFrame.height);
+    }
+  } else {
+    const inst = instance(spec.item);
+    const W = Math.max(480, inst.width + 240);
+    const H = inst.height + 120;
+    const stage = figma.createFrame();
+    stage.name = 'Stage';
+    stage.resize(W, H);
+    fill(stage, 'surfaceMuted');
+    stage.cornerRadius = 8;
+    stage.clipsContent = false;
+    stage.appendChild(inst);
+    inst.x = Math.round((W - inst.width) / 2);
+    inst.y = Math.round((H - inst.height) / 2);
+    const legend = autoLayout('VERTICAL', 'gapSmall');
+    legend.name = 'Legend';
+    // Find each part by its position in the main component: an icon swap renames the layer.
+    const main = inst.mainComponent;
+    const targetOf = (layer) => {
+      if (layer === 'container') return inst;
+      const idx = main.children.findIndex((n) => n.name === layer);
+      return idx < 0 ? null : inst.children[idx];
+    };
+    const shown = spec.parts.filter((p) => { const t = targetOf(p.layer); return t && t.visible; });
+    shown.forEach((p, i) => {
+      const target = targetOf(p.layer);
+      const box = target.absoluteBoundingBox;
+      const ib = inst.absoluteBoundingBox;
+      const cx = inst.x + (box.x - ib.x) + (p.layer === 'container' ? 6 : box.width / 2);
+      const above = p.layer !== 'container';
+      const marker = autoLayout('HORIZONTAL');
+      marker.name = 'Marker ' + (i + 1);
+      marker.resize(20, 20);
+      marker.primaryAxisSizingMode = 'FIXED';
+      marker.counterAxisSizingMode = 'FIXED';
+      marker.primaryAxisAlignItems = 'CENTER';
+      marker.counterAxisAlignItems = 'CENTER';
+      marker.cornerRadius = 10;
+      fill(marker, 'accent');
+      marker.appendChild(text(String(i + 1), 'caption', 'textInverse'));
+      const line = figma.createRectangle();
+      line.name = 'Leader';
+      line.resize(1, 14);
+      fill(line, 'accent');
+      stage.appendChild(line);
+      stage.appendChild(marker);
+      marker.x = Math.round(cx - 10);
+      line.x = Math.round(cx);
+      if (above) { marker.y = inst.y - 40; line.y = inst.y - 20; }
+      else { marker.y = inst.y + inst.height + 20; line.y = inst.y + inst.height + 6; }
+      const row = autoLayout('HORIZONTAL', 'gapSmall');
+      row.name = 'Part ' + (i + 1);
+      row.counterAxisAlignItems = 'CENTER';
+      row.appendChild(text(String(i + 1) + '.', 'label', 'text'));
+      row.appendChild(text(p.label, 'label', 'text'));
+      legend.appendChild(row);
+    });
+    frame.appendChild(stage);
+    frame.appendChild(legend);
+  }
+
+  frame.x = 0;
+  frame.y = y;
+  y += frame.height + 80;
+  ids[spec.name] = frame.id;
+}
+return { page: page.id, frames: ids };
+`;
+
+const outDir = path.join(here, 'out');
+fs.mkdirSync(outDir, { recursive: true });
+const outPath = path.join(outDir, `${name}.js`);
+fs.writeFileSync(outPath, runtime.replace('__SPEC__', JSON.stringify(spec)).trim() + '\n');
+console.log(`Wrote ${path.relative(process.cwd(), outPath)}: ${frames.length} frames (${frames.map((f) => f.name.split(' / ')[1]).join(', ')})`);
