@@ -1,21 +1,24 @@
-// Builds the token file zeroheight imports, from the source of truth.
+// Builds the token files zeroheight imports, from the source of truth.
 //
-//   src/total-recall.tokens.json  ->  zeroheight/total-recall.tokens.json   every token in Light mode, plus
-//                                                                           a colors-dark group: the Colors
-//                                                                           collection in Dark mode
+//   src/total-recall.tokens.json  ->  zeroheight/total-recall.zeroheight.light.tokens.json  every token, Light mode
+//                                     zeroheight/total-recall.zeroheight.dark.tokens.json   every token, Dark mode
 //
-// zeroheight reads plain W3C tokens: one value per token and no root $extensions. Our JSON keeps the
-// modes and the Figma data in $extensions["com.figma"], so zeroheight would see the Light value only.
-// zeroheight's JSON import has no modes and our plan allows one token set, so this one file resolves
-// the Light mode everywhere and repeats the Colors collection, in Dark mode, as colors-dark. Colours made of a colour and an opacity (the state overlays)
-// can't be an alias in the W3C format, so they get the computed value and their recipe in the
-// description.
+// zeroheight reads plain W3C (DTCG 2025.10) tokens: one value per token, no root $extensions, and
+// the standard types. Our JSON keeps the modes and the Figma data in $extensions["com.figma"] and
+// stores every size as a plain number (Figma works in px), so this build:
+//   - resolves one mode per file (only the Colors collection has modes; the rest is the same in both);
+//   - gives every token its DTCG type, taken from the primitive it resolves to, as the CSS build
+//     does: sizes and letter spacing are dimensions in px, font weights fontWeight, the font family
+//     fontFamily, opacities and column counts number. An alias and its target always share a type;
+//   - writes colours made of a colour and an opacity (the state overlays), which can't be an alias
+//     in DTCG, as their computed value with the recipe in the description.
 //
-// The file is committed (zeroheight syncs it from GitHub); never edit it. `pnpm tokens` writes it,
-// and CI fails when it is out of date.
+// The files are committed (zeroheight syncs them from GitHub); never edit them. `pnpm tokens`
+// writes them, and CI fails when they are out of date.
 
 const MODE_COLLECTION = 'Colors';
-const DARK_GROUP = 'colors-dark';
+const MODES = { light: 'Light', dark: 'Dark' };
+const fileName = (mode) => `total-recall.zeroheight.${mode}.tokens.json`;
 
 const isToken = (node) => node && typeof node === 'object' && '$value' in node;
 const isRef = (v) => typeof v === 'string' && /^\{[^}]+\}$/.test(v);
@@ -31,14 +34,39 @@ function get(doc, parts) {
   return node;
 }
 
-function resolve(doc, value, seen = new Set()) {
-  if (!isRef(value)) return value;
+// The path of the token a value ends at, following aliases ($value, i.e. the default mode).
+function endPath(doc, value, path, seen = new Set()) {
+  if (!isRef(value)) return path;
   if (seen.has(value)) throw new Error(`zeroheight: alias loop at ${value}`);
   seen.add(value);
-  const target = get(doc, refPath(value));
+  const parts = refPath(value);
+  const target = get(doc, parts);
   if (!isToken(target)) throw new Error(`zeroheight: ${value} is not a token`);
-  return resolve(doc, target.$value, seen);
+  return endPath(doc, target.$value, parts, seen);
 }
+
+const resolve = (doc, value) => (isRef(value) ? get(doc, endPath(doc, value, null)).$value : value);
+
+// DTCG type of a primitive, from its group (mirrors unitFor in build-core.mjs).
+function primitiveType(parts, sourceType) {
+  const p = parts.join('/');
+  if (sourceType === 'color') return 'color';
+  if (p.startsWith('primitives/size/')) return 'dimension';
+  if (p.startsWith('primitives/typography/letter-spacing/')) return 'dimension';
+  if (p.startsWith('primitives/typography/font-weight/')) return 'fontWeight';
+  if (p.startsWith('primitives/typography/font-family/')) return 'fontFamily';
+  if (p.startsWith('primitives/opacity/')) return 'number';
+  if (p.startsWith('primitives/count/')) return 'number';
+  throw new Error(`zeroheight: no DTCG type for ${p} (${sourceType}); add its group to primitiveType()`);
+}
+
+function typeOf(doc, token, path) {
+  if (token.$type === 'color') return 'color';
+  const end = endPath(doc, token.$value, path);
+  return primitiveType(end, get(doc, end).$type);
+}
+
+const literal = (type, value) => (type === 'dimension' ? { value, unit: 'px' } : value);
 
 function hexWithAlpha(hex, percent) {
   let h = hex.replace('#', '');
@@ -50,19 +78,17 @@ function hexWithAlpha(hex, percent) {
 
 function tokenFor(doc, token, mode, path) {
   const figma = token.$extensions?.['com.figma'] ?? {};
-  const out = { $type: token.$type };
+  const type = typeOf(doc, token, path);
   let value = token.$value;
   let description = token.$description ?? '';
 
   if (figma.collection === MODE_COLLECTION) {
     const modeValue = figma.modes?.[mode];
-    if (modeValue === undefined) throw new Error(`zeroheight: ${path} has no ${mode} value`);
+    if (modeValue === undefined) throw new Error(`zeroheight: ${path.join('/')} has no ${mode} value`);
     if (modeValue && typeof modeValue === 'object') {
-      const color = resolve(doc, modeValue.color);
-      const opacity = resolve(doc, modeValue.opacity);
-      value = hexWithAlpha(color, opacity);
+      value = hexWithAlpha(resolve(doc, modeValue.color), resolve(doc, modeValue.opacity));
       if (mode === 'Light' && String(token.$value).toLowerCase() !== value) {
-        throw new Error(`zeroheight: ${path} is ${token.$value} in the JSON but ${value} from its recipe`);
+        throw new Error(`zeroheight: ${path.join('/')} is ${token.$value} in the JSON but ${value} from its recipe`);
       }
       description = `${description} ${mode}: ${slashes(modeValue.color)} at ${slashes(modeValue.opacity)} opacity.`.trim();
     } else {
@@ -70,13 +96,13 @@ function tokenFor(doc, token, mode, path) {
     }
   }
 
-  out.$value = value;
+  const out = { $type: type, $value: isRef(value) ? value : literal(type, value) };
   if (description) out.$description = description;
   return out;
 }
 
 function convert(doc, node, mode, path) {
-  if (isToken(node)) return tokenFor(doc, node, mode, path.join('/'));
+  if (isToken(node)) return tokenFor(doc, node, mode, path);
   const out = {};
   for (const [key, child] of Object.entries(node)) {
     if (key.startsWith('$')) continue;
@@ -85,11 +111,17 @@ function convert(doc, node, mode, path) {
   return out;
 }
 
+// Every alias points at a token in the same file, of the same type.
 function checkRefs(file, name) {
   const walk = (node, path) => {
     if (isToken(node)) {
-      if (isRef(node.$value) && !isToken(get(file, refPath(node.$value)))) {
+      if (!isRef(node.$value)) return;
+      const target = get(file, refPath(node.$value));
+      if (!isToken(target)) {
         throw new Error(`zeroheight: ${path.join('/')} in ${name} aliases ${node.$value}, which isn't in that file`);
+      }
+      if (target.$type !== node.$type) {
+        throw new Error(`zeroheight: ${path.join('/')} in ${name} is ${node.$type} but aliases ${node.$value} (${target.$type})`);
       }
       return;
     }
@@ -99,14 +131,13 @@ function checkRefs(file, name) {
 }
 
 export function buildZeroheightFiles(doc) {
-  if (DARK_GROUP in doc) throw new Error(`zeroheight: the token JSON already has a ${DARK_GROUP} group`);
-  const file = {};
-  for (const g of Object.keys(doc)) {
-    if (g.startsWith('$')) continue;
-    file[g] = convert(doc, doc[g], 'Light', [g]);
-    if (g === 'colors') file[DARK_GROUP] = convert(doc, doc[g], 'Dark', [DARK_GROUP]);
+  const out = {};
+  for (const [mode, figmaMode] of Object.entries(MODES)) {
+    const file = {};
+    for (const g of Object.keys(doc)) if (!g.startsWith('$')) file[g] = convert(doc, doc[g], figmaMode, [g]);
+    const name = fileName(mode);
+    checkRefs(file, name);
+    out[name] = `${JSON.stringify(file, null, 2)}\n`;
   }
-  const name = 'total-recall.tokens.json';
-  checkRefs(file, name);
-  return { [name]: `${JSON.stringify(file, null, 2)}\n` };
+  return out;
 }

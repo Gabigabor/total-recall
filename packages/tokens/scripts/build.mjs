@@ -3,7 +3,7 @@
 //   src/total-recall.tokens.json  ->  dist/tokens.css        CSS custom properties (Light + Dark)
 //                               dist/text-styles.css   one class per text style
 //                               dist/tokens.js/.d.ts   token paths -> var(--tr-…)
-//                               zeroheight/total-recall.tokens.json  the file zeroheight imports (see zeroheight.mjs)
+//                               zeroheight/total-recall.zeroheight.{light,dark}.tokens.json  the files zeroheight imports (see zeroheight.mjs)
 //
 // Code is the source of truth: edit the JSON, run this, and the Figma sync plugin later
 // writes the same values into Figma. Every CSS name is the token's WEB code syntax, and
@@ -38,4 +38,4 @@ console.log(`Built ${result.tokenCount} tokens and ${result.textStyleCount} text
 
 fs.mkdirSync(ZEROHEIGHT, { recursive: true });
 for (const [name, content] of Object.entries(zeroheight)) fs.writeFileSync(path.join(ZEROHEIGHT, name), content);
-console.log(`Wrote the zeroheight token file into ${path.relative(process.cwd(), ZEROHEIGHT)}/`);
+console.log(`Wrote the zeroheight token files into ${path.relative(process.cwd(), ZEROHEIGHT)}/`);
