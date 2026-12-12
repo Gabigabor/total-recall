@@ -99,7 +99,7 @@ const missingDesigns = [];
 const design = (frame) => {
   const d = designs[`${name} / ${frame}`];
   if (!d?.version_id) { missingDesigns.push(`${name} / ${frame}`); return ''; }
-  return `<design-uploads display-natural-height="true" component-alignment="left"><design version-id="${d.version_id}"/></design-uploads>`;
+  return `<design-uploads preview-percent="11"><design version-id="${d.version_id}"/></design-uploads>`;
 };
 const ruleItem = (frame) => designs[`${name} / ${frame}`]?.item_id;
 

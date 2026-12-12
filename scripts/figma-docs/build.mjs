@@ -64,6 +64,11 @@ const item = (over = {}, label = 'Button', icons = {}) => {
 };
 const tile = (caption, items) => ({ caption, bg: bgFor(Object.assign({}, ...items.map((i) => i.variant))), items });
 
+// Frame widths: zeroheight's content column (848 px) for the property, content, states and anatomy
+// frames, half of it for do/don't frames (zeroheight shows those two to a row). Tiles share the
+// width equally, so every image of a page has the same width and scale.
+const WIDE = 848;
+const RULE = 424;
 const frames = [];
 
 // Anatomy: large, every icon slot on, numbered parts.
@@ -73,11 +78,11 @@ const parts = (c.anatomy ?? []).filter((p) => layers.includes(p)).map((p) => ({
   layer: p,
   label: `${human(p)}${slots.some(([s]) => s === p) ? ' (optional)' : ''}`,
 }));
-frames.push({ name: `${name} / Anatomy`, kind: 'anatomy', item: anatomyItem, parts });
+frames.push({ name: `${name} / Anatomy`, kind: 'anatomy', width: WIDE, item: anatomyItem, parts });
 
 // One frame per variant prop: a tile per value.
 for (const [prop, def] of Object.entries(props)) {
-  frames.push({ name: `${name} / ${fp(prop)}`, kind: 'row', tiles: def.values.map((v) => tile(cap(v), [item({ [fp(prop)]: cap(v) }, cap(v))])) });
+  frames.push({ name: `${name} / ${fp(prop)}`, kind: 'row', width: WIDE, tiles: def.values.map((v) => tile(cap(v), [item({ [fp(prop)]: cap(v) }, cap(v))])) });
 }
 
 // Content variants: label only, each icon, all icons.
@@ -85,12 +90,12 @@ if (slots.length) {
   const tiles = [tile('Label only', [item()])];
   for (const [part] of slots) tiles.push(tile(`With ${human(part).toLowerCase()}`, [item({}, 'Button', { [part]: true })]));
   if (slots.length > 1) tiles.push(tile('With both icons', [item({}, 'Button', Object.fromEntries(slots.map(([p]) => [p, true])))]));
-  frames.push({ name: `${name} / Content`, kind: 'row', tiles });
+  frames.push({ name: `${name} / Content`, kind: 'row', width: WIDE, tiles });
 }
 
 // States.
 if (states.length > 1) {
-  frames.push({ name: `${name} / States`, kind: 'row', tiles: states.map((s) => tile(cap(s), [item({ State: cap(s) }, 'Button')])) });
+  frames.push({ name: `${name} / States`, kind: 'row', width: WIDE, tiles: states.map((s) => tile(cap(s), [item({ State: cap(s) }, 'Button')])) });
 }
 
 // Rules with an example: one frame each, the example's buttons side by side.
@@ -106,7 +111,7 @@ for (const [type, label] of [['do', 'Do'], ['dont', 'Don’t']]) {
     const items = r.example.map(toVariant);
     // A don't shows the mistake as it would look: an inverse button on a normal surface.
     const bg = type === 'do' ? bgFor(Object.assign({}, ...items.map((x) => x.variant))) : 'surfaceMuted';
-    frames.push({ name: `${name} / ${label} ${i + 1}`, kind: 'row', tiles: [{ caption: null, bg, items }] });
+    frames.push({ name: `${name} / ${label} ${i + 1}`, kind: 'row', width: RULE, tiles: [{ caption: null, bg, items }] });
   });
 }
 
@@ -193,6 +198,9 @@ for (const spec of SPEC.frames) {
   frame.layoutMode = spec.kind === 'anatomy' ? 'VERTICAL' : 'HORIZONTAL';
   frame.primaryAxisSizingMode = 'AUTO';
   frame.counterAxisSizingMode = 'AUTO';
+  frame.resize(spec.width, Math.max(frame.height, 10));
+  if (spec.kind === 'anatomy') { frame.counterAxisSizingMode = 'FIXED'; frame.primaryAxisSizingMode = 'AUTO'; }
+  else { frame.primaryAxisSizingMode = 'FIXED'; frame.counterAxisSizingMode = 'AUTO'; }
   frame.counterAxisAlignItems = 'MIN';
   fill(frame, 'surface');
   frame.cornerRadius = 0;
@@ -215,12 +223,12 @@ for (const spec of SPEC.frames) {
       tileFrame.appendChild(row);
       if (t.caption) tileFrame.appendChild(text(t.caption, 'caption', t.bg === 'surfaceInverse' ? 'textInverse' : 'textSubtle'));
       frame.appendChild(tileFrame);
-      if (tileFrame.width < 160) tileFrame.resize(160, tileFrame.height);
+      tileFrame.layoutSizingHorizontal = 'FILL';
     }
   } else {
     const inst = instance(spec.item);
-    const W = Math.max(480, inst.width + 240);
-    const H = inst.height + 120;
+    const W = spec.width - frame.paddingLeft - frame.paddingRight;
+    const H = inst.height + 160;
     const stage = figma.createFrame();
     stage.name = 'Stage';
     stage.resize(W, H);

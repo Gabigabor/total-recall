@@ -51,6 +51,9 @@ Inline Markdown allowed: `**bold**`, `` `code` ``, `[link](url)`.
 
 ## Generating
 
+Generate only from `main`: the page must describe the component as it can be used today, so never
+from a branch, and never for props, options or behaviour that aren't merged yet.
+
 ```sh
 node scripts/figma-docs/build.mjs Button      # Plugin API script for the Docs file's frames
 node scripts/zeroheight/build-page.mjs Button # the zeroheight page (editor XML)
@@ -61,6 +64,10 @@ node scripts/zeroheight/build-page.mjs Button # the zeroheight page (editor XML)
    frames on the `<Name>` page in place (found by name), so zeroheight's links survive. The frames
    are instances of the published Total Recall library: publish the library after `ds-sync-figma`
    first, and add new component or icon keys to `library.json`.
+   Frames are 848 px wide (zeroheight's content column), do/don't frames 424 px; the page shows
+   them at full width (`preview-percent="11"`).
+   After the frames change, sync the Total Recall Docs library in zeroheight, so it picks up the new
+   versions: pages always show a design's latest synced version.
 2. **Design ids.** zeroheight lists the Docs file's frames (Zeroheight MCP `get-designs`, library
    `4UiSw2aCPvoKNVofcXczzX`). Write `scripts/zeroheight/out/<Name>.designs.json`: frame name →
    `{ "version_id", "item_id" }`. Without it the page is built without images.
