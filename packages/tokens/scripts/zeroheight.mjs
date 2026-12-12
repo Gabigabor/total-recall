@@ -3,12 +3,12 @@
 //   src/total-recall.tokens.json  ->  zeroheight/total-recall.zeroheight.light.tokens.json  every token, Light mode
 //                                     zeroheight/total-recall.zeroheight.dark.tokens.json   every token, Dark mode
 //
-// zeroheight reads plain W3C (DTCG 2025.10) tokens: one value per token, no root $extensions, and
+// zeroheight reads plain W3C (DTCG) tokens: one value per token, no root $extensions, and
 // the standard types. Our JSON keeps the modes and the Figma data in $extensions["com.figma"] and
 // stores every size as a plain number (Figma works in px), so this build:
 //   - resolves one mode per file (only the Colors collection has modes; the rest is the same in both);
 //   - gives every token its DTCG type, taken from the primitive it resolves to, as the CSS build
-//     does: sizes and letter spacing are dimensions in px, font weights fontWeight, the font family
+//     does: sizes and letter spacing are dimensions in px (written "16px"), font weights fontWeight, the font family
 //     fontFamily, opacities and column counts number. An alias and its target always share a type;
 //   - writes colours made of a colour and an opacity (the state overlays), which can't be an alias
 //     in DTCG, as their computed value with the recipe in the description.
@@ -66,7 +66,9 @@ function typeOf(doc, token, path) {
   return primitiveType(end, get(doc, end).$type);
 }
 
-const literal = (type, value) => (type === 'dimension' ? { value, unit: 'px' } : value);
+// zeroheight's import rejects the DTCG 2025.10 object form ({ value, unit }) for dimensions, so they
+// are written as strings ("16px"), the form its import guide gives.
+const literal = (type, value) => (type === 'dimension' ? `${value}px` : value);
 
 function hexWithAlpha(hex, percent) {
   let h = hex.replace('#', '');
