@@ -34,7 +34,10 @@ These decide what goes on a component page and how. Change this list first when 
    by hash, their token tables (`{tokens <path>}`) live from the token set and checked against the
    token file. The Colors page shows swatches instead, frames of the Total Recall Docs file built by
    `scripts/figma-docs/colors.mjs` from the token files (Light and Dark): its readers need the
-   colours, not the token names. Fix the source and regenerate. A layout tweak made in
+   colours, not the token names. The Typography page shows no pictures of type: its scale is the
+   Total Recall library's text styles, drawn live by zeroheight (`{text-styles <Role>}`, built by
+   `scripts/figma/build.mjs --text-styles` from the token file); only its example and do's and
+   don'ts are Docs frames (`scripts/figma-docs/typography.mjs`). Fix the source and regenerate. A layout tweak made in
    zeroheight (an embed's height, say) is copied into the generator, so the next run keeps it.
 
 **Audience and language**

@@ -22,6 +22,11 @@
 //   one token when the path names a token. Paths are checked against
 //   packages/tokens/zeroheight/total-recall.zeroheight.light.tokens.json. Translucent colours are left
 //   out (zeroheight draws them solid, docs/component-docs.md principle 12): describe them in words.
+// - "{text-styles Headline: Account settings}" on its own line: the role's Large, Medium and Small
+//   text styles of the Total Recall Figma library (built from the token file by scripts/figma/build.mjs
+//   --text-styles), drawn live by zeroheight with the sample text after the colon. Their design ids
+//   are in out/<slug>.designs.json under the style names ("Headline/Large"), from get-designs on the
+//   Total Recall library (kind text_style).
 // - "{tab Overview}" on its own line: everything after it, up to the next {tab …}, is one page tab.
 //   Once a page has a tab, every block after the introduction must be in one.
 // - A bullet list whose every item starts with "Do:", "Don't:" or "Caution:": a do's and don'ts block.
@@ -72,6 +77,15 @@ const designBlock = (frame) => {
   const d = designs[frame];
   if (!d?.version_id) return problems.push(`{design ${frame}}: no design id in out/${slug}.designs.json (build the frame, sync the Docs library in zeroheight, then get-designs)`), '';
   return `<design-uploads preview-percent="11"><design version-id="${d.version_id}"/></design-uploads>`;
+};
+
+const SIZES = ['Large', 'Medium', 'Small'];
+const textStylesBlock = (role, sample) => {
+  const names = SIZES.map((size) => `${role}/${size}`);
+  if (!tokenFile.typography?.[role.toLowerCase()]) return problems.push(`{text-styles ${role}}: no ${role} text styles in the token file`), '';
+  const missing = names.filter((n) => !designs[n]?.version_id);
+  if (missing.length) return problems.push(`{text-styles ${role}}: no design id for ${missing.join(', ')} in out/${slug}.designs.json (build the text styles with scripts/figma/build.mjs --text-styles, publish the library, sync it in zeroheight, then get-designs)`), '';
+  return `<design-uploads preview-percent="11">${names.map((n) => `<design version-id="${designs[n].version_id}"${sample ? ` example-text="${esc(sample)}"` : ''}/>`).join('')}</design-uploads>`;
 };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -129,6 +143,7 @@ for (const line of lines) {
   else if ((m = /^!\[([^\]]*)\]\(([^)\s]+)\)(\{full\})?$/.exec(t))) (flush(), blocks.push({ type: 'img', alt: m[1], file: m[2], full: !!m[3] }));
   else if ((m = /^\{tokens ([a-z0-9.-]+)\}$/.exec(t))) (flush(), blocks.push({ type: 'tokens', path: m[1] }));
   else if ((m = /^\{design (.+)\}$/.exec(t))) (flush(), blocks.push({ type: 'design', frame: m[1] }));
+  else if ((m = /^\{text-styles ([A-Za-z]+)(?::\s*(.+))?\}$/.exec(t))) (flush(), blocks.push({ type: 'text-styles', role: m[1], sample: m[2] ?? '' }));
   else if ((m = /^\{tab (.+)\}$/.exec(t))) (flush(), blocks.push({ type: 'tab', name: m[1] }));
   else if ((m = /^- (.+)$/.exec(t))) {
     if (para.length) flush();
@@ -150,6 +165,7 @@ const body = blocks.slice(1).map((b) => {
   if (b.type === 'img') return image(b.alt, b.file, b.full);
   if (b.type === 'tokens') return tokenTable(b.path);
   if (b.type === 'design') return designBlock(b.frame);
+  if (b.type === 'text-styles') return textStylesBlock(b.role, b.sample);
   if (b.type === 'ul' && b.items.every((i) => RULE.test(i)))
     return `<rules>${b.items.map((i) => {
       const [, type, rest] = RULE.exec(i);
