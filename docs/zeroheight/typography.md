@@ -10,7 +10,7 @@ Total Recall uses one typeface and fifteen text styles, in five roles: Display, 
 - **A text style is all or nothing.** It sets the font, size, line height, weight and letter spacing together. Apply the whole style, and never change its size or weight on its own. If no style fits, ask for a new one.
 - **The same names everywhere.** In Figma the styles sit in one folder per role (Headline, then Large, Medium and Small), and the code uses the same names.
 - **Colour comes separately.** A text style has no colour of its own: text takes its colour from the text colours on the [Colors](https://total-recall.zeroheight.com/styleguide/s/121484/p/919449) page.
-- **From the code.** The samples on this page are built in Figma from the code’s values, so they match what’s built.
+- **From the code.** The text styles on this page are the ones in the Figma library, built from the code’s values, so they match what’s built.
 
 ## Typeface
 
@@ -18,11 +18,9 @@ Source Sans Pro, an open-source sans serif with clear, open letters that stay re
 
 Total Recall uses two weights: Regular for running text and large display lines, Semibold for headings, titles and labels.
 
-{design Typography / Typeface}
-
 ## The type scale
 
-Every role has a Large, a Medium and a Small size. Next to each sample are its size and line height in px, and its weight.
+Every role has a Large, a Medium and a Small size. Each style below is drawn live, with its size, line height and weight.
 
 The sizes are px in Figma. In the product they follow the text size people set in their browser, so the whole scale grows when someone needs larger text (see Accessibility).
 
@@ -30,19 +28,19 @@ The sizes are px in Figma. In the product they follow the text size people set i
 
 The largest text, for short hero and marketing lines. Use it sparingly: at most once on a screen, and never inside a component.
 
-{design Typography / Display}
+{text-styles Display: Remember everything}
 
 ### Headline
 
 Page and section headings. Each page has one Headline Large, its main heading. Headline Medium and Small are for the sections below it.
 
-{design Typography / Headline}
+{text-styles Headline: Account settings}
 
 ### Title
 
 Headings inside components and smaller areas: cards, dialogs, side sheets, alerts and list groups. Components set their own title style: a dialog uses Title Large, an alert Title Small, and a card matches its title to its Size.
 
-{design Typography / Title}
+{text-styles Title: Billing details}
 
 ### Body
 
@@ -50,13 +48,13 @@ Running text and the text people read or type: paragraphs, descriptions, the val
 
 Fields and pickers match their Body style to their own Size: a medium text field shows its value in Body Medium.
 
-{design Typography / Body}
+{text-styles Body: Your plan renews on 1 March. We’ll email you a reminder a week before.}
 
 ### Label
 
 Short, emphasised text on controls: buttons, tabs, navigation links and the labels above fields. Keep it to a few words, as Label styles aren’t made for text that wraps. Controls match it to their own Size: a medium button uses Label Medium.
 
-{design Typography / Label}
+{text-styles Label: Save changes}
 
 ## Using the styles together
 

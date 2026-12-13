@@ -22,6 +22,7 @@ the file key, and pass `figma-use,figma-generate-library` as `skillNames`.
 ```sh
 node scripts/figma/build.mjs <Component>          # contract name or Figma name: Button, IconButton, "Split Button"
 node scripts/figma/build.mjs <Component> --only   # just this set; its nested sets are already in the file
+node scripts/figma/build.mjs --text-styles        # every text style and its variables, used by a component or not
 ```
 
 It writes `scripts/figma/out/<Component>/` (git-ignored):

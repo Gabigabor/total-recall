@@ -3,8 +3,10 @@
 // that build the component in Figma. Code is the source of truth; nothing here reads Figma.
 //
 //   node scripts/figma/build.mjs <Component> [--only]   e.g. Button, IconButton, "Split Button"
+//   node scripts/figma/build.mjs --text-styles          every text style, used by a component or not
 //
-// Writes scripts/figma/out/<Component>/ (git-ignored), to run in order with the use_figma tool:
+// Writes scripts/figma/out/<Component>/ (git-ignored; --text-styles: out/text-styles/, 01 and 02 only),
+// to run in order with the use_figma tool:
 //   01-variables-<n>.js        the variables the components need, with their alias chains (upsert)
 //   02-styles-icons.js         the text styles and icon components they need (upsert)
 //   03-component-<n>-<Name>.js one per component set, nested components first (updated in place)
@@ -18,7 +20,10 @@ import { fileURLToPath } from 'node:url';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const arg = process.argv[2];
-if (!arg) { console.error('Usage: node scripts/figma/build.mjs <Component>'); process.exit(1); }
+if (!arg) { console.error('Usage: node scripts/figma/build.mjs <Component> | --text-styles'); process.exit(1); }
+// --text-styles: every text style in the token JSON with its Typography variables, so the library
+// (and zeroheight's Typography page, which shows the library's text styles) has the whole scale.
+const ALL_TEXT_STYLES = arg === '--text-styles';
 
 const tokens = JSON.parse(fs.readFileSync(path.join(repo, 'packages/tokens/src/total-recall.tokens.json'), 'utf8'));
 const meta = tokens.$extensions['com.figma'];
@@ -37,14 +42,14 @@ for (const dir of fs.readdirSync(srcDir)) {
     contracts.set(c.name, c);
   }
 }
-const target = [...contracts.values()].find((c) => c.name === arg || c.figma?.componentSet === arg);
+const target = ALL_TEXT_STYLES ? { name: 'text-styles' } : [...contracts.values()].find((c) => c.name === arg || c.figma?.componentSet === arg);
 if (!target) { console.error(`No contract named "${arg}"`); process.exit(1); }
 const refOf = (r) => (typeof r === 'string' ? { component: r } : r);
 const nestedRefs = (c) => Object.entries(c.components ?? {}).map(([part, r]) => [part, refOf(r)]).filter(([, r]) => !r.overlay);
 
 // Nested components first, each once.
 const order = [];
-(function visit(c, trail) {
+if (!ALL_TEXT_STYLES) (function visit(c, trail) {
   if (trail.includes(c.name)) throw new Error(`Nested components loop: ${[...trail, c.name].join(' → ')}`);
   for (const [, r] of nestedRefs(c)) visit(contracts.get(r.component), [...trail, c.name]);
   if (!order.includes(c)) order.push(c);
@@ -70,8 +75,8 @@ const tokenPathFor = (c) => (t) => {
   return SEMANTIC.has(head) ? [head, ...rest] : [c.category, ...t.split('/')];
 };
 
-const usedTokens = new Set(['colors.surface.inverse', 'colors.surface.default']);
-const usedTextStyles = new Set();
+const usedTokens = new Set(ALL_TEXT_STYLES ? [] : ['colors.surface.inverse', 'colors.surface.default']);
+const usedTextStyles = new Set(ALL_TEXT_STYLES ? meta.textStyles.map((s) => s.name) : []);
 let variantCount = 0;
 for (const c of build) {
   if (!COLL[c.category]) { console.error(`Unknown category collection "${c.category}" in ${c.name}`); process.exit(1); }
@@ -215,7 +220,7 @@ build.forEach((c, i) => {
   };
   files.push(emit(`03-component-${i + 1}-${c.name}.js`, 'component.js', data));
 });
-files.push(emit('04-audit.js', 'audit.js', { componentSets: build.map(setName) }));
+if (build.length) files.push(emit('04-audit.js', 'audit.js', { componentSets: build.map(setName) }));
 
-console.log(`${target.name}: ${build.map((c) => c.name).join(' → ')}; ${variantCount} variants, ${vars.length} variables, ${styles.length} text styles, ${icons.length} icons.`);
+console.log(`${target.name}: ${build.map((c) => c.name).join(' → ') || 'no components'}; ${variantCount} variants, ${vars.length} variables, ${styles.length} text styles, ${icons.length} icons.`);
 for (const f of files) console.log(`  ${path.relative(repo, path.join(outDir, f))}`);

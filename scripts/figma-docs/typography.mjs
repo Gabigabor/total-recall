@@ -6,10 +6,10 @@
 //   node scripts/figma-docs/typography.mjs      ->  scripts/figma-docs/out/Typography.js
 //
 // Run the output with the Figma MCP use_figma tool on the Docs file (library.json docsFileKey).
-//   Typography / Typeface                                   the font, its weights and characters
-//   Typography / Display, Headline, Title, Body, Label      one row per size: sample and its values
 //   Typography / Hierarchy                                  the styles used together on one screen
 //   Typography / Do 1, Don't 1 … Do 4, Don't 4             the page's do's and don'ts (424 px)
+// The type scale itself isn't a picture: the page shows the Total Recall library's text styles live
+// ({text-styles <Role>} in typography.md; scripts/figma/build.mjs --text-styles builds them).
 // Every text style's font, size, line height, weight and letter spacing come from the token file
 // (Light; type is the same in both modes), and so do the colours. Re-running updates the frames in
 // place, found by name, so zeroheight's links stay. Code is the source of truth: nothing here reads Figma.
@@ -38,7 +38,6 @@ const colour = (v) => {
   return s.slice(1);
 };
 const WEIGHT = { 100: 'Thin', 200: 'ExtraLight', 300: 'Light', 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold', 900: 'Black' };
-const WEIGHT_LABEL = { 400: 'Regular', 600: 'Semibold', 700: 'Bold' };
 
 // The text styles, in the order of the token file: { 'Headline/Large': { family, size, lh, weight, ls } }.
 const ROLES = ['Display', 'Headline', 'Title', 'Body', 'Label'];
@@ -60,25 +59,6 @@ for (const role of ROLES)
   }
 const families = [...new Set(Object.values(styles).map((s) => s.family))];
 if (families.length !== 1) throw new Error(`figma-docs typography: expected one typeface, found ${families.join(', ')}`);
-const weights = [...new Set(Object.values(styles).map((s) => s.weight))].sort();
-// "48 / 56 px · Regular": size / line height, and the weight's name.
-const spec = (name) => {
-  const s = styles[name];
-  return `${s.size} / ${s.lh} px · ${WEIGHT_LABEL[s.weight] ?? s.weight}${s.ls ? ` · ${s.ls} px spacing` : ''}`;
-};
-
-// One sample line per role, short enough for one line at the largest size.
-const SAMPLES = {
-  Display: 'Remember everything',
-  Headline: 'Account settings',
-  Title: 'Billing details',
-  Body: 'Your plan renews on 1 March. We’ll email you a reminder a week before.',
-  Label: 'Save changes',
-};
-const roleFrames = ROLES.map((role) => ({
-  name: `Typography / ${role}`,
-  rows: SIZES.map((size) => ({ size, style: `${role}/${size}`, spec: spec(`${role}/${size}`), sample: SAMPLES[role] })),
-}));
 
 // The styles used together: one settings screen, each line tagged with its style.
 const hierarchy = [
@@ -110,7 +90,6 @@ const SPEC = {
   width: 848,
   ruleWidth: 424,
   family: families[0],
-  weights: weights.map((w) => ({ style: WEIGHT[w], label: `${WEIGHT_LABEL[w] ?? w} ${w}` })),
   styles,
   colours: {
     bg: colour('surface/default'),
@@ -121,7 +100,6 @@ const SPEC = {
     button: colour('primary/default'),
     onButton: colour('primary/on-primary'),
   },
-  roleFrames,
   hierarchy,
   rules,
 };
@@ -131,7 +109,6 @@ const SPEC = __SPEC__;
 let page = figma.root.children.find((p) => p.name === SPEC.page);
 if (!page) { page = figma.createPage(); page.name = SPEC.page; }
 await figma.setCurrentPageAsync(page);
-for (const w of SPEC.weights) await figma.loadFontAsync({ family: SPEC.family, style: w.style });
 for (const s of Object.values(SPEC.styles)) await figma.loadFontAsync({ family: s.family, style: s.style });
 
 const C = SPEC.colours;
@@ -145,14 +122,6 @@ const text = (str, name, color) => {
   t.fontSize = s.size;
   t.lineHeight = { unit: 'PIXELS', value: s.lh };
   t.letterSpacing = { unit: 'PIXELS', value: s.ls };
-  t.characters = str;
-  t.fills = [paint(color)];
-  return t;
-};
-const raw = (str, style, size, color) => {
-  const t = figma.createText();
-  t.fontName = { family: SPEC.family, style };
-  t.fontSize = size;
   t.characters = str;
   t.fills = [paint(color)];
   return t;
@@ -185,54 +154,6 @@ const frameFor = (name, width) => {
 const ids = {};
 let y = 0;
 const place = (frame) => { frame.x = 0; frame.y = y; y += frame.height + 80; ids[frame.name] = frame.id; };
-
-// Typeface
-{
-  const frame = frameFor('Typography / Typeface', SPEC.width);
-  frame.layoutMode = 'HORIZONTAL';
-  frame.counterAxisSizingMode = 'FIXED';
-  frame.primaryAxisSizingMode = 'FIXED';
-  frame.counterAxisAlignItems = 'CENTER';
-  frame.resize(SPEC.width, 10);
-  frame.layoutSizingVertical = 'HUG';
-  frame.paddingTop = frame.paddingBottom = frame.paddingLeft = frame.paddingRight = 32;
-  frame.itemSpacing = 40;
-  frame.appendChild(raw('Aa', 'Regular', 120, C.ink));
-  const info = stack('Details');
-  info.itemSpacing = 12;
-  fill(frame, info);
-  fill(info, raw(SPEC.family, 'SemiBold', 28, C.ink));
-  const w = stack('Weights', 'HORIZONTAL');
-  w.itemSpacing = 24;
-  for (const x of SPEC.weights) w.appendChild(raw(x.label, x.style, 18, C.ink));
-  info.appendChild(w);
-  for (const line of ['ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz áéíóöőúüű', '0123456789 !?&@%€$ ()[]']) fill(info, raw(line, 'Regular', 20, C.sub));
-  place(frame);
-}
-
-// One frame per role: a row per size, its values on the left and a sample on the right.
-for (const spec of SPEC.roleFrames) {
-  const frame = frameFor(spec.name, SPEC.width);
-  frame.paddingLeft = frame.paddingRight = 24;
-  spec.rows.forEach((r, i) => {
-    const row = stack(r.size, 'HORIZONTAL');
-    row.itemSpacing = 24;
-    row.paddingTop = row.paddingBottom = 20;
-    row.counterAxisAlignItems = 'CENTER';
-    if (i) { row.strokes = [paint(C.edge)]; row.strokeTopWeight = 1; row.strokeBottomWeight = row.strokeLeftWeight = row.strokeRightWeight = 0; }
-    fill(frame, row);
-    const meta = stack('Values');
-    meta.itemSpacing = 4;
-    meta.resize(160, 10);
-    meta.counterAxisSizingMode = 'FIXED';
-    meta.primaryAxisSizingMode = 'AUTO';
-    row.appendChild(meta);
-    fill(meta, text(r.size, 'Label/Medium', C.ink));
-    fill(meta, text(r.spec, 'Body/Small', C.sub));
-    fill(row, text(r.sample, r.style, C.ink));
-  });
-  place(frame);
-}
 
 // Hierarchy: a settings screen on the muted stage, each line tagged with its text style.
 {
@@ -333,5 +254,5 @@ const outDir = path.join(here, 'out');
 fs.mkdirSync(outDir, { recursive: true });
 const outPath = path.join(outDir, 'Typography.js');
 fs.writeFileSync(outPath, runtime.replace('__SPEC__', JSON.stringify(SPEC)).trim() + '\n');
-const names = ['Typeface', ...ROLES, 'Hierarchy', ...rules.map((r) => r.name.split(' / ')[1])];
+const names = ['Hierarchy', ...rules.map((r) => r.name.split(' / ')[1])];
 console.log(`Wrote ${path.relative(process.cwd(), outPath)}: ${names.length} frames (${names.join(', ')})`);
