@@ -10,7 +10,7 @@
 //   Colors / Primary, Accent 1, Accent 2, Error, Warning, Success, Info   the eight-colour scale
 //   Colors / Surfaces, Text, Borders                                       the neutrals
 //   Colors / States                                                        the interaction layers
-//   Colors / Do 1, Don't 1, Do 2, Don't 2                                  the page's do's and don'ts
+//   Colors / Do 1, Don't 1 … Do 4, Don't 4                                 the page's do's and don'ts
 // (424 px, like a component's rule frames; numbered per type in the order of colors.md).
 // The colours and their labels come from the token files (Light and Dark), not from the library:
 // the library publishes only the colours components use. Re-running updates the frames in place,
@@ -133,10 +133,26 @@ const pill = (fill, ink, text) => ({ e: 'pill', fill: L(fill), ink: L(ink), text
 const banner = (fill, ink, text, dot, dotInk) => ({ e: 'banner', fill: L(fill), ink: L(ink), text, ...(dot ? { dot: L(dot), dotInk: L(dotInk) } : {}) });
 const line = (ink, text, style = 'label') => ({ e: 'text', ink: L(ink), text, style });
 const dots = (...vs) => ({ e: 'dots', fills: vs.map(L) });
+// A text field: label, box (border colour and width), value, and an optional error message with icon.
+const field = (border, width, message) => ({
+  e: 'field', label: 'Email', value: 'anna@example', ink: L('surface/on-surface/default'), sub: L('surface/on-surface/subtle'),
+  bg: L('surface/default'), border: L(border), width,
+  ...(message ? { message, msgInk: L('semantic/error/default'), dot: L('semantic/error/default'), dotInk: L('semantic/error/on-error') } : {}),
+});
+// A list of orders with a status dot, and the status in words when labelled.
+const status = (labelled) => ({
+  e: 'status', ink: L('surface/on-surface/default'), sub: L('surface/on-surface/subtle'), edge: L('border/subtle'),
+  rows: [['Order 1024', 'Paid', 'semantic/success/default'], ['Order 1025', 'Pending', 'semantic/warning/default'], ['Order 1026', 'Failed', 'semantic/error/default']]
+    .map(([name, state, c]) => ({ name, state: labelled ? state : null, dot: L(c) })),
+});
 const rules = [
   ['Do 1', [pill('primary/default', 'primary/on-primary', 'Save changes'), banner('primary/subtle', 'primary/on-primary-subtle', 'Your plan renews on 1 March.')]],
   ["Don't 1", [pill('primary/default', 'semantic/error/default', 'Delete'), banner('primary/subtle', 'semantic/success/default', 'Changes saved.')]],
   ['Do 2', [banner('semantic/error/subtler', 'semantic/error/on-error-subtle', 'Payment failed. Check your card details.', 'semantic/error/default', 'semantic/error/on-error')]],
+  ['Do 3', [field('semantic/error/default', 2, 'Enter an email address with an @ and a domain.')]],
+  ["Don't 3", [field('semantic/error/default', 2)]],
+  ['Do 4', [status(true)]],
+  ["Don't 4", [status(false)]],
   ["Don't 2", [dots('semantic/error/default', 'semantic/warning/default', 'semantic/success/default'), line('semantic/success/default', 'Summer collection'), line('surface/on-surface/subtle', 'New colours for the season.', 'caption')]],
 ].map(([n, items]) => ({ name: `Colors / ${n}`, items }));
 const spec = { page: 'Colors', width: 848, ruleWidth: 424, stage: L('surface/muted'), card: L('surface/default'), edge: L('border/subtle'), modes: MODES, row: resolve(ROW), textStyles: lib.textStyles, frames, rules };
@@ -332,6 +348,66 @@ for (const spec of SPEC.rules) {
       t.textAutoResize = 'HEIGHT';
     } else if (it.e === 'text') {
       card.appendChild(text(it.text, it.style, it.ink));
+    } else if (it.e === 'field') {
+      const f = figma.createAutoLayout('VERTICAL');
+      f.name = 'Field';
+      f.fills = [];
+      f.itemSpacing = 6;
+      card.appendChild(f);
+      f.layoutSizingHorizontal = 'FILL';
+      f.appendChild(text(it.label, 'label', it.ink));
+      const input = box('Input');
+      input.paddingLeft = input.paddingRight = 12;
+      input.paddingTop = input.paddingBottom = 10;
+      input.cornerRadius = 8;
+      input.fills = [paint(it.bg)];
+      input.strokes = [paint(it.border)];
+      input.strokeWeight = it.width;
+      input.strokeAlign = 'INSIDE';
+      input.appendChild(text(it.value, 'caption', it.ink));
+      f.appendChild(input);
+      input.layoutSizingHorizontal = 'FILL';
+      if (it.message) {
+        const m = box('Message');
+        m.itemSpacing = 6;
+        m.counterAxisAlignItems = 'CENTER';
+        const d = box('Icon');
+        d.resize(16, 16);
+        d.primaryAxisSizingMode = d.counterAxisSizingMode = 'FIXED';
+        d.primaryAxisAlignItems = d.counterAxisAlignItems = 'CENTER';
+        d.cornerRadius = 8;
+        d.fills = [paint(it.dot)];
+        d.appendChild(text('!', 'caption', it.dotInk));
+        m.appendChild(d);
+        m.appendChild(text(it.message, 'caption', it.msgInk));
+        f.appendChild(m);
+      }
+    } else if (it.e === 'status') {
+      const list = figma.createAutoLayout('VERTICAL');
+      list.name = 'List';
+      list.fills = [];
+      list.itemSpacing = 0;
+      card.appendChild(list);
+      list.layoutSizingHorizontal = 'FILL';
+      it.rows.forEach((r, i) => {
+        const row = box(r.name);
+        row.paddingTop = row.paddingBottom = 10;
+        row.counterAxisAlignItems = 'CENTER';
+        row.primaryAxisAlignItems = 'SPACE_BETWEEN';
+        if (i) { row.strokes = [paint(it.edge)]; row.strokeTopWeight = 1; row.strokeBottomWeight = row.strokeLeftWeight = row.strokeRightWeight = 0; }
+        list.appendChild(row);
+        row.layoutSizingHorizontal = 'FILL';
+        row.appendChild(text(r.name, 'label', it.ink));
+        const st = box('Status');
+        st.itemSpacing = 6;
+        st.counterAxisAlignItems = 'CENTER';
+        const d = figma.createEllipse();
+        d.resize(10, 10);
+        d.fills = [paint(r.dot)];
+        st.appendChild(d);
+        if (r.state) st.appendChild(text(r.state, 'caption', it.sub));
+        row.appendChild(st);
+      });
     } else if (it.e === 'dots') {
       const r = box('Decoration');
       r.itemSpacing = 6;

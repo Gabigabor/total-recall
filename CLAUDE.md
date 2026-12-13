@@ -37,7 +37,7 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
   `out/` (git-ignored); `config.json` holds the zeroheight ids. Pages that aren't about a component
   (Introduction, Colors…) are `docs/zeroheight/<slug>.md`, built by `build-site-page.mjs <slug>`
   (a `{tokens <path>}` line becomes a live token table, a `Do:`/`Don’t:` list a do's and don'ts block,
-  `{design <frame>}` a Total Recall Docs frame). The Colors page's swatch frames are built in the Docs
+  `{design <frame>}` a Total Recall Docs frame, `{tab <name>}` starts a page tab). The Colors page's swatch frames are built in the Docs
   file by `scripts/figma-docs/colors.mjs` from the token files
   (`config.json` → `sitePages`; images uploaded once, `assets` keeps their path and sha256). It builds from `main` only (`--preview`
   for a look from a branch) and writes the commit into the Code tab, so the next sync knows what changed.

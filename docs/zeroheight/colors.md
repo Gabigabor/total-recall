@@ -2,6 +2,8 @@
 
 Every colour in Total Recall is named for its role: a main action, an error, a page background, a line of text. Each one has a Light and a Dark value, so a design changes theme without picking new colours.
 
+{tab Overview}
+
 ## How the colours work
 
 - **Pick by role, not by look.** Use the colour named for what the thing does. The shade behind a role can change, as primary could move from violet to another hue, and every design that uses the role follows.
@@ -144,13 +146,47 @@ The backdrop behind dialogs and modal side sheets is black at 50%, in both modes
 
 {design Colors / States}
 
-## Accessibility
-
-- **Text on a colour is checked.** Each On colour is white or near-black, whichever contrasts better with its group’s Default, and it must reach 4.5:1. The check runs on every change to the code.
-- **Text on surfaces is checked.** Default, Subtle and Brand text reach 4.5:1 on the Default, Subtle, Muted and Overlay surfaces, in both modes. This is checked on every change too.
-- **Muted text is the exception.** It falls short of 4.5:1 on some surfaces, so keep it for placeholders and helper text, never for anything people must read to get the task done.
+## Do’s and don’ts
 
 - Do: Use a colour’s own On colour for text and icons on it. {design Colors / Do 1}
 - Don’t: Put text in a semantic colour or a brand colour on a coloured background: the contrast isn’t checked there. {design Colors / Don't 1}
 - Do: Pair a semantic colour with words or an icon, so the meaning doesn’t rely on colour. {design Colors / Do 2}
 - Don’t: Use a semantic colour for decoration: people read meaning into red and green. {design Colors / Don't 2}
+
+{tab Accessibility}
+
+## Never rely on colour alone
+
+Colour can support a message, but it can never be the only way to tell it. About 1 in 12 men and 1 in 200 women see some colours differently, and anyone can miss a colour on a dim screen, in bright sunlight or on a black and white print. If the meaning disappears when the colour does, people miss it.
+
+Whenever colour means something, say it a second way too:
+
+- **Words:** a message, a label or a status name, such as “Failed” next to a red dot.
+- **An icon or a shape:** an error icon next to an error message, a check mark for done.
+- **Position or weight:** the selected tab is underlined, not only recoloured; a link in running text is underlined.
+
+Check a design by looking at it in greyscale: everything it says should still be clear.
+
+- Do: Show an error with a message and an icon, not only a red outline. {design Colors / Do 3}
+- Don’t: Mark an error with a red outline alone: people who don’t see the red miss the error. {design Colors / Don't 3}
+- Do: Give every status a name, such as Paid, Pending or Failed, next to its colour. {design Colors / Do 4}
+- Don’t: Show a status with a coloured dot alone: green, amber and red can look the same. {design Colors / Don't 4}
+
+## Contrast
+
+Text and the parts of a control people need to see must stand out from what is behind them. The levels follow WCAG, the web accessibility guidelines:
+
+- **Text:** at least 4.5:1 against its background. Large text (24 px and up, or 19 px and up in bold) needs 3:1.
+- **Controls, their states and meaningful icons:** at least 3:1 against what is next to them, such as a checkbox’s outline against the page. Use the Bold border where an outline is the only thing that shows a control.
+- **Disabled elements** don’t need to reach these levels, but they must still look disabled, and the reason they are disabled should be clear from the words around them.
+
+## Focus
+
+People who use a keyboard need to see where they are. Every interactive component shows the focus ring when it is reached with the keyboard. Never hide it, and never replace it with a colour change alone.
+
+## What the system checks for you
+
+- **Text on a colour is checked.** Each On colour is white or near-black, whichever contrasts better with its group’s Default, and it must reach 4.5:1. The check runs on every change to the code.
+- **Text on surfaces is checked.** Default, Subtle and Brand text reach 4.5:1 on the Default, Subtle, Muted and Overlay surfaces, in both modes. This is checked on every change too.
+- **Muted text is the exception.** It falls short of 4.5:1 on some surfaces, so keep it for placeholders and helper text, never for anything people must read to get the task done.
+- **Everything else is yours to check:** how colours are combined in a design, and whether each message also comes across without colour.

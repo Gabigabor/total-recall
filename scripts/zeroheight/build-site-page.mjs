@@ -22,6 +22,8 @@
 //   one token when the path names a token. Paths are checked against
 //   packages/tokens/zeroheight/total-recall.zeroheight.light.tokens.json. Translucent colours are left
 //   out (zeroheight draws them solid, docs/component-docs.md principle 12): describe them in words.
+// - "{tab Overview}" on its own line: everything after it, up to the next {tab …}, is one page tab.
+//   Once a page has a tab, every block after the introduction must be in one.
 // - A bullet list whose every item starts with "Do:", "Don't:" or "Caution:": a do's and don'ts block.
 //   An item ending in "{design <frame>}" shows that Docs frame as its image.
 // No dependencies.
@@ -127,6 +129,7 @@ for (const line of lines) {
   else if ((m = /^!\[([^\]]*)\]\(([^)\s]+)\)(\{full\})?$/.exec(t))) (flush(), blocks.push({ type: 'img', alt: m[1], file: m[2], full: !!m[3] }));
   else if ((m = /^\{tokens ([a-z0-9.-]+)\}$/.exec(t))) (flush(), blocks.push({ type: 'tokens', path: m[1] }));
   else if ((m = /^\{design (.+)\}$/.exec(t))) (flush(), blocks.push({ type: 'design', frame: m[1] }));
+  else if ((m = /^\{tab (.+)\}$/.exec(t))) (flush(), blocks.push({ type: 'tab', name: m[1] }));
   else if ((m = /^- (.+)$/.exec(t))) {
     if (para.length) flush();
     (list ??= []).push(m[1]);
@@ -142,6 +145,7 @@ const introIndex = blocks.findIndex((b) => b.type === 'p');
 if (introIndex !== 0) problems.push('the first block after the title must be a paragraph: the page introduction');
 
 const body = blocks.slice(1).map((b) => {
+  if (b.type === 'tab') return { tab: b.name };
   if (b.type === 'h') return `<heading level="${b.level}">${esc(b.text)}</heading>`;
   if (b.type === 'img') return image(b.alt, b.file, b.full);
   if (b.type === 'tokens') return tokenTable(b.path);
@@ -164,7 +168,19 @@ const body = blocks.slice(1).map((b) => {
 });
 if (problems.length) fail(`docs/zeroheight/${slug}.md:\n  - ${problems.join('\n  - ')}`);
 
-const xml = `<zh-doc><zh-intro><p>${md(blocks[0].text)}</p></zh-intro>${body.join('')}</zh-doc>\n`;
+// Group the blocks into tabs when the page has any.
+let content = '';
+if (body.some((b) => b?.tab)) {
+  if (!body[0]?.tab) problems.push('the page has tabs, so the first block after the introduction must be a {tab …} line');
+  let open = false;
+  for (const b of body) {
+    if (b?.tab) { content += `${open ? '</doc-tab>' : ''}<doc-tab name="${esc(b.tab)}">`; open = true; }
+    else content += b;
+  }
+  if (open) content += '</doc-tab>';
+} else content = body.join('');
+if (problems.length) fail(`docs/zeroheight/${slug}.md:\n  - ${problems.join('\n  - ')}`);
+const xml = `<zh-doc><zh-intro><p>${md(blocks[0].text)}</p></zh-intro>${content}</zh-doc>\n`;
 const outDir = path.join(here, 'out');
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, `${slug}.xml`), xml);
