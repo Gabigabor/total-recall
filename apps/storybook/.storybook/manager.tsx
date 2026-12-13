@@ -8,7 +8,7 @@ import { ContractPanel } from './contract/Panel';
 import { ADDON_ID as CONTRACT_ADDON_ID, PANEL_ID as CONTRACT_PANEL_ID } from './contract/shared';
 
 // Total Recall branding: the logo in the sidebar. The UI follows the OS colour scheme, and so does the
-// logo (its SVG switches ink with prefers-color-scheme). Paths are relative for GitHub Pages.
+// logo (its SVG switches the wordmark ink and the front card with prefers-color-scheme). Paths are relative for GitHub Pages.
 const dark = window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
 addons.setConfig({
   theme: create({
