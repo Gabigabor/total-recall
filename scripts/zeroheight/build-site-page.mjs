@@ -7,9 +7,25 @@
 //
 // The Markdown is a small subset: "# Title" (the page's name, not written), the first paragraph
 // (the page introduction), "## " and "### " headings, paragraphs, "- " bullets, **bold**, `code`,
-// [links](https://…) and images "![alt](repo/path.svg)". An image is uploaded to zeroheight once:
+// [links](https://…) and images "![alt](repo/path.svg)" (small, left-aligned; "![alt](repo/path.svg){full}"
+// spans the content column, for swatches and diagrams). An image is uploaded to zeroheight once:
 // config.json → assets[<repo path>] holds its upload path and the file's sha256, and the build
 // fails when the file has changed since, so it is uploaded again instead of going stale.
+//
+// More blocks:
+// - "{design Colors / Primary}" on its own line: a frame of the Total Recall Docs Figma file (built
+//   by scripts/figma-docs/, e.g. colors.mjs), by its zeroheight design id from
+//   out/<slug>.designs.json (git-ignored, written from the Zeroheight MCP get-designs), like the
+//   images of a component page.
+// - "{tokens colors.primary}" on its own line: a live token table (zeroheight's token set, the
+//   Light theme) with the tokens directly under that path, in the order of the token file, or that
+//   one token when the path names a token. Paths are checked against
+//   packages/tokens/zeroheight/total-recall.zeroheight.light.tokens.json. Translucent colours are left
+//   out (zeroheight draws them solid, docs/component-docs.md principle 12): describe them in words.
+// - "{tab Overview}" on its own line: everything after it, up to the next {tab …}, is one page tab.
+//   Once a page has a tab, every block after the introduction must be in one.
+// - A bullet list whose every item starts with "Do:", "Don't:" or "Caution:": a do's and don'ts block.
+//   An item ending in "{design <frame>}" shows that Docs frame as its image.
 // No dependencies.
 
 import fs from 'node:fs';
@@ -40,6 +56,24 @@ const srcPath = path.join(repo, 'docs/zeroheight', `${slug}.md`);
 if (!fs.existsSync(srcPath)) fail(`no docs/zeroheight/${slug}.md`);
 const lines = fs.readFileSync(srcPath, 'utf8').replace(/\r\n/g, '\n').split('\n');
 
+// The zeroheight token set (config.json → tokenSetId) is imported from the Light token file.
+const tokenFile = JSON.parse(fs.readFileSync(path.join(repo, 'packages/tokens/zeroheight/total-recall.zeroheight.light.tokens.json'), 'utf8'));
+const tokenAt = (dotted) => dotted.split('.').reduce((n, k) => (n && typeof n === 'object' ? n[k] : undefined), tokenFile);
+const resolve = (value, seen = 0) => {
+  const m = typeof value === 'string' && /^\{(.+)\}$/.exec(value);
+  if (!m || seen > 10) return value;
+  return resolve(tokenAt(m[1])?.$value, seen + 1);
+};
+const translucent = (token) => token.$type === 'color' && /^#[0-9a-f]{6}(?!ff)[0-9a-f]{2}$/i.test(String(resolve(token.$value)));
+const skipped = [];
+const designsPath = path.join(here, 'out', `${slug}.designs.json`);
+const designs = fs.existsSync(designsPath) ? JSON.parse(fs.readFileSync(designsPath, 'utf8')) : {};
+const designBlock = (frame) => {
+  const d = designs[frame];
+  if (!d?.version_id) return problems.push(`{design ${frame}}: no design id in out/${slug}.designs.json (build the frame, sync the Docs library in zeroheight, then get-designs)`), '';
+  return `<design-uploads preview-percent="11"><design version-id="${d.version_id}"/></design-uploads>`;
+};
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const md = (s) =>
   String(s)
@@ -53,15 +87,27 @@ const md = (s) =>
     .join('');
 
 const problems = [];
-const image = (alt, file) => {
+const image = (alt, file, full) => {
   const asset = config.assets?.[file];
   const abs = path.join(repo, file);
   if (!fs.existsSync(abs)) return problems.push(`image ${file} doesn't exist`), '';
   const sha256 = crypto.createHash('sha256').update(fs.readFileSync(abs)).digest('hex');
   if (!asset) return problems.push(`image ${file} isn't uploaded: upload it (upload-asset) and add { path, sha256: "${sha256}" } to config.json → assets`), '';
   if (asset.sha256 !== sha256) return problems.push(`image ${file} changed since it was uploaded: upload it again and update config.json → assets (sha256 "${sha256}")`), '';
+  if (full) return `<img src="${esc(asset.path)}" alt="${esc(alt)}" alignment="full" preview-percent="11" lightbox-enabled="false"/>`;
   return `<img src="${esc(asset.path)}" alt="${esc(alt)}" alignment="left" preview-percent="4" lightbox-enabled="false"/>`;
 };
+
+const tokenTable = (dotted) => {
+  const node = tokenAt(dotted);
+  if (!node || typeof node !== 'object') return problems.push(`{tokens ${dotted}}: no such token or group in the zeroheight token file`), '';
+  const rows = '$value' in node ? [[dotted, node]] : Object.entries(node).filter(([k, v]) => !k.startsWith('$') && v && typeof v === 'object' && '$value' in v).map(([k, v]) => [`${dotted}.${k}`, v]);
+  const shown = rows.filter(([p, t]) => (translucent(t) ? (skipped.push(p), false) : true));
+  if (!shown.length) return problems.push(`{tokens ${dotted}}: no tokens to show (only groups, or only translucent colours)`), '';
+  return `<tokens-management-v2 show-resolved-alias-values="true"><column name="Light"/>${shown.map(([p]) => `<token path="${esc(p)}" token-set-id="${config.tokenSetId}"/>`).join('')}</tokens-management-v2>`;
+};
+const RULE = /^(Do|Don’t|Don't|Caution):\s*(.+)$/;
+const ruleType = { Do: 'do', 'Don’t': 'dont', "Don't": 'dont', Caution: 'caution' };
 
 // Group lines into blocks: headings, images, bullet lists and paragraphs (blank lines separate).
 const blocks = [];
@@ -80,7 +126,10 @@ for (const line of lines) {
   if (!t) flush();
   else if ((m = /^# (.+)$/.exec(t))) (flush(), (title = m[1]));
   else if ((m = /^(#{2,3}) (.+)$/.exec(t))) (flush(), blocks.push({ type: 'h', level: m[1].length, text: m[2] }));
-  else if ((m = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(t))) (flush(), blocks.push({ type: 'img', alt: m[1], file: m[2] }));
+  else if ((m = /^!\[([^\]]*)\]\(([^)\s]+)\)(\{full\})?$/.exec(t))) (flush(), blocks.push({ type: 'img', alt: m[1], file: m[2], full: !!m[3] }));
+  else if ((m = /^\{tokens ([a-z0-9.-]+)\}$/.exec(t))) (flush(), blocks.push({ type: 'tokens', path: m[1] }));
+  else if ((m = /^\{design (.+)\}$/.exec(t))) (flush(), blocks.push({ type: 'design', frame: m[1] }));
+  else if ((m = /^\{tab (.+)\}$/.exec(t))) (flush(), blocks.push({ type: 'tab', name: m[1] }));
   else if ((m = /^- (.+)$/.exec(t))) {
     if (para.length) flush();
     (list ??= []).push(m[1]);
@@ -96,15 +145,44 @@ const introIndex = blocks.findIndex((b) => b.type === 'p');
 if (introIndex !== 0) problems.push('the first block after the title must be a paragraph: the page introduction');
 
 const body = blocks.slice(1).map((b) => {
+  if (b.type === 'tab') return { tab: b.name };
   if (b.type === 'h') return `<heading level="${b.level}">${esc(b.text)}</heading>`;
-  if (b.type === 'img') return image(b.alt, b.file);
+  if (b.type === 'img') return image(b.alt, b.file, b.full);
+  if (b.type === 'tokens') return tokenTable(b.path);
+  if (b.type === 'design') return designBlock(b.frame);
+  if (b.type === 'ul' && b.items.every((i) => RULE.test(i)))
+    return `<rules>${b.items.map((i) => {
+      const [, type, rest] = RULE.exec(i);
+      const m = /^(.*?)\s*\{design (.+)\}$/.exec(rest);
+      const text = m ? m[1] : rest;
+      let item = '';
+      if (m) {
+        const d = designs[m[2]];
+        if (d?.item_id) item = ` item-id="${d.item_id}"`;
+        else problems.push(`{design ${m[2]}}: no design id in out/${slug}.designs.json (build the frame, sync the Docs library in zeroheight, then get-designs)`);
+      }
+      return `<rule type="${ruleType[type]}"${item}>${md(text)}</rule>`;
+    }).join('')}</rules>`;
   if (b.type === 'ul') return `<ul>${b.items.map((i) => `<li>${md(i)}</li>`).join('')}</ul>`;
   return `<p>${md(b.text)}</p>`;
 });
 if (problems.length) fail(`docs/zeroheight/${slug}.md:\n  - ${problems.join('\n  - ')}`);
 
-const xml = `<zh-doc><zh-intro><p>${md(blocks[0].text)}</p></zh-intro>${body.join('')}</zh-doc>\n`;
+// Group the blocks into tabs when the page has any.
+let content = '';
+if (body.some((b) => b?.tab)) {
+  if (!body[0]?.tab) problems.push('the page has tabs, so the first block after the introduction must be a {tab …} line');
+  let open = false;
+  for (const b of body) {
+    if (b?.tab) { content += `${open ? '</doc-tab>' : ''}<doc-tab name="${esc(b.tab)}">`; open = true; }
+    else content += b;
+  }
+  if (open) content += '</doc-tab>';
+} else content = body.join('');
+if (problems.length) fail(`docs/zeroheight/${slug}.md:\n  - ${problems.join('\n  - ')}`);
+const xml = `<zh-doc><zh-intro><p>${md(blocks[0].text)}</p></zh-intro>${content}</zh-doc>\n`;
 const outDir = path.join(here, 'out');
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, `${slug}.xml`), xml);
+if (skipped.length) console.log(`Left out of token tables (translucent, zeroheight draws them solid): ${skipped.join(', ')}`);
 console.log(`Wrote scripts/zeroheight/out/${slug}.xml ("${title}", page ${config.sitePages[slug]}, ${blocks.length} blocks${preview ? ', preview' : `, from ${git('rev-parse', '--short', 'HEAD')}`})`);

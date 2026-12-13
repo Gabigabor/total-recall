@@ -131,7 +131,13 @@ node scripts/zeroheight/build-site-page.mjs <slug>
 - An image is uploaded once: `config.json` → `assets` holds its upload path and sha256. When the
   build says an image is missing or changed, `upload-asset` it (`type: "image"`, base64 of the
   file) and write the returned path and the sha256 the build printed into `assets` (a repo change,
-  step 7).
+  step 7). zeroheight cleans uploaded SVGs (drops comments and some attributes), so to check an
+  upload, compare its colours and texts with the file (`get-page-asset`), not its bytes.
+- A `{design <frame>}` line is a Total Recall Docs frame, like a component's images. The Colors
+  page's swatches are `Colors / …` frames: after a colour change (`packages/tokens/` changed since the
+  last sync), run `node scripts/figma-docs/colors.mjs` and `out/Colors.js` with `use_figma` on the Docs
+  file (step 3), ask for the Docs library sync, then write `out/colors.designs.json` from
+  `get-designs` (`search: "Colors /"`, step 4).
 - Read the live page (`get-page`, editor), compare it block by block with `out/<slug>.xml` and
   `edit-page` only what differs, keeping block ids. Nothing differs: say it's current.
 - A new site page: `create-page` in the category the user names, then add its id to

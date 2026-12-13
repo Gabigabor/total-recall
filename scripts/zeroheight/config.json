@@ -8,7 +8,8 @@
     "IconButton": 9297982
   },
   "sitePages": {
-    "introduction": 5901224
+    "introduction": 5901224,
+    "colors": 5901222
   },
   "assets": {
     "apps/storybook/public/total-recall-logo-on-light.svg": {
