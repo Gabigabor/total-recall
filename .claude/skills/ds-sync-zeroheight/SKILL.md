@@ -137,7 +137,9 @@ node scripts/zeroheight/build-site-page.mjs <slug>
   page's swatches are `Colors / …` frames: after a colour change (`packages/tokens/` changed since the
   last sync), run `node scripts/figma-docs/colors.mjs` and `out/Colors.js` with `use_figma` on the Docs
   file (step 3), ask for the Docs library sync, then write `out/colors.designs.json` from
-  `get-designs` (`search: "Colors /"`, step 4).
+  `get-designs` (`search: "Colors /"`, step 4). The Typography page's samples are `Typography / …`
+  frames, the same way: after a text style change, `node scripts/figma-docs/typography.mjs`, then
+  `out/Typography.js`, the Docs library sync and `out/typography.designs.json` (`search: "Typography /"`).
 - Read the live page (`get-page`, editor), compare it block by block with `out/<slug>.xml` and
   `edit-page` only what differs, keeping block ids. Nothing differs: say it's current.
 - A new site page: `create-page` in the category the user names, then add its id to

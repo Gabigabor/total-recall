@@ -9,7 +9,8 @@
   },
   "sitePages": {
     "introduction": 5901224,
-    "colors": 5901222
+    "colors": 5901222,
+    "typography": 5901223
   },
   "assets": {
     "apps/storybook/public/total-recall-logo-on-light.svg": {
