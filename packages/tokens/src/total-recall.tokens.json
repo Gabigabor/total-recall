@@ -8779,7 +8779,7 @@
       "default": {
         "$type": "color",
         "$value": "{primitives.color.neutral.300}",
-        "$description": "Standard border width (0.0625rem, 1px) for inputs, cards and dividers. Pair with a border/* colour.",
+        "$description": "Standard border colour for inputs, cards and dividers.",
         "$extensions": {
           "com.figma": {
             "collection": "Colors",
@@ -8799,7 +8799,7 @@
       "strong": {
         "$type": "color",
         "$value": "{primitives.color.neutral.400}",
-        "$description": "Emphasised border width (0.125rem, 2px) for focus rings and selected outlines.",
+        "$description": "Emphasised border colour, for borders that need more contrast than border/default.",
         "$extensions": {
           "com.figma": {
             "collection": "Colors",

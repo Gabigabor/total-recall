@@ -35,7 +35,8 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
   zeroheight page (editor XML: Usage, Content, Code, Accessibility; the Tokens tab is hidden for now) from the docs file, the
   contract, the stories and `out/<Name>.designs.json` (the Docs frames' zeroheight design ids) into
   `out/` (git-ignored); `config.json` holds the zeroheight ids. Pages that aren't about a component
-  (Introduction…) are `docs/zeroheight/<slug>.md`, built by `build-site-page.mjs <slug>`
+  (Introduction, Colors…) are `docs/zeroheight/<slug>.md`, built by `build-site-page.mjs <slug>`
+  (a `{tokens <path>}` line becomes a live token table, a `Do:`/`Don’t:` list a do's and don'ts block)
   (`config.json` → `sitePages`; images uploaded once, `assets` keeps their path and sha256). It builds from `main` only (`--preview`
   for a look from a branch) and writes the commit into the Code tab, so the next sync knows what changed.
 - `apps/storybook/public/`: the logo. `total-recall-logo.svg` follows the viewer's colour scheme (the Storybook
