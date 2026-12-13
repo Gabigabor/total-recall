@@ -39,8 +39,8 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
   (a `{tokens <path>}` line becomes a live token table, a `Do:`/`Don’t:` list a do's and don'ts block,
   `{design <frame>}` a Total Recall Docs frame, `{tab <name>}` starts a page tab). The Colors page's swatch frames are built in the Docs
   file by `scripts/figma-docs/colors.mjs` from the token files, while the Typography page
-  shows the Total Recall library's text styles live (`{text-styles <Role>}`; all 15 are built by
-  `scripts/figma/build.mjs --text-styles`) and only its example and do/don't frames come from
+  shows the Total Recall library's text styles live (`{text-styles <Role>}`; all 15, and a "Text styles" page that uses each
+  one so zeroheight lists them, are built by `scripts/figma/build.mjs --text-styles`) and only its example and do/don't frames come from
   `scripts/figma-docs/typography.mjs`
   (`config.json` → `sitePages`; images uploaded once, `assets` keeps their path and sha256). It builds from `main` only (`--preview`
   for a look from a branch) and writes the commit into the Code tab, so the next sync knows what changed.

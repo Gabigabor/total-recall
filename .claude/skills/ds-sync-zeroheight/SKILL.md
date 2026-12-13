@@ -140,8 +140,9 @@ node scripts/zeroheight/build-site-page.mjs <slug>
   `get-designs` (`search: "Colors /"`, step 4). The Typography page's example and do's and don'ts are
   `Typography / …` frames, the same way (`node scripts/figma-docs/typography.mjs`, `search: "Typography /"`).
   Its type scale is a `{text-styles <Role>}` line: the Total Recall library's text styles, drawn live.
-  After a text style change, run `node scripts/figma/build.mjs --text-styles` and its two scripts on
-  the Total Recall file, ask the user to publish the library and sync it in zeroheight, then add the
+  After a text style change, run `node scripts/figma/build.mjs --text-styles` and its three scripts on
+  the Total Recall file (the third builds the "Text styles" page: zeroheight lists only text styles
+  that something in the file uses), ask the user to publish the library and sync it in zeroheight, then add the
   styles to `out/typography.designs.json` from `get-designs` (`libraryUid: "v6m6whiSZfEy1w948JjJBr"`,
   `kind: "text_style"`), keyed by style name (`"Headline/Large"`).
 - Read the live page (`get-page`, editor), compare it block by block with `out/<slug>.xml` and

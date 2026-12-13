@@ -3,7 +3,8 @@
 // that build the component in Figma. Code is the source of truth; nothing here reads Figma.
 //
 //   node scripts/figma/build.mjs <Component> [--only]   e.g. Button, IconButton, "Split Button"
-//   node scripts/figma/build.mjs --text-styles          every text style, used by a component or not
+//   node scripts/figma/build.mjs --text-styles          every text style, used by a component or not, and
+//                                                       a "Text styles" page that uses each (03-text-styles-page.js)
 //
 // Writes scripts/figma/out/<Component>/ (git-ignored; --text-styles: out/text-styles/, 01 and 02 only),
 // to run in order with the use_figma tool:
@@ -75,7 +76,7 @@ const tokenPathFor = (c) => (t) => {
   return SEMANTIC.has(head) ? [head, ...rest] : [c.category, ...t.split('/')];
 };
 
-const usedTokens = new Set(ALL_TEXT_STYLES ? [] : ['colors.surface.inverse', 'colors.surface.default']);
+const usedTokens = new Set(ALL_TEXT_STYLES ? ['colors.surface.default', 'colors.surface.on-surface.default'] : ['colors.surface.inverse', 'colors.surface.default']);
 const usedTextStyles = new Set(ALL_TEXT_STYLES ? meta.textStyles.map((s) => s.name) : []);
 let variantCount = 0;
 for (const c of build) {
@@ -220,6 +221,15 @@ build.forEach((c, i) => {
   };
   files.push(emit(`03-component-${i + 1}-${c.name}.js`, 'component.js', data));
 });
+// --text-styles: a "Text styles" page with every style applied (zeroheight lists only styles in use).
+const SAMPLE = { Display: 'Remember everything', Headline: 'Account settings', Title: 'Billing details', Body: 'Your plan renews on 1 March.', Label: 'Save changes' };
+if (ALL_TEXT_STYLES)
+  files.push(emit('03-text-styles-page.js', 'text-styles-page.js', {
+    width: 848,
+    background: 'surface/default',
+    ink: 'surface/on-surface/default',
+    styles: meta.textStyles.map((s) => ({ name: s.name, sample: SAMPLE[s.name.split('/')[0]] ?? 'The quick brown fox' })),
+  }));
 if (build.length) files.push(emit('04-audit.js', 'audit.js', { componentSets: build.map(setName) }));
 
 console.log(`${target.name}: ${build.map((c) => c.name).join(' → ') || 'no components'}; ${variantCount} variants, ${vars.length} variables, ${styles.length} text styles, ${icons.length} icons.`);
