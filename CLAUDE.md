@@ -38,6 +38,9 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
   (Introduction…) are `docs/zeroheight/<slug>.md`, built by `build-site-page.mjs <slug>`
   (`config.json` → `sitePages`; images uploaded once, `assets` keeps their path and sha256). It builds from `main` only (`--preview`
   for a look from a branch) and writes the commit into the Code tab, so the next sync knows what changed.
+- `apps/storybook/public/`: the logo. `total-recall-logo.svg` follows the viewer's colour scheme (the Storybook
+  sidebar); `-on-light.svg` and `-on-dark.svg` have fixed colours, for backgrounds that don't follow it
+  (zeroheight is light). Edit only the first: `pnpm brand` generates the other two, `pnpm check` checks them.
 - `apps/storybook/.storybook`: Storybook 10 config; the Tokens tab (`token-inspector/`); the
   Contract section of Docs pages and the Contract tab (`contract/`), both drawn from contracts.
 - `packages/tokens/src/Tokens.stories.tsx`: the Foundation/Tokens pages (one per collection).
