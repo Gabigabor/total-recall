@@ -15,6 +15,50 @@
     "apps/storybook/public/total-recall-logo-on-light.svg": {
       "path": "/uploads/Y1Q_Ka1UuaXxfLdYgWt-aw.svg",
       "sha256": "7d9a45ea86e482c50bc8f68ef7efc7b87f7f8a894eaefd03fd59a7eaad40c557"
+    },
+    "docs/zeroheight/images/colors-primary.svg": {
+      "path": "/uploads/3aQ86f0XyeHGUXsA8ip1qw.svg",
+      "sha256": "7108312e293eb1ea8ebc42dc437eb7a0226368b2ff35ba6bb49a33386a83ed67"
+    },
+    "docs/zeroheight/images/colors-accent-1.svg": {
+      "path": "/uploads/RHtbceywP7F21n5tgJeX_w.svg",
+      "sha256": "271b280d713c7ac7104e7090dafe82a6268dc2af51aaffeebe96a5a1deb45a12"
+    },
+    "docs/zeroheight/images/colors-accent-2.svg": {
+      "path": "/uploads/eH297B4ZV2A4Ve8E3B2Mvg.svg",
+      "sha256": "b915f4b6a9fec0be33dcf4ad1d731565263ebb1746ad54b97708a2c580ce0d80"
+    },
+    "docs/zeroheight/images/colors-error.svg": {
+      "path": "/uploads/hUKPe50IezW4AbNky0R5Cw.svg",
+      "sha256": "f058f5557bb5aa594dbb59530b59cf7f16f6ee57ee8b8db40c355726e8c1ea00"
+    },
+    "docs/zeroheight/images/colors-warning.svg": {
+      "path": "/uploads/UYCWDDMbAJUOJxj6lUZyXw.svg",
+      "sha256": "9c85b1585dc4a1303eb2d75a1b1ec386d9a60dad855a81bcbe0a431c9e96f8fc"
+    },
+    "docs/zeroheight/images/colors-success.svg": {
+      "path": "/uploads/yN6YbSC-yvZuW3E-x7eQKA.svg",
+      "sha256": "9d69e09ac7a617d619d2ebc843e52c30350fe36ad388f71000f3bac3f42a0de5"
+    },
+    "docs/zeroheight/images/colors-info.svg": {
+      "path": "/uploads/HsTfjSEzCZPdHtKNoSe4ag.svg",
+      "sha256": "393857631634723c5d9e546d76f6221689fbcb2856e53cfa22ffd63640595c07"
+    },
+    "docs/zeroheight/images/colors-surfaces.svg": {
+      "path": "/uploads/jBbxJZ9q-3arRqz2cQqVlg.svg",
+      "sha256": "59e5eeab792f5fd674d9edeba0a29126c65fd5b87fe90ef3f8e3e08f458befb8"
+    },
+    "docs/zeroheight/images/colors-text.svg": {
+      "path": "/uploads/hfmiYZZ1SM0K_rAjQe0SIw.svg",
+      "sha256": "a946d1ca610f06b0cc647249341fe2913b507ee19ff2bd26ddf7cab1c047f07d"
+    },
+    "docs/zeroheight/images/colors-borders.svg": {
+      "path": "/uploads/d8Cc5pceDvP_SYX1CkcmBg.svg",
+      "sha256": "eef308fd3d09bd2d4fc7a1359a893f16fd38c84b12b59378858cfa34f3a66676"
+    },
+    "docs/zeroheight/images/colors-states.svg": {
+      "path": "/uploads/GPB6LexdBEcqKU_PQI7f0Q.svg",
+      "sha256": "b5dfa11c9fc8251036c32fa5c5da168c7b00b8b8ca8073a9bcbd57205352a300"
     }
   }
 }

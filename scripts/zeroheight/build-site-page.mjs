@@ -7,7 +7,8 @@
 //
 // The Markdown is a small subset: "# Title" (the page's name, not written), the first paragraph
 // (the page introduction), "## " and "### " headings, paragraphs, "- " bullets, **bold**, `code`,
-// [links](https://…) and images "![alt](repo/path.svg)". An image is uploaded to zeroheight once:
+// [links](https://…) and images "![alt](repo/path.svg)" (small, left-aligned; "![alt](repo/path.svg){full}"
+// spans the content column, for swatches and diagrams). An image is uploaded to zeroheight once:
 // config.json → assets[<repo path>] holds its upload path and the file's sha256, and the build
 // fails when the file has changed since, so it is uploaded again instead of going stale.
 //
@@ -72,13 +73,14 @@ const md = (s) =>
     .join('');
 
 const problems = [];
-const image = (alt, file) => {
+const image = (alt, file, full) => {
   const asset = config.assets?.[file];
   const abs = path.join(repo, file);
   if (!fs.existsSync(abs)) return problems.push(`image ${file} doesn't exist`), '';
   const sha256 = crypto.createHash('sha256').update(fs.readFileSync(abs)).digest('hex');
   if (!asset) return problems.push(`image ${file} isn't uploaded: upload it (upload-asset) and add { path, sha256: "${sha256}" } to config.json → assets`), '';
   if (asset.sha256 !== sha256) return problems.push(`image ${file} changed since it was uploaded: upload it again and update config.json → assets (sha256 "${sha256}")`), '';
+  if (full) return `<img src="${esc(asset.path)}" alt="${esc(alt)}" alignment="full" preview-percent="11" lightbox-enabled="false"/>`;
   return `<img src="${esc(asset.path)}" alt="${esc(alt)}" alignment="left" preview-percent="4" lightbox-enabled="false"/>`;
 };
 
@@ -110,7 +112,7 @@ for (const line of lines) {
   if (!t) flush();
   else if ((m = /^# (.+)$/.exec(t))) (flush(), (title = m[1]));
   else if ((m = /^(#{2,3}) (.+)$/.exec(t))) (flush(), blocks.push({ type: 'h', level: m[1].length, text: m[2] }));
-  else if ((m = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(t))) (flush(), blocks.push({ type: 'img', alt: m[1], file: m[2] }));
+  else if ((m = /^!\[([^\]]*)\]\(([^)\s]+)\)(\{full\})?$/.exec(t))) (flush(), blocks.push({ type: 'img', alt: m[1], file: m[2], full: !!m[3] }));
   else if ((m = /^\{tokens ([a-z0-9.-]+)\}$/.exec(t))) (flush(), blocks.push({ type: 'tokens', path: m[1] }));
   else if ((m = /^- (.+)$/.exec(t))) {
     if (para.length) flush();
@@ -128,7 +130,7 @@ if (introIndex !== 0) problems.push('the first block after the title must be a p
 
 const body = blocks.slice(1).map((b) => {
   if (b.type === 'h') return `<heading level="${b.level}">${esc(b.text)}</heading>`;
-  if (b.type === 'img') return image(b.alt, b.file);
+  if (b.type === 'img') return image(b.alt, b.file, b.full);
   if (b.type === 'tokens') return tokenTable(b.path);
   if (b.type === 'ul' && b.items.every((i) => RULE.test(i)))
     return `<rules>${b.items.map((i) => { const [, type, text] = RULE.exec(i); return `<rule type="${ruleType[type]}">${md(text)}</rule>`; }).join('')}</rules>`;

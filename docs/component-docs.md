@@ -32,7 +32,9 @@ These decide what goes on a component page and how. Change this list first when 
    pages that aren't about a component (Introduction…) are written in `docs/zeroheight/<slug>.md`
    and built by `scripts/zeroheight/build-site-page.mjs`, their images uploaded once and checked
    by hash, their token tables (`{tokens <path>}`) live from the token set and checked against the
-   token file. Fix the source and regenerate. A layout tweak made in
+   token file. The Colors page shows swatches instead (`pnpm zeroheight:swatches` draws them from
+   the token files, Light and Dark, `pnpm check` keeps them current): its readers need the colours,
+   not the token names. Fix the source and regenerate. A layout tweak made in
    zeroheight (an embed's height, say) is copied into the generator, so the next run keeps it.
 
 **Audience and language**
