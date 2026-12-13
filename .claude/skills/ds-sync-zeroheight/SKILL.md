@@ -18,6 +18,7 @@ Total Recall Docs Figma frames, which are generated from the contract too. Follo
 | Component pages | `config.json` → `pages` (component name → zeroheight page id), in category `componentsCategoryId` |
 | Docs Figma file | Total Recall Docs, `4UiSw2aCPvoKNVofcXczzX` (`scripts/figma-docs/library.json` → `docsFileKey`) |
 | Page builder | `node scripts/zeroheight/build-page.mjs <Name>` → `scripts/zeroheight/out/<Name>.xml` |
+| Site pages | `docs/zeroheight/<slug>.md` (Introduction…), `config.json` → `sitePages`; built by `node scripts/zeroheight/build-site-page.mjs <slug>` |
 | Frame builder | `node scripts/figma-docs/build.mjs <Name>` → `scripts/figma-docs/out/<Name>.js` |
 
 Tools: the Zeroheight MCP (`get-page`, `edit-page`, `create-page`, `get-designs`), the Figma MCP
@@ -39,8 +40,10 @@ disagree, and that is fixed in the repo first.
 ## 2. Decide what to sync
 
 - **Named components**: what the user asked for.
-- **"Everything"**: every component with a `<Name>.docs.md`. A component without one has no page:
-  say which ones, don't write a docs.md unasked (writing one is its own task, reviewed by design).
+- **"Everything"**: every component with a `<Name>.docs.md`, and every site page in
+  `config.json` → `sitePages`. A component without a docs.md has no page: say which ones, don't
+  write a docs.md unasked (writing one is its own task, reviewed by design).
+- **Site pages** (step 5b) have no commit marker: build them and compare with the live page.
 
 For each component with a page, read it (`get-page`, `format: "editor"`) and find the commit it was
 built from: the Code tab's callout says `at commit <sha> on main`. Then:
@@ -114,6 +117,25 @@ Keep what an editor set in zeroheight that the generator doesn't write: table `c
 (a repo change, see step 7). On a version conflict, read the page again and redo the edits.
 
 The Tokens tab stays hidden (`TOKENS_TAB` in `build-page.mjs`, principle 12).
+
+## 5b. Site pages
+
+Pages that aren't about one component (Introduction…) are written in `docs/zeroheight/<slug>.md`:
+a small Markdown (the first paragraph is the page introduction; headings, paragraphs, bullets,
+bold, links, images from the repo). Their text changes through pull requests like any docs.md.
+
+```sh
+node scripts/zeroheight/build-site-page.mjs <slug>
+```
+
+- An image is uploaded once: `config.json` → `assets` holds its upload path and sha256. When the
+  build says an image is missing or changed, `upload-asset` it (`type: "image"`, base64 of the
+  file) and write the returned path and the sha256 the build printed into `assets` (a repo change,
+  step 7).
+- Read the live page (`get-page`, editor), compare it block by block with `out/<slug>.xml` and
+  `edit-page` only what differs, keeping block ids. Nothing differs: say it's current.
+- A new site page: `create-page` in the category the user names, then add its id to
+  `config.json` → `sitePages` (step 7).
 
 ## 6. Check
 

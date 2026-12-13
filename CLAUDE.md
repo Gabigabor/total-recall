@@ -34,7 +34,9 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
 - `scripts/zeroheight/`: `build-page.mjs <Name>` (`pnpm zeroheight:page <Name>`) builds the component's
   zeroheight page (editor XML: Usage, Content, Code, Accessibility; the Tokens tab is hidden for now) from the docs file, the
   contract, the stories and `out/<Name>.designs.json` (the Docs frames' zeroheight design ids) into
-  `out/` (git-ignored); `config.json` holds the zeroheight ids. It builds from `main` only (`--preview`
+  `out/` (git-ignored); `config.json` holds the zeroheight ids. Pages that aren't about a component
+  (Introduction…) are `docs/zeroheight/<slug>.md`, built by `build-site-page.mjs <slug>`
+  (`config.json` → `sitePages`; images uploaded once, `assets` keeps their path and sha256). It builds from `main` only (`--preview`
   for a look from a branch) and writes the commit into the Code tab, so the next sync knows what changed.
 - `apps/storybook/.storybook`: Storybook 10 config; the Tokens tab (`token-inspector/`); the
   Contract section of Docs pages and the Contract tab (`contract/`), both drawn from contracts.
@@ -104,6 +106,10 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
 - Every contract, story file and Docs page follows `docs/storybook-conventions.md` (Button is
   the reference implementation). Change that file first when a convention changes.
 - Never rename or delete a token, icon name, prop or variant without asking: both are breaking changes.
+- As little manual work as possible: building and maintaining the system should need people only
+  to decide and review. Prefer generating and checking over hand edits in Figma or zeroheight;
+  a step that has to stay manual is listed in `docs/processes.md` ("Done by hand") and the tool
+  that leaves it says so.
 - The Figma file is [Total Recall](https://www.figma.com/design/v6m6whiSZfEy1w948JjJBr/Total-Recall)
   (file key `v6m6whiSZfEy1w948JjJBr`); `ds-sync-figma` builds into it.
 - Figma is on the Professional plan: no Variables REST API, no Code Connect. Figma writes go

@@ -28,7 +28,10 @@ These decide what goes on a component page and how. Change this list first when 
    behaviour sections describe what the component does, guidance describes how to use what
    exists. `pnpm contracts` checks the names (props, values, icon slots, parts, related
    components, stories) against the contract.
-4. **Nothing by hand in zeroheight.** Fix the source and regenerate. A layout tweak made in
+4. **Nothing by hand in zeroheight.** Fix the source and regenerate. This holds for every page:
+   pages that aren't about a component (Introduction…) are written in `docs/zeroheight/<slug>.md`
+   and built by `scripts/zeroheight/build-site-page.mjs`, their images uploaded once and checked
+   by hash. Fix the source and regenerate. A layout tweak made in
    zeroheight (an embed's height, say) is copied into the generator, so the next run keeps it.
 
 **Audience and language**
