@@ -7,11 +7,11 @@ Every colour in Total Recall is named for its role: a main action, an error, a p
 - **Pick by role, not by look.** Use the colour named for what the thing does. The shade behind a role can change, as primary could move from violet to another hue, and every design that uses the role follows.
 - **Every background has its text colour.** Text and icons on a colour use the text colour made for it, which is chosen and checked for contrast. You never have to judge contrast by eye.
 - **Light and Dark.** Every swatch on this page shows both themes. The “Aa” on a swatch is drawn in the text colour that belongs on it.
-- **From the code.** The swatches are drawn from the code’s colour values, so they match what’s built.
+- **From the code.** The swatches are built in Figma from the code’s colour values, so they match what’s built.
 
 ## The colour scale
 
-Primary, both accents and the four status colours share one scale of eight colours. Each step has the same job in every group, so once you know the scale, you know every group.
+All colour scales share the same eight steps. Each step has the same job in every scale, so once you know one scale, you know them all.
 
 ### Default
 
@@ -45,7 +45,7 @@ Primary is the main colour of the system, violet today. It marks the most import
 
 Brand-coloured text on page backgrounds, such as a highlight or a price, uses the Brand text colour (under Neutrals), not a primary shade. It comes from the same palette as primary, in the shade that stays readable on every background.
 
-![Primary colours, Light and Dark](docs/zeroheight/images/colors-primary.svg){full}
+{design Colors / Primary}
 
 ## Secondary colors
 
@@ -55,41 +55,41 @@ Two accent colours add emphasis next to primary, never in its place: the main ac
 
 Indigo, for secondary emphasis: links, badges and highlights that should stand out, but less than primary.
 
-![Accent 1 colours, Light and Dark](docs/zeroheight/images/colors-accent-1.svg){full}
+{design Colors / Accent 1}
 
 ### Accent 2
 
-Rose, for promotions, sale badges and decorative highlights. It is not a status colour: for an error use Error, even where the two look alike.
+Rose, for promotions, sale badges and decorative highlights. It is not a semantic colour: for an error use Error, even where the two look alike.
 
-![Accent 2 colours, Light and Dark](docs/zeroheight/images/colors-accent-2.svg){full}
+{design Colors / Accent 2}
 
-## Status colors
+## Semantic colors
 
-Status colours carry meaning: something went wrong, needs attention, worked, or is worth knowing. Use them only for that meaning, never as decoration, and always with words or an icon, so the message doesn’t depend on colour alone. Each follows the colour scale above.
+Semantic colours carry meaning: something went wrong, needs attention, worked, or is worth knowing. Use them only for that meaning, never as decoration, and always with words or an icon, so the message doesn’t depend on colour alone. Each follows the colour scale above.
 
 ### Error
 
 For errors, and for actions that destroy something, such as deleting. Its Default is one shade darker than the other groups’, so white text on it stays readable.
 
-![Error colours, Light and Dark](docs/zeroheight/images/colors-error.svg){full}
+{design Colors / Error}
 
 ### Warning
 
 For warnings: something needs attention or care before going on.
 
-![Warning colours, Light and Dark](docs/zeroheight/images/colors-warning.svg){full}
+{design Colors / Warning}
 
 ### Success
 
 For success: something is done or confirmed.
 
-![Success colours, Light and Dark](docs/zeroheight/images/colors-success.svg){full}
+{design Colors / Success}
 
 ### Info
 
 For neutral information and notices. The focus ring is blue too, but it has its own colour: never use Info to show focus.
 
-![Info colours, Light and Dark](docs/zeroheight/images/colors-info.svg){full}
+{design Colors / Info}
 
 ## Neutrals
 
@@ -106,7 +106,7 @@ Backgrounds, from the page itself to the panels on top of it. Text and icons on 
 - **Overlay:** panels that open over the page: dialogs, side sheets, popovers and menus.
 - **Inverse:** dark in Light mode and light in Dark mode, for tooltips, snackbars and inverse buttons. It has its own text colour (Inverse) and its own mirrored interaction states.
 
-![Surface colours, Light and Dark](docs/zeroheight/images/colors-surfaces.svg){full}
+{design Colors / Surfaces}
 
 ### Text and icons
 
@@ -119,7 +119,7 @@ Text and icon colours for the surfaces above:
 - **Disabled:** text and icons of anything disabled. See-through, so it looks the same on any background.
 - **Inverse:** text and icons on the Inverse surface, and only there.
 
-![Text and icon colours, Light and Dark](docs/zeroheight/images/colors-text.svg){full}
+{design Colors / Text}
 
 ### Borders
 
@@ -132,7 +132,7 @@ Lines around and between things, from quiet to strong. The swatches draw them th
 - **Disabled:** the outline of anything disabled. See-through, like the disabled text colour.
 - **Focus ring:** the outline that shows which element has keyboard focus. It is one colour for every interactive component, drawn just outside it.
 
-![Border colours, Light and Dark](docs/zeroheight/images/colors-borders.svg){full}
+{design Colors / Borders}
 
 ## Interaction states
 
@@ -142,7 +142,7 @@ Disabled works differently: it replaces the component’s colour instead of cove
 
 The backdrop behind dialogs and modal side sheets is black at 50%, in both modes.
 
-![Interaction states on the primary colour, Light and Dark](docs/zeroheight/images/colors-states.svg){full}
+{design Colors / States}
 
 ## Accessibility
 
@@ -151,6 +151,6 @@ The backdrop behind dialogs and modal side sheets is black at 50%, in both modes
 - **Muted text is the exception.** It falls short of 4.5:1 on some surfaces, so keep it for placeholders and helper text, never for anything people must read to get the task done.
 
 - Do: Use a colour’s own On colour for text and icons on it.
-- Don’t: Put text in a status colour or a brand colour on a coloured background: the contrast isn’t checked there.
-- Do: Pair a status colour with words or an icon, so the meaning doesn’t rely on colour.
-- Don’t: Use a status colour for decoration: people read meaning into red and green.
+- Don’t: Put text in a semantic colour or a brand colour on a coloured background: the contrast isn’t checked there.
+- Do: Pair a semantic colour with words or an icon, so the meaning doesn’t rely on colour.
+- Don’t: Use a semantic colour for decoration: people read meaning into red and green.

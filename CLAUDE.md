@@ -37,8 +37,8 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
   `out/` (git-ignored); `config.json` holds the zeroheight ids. Pages that aren't about a component
   (Introduction, Colors…) are `docs/zeroheight/<slug>.md`, built by `build-site-page.mjs <slug>`
   (a `{tokens <path>}` line becomes a live token table, a `Do:`/`Don’t:` list a do's and don'ts block,
-  `![alt](file){full}` a full-width image). The Colors page's swatches (`docs/zeroheight/images/`) are
-  drawn from the token files by `pnpm zeroheight:swatches`; `pnpm check` checks they're current
+  `{design <frame>}` a Total Recall Docs frame). The Colors page's swatch frames are built in the Docs
+  file by `scripts/figma-docs/colors.mjs` from the token files
   (`config.json` → `sitePages`; images uploaded once, `assets` keeps their path and sha256). It builds from `main` only (`--preview`
   for a look from a branch) and writes the commit into the Code tab, so the next sync knows what changed.
 - `apps/storybook/public/`: the logo. `total-recall-logo.svg` follows the viewer's colour scheme (the Storybook
