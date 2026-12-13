@@ -150,7 +150,7 @@ The backdrop behind dialogs and modal side sheets is black at 50%, in both modes
 - **Text on surfaces is checked.** Default, Subtle and Brand text reach 4.5:1 on the Default, Subtle, Muted and Overlay surfaces, in both modes. This is checked on every change too.
 - **Muted text is the exception.** It falls short of 4.5:1 on some surfaces, so keep it for placeholders and helper text, never for anything people must read to get the task done.
 
-- Do: Use a colour’s own On colour for text and icons on it.
-- Don’t: Put text in a semantic colour or a brand colour on a coloured background: the contrast isn’t checked there.
-- Do: Pair a semantic colour with words or an icon, so the meaning doesn’t rely on colour.
-- Don’t: Use a semantic colour for decoration: people read meaning into red and green.
+- Do: Use a colour’s own On colour for text and icons on it. {design Colors / Do 1}
+- Don’t: Put text in a semantic colour or a brand colour on a coloured background: the contrast isn’t checked there. {design Colors / Don't 1}
+- Do: Pair a semantic colour with words or an icon, so the meaning doesn’t rely on colour. {design Colors / Do 2}
+- Don’t: Use a semantic colour for decoration: people read meaning into red and green. {design Colors / Don't 2}

@@ -23,6 +23,7 @@
 //   packages/tokens/zeroheight/total-recall.zeroheight.light.tokens.json. Translucent colours are left
 //   out (zeroheight draws them solid, docs/component-docs.md principle 12): describe them in words.
 // - A bullet list whose every item starts with "Do:", "Don't:" or "Caution:": a do's and don'ts block.
+//   An item ending in "{design <frame>}" shows that Docs frame as its image.
 // No dependencies.
 
 import fs from 'node:fs';
@@ -146,7 +147,18 @@ const body = blocks.slice(1).map((b) => {
   if (b.type === 'tokens') return tokenTable(b.path);
   if (b.type === 'design') return designBlock(b.frame);
   if (b.type === 'ul' && b.items.every((i) => RULE.test(i)))
-    return `<rules>${b.items.map((i) => { const [, type, text] = RULE.exec(i); return `<rule type="${ruleType[type]}">${md(text)}</rule>`; }).join('')}</rules>`;
+    return `<rules>${b.items.map((i) => {
+      const [, type, rest] = RULE.exec(i);
+      const m = /^(.*?)\s*\{design (.+)\}$/.exec(rest);
+      const text = m ? m[1] : rest;
+      let item = '';
+      if (m) {
+        const d = designs[m[2]];
+        if (d?.item_id) item = ` item-id="${d.item_id}"`;
+        else problems.push(`{design ${m[2]}}: no design id in out/${slug}.designs.json (build the frame, sync the Docs library in zeroheight, then get-designs)`);
+      }
+      return `<rule type="${ruleType[type]}"${item}>${md(text)}</rule>`;
+    }).join('')}</rules>`;
   if (b.type === 'ul') return `<ul>${b.items.map((i) => `<li>${md(i)}</li>`).join('')}</ul>`;
   return `<p>${md(b.text)}</p>`;
 });

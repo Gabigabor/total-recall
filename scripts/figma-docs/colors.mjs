@@ -10,6 +10,8 @@
 //   Colors / Primary, Accent 1, Accent 2, Error, Warning, Success, Info   the eight-colour scale
 //   Colors / Surfaces, Text, Borders                                       the neutrals
 //   Colors / States                                                        the interaction layers
+//   Colors / Do 1, Don't 1, Do 2, Don't 2                                  the page's do's and don'ts
+// (424 px, like a component's rule frames; numbered per type in the order of colors.md).
 // The colours and their labels come from the token files (Light and Dark), not from the library:
 // the library publishes only the colours components use. Re-running updates the frames in place,
 // found by name, so zeroheight's links stay. Code is the source of truth: nothing here reads Figma.
@@ -124,7 +126,20 @@ for (const f of frames) {
     return out;
   });
 }
-const spec = { page: 'Colors', width: 848, modes: MODES, row: resolve(ROW), textStyles: lib.textStyles, frames };
+// The do's and don'ts examples (Light mode). Elements: a button-like pill, a message banner (with
+// an optional icon dot), a line of text and a row of dots.
+const L = (v) => rgba('Light', v);
+const pill = (fill, ink, text) => ({ e: 'pill', fill: L(fill), ink: L(ink), text });
+const banner = (fill, ink, text, dot, dotInk) => ({ e: 'banner', fill: L(fill), ink: L(ink), text, ...(dot ? { dot: L(dot), dotInk: L(dotInk) } : {}) });
+const line = (ink, text, style = 'label') => ({ e: 'text', ink: L(ink), text, style });
+const dots = (...vs) => ({ e: 'dots', fills: vs.map(L) });
+const rules = [
+  ['Do 1', [pill('primary/default', 'primary/on-primary', 'Save changes'), banner('primary/subtle', 'primary/on-primary-subtle', 'Your plan renews on 1 March.')]],
+  ["Don't 1", [pill('primary/default', 'semantic/error/default', 'Delete'), banner('primary/subtle', 'semantic/success/default', 'Changes saved.')]],
+  ['Do 2', [banner('semantic/error/subtler', 'semantic/error/on-error-subtle', 'Payment failed. Check your card details.', 'semantic/error/default', 'semantic/error/on-error')]],
+  ["Don't 2", [dots('semantic/error/default', 'semantic/warning/default', 'semantic/success/default'), line('semantic/success/default', 'Summer collection'), line('surface/on-surface/subtle', 'New colours for the season.', 'caption')]],
+].map(([n, items]) => ({ name: `Colors / ${n}`, items }));
+const spec = { page: 'Colors', width: 848, ruleWidth: 424, stage: L('surface/muted'), card: L('surface/default'), edge: L('border/subtle'), modes: MODES, row: resolve(ROW), textStyles: lib.textStyles, frames, rules };
 
 const runtime = String.raw`
 const SPEC = __SPEC__;
@@ -250,6 +265,83 @@ for (const spec of SPEC.frames) {
         tx.layoutSizingHorizontal = 'FILL';
         tx.textAutoResize = 'HEIGHT';
       }
+    }
+  }
+  frame.x = 0;
+  frame.y = y;
+  y += frame.height + 80;
+  ids[spec.name] = frame.id;
+}
+// Do's and don'ts: a card on the muted stage, like a component's rule frames.
+for (const spec of SPEC.rules) {
+  let frame = page.children.find((n) => n.type === 'FRAME' && n.name === spec.name);
+  if (frame) { for (const c of [...frame.children]) c.remove(); }
+  else { frame = figma.createAutoLayout('VERTICAL'); page.appendChild(frame); }
+  frame.name = spec.name;
+  frame.layoutMode = 'VERTICAL';
+  frame.resize(SPEC.ruleWidth, Math.max(frame.height, 10));
+  frame.primaryAxisSizingMode = 'AUTO';
+  frame.counterAxisSizingMode = 'FIXED';
+  frame.paddingTop = frame.paddingBottom = frame.paddingLeft = frame.paddingRight = 24;
+  frame.itemSpacing = 0;
+  frame.fills = [paint(SPEC.stage)];
+  frame.clipsContent = true;
+  const card = figma.createAutoLayout('VERTICAL');
+  card.name = 'Example';
+  card.itemSpacing = 12;
+  card.paddingTop = card.paddingBottom = card.paddingLeft = card.paddingRight = 24;
+  card.cornerRadius = 8;
+  card.fills = [paint(SPEC.card)];
+  card.strokes = [paint(SPEC.edge)];
+  card.strokeAlign = 'INSIDE';
+  card.counterAxisAlignItems = 'MIN';
+  frame.appendChild(card);
+  card.layoutSizingHorizontal = 'FILL';
+  for (const it of spec.items) {
+    if (it.e === 'pill') {
+      const b = box('Button');
+      b.paddingLeft = b.paddingRight = 16;
+      b.paddingTop = b.paddingBottom = 10;
+      b.cornerRadius = 8;
+      b.fills = [paint(it.fill)];
+      b.appendChild(text(it.text, 'label', it.ink));
+      card.appendChild(b);
+    } else if (it.e === 'banner') {
+      const b = box('Message');
+      b.itemSpacing = 8;
+      b.counterAxisAlignItems = 'CENTER';
+      b.paddingLeft = b.paddingRight = 12;
+      b.paddingTop = b.paddingBottom = 10;
+      b.cornerRadius = 8;
+      b.fills = [paint(it.fill)];
+      card.appendChild(b);
+      b.layoutSizingHorizontal = 'FILL';
+      if (it.dot) {
+        const d = box('Icon');
+        d.resize(20, 20);
+        d.primaryAxisSizingMode = d.counterAxisSizingMode = 'FIXED';
+        d.primaryAxisAlignItems = d.counterAxisAlignItems = 'CENTER';
+        d.cornerRadius = 10;
+        d.fills = [paint(it.dot)];
+        d.appendChild(text('!', 'label', it.dotInk));
+        b.appendChild(d);
+      }
+      const t = text(it.text, 'label', it.ink);
+      b.appendChild(t);
+      t.layoutSizingHorizontal = 'FILL';
+      t.textAutoResize = 'HEIGHT';
+    } else if (it.e === 'text') {
+      card.appendChild(text(it.text, it.style, it.ink));
+    } else if (it.e === 'dots') {
+      const r = box('Decoration');
+      r.itemSpacing = 6;
+      for (const f of it.fills) {
+        const d = figma.createEllipse();
+        d.resize(12, 12);
+        d.fills = [paint(f)];
+        r.appendChild(d);
+      }
+      card.appendChild(r);
     }
   }
   frame.x = 0;
