@@ -3,7 +3,7 @@
 declare const contract: {
   readonly "name": "Container";
   readonly "status": "beta";
-  readonly "description": "The page’s content column. Contained (default): as wide as the screen minus the page margins, never wider than the layout’s max width (80rem), centred. Full: as wide as the screen, with the page margins (no max width). Bleed: edge to edge, no margins, for full-width content such as a hero image, a banner or a map. The margins grow with the breakpoints (16, 24, 32, 48px).";
+  readonly "description": "The page’s content column. Contained (default): as wide as the screen minus the page margins, never wider than the layout’s max width (80rem), centred. Full: as wide as the screen, with the page margins (no max width). Bleed: edge to edge, no margins, for full-width content such as a hero image, a banner or a map. The margins step up at the breakpoints (16, 24, 32, 48px) and stay the same between two.";
   readonly "category": "layout";
   readonly "anatomy": readonly ["container"];
   readonly "props": {
