@@ -330,6 +330,13 @@ for (const { c } of comps) {
   }
 }
 
+// A nested part that can be hidden (a checkbox's error message, where its group shows it): a boolean, on by default.
+for (const [part, n] of Object.entries(C.nested)) {
+  if (!n.toggle) continue;
+  const key = ensureProp(n.toggle, 'BOOLEAN', true);
+  for (const { c } of comps) for (const inst of findOwn(c, part)) if (inst.type === 'INSTANCE') inst.componentPropertyReferences = { ...(inst.componentPropertyReferences ?? {}), visible: key };
+}
+
 // Layout: columns are states; rows nest the props in contract order, with larger gaps between outer groups.
 const PAD = 32, ROWGAP = 24, COLGAP = 40;
 const colW = Math.max(...comps.map((x) => x.c.width)) + COLGAP;

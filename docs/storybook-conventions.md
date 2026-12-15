@@ -65,7 +65,8 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   contract for every combination **(checked)**.
   `count: 3` draws that many instances in Figma (menu items, tabs, a group's items); `when`
   (like a token binding's) shows the part only in some combinations, e.g. a field's error
-  message only when invalid and its description only when valid.
+  message only when invalid and its description only when valid. `toggle` names a Figma boolean (on by
+  default) that hides the part where a parent shows it instead: a checkbox’s error message in a group.
 - **Structure**: when parts sit inside other parts or stack (a checkbox's box holds its overlay,
   mark and ring; a field stacks label, field and helper text), describe it in `layout`, keyed by
   each part that holds others: `children` (in order), `direction` (`horizontal`, `vertical`,
@@ -181,6 +182,8 @@ New fields (Text Area, Combo Box, Radio Group…) and selection controls (Radio)
 of their own label or helper markup. Read `isInvalid` and `isDisabled` from React Aria's render props; while invalid, render
 `FormValidationMessage` (a FormHelperText that reads the field's validation result), so
 built-in validation (`isRequired`, `validate`) shows its messages when no `errorMessage` is given.
+An error is never colour alone (WCAG 1.4.1): `isInvalid` set by hand needs an `errorMessage`, typed with
+`ErrorMessage` as in Checkbox and Checkbox Group.
 
 ## 3. Stories (`<Name>.stories.tsx`)
 

@@ -427,7 +427,9 @@ for (const c of out) {
     const where = `${c.source}: components.${part}`;
     if (!nested) { problems.push(`${where} names ${component}, which has no contract`); continue; }
     if (typeof ref === 'string') continue;
-    for (const k of Object.keys(ref)) if (!['component', 'props', 'corners', 'overlay', 'count', 'when'].includes(k)) problems.push(`${where}: unknown key "${k}"`);
+    for (const k of Object.keys(ref)) if (!['component', 'props', 'corners', 'overlay', 'count', 'when', 'toggle'].includes(k)) problems.push(`${where}: unknown key "${k}"`);
+    if (ref.toggle !== undefined && (typeof ref.toggle !== 'string' || !ref.toggle)) problems.push(`${where}.toggle needs a Figma property name`);
+    if (ref.toggle && Object.values(c.props).some((d) => d.figma === ref.toggle)) problems.push(`${where}.toggle: Figma name "${ref.toggle}" is already used`);
     if (ref.corners && !['start', 'end'].includes(ref.corners)) problems.push(`${where}.corners: "${ref.corners}" is not start or end`);
     const slotProps = new Map(Object.values(nested.iconSlots ?? {}).map((s) => [s.prop, s]));
     // Every value a nested prop can take, one per parent combination.

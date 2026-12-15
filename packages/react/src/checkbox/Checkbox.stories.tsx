@@ -1,17 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ComponentProps } from 'react';
 import { Checkbox } from './Checkbox.tsx';
-import { CheckboxGroup } from '../checkbox-group/CheckboxGroup.tsx';
+import { CheckboxGroupContext } from '../checkbox-group/CheckboxGroup.tsx';
 import contract from './Checkbox.contract.json';
 
 const { size, checked, invalid } = contract.props;
 type Checked = (typeof checked.values)[number];
 
 /**
- * Story args: the component props, plus `checked` (the contract's Checked) as one control, and the message of the
- * Checkbox Group an invalid checkbox is shown in (false: no group, only for the contract's Don’t example).
+ * Story args: the component props, plus `checked` (the contract's Checked) as one control. errorMessage false draws
+ * an error without its message, which the component doesn’t allow: only for the contract's Don’t example.
  */
-type CheckboxStoryArgs = ComponentProps<typeof Checkbox> & { checked?: Checked; invalid?: string; errorMessage?: string | false };
+type CheckboxStoryArgs = Omit<ComponentProps<typeof Checkbox>, 'isInvalid' | 'errorMessage'> & { isInvalid?: boolean; checked?: Checked; invalid?: string; errorMessage?: string | false };
 
 const union = (values: readonly string[]) => values.map((v) => `'${v}'`).join(' | ');
 
@@ -25,6 +25,7 @@ const meta = {
     size: size.default,
     checked: checked.default,
     isInvalid: false,
+    errorMessage: 'Accept the terms to continue.',
     isRequired: false, isDisabled: false,
   },
   argTypes: {
@@ -47,6 +48,12 @@ const meta = {
       options: checked.values,
       description: `${checked.description} Props: \`isSelected\` / \`defaultSelected\`, \`isIndeterminate\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: checked.default } },
+    },
+    errorMessage: {
+      name: 'Error message',
+      control: 'text',
+      description: 'Shown under the checkbox while it is invalid: say how to fix it. Prop: `errorMessage`.',
+      table: { type: { summary: 'ReactNode | (validation) => ReactNode' } },
     },
     isInvalid: {
       name: invalid.figma,
@@ -73,24 +80,20 @@ const meta = {
         component: `${contract.description} Every colour and size comes from the Inputs tokens; the full specification is \`Checkbox.contract.json\`.`,
       },
     },
-    tokenInspector: { selector: 'label[data-part="container"]' },
+    tokenInspector: { selector: 'div[data-part="container"]' },
     contract,
-    contractDocs: { selector: 'label[data-part="container"]', anatomy: { checked: 'checked', children: 'Label' } },
-    controls: { include: ['Label', size.figma, checked.figma, invalid.figma, contract.props.required.figma, 'Disabled'] },
+    contractDocs: { selector: 'div[data-part="container"]', anatomy: { checked: 'checked', children: 'Label' } },
+    controls: { include: ['Label', 'Error message', size.figma, checked.figma, invalid.figma, contract.props.required.figma, 'Disabled'] },
   },
   // Checked starts the box in that state; clicking still toggles it. Changing the control remounts it.
-  // An invalid checkbox is drawn as it must be used: in a Checkbox Group, with the error message and its icon.
-  render: ({ checked: value = 'unchecked', invalid: _invalid, errorMessage = 'Accept the terms to continue.', ...args }) => {
+  render: ({ checked: value = 'unchecked', invalid: _invalid, isInvalid, errorMessage, ...args }) => {
     const map = checked.args[value] as { isSelected?: boolean; isIndeterminate?: boolean };
-    if (args.isInvalid && errorMessage !== false) {
-      const { isInvalid: _isInvalid, ...rest } = args;
-      return (
-        <CheckboxGroup key={`${value}-invalid`} aria-label="Terms" size={args.size} isInvalid errorMessage={errorMessage} defaultValue={map.isSelected ? ['option'] : []}>
-          <Checkbox {...rest} value="option" isIndeterminate={map.isIndeterminate ?? false} />
-        </CheckboxGroup>
-      );
-    }
-    return <Checkbox key={value} {...args} defaultSelected={map.isSelected} isIndeterminate={map.isIndeterminate ?? false} />;
+    const props = { ...args, defaultSelected: map.isSelected, isIndeterminate: map.isIndeterminate ?? false };
+    if (!isInvalid) return <Checkbox key={value} {...props} />;
+    const box = <Checkbox key={value} {...props} isInvalid errorMessage={errorMessage || 'Accept the terms to continue.'} />;
+    // Only a checkbox that believes a group shows its message leaves it out.
+    if (errorMessage === false) return <CheckboxGroupContext.Provider value={{ size: args.size ?? size.default }}>{box}</CheckboxGroupContext.Provider>;
+    return box;
   },
 } satisfies Meta<CheckboxStoryArgs>;
 
@@ -109,7 +112,7 @@ export const Checked: Story = { args: { checked: 'checked' } };
 /** Part of a group is checked; used on a parent checkbox. */
 export const Indeterminate: Story = { args: { checked: 'indeterminate', children: 'All notifications' } };
 
-/** An error: in a Checkbox Group, which adds the message and its icon, so it doesn’t rely on colour. */
+/** An error always comes with a message and its icon, so it doesn’t rely on colour. */
 export const Invalid: Story = { args: { isInvalid: true, children: 'I accept the terms' } };
 
 /** Every Size × Checked, valid and invalid, plus disabled, like the Figma component set. */
@@ -124,7 +127,7 @@ export const AllVariants: Story = {
             {checked.values.map((c) => {
               const map = checked.args[c] as { isSelected?: boolean; isIndeterminate?: boolean };
               return (
-                <Checkbox key={c} size={s} isSelected={map.isSelected ?? false} isIndeterminate={map.isIndeterminate ?? false} isInvalid={inv === 'true'}>
+                <Checkbox key={c} size={s} isSelected={map.isSelected ?? false} isIndeterminate={map.isIndeterminate ?? false} isInvalid={inv === 'true'} errorMessage="Say how to fix it.">
                   {inv === 'true' ? `${c}, invalid` : c}
                 </Checkbox>
               );

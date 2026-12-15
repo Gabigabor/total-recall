@@ -14,7 +14,7 @@
     "@total-recall/contracts": "workspace:*",
     "@total-recall/icons": "workspace:*",
     "@total-recall/tokens": "workspace:*",
-    "react-aria-components": "^1.13.0"
+    "react-aria-components": "^1.18.0"
   },
   "peerDependencies": {
     "react": "^19.0.0",
