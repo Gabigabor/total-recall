@@ -73,7 +73,8 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
 - `.claude/skills/`: `ds-add-token`, `ds-new-component`, `ds-sync-figma` (builds a component in Figma
   from its contract with the generator in `scripts/figma/`; its output, `scripts/figma/out/`, is git-ignored),
   `ds-sync-zeroheight` (on request, after a merge: rebuilds the changed Docs frames and updates the
-  zeroheight pages in place from `main`; `scripts/zeroheight/config.json` → `pages` maps components to pages).
+  zeroheight pages in place from `main`; `scripts/zeroheight/config.json` → `pages` maps components to pages,
+  `componentGroups` the Storybook groups to zeroheight categories).
 - `docs/processes.md`: the tools Total Recall uses and the process diagrams (Mermaid), the source of the
   FigJam board [Total Recall – docs](https://www.figma.com/board/waQ0ssisjr0pha7ZgBZOBi/docs). When a
   skill, the CI or a rule changes a step, a decision or a tool, update it in the same pull request and

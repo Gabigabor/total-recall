@@ -135,7 +135,8 @@ it), and writes the commit into the Code tab's callout.
 
 The `ds-sync-zeroheight` skill runs the steps below on request, after a merge: it finds what changed
 since each page's commit, rebuilds only the frames that changed and updates the pages in place.
-`scripts/zeroheight/config.json` → `pages` maps each component to its zeroheight page.
+`scripts/zeroheight/config.json` → `pages` maps each component to its zeroheight page. The pages are
+grouped under COMPONENTS as in Storybook (Buttons, Inputs…): `componentGroups` holds the groups' ids.
 
 ```sh
 node scripts/figma-docs/build.mjs Button      # Plugin API script for the Docs file's frames
