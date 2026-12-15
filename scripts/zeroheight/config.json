@@ -14,12 +14,17 @@
     "overview": 9297175,
     "release-notes": 5901221,
     "icons": 5901225,
-    "layout": 5901226
+    "layout": 5901226,
+    "tokens": 9305531
   },
   "assets": {
     "apps/storybook/public/total-recall-logo-on-light.svg": {
       "path": "/uploads/Y1Q_Ka1UuaXxfLdYgWt-aw.svg",
       "sha256": "7d9a45ea86e482c50bc8f68ef7efc7b87f7f8a894eaefd03fd59a7eaad40c557"
+    },
+    "docs/zeroheight/images/tokens-levels.svg": {
+      "path": "/uploads/JLHXsal_P3hUT8HBsInRLw.svg",
+      "sha256": "b5c316f909076efecedd0c2f9d3a94447106dd330ff84de9e0a6d02f203f77b5"
     }
   }
 }
