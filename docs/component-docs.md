@@ -63,7 +63,7 @@ These decide what goes on a component page and how. Change this list first when 
 11. **Code people can copy.** The Code tab has a copyable code block generated from the contract:
     the import and the component with its options at their defaults (the aria-label of a
     component that shows no text, a required icon, an optional icon marked as optional), then
-    the props table.
+    the props table: the contract's props, the props that give a part its text (`content`) and its icons.
 12. **Tokens are live, or not shown.** Token tables come from the zeroheight token set, never typed
     values; the page shows the Light theme. After a token change is merged, re-import the token set
     in zeroheight. The Tokens tab is hidden from viewers for now (`TOKENS_TAB` in `build-page.mjs`): zeroheight

@@ -66,7 +66,9 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   `count: 3` draws that many instances in Figma (menu items, tabs, a group's items); `when`
   (like a token binding's) shows the part only in some combinations, e.g. a field's error
   message only when invalid and its description only when valid. `toggle` names a Figma boolean (on by
-  default) that hides the part where a parent shows it instead: a checkbox’s error message in a group.
+  default) that hides the part where a parent shows it instead: a checkbox’s error message in a group. `content` names the
+  component prop whose text the part shows (`errorMessage`), what applies without it and its description:
+  the zeroheight props table lists it, and the story’s control takes its description from it.
 - **Structure**: when parts sit inside other parts or stack (a checkbox's box holds its overlay,
   mark and ring; a field stacks label, field and helper text), describe it in `layout`, keyed by
   each part that holds others: `children` (in order), `direction` (`horizontal`, `vertical`,

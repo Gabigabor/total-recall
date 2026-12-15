@@ -31,7 +31,8 @@
 //      one parent, there are no loops, a part that is another component has no entry of its own,
 //      and direction / align / justify resolve to an allowed value for every combination;
 //      figma.text names anatomy parts; figma.icons picks one of the part's icons for every
-//      combination; a "components" count is a whole number of at least 1.
+//      combination; a "components" count is a whole number of at least 1, and the prop its "content"
+//      names is in <Name>.tsx.
 //
 // It also writes <Name>.contract.d.json.ts: the contract's exact literal types, so that
 // `import contract from './Button.contract.json'` gives 'filled' | 'outlined' | 'text'
@@ -427,9 +428,15 @@ for (const c of out) {
     const where = `${c.source}: components.${part}`;
     if (!nested) { problems.push(`${where} names ${component}, which has no contract`); continue; }
     if (typeof ref === 'string') continue;
-    for (const k of Object.keys(ref)) if (!['component', 'props', 'corners', 'overlay', 'count', 'when', 'toggle'].includes(k)) problems.push(`${where}: unknown key "${k}"`);
+    for (const k of Object.keys(ref)) if (!['component', 'props', 'corners', 'overlay', 'count', 'when', 'toggle', 'content'].includes(k)) problems.push(`${where}: unknown key "${k}"`);
     if (ref.toggle !== undefined && (typeof ref.toggle !== 'string' || !ref.toggle)) problems.push(`${where}.toggle needs a Figma property name`);
     if (ref.toggle && Object.values(c.props).some((d) => d.figma === ref.toggle)) problems.push(`${where}.toggle: Figma name "${ref.toggle}" is already used`);
+    if (ref.content !== undefined) {
+      for (const key of ['prop', 'default', 'description']) if (typeof ref.content[key] !== 'string' || !ref.content[key]) problems.push(`${where}.content needs "${key}"`);
+      for (const key of Object.keys(ref.content)) if (!['prop', 'default', 'description'].includes(key)) problems.push(`${where}.content: unknown field "${key}"`);
+      const tsx = path.join(repo, c.source).replace(/\.contract\.json$/, '.tsx');
+      if (ref.content.prop && fs.existsSync(tsx) && !new RegExp(`\\b${ref.content.prop}\\b`).test(fs.readFileSync(tsx, 'utf8'))) problems.push(`${where}.content.prop: ${path.basename(tsx)} has no prop "${ref.content.prop}"`);
+    }
     if (ref.corners && !['start', 'end'].includes(ref.corners)) problems.push(`${where}.corners: "${ref.corners}" is not start or end`);
     const slotProps = new Map(Object.values(nested.iconSlots ?? {}).map((s) => [s.prop, s]));
     // Every value a nested prop can take, one per parent combination.

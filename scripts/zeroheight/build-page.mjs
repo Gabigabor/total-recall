@@ -275,6 +275,12 @@ const propTable = [['Prop', 'Values', 'Default', 'Description']];
 if ((c.a11y?.requires ?? []).some((x) => x.startsWith('aria-label'))) {
   propTable.push(['<code>aria-label</code>', 'Text', 'required', `${md(c.a11y.requires.find((x) => x.startsWith('aria-label')).replace(/^aria-label:\s*/, ''))}.`.replace(/^./, (ch) => ch.toUpperCase())]);
 }
+// A part that shows a prop's text (an error message): its row follows the prop it depends on, else the last one.
+const contentRows = Object.values(c.components ?? {}).filter((r) => r.content).map((r) => ({
+  after: Object.keys(r.when ?? {}).at(-1) ?? Object.keys(c.props ?? {}).at(-1),
+  row: [`<code>${esc(r.content.prop)}</code>`, 'Text', md(r.content.default), md(r.content.description)],
+}));
+const addContent = (prop) => propTable.push(...contentRows.filter((r) => r.after === prop).map((r) => r.row));
 for (const [prop, def] of Object.entries(c.props ?? {})) {
   if (def.args) {
     for (const key of codeProps(def)) {
@@ -282,9 +288,11 @@ for (const [prop, def] of Object.entries(c.props ?? {})) {
       const list = values.every((v) => typeof v === 'boolean') ? [true, false] : values;
       propTable.push([`<code>${esc(key)}</code>`, list.map((v) => `<code>${esc(v)}</code>`).join(', '), `<code>${esc(def.args[def.default]?.[key] ?? false)}</code>`, `${md(def.description ?? '')} ${esc(fp(prop))} in Figma.`.trim()]);
     }
+    addContent(prop);
     continue;
   }
   propTable.push([`<code>${esc(prop)}</code>`, def.values.map((v) => `<code>${esc(v)}</code>`).join(', '), `<code>${esc(def.default)}</code>`, md(def.description ?? '')]);
+  addContent(prop);
 }
 for (const slot of Object.values(c.iconSlots ?? {})) propTable.push([`<code>${esc(slot.prop)}</code>`, 'Icon name from the Icons page', slot.toggle ? 'none' : 'required', md(slot.description ?? '')]);
 if (states.includes('disabled')) propTable.push(['<code>isDisabled</code>', '<code>true</code>, <code>false</code>', '<code>false</code>', 'Uses the shared disabled colours and ignores presses.']);

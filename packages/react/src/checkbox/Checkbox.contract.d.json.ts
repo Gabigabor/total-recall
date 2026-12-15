@@ -26,6 +26,11 @@ declare const contract: {
         readonly "invalid": readonly ["true"];
       };
       readonly "toggle": "Show error message";
+      readonly "content": {
+        readonly "prop": "errorMessage";
+        readonly "default": "required with `isInvalid`";
+        readonly "description": "What is wrong and how to fix it, e.g. “Accept the terms to continue.” Shown under the checkbox with the error icon while it is invalid. Without it, `isRequired` and `validate` show their own messages; in a Checkbox Group the group shows its message instead.";
+      };
     };
   };
   readonly "layout": {
