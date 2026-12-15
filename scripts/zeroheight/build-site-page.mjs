@@ -156,7 +156,7 @@ const image = (alt, file, full) => {
   const sha256 = crypto.createHash('sha256').update(fs.readFileSync(abs)).digest('hex');
   if (!asset) return problems.push(`image ${file} isn't uploaded: upload it (upload-asset) and add { path, sha256: "${sha256}" } to config.json → assets`), '';
   if (asset.sha256 !== sha256) return problems.push(`image ${file} changed since it was uploaded: upload it again and update config.json → assets (sha256 "${sha256}")`), '';
-  if (full) return `<img src="${esc(asset.path)}" alt="${esc(alt)}" alignment="full" preview-percent="11" lightbox-enabled="false"/>`;
+  if (full) return `<img src="${esc(asset.path)}" alt="${esc(alt)}" preview-percent="11" lightbox-enabled="false"/>`;
   return `<img src="${esc(asset.path)}" alt="${esc(alt)}" alignment="left" preview-percent="4" lightbox-enabled="false"/>`;
 };
 
@@ -313,7 +313,10 @@ if (body.some((b) => b?.tab)) {
   if (open) content += '</doc-tab>';
 } else content = body.join('');
 if (problems.length) fail(`docs/zeroheight/${slug}.md:\n  - ${problems.join('\n  - ')}`);
-const xml = `<zh-doc>${hasIntro ? `<zh-intro><p>${md(blocks[0].text)}</p></zh-intro>` : ''}${content}</zh-doc>\n`;
+// The cover page has its own shortcut tiles, always above its content. Total Recall’s tiles are a {tiles} block
+// below the logo instead, so the cover’s own stay empty.
+const coverTiles = slug === 'cover' ? '<zh-cover-tiles/>' : '';
+const xml = `<zh-doc>${hasIntro ? `<zh-intro><p>${md(blocks[0].text)}</p></zh-intro>` : ''}${coverTiles}${content}</zh-doc>\n`;
 const outDir = path.join(here, 'out');
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, `${slug}.xml`), xml);

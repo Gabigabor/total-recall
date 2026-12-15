@@ -15,7 +15,8 @@
     "release-notes": 5901221,
     "icons": 5901225,
     "layout": 5901226,
-    "tokens": 9305531
+    "tokens": 9305531,
+    "cover": 5901230
   },
   "assets": {
     "apps/storybook/public/total-recall-logo-on-light.svg": {
