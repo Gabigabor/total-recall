@@ -6,6 +6,8 @@
 //
 // Run the output with the Figma MCP use_figma tool on the Docs file (library.json docsFileKey).
 //   Layout / Do 1, Don't 1 … Do 4, Don't 4      424 px, a small screen on the muted stage
+//   Layout / Grid, Page width, Spans            848 px figures for the Grid tab: screens drawn to one
+//                                               scale with the grid of their breakpoint, each with a label
 // Examples 1 to 3 are a phone-sized screen drawn with the layout grid of the smallest screens (columns,
 // gutter, page margin) and the spacing scale, all from the token file, so they show the real grid.
 // Example 4 is a wide screen (the lg breakpoint) scaled down to the same width, with its 12 columns.
@@ -52,6 +54,53 @@ const wspan = (start, n) => ({ x: wide.margin + start * (wcol + wide.gutter), w:
 // Items, absolutely placed on the screen: a card (box), grey text lines, the grid's column overlay.
 const card = (x, y, w, h) => ({ e: 'card', x, y, w, h });
 const lines = (x, y, w, n, step = 12) => ({ e: 'lines', x, y, w, n, step });
+
+// ---- Figures for the Grid tab -------------------------------------------------------------------
+// Real screen widths, all drawn at one scale so the phone, the tablet and the desktop compare.
+const FIG = 800;
+const devices = [
+  { key: 'base', name: 'Phone', from: 'smallest screens', width: 375 },
+  { key: 'md', name: 'Tablet', from: `from ${px(value('sizes.breakpoint.md'))} px`, width: px(value('sizes.breakpoint.md')) },
+  { key: 'lg', name: 'Desktop', from: `from ${px(value('sizes.breakpoint.lg'))} px`, width: px(value('sizes.breakpoint.lg')) },
+];
+const S = FIG / devices[2].width;
+const gridOf = (key, width, s = S) => {
+  const g = { columns: Number(value(`layout.size.${key}.columns`)), gutter: px(value(`layout.size.${key}.gutter`)), margin: px(value(`layout.size.${key}.margin`)) };
+  const c = (width - 2 * g.margin - (g.columns - 1) * g.gutter) / g.columns;
+  const at = (start, n) => ({ x: (g.margin + start * (c + g.gutter)) * s, w: (n * c + (n - 1) * g.gutter) * s });
+  return { ...g, at, cols: [...Array(g.columns)].map((_, i) => at(i, 1)) };
+};
+const figures = [
+  { name: 'Layout / Grid', rows: devices.map((d) => {
+    const g = gridOf(d.key, d.width);
+    return { label: `${d.name}, ${d.from}: ${g.columns} columns, ${g.gutter} px gutters, ${g.margin} px margins`, w: d.width * S, h: 96, columns: g.cols, items: [] };
+  }) },
+  { name: 'Layout / Spans', rows: devices.map((d) => {
+    const g = gridOf(d.key, d.width);
+    const n = g.columns === 4 ? 4 : g.columns === 8 ? 4 : 3;
+    const per = g.columns / n;
+    const cards = [...Array(Math.min(per, 4))].map((_, i) => {
+      const a = g.at(i * n, n);
+      return card(a.x, 12, a.w, 72);
+    });
+    return { label: `${d.name}: each card spans ${n} of ${g.columns} columns`, w: d.width * S, h: 96, columns: g.cols, items: cards };
+  }) },
+];
+// Page width: one wide screen (2xl) for the three Container widths.
+{
+  const width = px(value('sizes.breakpoint.2xl'));
+  const s = FIG / width;
+  const max = px(value('layout.size.max-width'));
+  const margin = px(value('layout.size.2xl.margin'));
+  const h = 88;
+  const box = (x, w) => card(x, 12, w, h - 24);
+  figures.push({ name: 'Layout / Page width', rows: [
+    { label: `Contained, the default: at most ${max} px wide, centred`, w: FIG, h, columns: [], items: [box(((width - max) / 2 + margin) * s, (max - 2 * margin) * s)] },
+    { label: `Full: the ${margin} px page margins, no maximum width`, w: FIG, h, columns: [], items: [box(margin * s, (width - 2 * margin) * s)] },
+    { label: 'Bleed: edge to edge, with a contained Container inside for the text', w: FIG, h, columns: [], items: [{ e: 'band', x: 0, y: 12, w: FIG, h: h - 24 }, lines(((width - max) / 2 + margin) * s, 28, (max - 2 * margin) * s * 0.6, 3, 14)] },
+  ] });
+}
+
 const rules = [
   // 1: cards on the grid's columns vs. cards placed by eye.
   ['Do 1', 140, true, [card(span(0, 2).x, 16, span(0, 2).w, 108), card(span(2, 2).x, 16, span(2, 2).w, 108)]],
@@ -73,12 +122,18 @@ const SPEC = {
   screen: SCREEN,
   columns: [...Array(grid.columns)].map((_, i) => span(i, 1)),
   wideColumns: [...Array(wide.columns)].map((_, i) => wspan(i, 1)),
+  figureWidth: 848,
+  figures,
+  font: { family: String(value('typography.label.medium.font-family')), label: 'SemiBold', size: px(value('typography.label.medium.font-size')) },
   colours: {
     bg: colour('surface/default'),
     stage: colour('surface/muted'),
     edge: colour('border/subtle'),
     border: colour('border/default'),
     column: colour('primary/subtlest'),
+    columnStrong: colour('primary/subtler'),
+    band: colour('primary/subtle'),
+    ink: colour('surface/on-surface/default'),
     card: colour('surface/subtle'),
     line: colour('border/default'),
   },
@@ -149,6 +204,37 @@ for (const spec of SPEC.rules) {
   }
   place(frame);
 }
+// Figures: a label above each screen; the screen keeps the real proportions at one scale.
+await figma.loadFontAsync({ family: SPEC.font.family, style: SPEC.font.label });
+for (const fig of SPEC.figures) {
+  const frame = frameFor(fig.name, SPEC.figureWidth);
+  frame.itemSpacing = 12;
+  fig.rows.forEach((row, i) => {
+    const t = figma.createText();
+    t.fontName = { family: SPEC.font.family, style: SPEC.font.label };
+    t.fontSize = SPEC.font.size;
+    t.characters = row.label;
+    t.fills = [paint(C.ink)];
+    frame.appendChild(t);
+    const screen = figma.createFrame();
+    screen.name = 'Screen';
+    frame.appendChild(screen);
+    screen.resize(row.w, row.h);
+    screen.cornerRadius = 4;
+    screen.fills = [paint(C.bg)];
+    screen.strokes = [paint(C.border)];
+    screen.strokeAlign = 'INSIDE';
+    screen.clipsContent = true;
+    row.columns.forEach((c, j) => rect(screen, 'Column ' + (j + 1), c.x, 0, c.w, row.h, C.columnStrong));
+    for (const it of row.items) {
+      if (it.e === 'card') rect(screen, 'Content', it.x, it.y, it.w, it.h, C.card, 6, C.border);
+      else if (it.e === 'band') rect(screen, 'Band', it.x, it.y, it.w, it.h, C.band);
+      else if (it.e === 'lines') for (let k = 0; k < it.n; k++) rect(screen, 'Text line', it.x, it.y + k * it.step, k === it.n - 1 ? it.w * 0.6 : it.w, 6, C.bg, 3);
+    }
+    if (i < fig.rows.length - 1) { const gapR = figma.createFrame(); gapR.name = 'Gap'; gapR.fills = []; frame.appendChild(gapR); gapR.resize(10, 8); }
+  });
+  place(frame);
+}
 return { page: page.id, frames: ids };
 `;
 
@@ -156,4 +242,5 @@ const outDir = path.join(here, 'out');
 fs.mkdirSync(outDir, { recursive: true });
 const outPath = path.join(outDir, 'Layout.js');
 fs.writeFileSync(outPath, runtime.replace('__SPEC__', JSON.stringify(SPEC)).trim() + '\n');
-console.log(`Wrote ${path.relative(process.cwd(), outPath)}: ${rules.length} frames (${rules.map((r) => r.name.split(' / ')[1]).join(', ')})`);
+const all = [...rules, ...figures].map((r) => r.name.split(' / ')[1]);
+console.log(`Wrote ${path.relative(process.cwd(), outPath)}: ${all.length} frames (${all.join(', ')})`);

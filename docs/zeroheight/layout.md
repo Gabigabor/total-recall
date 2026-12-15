@@ -7,16 +7,33 @@ Every Total Recall page sits on one layout grid that adapts to the screen, and e
 ## How layout works
 
 - **Smallest screen first.** A layout is designed for a phone first, then changes from a breakpoint up as the screen gets wider. Anything that doesn’t change carries on to the larger screens.
-- **One grid.** 4 columns on small screens, 8 on tablets and 12 on desktops, with a gutter between the columns and a margin on each side of the page.
+- **One grid.** 4 columns on small screens, 8 on tablets and 12 on desktops, with a gutter between the columns and a margin on each side of the page. The Grid tab shows it at each size.
 - **Components fit their space, not the screen.** A card in a narrow sidebar and the same card in the main column each lay out for the width they get, so a component works wherever you put it.
-- **One spacing scale.** The gaps between things come from seven steps, from none to 32 px.
-- **From the code.** The tables on this page are read from the code’s values, so they match what’s built.
+- **One spacing scale.** The gaps between things come from seven steps, from none to 32 px, the same on every screen.
+- **From the code.** The tables and pictures on this page are built from the code’s values, so they match what’s built.
+
+## Spacing
+
+Inside a section, a Stack puts items in a row or a column with an even gap: a form’s fields, a row of buttons, the content of a card. Space items with the Stack’s gap, not with space around each item, so the gaps stay even. The gaps are the same on every screen size: they don’t change at the breakpoints.
+
+{layout spacing}
+
+Use small gaps for things that belong together and larger ones between groups, so the spacing shows what goes with what.
+
+## Do’s and don’ts
+
+- Do: Space a group of items with one gap from the scale. {design Layout / Do 2}
+- Don’t: Pick each gap by eye: uneven gaps make items look grouped when they aren’t. {design Layout / Don't 2}
+
+{tab Grid}
 
 ## Breakpoints and the grid
 
-Each row starts at a screen width and holds until the next one. The grid’s columns, the gutters between them and the page margins grow with the screen.
+Each row starts at a screen width and holds until the next one. The margins and gutters change in steps, at each breakpoint, and stay the same between two. Only the columns get wider as the window grows.
 
 {layout breakpoints}
+
+{design Layout / Grid}
 
 A page’s content is never wider than 1280 px. On wider screens it stays in the middle, and the space on both sides grows.
 
@@ -28,24 +45,18 @@ The Container sets how wide a page’s content is:
 - **Full:** the page margins, but no maximum width. For wide tools, tables and dashboards.
 - **Bleed:** edge to edge, without margins. For a large image, a map or a coloured band. Put a contained Container inside it for any text, so the text still lines up with the rest of the page.
 
+{design Layout / Page width}
+
 ## Columns
 
 Content sits on the grid’s columns. Each block spans a number of columns, and the span can change at each breakpoint: a card can take all 4 columns on a phone, 4 of 8 on a tablet and 3 of 12 on a desktop. The gaps between the blocks are the grid’s gutters.
 
-## Spacing
-
-Inside a section, a Stack puts items in a row or a column with an even gap: a form’s fields, a row of buttons, the content of a card. Space items with the Stack’s gap, not with space around each item, so the gaps stay even.
-
-{layout spacing}
-
-Use small gaps for things that belong together and larger ones between groups, so the spacing shows what goes with what.
+{design Layout / Spans}
 
 ## Do’s and don’ts
 
 - Do: Place content on the grid’s columns. {design Layout / Do 1}
 - Don’t: Place content by eye: edges that almost line up look like a mistake. {design Layout / Don't 1}
-- Do: Space a group of items with one gap from the scale. {design Layout / Do 2}
-- Don’t: Pick each gap by eye: uneven gaps make items look grouped when they aren’t. {design Layout / Don't 2}
 
 {tab Accessibility}
 
