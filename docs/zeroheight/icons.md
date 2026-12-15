@@ -10,31 +10,10 @@ Total Recall uses one set of line icons. Each icon is named for what it does, su
 - **The component sets the size.** An icon has no size of its own: the component it sits in decides. Small components draw their icons at 16 px, medium ones at 20 px and large ones at 24 px.
 - **The label’s colour.** An icon takes the colour of the text it sits with, its disabled colour included. It never gets a colour of its own.
 - **The same names everywhere.** In Figma each icon is a component named Icon, then its name, such as Icon/delete. The code uses the same names.
-- **From the code.** The icons on this page are the components of the Figma library, built from the code’s icon set, so they match what’s built.
-
-## The icons
-
-Each icon is made for one job, the one its name says. Use it for that job only, so people learn what it means.
-
-### Navigation
-
-{icons Navigation}
-
-### Actions
-
-{icons Actions}
-
-### Status
-
-{icons Status}
-
-### Form fields
-
-{icons Form fields}
 
 ## When an icon is missing
 
-Ask for it. A new icon gets a name for its meaning and is added to the code, the Figma library and this page at the same time. Don’t draw your own, and don’t bring one in from another set: it won’t match the others, and it won’t follow when the set changes.
+Ask for it. A new icon gets a name for its meaning and is added to the code and the Figma library at the same time. Don’t draw your own, and don’t bring one in from another set: it won’t match the others, and it won’t follow when the set changes.
 
 ## Where the icons come from
 
