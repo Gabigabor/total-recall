@@ -4,13 +4,15 @@ What changed in Total Recall, newest first. Each release lists what’s new for 
 
 Every change in the code is in the [repository’s pull requests](https://github.com/Gabigabor/total-recall/pulls?q=is%3Apr+is%3Amerged).
 
-## 15 December 2026: Tokens, Icons and Layout
+## 15 December 2026: Tokens, Icons, Layout and Checkbox
 
-Three new pages in the Style group.
+Three new pages in the Style group, and a new component.
 
 - **[Tokens](https://total-recall.zeroheight.com/styleguide/s/121484/p/779387):** how the token system works: its three levels, how names are built and the rules behind them.
 - **[Icons](https://total-recall.zeroheight.com/styleguide/s/121484/p/63106c):** one set of line icons, each named for its meaning, and how to use them accessibly.
 - **[Layout](https://total-recall.zeroheight.com/styleguide/s/121484/p/6333cf):** the page grid on every screen size, page widths and the spacing scale.
+- **[Checkbox](https://total-recall.zeroheight.com/styleguide/s/121484/p/2078c9):** when to use it instead of a radio or a switch, its options, and how to write its label.
+- **Component groups:** components are grouped as in Storybook, starting with Buttons and Inputs.
 
 ## 13 December 2026: this documentation site
 
