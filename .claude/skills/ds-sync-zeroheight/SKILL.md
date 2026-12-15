@@ -15,7 +15,7 @@ Total Recall Docs Figma frames, which are generated from the contract too. Follo
 | What | Where |
 | --- | --- |
 | Styleguide | https://total-recall.zeroheight.com (`scripts/zeroheight/config.json`: `styleguideId`) |
-| Component pages | `config.json` → `pages` (component name → zeroheight page id), in category `componentsCategoryId` |
+| Component pages | `config.json` → `pages` (component name → zeroheight page id), each in its Storybook group: `componentGroups` (group name → category id), under COMPONENTS (`componentsCategoryId`) |
 | Docs Figma file | Total Recall Docs, `4UiSw2aCPvoKNVofcXczzX` (`scripts/figma-docs/library.json` → `docsFileKey`) |
 | Page builder | `node scripts/zeroheight/build-page.mjs <Name>` → `scripts/zeroheight/out/<Name>.xml` |
 | Site pages | `docs/zeroheight/<slug>.md` (Introduction…), `config.json` → `sitePages`; built by `node scripts/zeroheight/build-site-page.mjs <slug>` |
@@ -98,9 +98,15 @@ node scripts/zeroheight/build-page.mjs <Name>
 
 It lists frames without ids: fix those first (no page goes out with a missing image).
 
-**New page** (no entry in `config.json` → `pages`): `create-page` in `componentsCategoryId`, named
+**New page** (no entry in `config.json` → `pages`): `create-page` in the component's group, named
 after the Storybook title's last part (`Icon Button`), with the whole XML. Add the returned page id
 to `config.json` → `pages`.
+
+The group is the Storybook title's first part (`Buttons/Icon Button` → `Buttons`), and its category id is in
+`config.json` → `componentGroups`. A group that isn't there yet: check `get-structure` first, then create it with
+`update-structure` (same name, `parent_category_id`: `componentsCategoryId`, `order` after the last group) and add the
+returned id. Create a group only with its first page, never empty. zeroheight nests categories one level deep,
+so a group can't have groups of its own.
 
 **Existing page**: update it in place, never by replacing the whole content, so block ids,
 comments and links survive. Read it (`get-page`, `format: "editor"`), compare it with the new XML
