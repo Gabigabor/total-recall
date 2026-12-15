@@ -41,7 +41,7 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
   `{status-table}` and `{component-status}` turn the bullet list of links after them into shortcut tiles,
   zeroheight's status table and a table of the components' contract status (`status.mjs` says what each means),
   `{icons <Group>}` shows a group of `icons.json` as the library's icon
-  components (all of them built by `scripts/figma/build.mjs --icons`) with their descriptions,
+  components (all of them built by `scripts/figma/build.mjs --icons`),
   `{latest-release}` is the newest release of `docs/zeroheight/release-notes.md`; a page that starts
   with an image has no introduction, so the image is on top, like the Overview's logo). The Colors page's swatch frames are built in the Docs
   file by `scripts/figma-docs/colors.mjs` from the token files, while the Typography page

@@ -14,7 +14,7 @@ Total Recall uses one set of line icons. Each icon is named for what it does, su
 
 ## The icons
 
-Each icon is shown with the job it’s made for. Use it for that job only, so people learn what it means.
+Each icon is made for one job, the one its name says. Use it for that job only, so people learn what it means.
 
 ### Navigation
 

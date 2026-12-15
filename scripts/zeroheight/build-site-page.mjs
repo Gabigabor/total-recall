@@ -29,8 +29,8 @@
 //   Total Recall library (kind text_style).
 // - "{icons Navigation}" on its own line: the icons of that group of packages/icons/icons.json, as the
 //   Total Recall library's icon components (built by scripts/figma/build.mjs --icons; their design ids
-//   in out/<slug>.designs.json under "Icon/<name>", from get-designs on the Total Recall library), then
-//   each icon's name and description from icons.json.
+//   in out/<slug>.designs.json under "Icon/<name>", from get-designs on the Total Recall library), each
+//   shown with its name.
 // - "{tiles}" on its own line, then a bullet list of "[Title](https://…): description": shortcut
 //   tiles, three to a row. A link off the zeroheight site opens in a new tab.
 // - "{status-table}" on its own line, then a bullet list of "[Name](https://total-recall.zeroheight.com/…/p/<uid>)":
@@ -109,8 +109,7 @@ const iconsBlock = (group) => {
   if (!names.length) return problems.push(`{icons ${group}}: no icons in that group of icons.json (groups: ${[...new Set(Object.values(iconsDoc.icons).map((d) => d.group))].join(', ')})`), '';
   const missing = names.filter((n) => !designs[`Icon/${n}`]?.version_id);
   if (missing.length) return problems.push(`{icons ${group}}: no design id for ${missing.map((n) => `Icon/${n}`).join(', ')} in out/${slug}.designs.json (build them with scripts/figma/build.mjs --icons, publish the library, sync it in zeroheight, then get-designs)`), '';
-  return `<design-uploads item-layout="row" component-alignment="left" preview-percent="2">${names.map((n) => `<design version-id="${designs[`Icon/${n}`].version_id}" display-name="${esc(n)}"/>`).join('')}</design-uploads>`
-    + `<ul>${names.map((n) => `<li><strong>${esc(n)}:</strong> ${esc(iconsDoc.icons[n].description)}</li>`).join('')}</ul>`;
+  return `<design-uploads item-layout="row" component-alignment="left" preview-percent="2">${names.map((n) => `<design version-id="${designs[`Icon/${n}`].version_id}" display-name="${esc(n)}"/>`).join('')}</design-uploads>`;
 };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
