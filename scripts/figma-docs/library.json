@@ -2,6 +2,7 @@
   "$comment": "Keys of the published Total Recall library (Figma file v6m6whiSZfEy1w948JjJBr), as seen from the Total Recall Docs file. Find new ones with the Figma MCP search_design_system tool, scoped to the Total Recall library.",
   "docsFileKey": "4UiSw2aCPvoKNVofcXczzX",
   "componentSets": {
+    "Checkbox": "976f85904ab576c6bcb72d08b61212803c2119c6",
     "Button": "c4dac74c16e0953d980d9a16fa063d76f2569a30",
     "Icon Button": "5261721360bd1c5bf4ab68eb65f6f8852ac06234",
     "Split Button": "b474597306b7071adf6576ca8716f304ed1c8e12"

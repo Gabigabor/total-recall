@@ -72,8 +72,8 @@ const displayName = (contractName) => {
 // ---- helpers ----------------------------------------------------------------------------------
 const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-// A prop value as people read it: xsmall and xlarge as words.
-const valueLabel = (v) => ({ xsmall: 'Extra small', xlarge: 'Extra large' })[v] ?? cap(v);
+// A prop value as people read it: xsmall and xlarge as words, true and false as On and Off.
+const valueLabel = (v) => ({ xsmall: 'Extra small', xlarge: 'Extra large', true: 'On', false: 'Off' })[v] ?? cap(v);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // Inline Markdown: `code`, **bold**, [text](url).
 const md = (s) =>
@@ -253,9 +253,15 @@ if (storyIds.some((s) => s.id === 'playground')) {
 const label = storiesSrc.match(/children:\s*'([^']*)'/)?.[1];
 const ariaLabel = storiesSrc.match(/'aria-label':\s*'([^']*)'/)?.[1];
 const slot = Object.values(c.iconSlots ?? {}).find((s) => s.default);
+// A contract prop with "args" is set in code through other props (Checked: isSelected, isIndeterminate):
+// its code props are the args' keys, and one that is false by default isn't in the snippet.
+const codeProps = (def) => [...new Set(Object.values(def.args).flatMap((a) => Object.keys(a)))];
+const defaultArgs = (def) => Object.entries(def.args[def.default] ?? {}).filter(([, v]) => v !== false);
 const attrs = [
   ...(label === undefined && ariaLabel !== undefined ? [`aria-label="${ariaLabel}"`] : []),
-  ...Object.entries(c.props ?? {}).map(([prop, def]) => `${prop}="${def.default}"`),
+  ...Object.entries(c.props ?? {}).flatMap(([prop, def]) => (def.args
+    ? defaultArgs(def).map(([k, v]) => (v === true ? k : typeof v === 'string' ? `${k}="${v}"` : `${k}={${JSON.stringify(v)}}`))
+    : [`${prop}="${def.default}"`])),
   ...(slot ? [`${slot.prop}="${slot.default}"`] : []),
 ];
 const open = `<${name}\n${attrs.map((a) => `  ${a}\n`).join('')}`;
@@ -268,6 +274,14 @@ if ((c.a11y?.requires ?? []).some((x) => x.startsWith('aria-label'))) {
   propTable.push(['<code>aria-label</code>', 'Text', 'required', `${md(c.a11y.requires.find((x) => x.startsWith('aria-label')).replace(/^aria-label:\s*/, ''))}.`.replace(/^./, (ch) => ch.toUpperCase())]);
 }
 for (const [prop, def] of Object.entries(c.props ?? {})) {
+  if (def.args) {
+    for (const key of codeProps(def)) {
+      const values = [...new Set(Object.values(def.args).map((a) => a[key]).filter((v) => v !== undefined))];
+      const list = values.every((v) => typeof v === 'boolean') ? [true, false] : values;
+      propTable.push([`<code>${esc(key)}</code>`, list.map((v) => `<code>${esc(v)}</code>`).join(', '), `<code>${esc(def.args[def.default]?.[key] ?? false)}</code>`, `${md(def.description ?? '')} ${esc(fp(prop))} in Figma.`.trim()]);
+    }
+    continue;
+  }
   propTable.push([`<code>${esc(prop)}</code>`, def.values.map((v) => `<code>${esc(v)}</code>`).join(', '), `<code>${esc(def.default)}</code>`, md(def.description ?? '')]);
 }
 for (const slot of Object.values(c.iconSlots ?? {})) propTable.push([`<code>${esc(slot.prop)}</code>`, 'Icon name from the Icons page', slot.toggle ? 'none' : 'required', md(slot.description ?? '')]);

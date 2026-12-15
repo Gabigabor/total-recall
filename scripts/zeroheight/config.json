@@ -2,13 +2,15 @@
   "styleguideId": 121484,
   "componentsCategoryId": 1626778,
   "componentGroups": {
-    "Buttons": 2510987
+    "Buttons": 2510987,
+    "Inputs": 2510996
   },
   "tokenSetId": 26834,
   "storybookId": "1797020204016",
   "pages": {
     "Button": 9297874,
-    "IconButton": 9297982
+    "IconButton": 9297982,
+    "Checkbox": 9306022
   },
   "sitePages": {
     "introduction": 5901224,

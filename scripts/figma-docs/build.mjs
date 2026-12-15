@@ -48,13 +48,18 @@ const setKey = lib.componentSets[figmaName] ?? fail(`library.json has no compone
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const human = (s) => cap(s.replace(/-/g, ' '));
 // Caption of a value: xsmall and xlarge read as words; the Figma variant value stays cap(value).
-const label = (v) => ({ xsmall: 'Extra small', xlarge: 'Extra large' })[v] ?? cap(v);
+const label = (v) => ({ xsmall: 'Extra small', xlarge: 'Extra large', true: 'On', false: 'Off' })[v] ?? cap(v);
 const props = c.props ?? {};
 const fp = (prop) => props[prop].figma ?? cap(prop);
 const states = c.states ?? ['default'];
 const slots = Object.entries(c.iconSlots ?? {});
 // An icon slot with a toggle can be switched off (optional); one without is always shown.
 const optional = slots.filter(([, s]) => s.toggle);
+// The stories' label, as on the Code tab; a narrow tile (one per state) shows a long one as "Label".
+const storiesPath = contractPath.replace('.contract.json', '.stories.tsx');
+const sample = (fs.existsSync(storiesPath) && fs.readFileSync(storiesPath, 'utf8').match(/children:\s*'([^']*)'/)?.[1]) || 'Button';
+const shortSample = sample.length > 8 ? 'Label' : sample;
+const isBoolean = (def) => def.values.every((v) => v === 'true' || v === 'false');
 for (const [, slot] of slots) if (!lib.icons[slot.default]) fail(`library.json has no key for icon "${slot.default}"`);
 
 // The showcase defaults: every prop at its default, medium size when there is one.
@@ -62,11 +67,13 @@ const base = Object.fromEntries(Object.entries(props).map(([k, d]) => [fp(k), ca
 if (states.length > 1) base.State = 'Default';
 // A tile shows on the inverse surface when its instances are inverse.
 const bgFor = (variantProps) => (Object.values(variantProps).includes('Inverse') ? 'surfaceInverse' : 'surfaceMuted');
-const item = (over = {}, label = 'Button', icons = {}) => {
+const item = (over = {}, label = sample, icons = {}) => {
   const variant = { ...base, ...over };
   return { variant, label, icons };
 };
-const tile = (caption, items) => ({ caption, bg: bgFor(Object.assign({}, ...items.map((i) => i.variant))), items });
+// Checkable components (a box with a label) stack like a list; buttons sit side by side.
+const stacked = (c.anatomy ?? []).includes('box');
+const tile = (caption, items) => ({ caption, bg: bgFor(Object.assign({}, ...items.map((i) => i.variant))), items, stacked });
 
 // Frame widths: zeroheight's content column (848 px) for the property, content, states and anatomy
 // frames, half of it for do/don't frames (zeroheight shows those two to a row). Tiles share the
@@ -76,8 +83,12 @@ const RULE = 424;
 const frames = [];
 
 // Anatomy: large, every icon slot on, numbered parts.
-const anatomyItem = item(props.size?.values.includes('large') ? { [fp('size')]: 'Large' } : {}, 'Button', Object.fromEntries(optional.map(([part]) => [part, true])));
-const layers = ['container', 'label', ...slots.map(([part]) => part)];
+const anatomyItem = item({
+  ...(props.size?.values.includes('large') ? { [fp('size')]: 'Large' } : {}),
+  // A checkable component is shown checked, so its mark is there to point at.
+  ...(props.checked?.values.includes('checked') ? { [fp('checked')]: 'Checked' } : {}),
+}, sample, Object.fromEntries(optional.map(([part]) => [part, true])));
+const layers = ['container', 'box', 'mark', 'label', ...slots.map(([part]) => part)];
 const parts = (c.anatomy ?? []).filter((p) => layers.includes(p)).map((p) => ({
   layer: p,
   label: `${human(p)}${optional.some(([s]) => s === p) ? ' (optional)' : ''}`,
@@ -86,20 +97,20 @@ frames.push({ name: `${name} / Anatomy`, kind: 'anatomy', width: WIDE, item: ana
 
 // One frame per variant prop: a tile per value.
 for (const [prop, def] of Object.entries(props)) {
-  frames.push({ name: `${name} / ${fp(prop)}`, kind: 'row', width: WIDE, tiles: def.values.map((v) => tile(label(v), [item({ [fp(prop)]: cap(v) }, label(v))])) });
+  frames.push({ name: `${name} / ${fp(prop)}`, kind: 'row', width: WIDE, tiles: def.values.map((v) => tile(label(v), [item({ [fp(prop)]: cap(v) }, isBoolean(def) ? sample : label(v))])) });
 }
 
 // Content variants: label only, each optional icon, all of them.
 if (optional.length) {
   const tiles = [tile('Label only', [item()])];
-  for (const [part] of optional) tiles.push(tile(`With ${human(part).toLowerCase()}`, [item({}, 'Button', { [part]: true })]));
-  if (optional.length > 1) tiles.push(tile('With both icons', [item({}, 'Button', Object.fromEntries(optional.map(([p]) => [p, true])))]));
+  for (const [part] of optional) tiles.push(tile(`With ${human(part).toLowerCase()}`, [item({}, sample, { [part]: true })]));
+  if (optional.length > 1) tiles.push(tile('With both icons', [item({}, sample, Object.fromEntries(optional.map(([p]) => [p, true])))]));
   frames.push({ name: `${name} / Content`, kind: 'row', width: WIDE, tiles });
 }
 
 // States.
 if (states.length > 1) {
-  frames.push({ name: `${name} / States`, kind: 'row', width: WIDE, tiles: states.map((s) => tile(cap(s), [item({ State: cap(s) }, 'Button')])) });
+  frames.push({ name: `${name} / States`, kind: 'row', width: WIDE, tiles: states.map((s) => tile(cap(s), [item({ State: cap(s) }, shortSample)])) });
 }
 
 // Rules with an example: one frame each, the example's buttons side by side.
@@ -107,7 +118,7 @@ const toVariant = (ex) => {
   const over = {};
   for (const [k, v] of Object.entries(ex)) if (props[k]) over[fp(k)] = cap(v);
   if (ex.isDisabled) over.State = 'Disabled';
-  return item(over, ex.children ?? 'Button');
+  return item(over, ex.children ?? sample);
 };
 for (const [type, label] of [['do', 'Do'], ['dont', 'Don’t']]) {
   (c.rules?.[type] ?? []).forEach((r, i) => {
@@ -115,7 +126,7 @@ for (const [type, label] of [['do', 'Do'], ['dont', 'Don’t']]) {
     const items = r.example.map(toVariant);
     // A don't shows the mistake as it would look: an inverse button on a normal surface.
     const bg = type === 'do' ? bgFor(Object.assign({}, ...items.map((x) => x.variant))) : 'surfaceMuted';
-    frames.push({ name: `${name} / ${label} ${i + 1}`, kind: 'row', width: RULE, tiles: [{ caption: null, bg, items }] });
+    frames.push({ name: `${name} / ${label} ${i + 1}`, kind: 'row', width: RULE, tiles: [{ caption: null, bg, items, stacked }] });
   });
 }
 
@@ -182,6 +193,12 @@ const instance = (it) => {
     if (typeof want === 'string' && want !== slot.icon && sk && icons[want]) over[sk] = icons[want].id;
   }
   inst.setProperties(over);
+  // A label that is its own component (Control Label) has the text property on the nested instance.
+  if (!labelKey) {
+    const nested = inst.findOne((n) => n.type === 'INSTANCE' && n.name === 'label');
+    const key = nested && Object.keys(nested.componentProperties).find((k) => k.split('#')[0] === 'Label');
+    if (key) nested.setProperties({ [key]: it.label });
+  }
   return inst;
 };
 const autoLayout = (dir, gap) => {
@@ -220,9 +237,9 @@ for (const spec of SPEC.frames) {
       fill(tileFrame, t.bg);
       tileFrame.cornerRadius = 8;
       bindPad(tileFrame, 'padding');
-      const row = autoLayout('HORIZONTAL', 'gapSmall');
+      const row = autoLayout(t.stacked ? 'VERTICAL' : 'HORIZONTAL', 'gapSmall');
       row.name = 'Items';
-      row.counterAxisAlignItems = 'CENTER';
+      row.counterAxisAlignItems = t.stacked ? 'MIN' : 'CENTER';
       for (const it of t.items) row.appendChild(instance(it));
       tileFrame.appendChild(row);
       if (t.caption) tileFrame.appendChild(text(t.caption, 'caption', t.bg === 'surfaceInverse' ? 'textInverse' : 'textSubtle'));
@@ -248,15 +265,31 @@ for (const spec of SPEC.frames) {
     const main = inst.mainComponent;
     const targetOf = (layer) => {
       if (layer === 'container') return inst;
-      const idx = main.children.findIndex((n) => n.name === layer);
-      return idx < 0 ? null : inst.children[idx];
+      const path = pathTo(main, layer);
+      return path && path.reduce((n, i) => n.children[i], inst);
     };
+    // Child indexes from a component to the named layer: its own layers first, then what is inside them.
+    const pathTo = (node, layer) => {
+      if (!('children' in node)) return null;
+      const idx = node.children.findIndex((n) => n.name === layer);
+      if (idx >= 0) return [idx];
+      for (let i = 0; i < node.children.length; i++) {
+        const rest = pathTo(node.children[i], layer);
+        if (rest) return [i, ...rest];
+      }
+      return null;
+    };
+    // A part that holds another one (a box with its mark) is marked from the left, so the two markers
+    // don't meet above it; the container is then marked under its middle, clear of that part.
+    const paths = Object.fromEntries(spec.parts.map((p) => [p.layer, pathTo(main, p.layer)]));
+    const holds = (layer) => paths[layer] && Object.entries(paths).some(([k, p]) => k !== layer && p && p.length > paths[layer].length && paths[layer].every((v, i) => p[i] === v));
+    const nestedParts = spec.parts.some((p) => holds(p.layer));
     const shown = spec.parts.filter((p) => { const t = targetOf(p.layer); return t && t.visible; });
     shown.forEach((p, i) => {
       const target = targetOf(p.layer);
       const box = target.absoluteBoundingBox;
       const ib = inst.absoluteBoundingBox;
-      const cx = inst.x + (box.x - ib.x) + (p.layer === 'container' ? 6 : box.width / 2);
+      const cx = inst.x + (box.x - ib.x) + (p.layer === 'container' ? (nestedParts ? box.width / 2 : 6) : box.width / 2);
       const above = p.layer !== 'container';
       const marker = autoLayout('HORIZONTAL');
       marker.name = 'Marker ' + (i + 1);
@@ -276,7 +309,12 @@ for (const spec of SPEC.frames) {
       stage.appendChild(marker);
       marker.x = Math.round(cx - 10);
       line.x = Math.round(cx);
-      if (above) { marker.y = inst.y - 40; line.y = inst.y - 20; }
+      if (holds(p.layer)) {
+        const cy = inst.y + (box.y - ib.y) + box.height / 2;
+        line.resize(14, 1);
+        marker.x = inst.x - 40; marker.y = Math.round(cy - 10);
+        line.x = inst.x - 20; line.y = Math.round(cy);
+      } else if (above) { marker.y = inst.y - 40; line.y = inst.y - 20; }
       else { marker.y = inst.y + inst.height + 20; line.y = inst.y + inst.height + 6; }
       const row = autoLayout('HORIZONTAL', 'gapSmall');
       row.name = 'Part ' + (i + 1);
