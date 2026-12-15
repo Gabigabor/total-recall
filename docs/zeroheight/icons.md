@@ -60,6 +60,15 @@ Not everyone recognises an icon, and a screen reader can’t describe a picture.
 - Do: Show an error with a message next to its icon. {design Icons / Do 3}
 - Don’t: Show an error with an icon alone: people have to guess what went wrong, and screen readers say nothing. {design Icons / Don't 3}
 
+## Icons that only decorate
+
+An icon is decorative when it says nothing the words next to it don’t already say, such as the download icon in a Download button. Under WCAG (success criterion 1.1.1, Non-text Content), screen readers and other assistive technology must be able to skip a decorative image, so people hear the words once, without noise.
+
+- **Total Recall does this for you.** An icon without a name is hidden from screen readers, and buttons always hide their icons, because the label says the same.
+- **Don’t give a decorative icon a name.** Screen readers would read it as well as the label: “Download, Download”. In the handoff, mark it as decorative.
+- **Decorative means it adds nothing.** If an icon is the only place something is said, such as a status or an icon-only action, it isn’t decorative: it needs words (see above).
+- **No contrast minimum.** WCAG’s 3:1 for icons doesn’t apply to decorative ones, but in Total Recall they take their label’s colour anyway.
+
 ## Big enough to tap
 
 A bare icon is a small target, easy to miss with a finger. Put every icon people click or tap in an Icon Button: it gives the icon a target of its own, hover and pressed states, and a focus ring for keyboard users. Medium (32 px) and Large (44 px) Icon Buttons are the easiest to tap on a touch screen.
