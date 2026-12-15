@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, ComponentType } from 'react';
 import { Checkbox } from './Checkbox.tsx';
 import { CheckboxGroupContext } from '../checkbox-group/CheckboxGroup.tsx';
 import contract from './Checkbox.contract.json';
@@ -11,14 +11,19 @@ type Checked = (typeof checked.values)[number];
  * Story args: the component props, plus `checked` (the contract's Checked) as one control. errorMessage false draws
  * an error without its message, which the component doesn’t allow: only for the contract's Don’t example.
  */
-type CheckboxStoryArgs = Omit<ComponentProps<typeof Checkbox>, 'isInvalid' | 'errorMessage'> & { isInvalid?: boolean; checked?: Checked; invalid?: string; errorMessage?: string | false };
+type CheckboxStoryArgs = Omit<ComponentProps<typeof Checkbox>, 'isInvalid' | 'errorMessage'> & {
+  isInvalid?: boolean;
+  checked?: Checked;
+  invalid?: string;
+  errorMessage?: string | false;
+};
 
 const union = (values: readonly string[]) => values.map((v) => `'${v}'`).join(' | ');
 
 const meta = {
   // Storybook needs a string literal here; pnpm contracts checks it equals contract.storybook.title.
   title: 'Inputs/Checkbox',
-  component: Checkbox,
+  component: Checkbox as unknown as ComponentType<CheckboxStoryArgs>,
   tags: ['autodocs'],
   args: {
     children: 'Accept the terms',
