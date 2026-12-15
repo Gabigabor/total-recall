@@ -78,6 +78,8 @@ Steps no tool can do from here, and who does them:
 - Sync the Total Recall Docs library in zeroheight, after the Docs frames change.
 - Sync the Total Recall library in zeroheight, after its text styles change: the Typography page
   shows them live.
+- Set the Cover page's background in zeroheight (Change cover), after the logo changes: a PNG of
+  `docs/zeroheight/images/cover-background.svg`.
 - Re-import the token set in zeroheight, after a token change is merged.
 - Review and merge pull requests; approve a new primitive or semantic token, a new icon name, a
   breaking change and a status change; design's review of a `docs.md`.

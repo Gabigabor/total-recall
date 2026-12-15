@@ -44,7 +44,7 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
   components (all of them built by `scripts/figma/build.mjs --icons`),
   `{layout breakpoints}` and `{layout spacing}` are tables read from the token file,
   `{latest-release}` is the newest release of `docs/zeroheight/release-notes.md`; a page that starts
-  with an image has no introduction, so the image is on top, like the logo on the Cover page, `cover.md`). The Colors page's swatch frames are built in the Docs
+  with an image has no introduction, so the image is on top; `cover.md` is the Cover page, and the Overview is only a group title, without a page). The Colors page's swatch frames are built in the Docs
   file by `scripts/figma-docs/colors.mjs` from the token files, while the Typography page
   shows the Total Recall library's text styles live (`{text-styles <Role>}`; all 15, and a "Text styles" page that uses each
   one so zeroheight lists them, are built by `scripts/figma/build.mjs --text-styles`) and only its example and do/don't frames come from

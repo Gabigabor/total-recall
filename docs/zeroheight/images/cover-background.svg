@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 528" width="1920" height="528">
+  <!-- The zeroheight cover background, with the mark of apps/storybook/public/total-recall-logo-on-light.svg. Uploaded by hand as a PNG (docs/processes.md). The mark sits right of the title, and near enough to the middle to stay visible when a narrower window crops the sides. -->
+  <rect width="1920" height="528" fill="#FAFAFA"/>
+  <g transform="translate(1103.4 62.4) scale(6.3)">
+    <rect x="7.5" y="7.5" width="34" height="34" rx="7" fill="#FFB020" opacity="0.9"/>
+    <rect x="15" y="15" width="34" height="34" rx="7" fill="#FF5A5F" opacity="0.85"/>
+    <rect x="22.5" y="22.5" width="34" height="34" rx="7" fill="#7B2FE0" opacity="0.9"/>
+  </g>
+</svg>
