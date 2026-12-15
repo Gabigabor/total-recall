@@ -128,6 +128,17 @@ bold, links, images from the repo). Their text changes through pull requests lik
 node scripts/zeroheight/build-site-page.mjs <slug>
 ```
 
+- The Icons page shows the library's icon components (`{icons <Group>}`): after an icon is added to
+  `icons.json`, run `node scripts/figma/build.mjs --icons` and its `02-styles-icons.js` on the Total Recall
+  file, ask for the library to be published and synced in zeroheight, then add `"Icon/<name>"` to
+  `out/icons.designs.json` from `get-designs` (`libraryUid: "v6m6whiSZfEy1w948JjJBr"`, `search: "Icon/"`).
+  Its do's and don'ts are `Icons / …` Docs frames (`node scripts/figma-docs/icons.mjs`).
+- The Layout page's tables (`{layout …}`) are read from the token file at build time; its do's and
+  don'ts are `Layout / …` Docs frames (`node scripts/figma-docs/layout.mjs`): rebuild them after a
+  layout token change.
+- The Release notes page is `docs/zeroheight/release-notes.md`, one `## <date>: <title>` per release,
+  newest first; the Overview shows the newest through `{latest-release}`. zeroheight's own Releases
+  aren't on this plan. After a release is added, rebuild and sync both pages.
 - An image is uploaded once: `config.json` → `assets` holds its upload path and sha256. When the
   build says an image is missing or changed, `upload-asset` it (`type: "image"`, base64 of the
   file) and write the returned path and the sha256 the build printed into `assets` (a repo change,

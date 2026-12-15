@@ -6,7 +6,7 @@
 // page config.json → sitePages[<slug>]. The ds-sync-zeroheight skill writes it to zeroheight.
 //
 // The Markdown is a small subset: "# Title" (the page's name, not written), the first paragraph
-// (the page introduction), "## " and "### " headings, paragraphs, "- " bullets, **bold**, `code`,
+// (the page introduction; a page that starts with an image instead has none, so the image is on top), "## " and "### " headings, paragraphs, "- " bullets, **bold**, `code`,
 // [links](https://…) and images "![alt](repo/path.svg)" (small, left-aligned; "![alt](repo/path.svg){full}"
 // spans the content column, for swatches and diagrams). An image is uploaded to zeroheight once:
 // config.json → assets[<repo path>] holds its upload path and the file's sha256, and the build
@@ -27,6 +27,23 @@
 //   --text-styles), drawn live by zeroheight with the sample text after the colon. Their design ids
 //   are in out/<slug>.designs.json under the style names ("Headline/Large"), from get-designs on the
 //   Total Recall library (kind text_style).
+// - "{icons Navigation}" on its own line: the icons of that group of packages/icons/icons.json, as the
+//   Total Recall library's icon components (built by scripts/figma/build.mjs --icons; their design ids
+//   in out/<slug>.designs.json under "Icon/<name>", from get-designs on the Total Recall library), each
+//   shown with its name.
+// - "{layout breakpoints}" / "{layout spacing}" on its own line: a table read from the token file. Breakpoints:
+//   each screen width with the layout grid's columns, gutter and page margin. Spacing: the gap scale of
+//   Stack and Grid. Plain values only, no token names.
+// - "{tiles}" on its own line, then a bullet list of "[Title](https://…): description": shortcut
+//   tiles, three to a row. A link off the zeroheight site opens in a new tab.
+// - "{status-table}" on its own line, then a bullet list of "[Name](https://total-recall.zeroheight.com/…/p/<uid>)":
+//   zeroheight's live status table of those pages.
+// - "{component-status}" on its own line, then a bullet list of "[Component](https://total-recall.zeroheight.com/…)":
+//   a table of those components and their status, read from each <Name>.contract.json (its name
+//   without spaces), with what the status means (status.mjs). zeroheight's own page statuses aren't used:
+//   the status lives in the contract.
+// - "{latest-release}" on its own line: the newest "## " section of docs/zeroheight/release-notes.md
+//   (the top one), its heading one level down. The Release notes page is built from that file too.
 // - "{tab Overview}" on its own line: everything after it, up to the next {tab …}, is one page tab.
 //   Once a page has a tab, every block after the introduction must be in one.
 // - A bullet list whose every item starts with "Do:", "Don't:" or "Caution:": a do's and don'ts block.
@@ -38,6 +55,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { STATUS } from './status.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '../..');
@@ -88,6 +106,36 @@ const textStylesBlock = (role, sample) => {
   return `<design-uploads preview-percent="11">${names.map((n) => `<design version-id="${designs[n].version_id}"${sample ? ` example-text="${esc(sample)}"` : ''}/>`).join('')}</design-uploads>`;
 };
 
+const iconsDoc = JSON.parse(fs.readFileSync(path.join(repo, 'packages/icons/icons.json'), 'utf8'));
+const iconsBlock = (group) => {
+  const names = Object.entries(iconsDoc.icons).filter(([, d]) => d.group === group).map(([n]) => n);
+  if (!names.length) return problems.push(`{icons ${group}}: no icons in that group of icons.json (groups: ${[...new Set(Object.values(iconsDoc.icons).map((d) => d.group))].join(', ')})`), '';
+  const missing = names.filter((n) => !designs[`Icon/${n}`]?.version_id);
+  if (missing.length) return problems.push(`{icons ${group}}: no design id for ${missing.map((n) => `Icon/${n}`).join(', ')} in out/${slug}.designs.json (build them with scripts/figma/build.mjs --icons, publish the library, sync it in zeroheight, then get-designs)`), '';
+  return `<design-uploads item-layout="row" component-alignment="left" preview-percent="2">${names.map((n) => `<design version-id="${designs[`Icon/${n}`].version_id}" display-name="${esc(n)}"/>`).join('')}</design-uploads>`;
+};
+
+const px = (v) => String(resolve(v)).replace(/px$/, ' px');
+const table = (head, rows) => `<table show-header="true" border-style="rows"><tr>${head.map((h) => `<td><p>${esc(h)}</p></td>`).join('')}</tr>${rows.map((r) => `<tr>${r.map((c, i) => `<td><p>${i ? esc(c) : `<strong>${esc(c)}</strong>`}</p></td>`).join('')}</tr>`).join('')}</table>`;
+const layoutBlock = (what) => {
+  const grid = tokenAt('layout.size');
+  if (!grid) return problems.push('{layout}: no layout.size in the token file'), '';
+  if (what === 'breakpoints') {
+    const bp = tokenAt('sizes.breakpoint');
+    const steps = [['base', 'Smallest screens', '0 px'], ...Object.keys(bp).filter((k) => !k.startsWith('$')).map((k) => [k, k, px(bp[k].$value)])];
+    return table(['Screen', 'From', 'Columns', 'Gutter', 'Page margin'], steps.map(([k, label, from]) => {
+      const g = grid[k];
+      if (!g) return problems.push(`{layout breakpoints}: no layout grid for ${k}`), [];
+      return [label, from, String(resolve(g.columns.$value)), px(g.gutter.$value), px(g.margin.$value)];
+    }));
+  }
+  if (what === 'spacing') {
+    const gap = grid.gap;
+    return table(['Gap', 'Size'], Object.keys(gap).filter((k) => !k.startsWith('$')).map((k) => [k, px(gap[k].$value)]));
+  }
+  return problems.push(`{layout ${what}}: use breakpoints or spacing`), '';
+};
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const md = (s) =>
   String(s)
@@ -124,16 +172,17 @@ const RULE = /^(Do|Don’t|Don't|Caution):\s*(.+)$/;
 const ruleType = { Do: 'do', 'Don’t': 'dont', "Don't": 'dont', Caution: 'caution' };
 
 // Group lines into blocks: headings, images, bullet lists and paragraphs (blank lines separate).
+const parse = (lines) => {
 const blocks = [];
 let para = [];
 let list = null;
+let title = null;
 const flush = () => {
   if (para.length) blocks.push({ type: 'p', text: para.join(' ') });
   if (list) blocks.push({ type: 'ul', items: list });
   para = [];
   list = null;
 };
-let title = null;
 for (const line of lines) {
   const t = line.trim();
   let m;
@@ -145,6 +194,9 @@ for (const line of lines) {
   else if ((m = /^\{design (.+)\}$/.exec(t))) (flush(), blocks.push({ type: 'design', frame: m[1] }));
   else if ((m = /^\{text-styles ([A-Za-z]+)(?::\s*(.+))?\}$/.exec(t))) (flush(), blocks.push({ type: 'text-styles', role: m[1], sample: m[2] ?? '' }));
   else if ((m = /^\{tab (.+)\}$/.exec(t))) (flush(), blocks.push({ type: 'tab', name: m[1] }));
+  else if ((m = /^\{layout (\w+)\}$/.exec(t))) (flush(), blocks.push({ type: 'layout', what: m[1] }));
+  else if ((m = /^\{icons (.+)\}$/.exec(t))) (flush(), blocks.push({ type: 'icons', group: m[1] }));
+  else if ((m = /^\{(tiles|status-table|component-status|latest-release)\}$/.exec(t))) (flush(), blocks.push({ type: m[1] }));
   else if ((m = /^- (.+)$/.exec(t))) {
     if (para.length) flush();
     (list ??= []).push(m[1]);
@@ -155,17 +207,81 @@ for (const line of lines) {
   }
 }
 flush();
+// "{tiles}" and "{status-table}" take the bullet list after them.
+for (let i = blocks.length - 1; i >= 0; i--)
+  if (['tiles', 'status-table', 'component-status'].includes(blocks[i].type)) {
+    if (blocks[i + 1]?.type !== 'ul') problems.push(`{${blocks[i].type}} needs a bullet list right after it`);
+    else blocks[i].items = blocks.splice(i + 1, 1)[0].items;
+  }
+return { blocks, title };
+};
+const { blocks, title } = parse(lines);
 if (!title) problems.push('no "# Title" line');
-const introIndex = blocks.findIndex((b) => b.type === 'p');
-if (introIndex !== 0) problems.push('the first block after the title must be a paragraph: the page introduction');
+const hasIntro = blocks[0]?.type === 'p';
+// zeroheight's page introduction takes bold and italics only: no links or code.
+if (hasIntro && /\[[^\]]+\]\(|`/.test(blocks[0].text)) problems.push('the introduction (first paragraph) can’t hold a link or code: move it to the next paragraph');
+if (!hasIntro && blocks[0]?.type !== 'img') problems.push('the first block after the title must be a paragraph (the page introduction) or an image (a page without one)');
 
-const body = blocks.slice(1).map((b) => {
+const ZH = 'https://total-recall.zeroheight.com/';
+const LINK = /^\[([^\]]+)\]\((https?:[^)\s]+)\)(?::\s*(.+))?$/;
+const tiles = (items) => `<shortcut-tiles shortcut-columns="3">${items.map((i) => {
+  const m = LINK.exec(i);
+  if (!m) return problems.push(`{tiles}: "${i}" isn't "[Title](https://…): description"`), '';
+  return `<tile title="${esc(m[1])}"${m[3] ? ` description="${esc(m[3])}"` : ''} link="${esc(m[2])}"${m[2].startsWith(ZH) ? '' : ' open-in-new-tab="true"'}/>`;
+}).join('')}</shortcut-tiles>`;
+const statusTable = (items) => {
+  const uids = items.map((i) => {
+    const m = LINK.exec(i);
+    const uid = m && m[2].startsWith(ZH) && /\/p\/([0-9a-f]+)(?:[-/?#]|$)/.exec(m[2])?.[1];
+    if (!uid) problems.push(`{status-table}: "${i}" isn't "[Name](${ZH}…/p/<uid>)"`);
+    return uid;
+  });
+  return `<status-table selected-pages="${uids.filter(Boolean).join(',')}"/>`;
+};
+const contractFile = (name, dir = path.join(repo, 'packages/react/src')) => {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const f = path.join(dir, e.name);
+    if (e.isDirectory()) { const hit = contractFile(name, f); if (hit) return hit; }
+    else if (e.name === `${name}.contract.json`) return f;
+  }
+  return null;
+};
+const componentStatus = (items) => {
+  const rows = items.map((i) => {
+    const m = LINK.exec(i);
+    if (!m) return problems.push(`{component-status}: "${i}" isn't "[Component](https://…)"`), '';
+    const f = contractFile(m[1].replace(/\s+/g, ''));
+    if (!f) return problems.push(`{component-status}: no ${m[1].replace(/\s+/g, '')}.contract.json for "${m[1]}"`), '';
+    const status = JSON.parse(fs.readFileSync(f, 'utf8')).status;
+    if (!STATUS[status]) return problems.push(`{component-status}: ${m[1]} has status "${status}", which status.mjs doesn't explain`), '';
+    const [label, ...rest] = STATUS[status].split('. ');
+    return `<tr><td><p>${md(`[${m[1]}](${m[2]})`)}</p></td><td><p><strong>${esc(label)}</strong></p></td><td><p>${esc(rest.join('. '))}</p></td></tr>`;
+  });
+  return `<table show-header="true" border-style="rows"><tr><td><p>Component</p></td><td><p>Status</p></td><td><p>What it means</p></td></tr>${rows.join('')}</table>`;
+};
+const latestRelease = () => {
+  const file = path.join(repo, 'docs/zeroheight/release-notes.md');
+  if (!fs.existsSync(file)) return problems.push('{latest-release}: no docs/zeroheight/release-notes.md'), '';
+  const notes = parse(fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n').split('\n')).blocks;
+  const start = notes.findIndex((b) => b.type === 'h' && b.level === 2);
+  if (start < 0) return problems.push('{latest-release}: docs/zeroheight/release-notes.md has no "## " release yet'), '';
+  const end = notes.findIndex((b, i) => i > start && b.type === 'h' && b.level === 2);
+  return notes.slice(start, end < 0 ? undefined : end).map((b) => render(b.type === 'h' ? { ...b, level: b.level + 1 } : b)).join('');
+};
+
+const render = (b) => {
   if (b.type === 'tab') return { tab: b.name };
   if (b.type === 'h') return `<heading level="${b.level}">${esc(b.text)}</heading>`;
   if (b.type === 'img') return image(b.alt, b.file, b.full);
   if (b.type === 'tokens') return tokenTable(b.path);
   if (b.type === 'design') return designBlock(b.frame);
   if (b.type === 'text-styles') return textStylesBlock(b.role, b.sample);
+  if (b.type === 'icons') return iconsBlock(b.group);
+  if (b.type === 'layout') return layoutBlock(b.what);
+  if (b.type === 'tiles') return tiles(b.items);
+  if (b.type === 'status-table') return statusTable(b.items);
+  if (b.type === 'component-status') return componentStatus(b.items);
+  if (b.type === 'latest-release') return latestRelease();
   if (b.type === 'ul' && b.items.every((i) => RULE.test(i)))
     return `<rules>${b.items.map((i) => {
       const [, type, rest] = RULE.exec(i);
@@ -181,7 +297,8 @@ const body = blocks.slice(1).map((b) => {
     }).join('')}</rules>`;
   if (b.type === 'ul') return `<ul>${b.items.map((i) => `<li>${md(i)}</li>`).join('')}</ul>`;
   return `<p>${md(b.text)}</p>`;
-});
+};
+const body = blocks.slice(hasIntro ? 1 : 0).map(render);
 if (problems.length) fail(`docs/zeroheight/${slug}.md:\n  - ${problems.join('\n  - ')}`);
 
 // Group the blocks into tabs when the page has any.
@@ -196,7 +313,7 @@ if (body.some((b) => b?.tab)) {
   if (open) content += '</doc-tab>';
 } else content = body.join('');
 if (problems.length) fail(`docs/zeroheight/${slug}.md:\n  - ${problems.join('\n  - ')}`);
-const xml = `<zh-doc><zh-intro><p>${md(blocks[0].text)}</p></zh-intro>${content}</zh-doc>\n`;
+const xml = `<zh-doc>${hasIntro ? `<zh-intro><p>${md(blocks[0].text)}</p></zh-intro>` : ''}${content}</zh-doc>\n`;
 const outDir = path.join(here, 'out');
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, `${slug}.xml`), xml);

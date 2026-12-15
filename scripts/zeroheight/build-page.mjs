@@ -21,6 +21,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { parseDocs, items, bullets, paragraphs, blocks } from '../../packages/contracts/scripts/docs-md.mjs';
+import { STATUS } from './status.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '../..');
@@ -164,13 +165,7 @@ const colourProp = Object.keys(c.props ?? {})
 const conditions = (b) => Object.entries(b.when ?? {}).filter(([k]) => k !== 'state').map(([k, v]) => `${cap(k)}: ${v.join(', ')}`).join('; ') || 'Always';
 
 // ---- Usage (non-technical) --------------------------------------------------------------------
-// One line per contract status (docs/storybook-conventions.md, "Status").
-const STATUS = {
-  alpha: 'Alpha. Being built: don’t use it in products yet.',
-  beta: 'Beta. Ready to use, but its options can still change.',
-  stable: 'Stable. Ready to use. Its options change only after a deprecation period.',
-  deprecated: 'Deprecated. Don’t use it in new work.',
-};
+// One line per contract status: STATUS, from status.mjs.
 if (!STATUS[c.status]) fail(`no status line for "${c.status}"`);
 const storyChoice = Object.fromEntries(items(sec('Stories')?.body ?? []).map((i) => [i.key, i.text]));
 const exampleId = storyChoice.example ?? storyIds.find((s) => s.id !== 'playground')?.id;

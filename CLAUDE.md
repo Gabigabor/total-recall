@@ -37,11 +37,18 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
   `out/` (git-ignored); `config.json` holds the zeroheight ids. Pages that aren't about a component
   (Introduction, Colors…) are `docs/zeroheight/<slug>.md`, built by `build-site-page.mjs <slug>`
   (a `{tokens <path>}` line becomes a live token table, a `Do:`/`Don’t:` list a do's and don'ts block,
-  `{design <frame>}` a Total Recall Docs frame, `{tab <name>}` starts a page tab). The Colors page's swatch frames are built in the Docs
+  `{design <frame>}` a Total Recall Docs frame, `{tab <name>}` starts a page tab, `{tiles}`,
+  `{status-table}` and `{component-status}` turn the bullet list of links after them into shortcut tiles,
+  zeroheight's status table and a table of the components' contract status (`status.mjs` says what each means),
+  `{icons <Group>}` shows a group of `icons.json` as the library's icon
+  components (all of them built by `scripts/figma/build.mjs --icons`),
+  `{layout breakpoints}` and `{layout spacing}` are tables read from the token file,
+  `{latest-release}` is the newest release of `docs/zeroheight/release-notes.md`; a page that starts
+  with an image has no introduction, so the image is on top, like the Overview's logo). The Colors page's swatch frames are built in the Docs
   file by `scripts/figma-docs/colors.mjs` from the token files, while the Typography page
   shows the Total Recall library's text styles live (`{text-styles <Role>}`; all 15, and a "Text styles" page that uses each
   one so zeroheight lists them, are built by `scripts/figma/build.mjs --text-styles`) and only its example and do/don't frames come from
-  `scripts/figma-docs/typography.mjs`
+  `scripts/figma-docs/typography.mjs`; the Icons and Layout pages' do/don't frames come from `scripts/figma-docs/icons.mjs` and `layout.mjs`
   (`config.json` → `sitePages`; images uploaded once, `assets` keeps their path and sha256). It builds from `main` only (`--preview`
   for a look from a branch) and writes the commit into the Code tab, so the next sync knows what changed.
 - `apps/storybook/public/`: the logo. `total-recall-logo.svg` follows the viewer's colour scheme (the Storybook
