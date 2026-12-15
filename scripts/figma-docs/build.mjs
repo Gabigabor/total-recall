@@ -91,8 +91,10 @@ const anatomyItem = item({
   ...(props.size?.values.includes('large') ? { [fp('size')]: 'Large' } : {}),
   // A checkable component is shown checked, so its mark is there to point at.
   ...(props.checked?.values.includes('checked') ? { [fp('checked')]: 'Checked' } : {}),
-}, sample, Object.fromEntries(optional.map(([part]) => [part, true])));
-const layers = ['container', 'box', 'mark', 'label', ...slots.map(([part]) => part)];
+  // And one with its own error message is shown invalid, so the message is there too.
+  ...(messagePart && props.invalid ? { [fp('invalid')]: 'True' } : {}),
+}, sample, Object.fromEntries(optional.map(([part]) => [part, true])), messagePart && 'Error message');
+const layers = ['container', 'control', 'box', 'mark', 'label', 'error-message', ...slots.map(([part]) => part)];
 const parts = (c.anatomy ?? []).filter((p) => layers.includes(p)).map((p) => ({
   layer: p,
   label: `${human(p)}${optional.some(([s]) => s === p) ? ' (optional)' : ''}`,
@@ -291,6 +293,15 @@ for (const spec of SPEC.frames) {
     // don't meet above it; the container is then marked under its middle, clear of that part.
     const paths = Object.fromEntries(spec.parts.map((p) => [p.layer, pathTo(main, p.layer)]));
     const holds = (layer) => paths[layer] && Object.entries(paths).some(([k, p]) => k !== layer && p && p.length > paths[layer].length && paths[layer].every((v, i) => p[i] === v));
+    const holders = spec.parts.filter((p) => holds(p.layer)).map((p) => p.layer);
+    // On the right, so it doesn't cover a marker on the left or on top: a part that holds another
+    // holder (a control around its box), and a part under the first one (an error message).
+    const right = (layer) => {
+      const p = paths[layer];
+      if (!p) return false;
+      return (p.length === 1 && p[0] > 0 && main.layoutMode === 'VERTICAL')
+        || holders.some((h) => h !== layer && paths[h].length > p.length && p.every((v, i) => paths[h][i] === v));
+    };
     const nestedParts = spec.parts.some((p) => holds(p.layer));
     const shown = spec.parts.filter((p) => { const t = targetOf(p.layer); return t && t.visible; });
     shown.forEach((p, i) => {
@@ -317,7 +328,13 @@ for (const spec of SPEC.frames) {
       stage.appendChild(marker);
       marker.x = Math.round(cx - 10);
       line.x = Math.round(cx);
-      if (holds(p.layer)) {
+      if (right(p.layer)) {
+        const cy = inst.y + (box.y - ib.y) + box.height / 2;
+        const from = inst.x + (box.x - ib.x) + box.width + 6;
+        marker.x = Math.round(inst.x + inst.width + 24); marker.y = Math.round(cy - 10);
+        line.resize(Math.max(1, marker.x - from), 1);
+        line.x = Math.round(from); line.y = Math.round(cy);
+      } else if (holds(p.layer)) {
         const cy = inst.y + (box.y - ib.y) + box.height / 2;
         line.resize(14, 1);
         marker.x = inst.x - 40; marker.y = Math.round(cy - 10);
