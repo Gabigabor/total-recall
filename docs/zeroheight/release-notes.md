@@ -1,6 +1,8 @@
 # Release notes
 
-What changed in Total Recall, newest first. Each release lists what’s new for designers, product owners and stakeholders. Every change in the code is in the [repository’s pull requests](https://github.com/Gabigabor/total-recall/pulls?q=is%3Apr+is%3Amerged).
+What changed in Total Recall, newest first. Each release lists what’s new for designers, product owners and stakeholders.
+
+Every change in the code is in the [repository’s pull requests](https://github.com/Gabigabor/total-recall/pulls?q=is%3Apr+is%3Amerged).
 
 ## 13 December 2026: this documentation site
 

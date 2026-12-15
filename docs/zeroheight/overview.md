@@ -20,11 +20,9 @@ Total Recall is a design system built by one person working with AI, with the co
 - **Product owners and stakeholders:** each component’s Usage tab: what it’s for, and when to use which option.
 - **Developers:** [Storybook](https://gabigabor.github.io/total-recall/), and each component’s Code tab.
 
-## Pages and their status
+## Components and their status
 
-{status-table}
-- [Colors](https://total-recall.zeroheight.com/styleguide/s/121484/p/919449)
-- [Typography](https://total-recall.zeroheight.com/styleguide/s/121484/p/06a69e)
+{component-status}
 - [Button](https://total-recall.zeroheight.com/styleguide/s/121484/p/50619a)
 - [Icon Button](https://total-recall.zeroheight.com/styleguide/s/121484/p/802298)
 

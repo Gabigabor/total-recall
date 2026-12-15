@@ -31,6 +31,10 @@
 //   tiles, three to a row. A link off the zeroheight site opens in a new tab.
 // - "{status-table}" on its own line, then a bullet list of "[Name](https://total-recall.zeroheight.com/…/p/<uid>)":
 //   zeroheight's live status table of those pages.
+// - "{component-status}" on its own line, then a bullet list of "[Component](https://total-recall.zeroheight.com/…)":
+//   a table of those components and their status, read from each <Name>.contract.json (its name
+//   without spaces), with what the status means (status.mjs). zeroheight's own page statuses aren't used:
+//   the status lives in the contract.
 // - "{latest-release}" on its own line: the newest "## " section of docs/zeroheight/release-notes.md
 //   (the top one), its heading one level down. The Release notes page is built from that file too.
 // - "{tab Overview}" on its own line: everything after it, up to the next {tab …}, is one page tab.
@@ -44,6 +48,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { STATUS } from './status.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '../..');
@@ -152,7 +157,7 @@ for (const line of lines) {
   else if ((m = /^\{design (.+)\}$/.exec(t))) (flush(), blocks.push({ type: 'design', frame: m[1] }));
   else if ((m = /^\{text-styles ([A-Za-z]+)(?::\s*(.+))?\}$/.exec(t))) (flush(), blocks.push({ type: 'text-styles', role: m[1], sample: m[2] ?? '' }));
   else if ((m = /^\{tab (.+)\}$/.exec(t))) (flush(), blocks.push({ type: 'tab', name: m[1] }));
-  else if ((m = /^\{(tiles|status-table|latest-release)\}$/.exec(t))) (flush(), blocks.push({ type: m[1] }));
+  else if ((m = /^\{(tiles|status-table|component-status|latest-release)\}$/.exec(t))) (flush(), blocks.push({ type: m[1] }));
   else if ((m = /^- (.+)$/.exec(t))) {
     if (para.length) flush();
     (list ??= []).push(m[1]);
@@ -165,7 +170,7 @@ for (const line of lines) {
 flush();
 // "{tiles}" and "{status-table}" take the bullet list after them.
 for (let i = blocks.length - 1; i >= 0; i--)
-  if (blocks[i].type === 'tiles' || blocks[i].type === 'status-table') {
+  if (['tiles', 'status-table', 'component-status'].includes(blocks[i].type)) {
     if (blocks[i + 1]?.type !== 'ul') problems.push(`{${blocks[i].type}} needs a bullet list right after it`);
     else blocks[i].items = blocks.splice(i + 1, 1)[0].items;
   }
@@ -174,6 +179,8 @@ return { blocks, title };
 const { blocks, title } = parse(lines);
 if (!title) problems.push('no "# Title" line');
 const hasIntro = blocks[0]?.type === 'p';
+// zeroheight's page introduction takes bold and italics only: no links or code.
+if (hasIntro && /\[[^\]]+\]\(|`/.test(blocks[0].text)) problems.push('the introduction (first paragraph) can’t hold a link or code: move it to the next paragraph');
 if (!hasIntro && blocks[0]?.type !== 'img') problems.push('the first block after the title must be a paragraph (the page introduction) or an image (a page without one)');
 
 const ZH = 'https://total-recall.zeroheight.com/';
@@ -191,6 +198,27 @@ const statusTable = (items) => {
     return uid;
   });
   return `<status-table selected-pages="${uids.filter(Boolean).join(',')}"/>`;
+};
+const contractFile = (name, dir = path.join(repo, 'packages/react/src')) => {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const f = path.join(dir, e.name);
+    if (e.isDirectory()) { const hit = contractFile(name, f); if (hit) return hit; }
+    else if (e.name === `${name}.contract.json`) return f;
+  }
+  return null;
+};
+const componentStatus = (items) => {
+  const rows = items.map((i) => {
+    const m = LINK.exec(i);
+    if (!m) return problems.push(`{component-status}: "${i}" isn't "[Component](https://…)"`), '';
+    const f = contractFile(m[1].replace(/\s+/g, ''));
+    if (!f) return problems.push(`{component-status}: no ${m[1].replace(/\s+/g, '')}.contract.json for "${m[1]}"`), '';
+    const status = JSON.parse(fs.readFileSync(f, 'utf8')).status;
+    if (!STATUS[status]) return problems.push(`{component-status}: ${m[1]} has status "${status}", which status.mjs doesn't explain`), '';
+    const [label, ...rest] = STATUS[status].split('. ');
+    return `<tr><td><p>${md(`[${m[1]}](${m[2]})`)}</p></td><td><p><strong>${esc(label)}</strong></p></td><td><p>${esc(rest.join('. '))}</p></td></tr>`;
+  });
+  return `<table show-header="true" border-style="rows"><tr><td><p>Component</p></td><td><p>Status</p></td><td><p>What it means</p></td></tr>${rows.join('')}</table>`;
 };
 const latestRelease = () => {
   const file = path.join(repo, 'docs/zeroheight/release-notes.md');
@@ -211,6 +239,7 @@ const render = (b) => {
   if (b.type === 'text-styles') return textStylesBlock(b.role, b.sample);
   if (b.type === 'tiles') return tiles(b.items);
   if (b.type === 'status-table') return statusTable(b.items);
+  if (b.type === 'component-status') return componentStatus(b.items);
   if (b.type === 'latest-release') return latestRelease();
   if (b.type === 'ul' && b.items.every((i) => RULE.test(i)))
     return `<rules>${b.items.map((i) => {
