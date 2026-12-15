@@ -188,7 +188,9 @@ if (anatomy.length) {
   usage.push(table([['Part', 'What it is'], ...anatomy.map((a) => [`<strong>${esc(cap(a.key.replace(/-/g, ' ')))}</strong>`, md(a.text)])]));
 }
 
-usage.push(h(2, 'Properties'), p('The same names are used in Figma, in Storybook and in code.'));
+usage.push(h(2, 'Properties'), p(Object.values(c.props).some((d) => d.args)
+  ? 'The same names are used in Figma and in Storybook. The Code tab lists the names used in code.'
+  : 'The same names are used in Figma, in Storybook and in code.'));
 for (const sub of sec('Properties').subs) {
   const def = c.props[sub.title];
   usage.push(h(3, fp(sub.title)));

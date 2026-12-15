@@ -53,7 +53,7 @@
       "values": ["false", "true"],
       "default": "false",
       "figma": "Invalid",
-      "description": "Shows the error border, e.g. when a required box is left unchecked.",
+      "description": "Shows the error border, e.g. when a required box is left unchecked. Only inside a Checkbox Group, which adds the error message and its icon: colour alone can’t show an error.",
       "args": {
         "false": {
           "isInvalid": false
@@ -109,7 +109,7 @@
   ],
   "a11y": {
     "role": "checkbox",
-    "requires": ["A visible label, or aria-label when the box stands alone"],
+    "requires": ["A visible label, or aria-label when the box stands alone", "An error message with the error icon whenever it is invalid: put it in a Checkbox Group, which always shows one (WCAG 1.4.1, Use of Color)"],
     "keyboard": ["Space"]
   },
   "rules": {
@@ -128,9 +128,9 @@
         ]
       },
       {
-        "text": "Mark a required box as invalid if it’s left unchecked.",
+        "text": "Show an error with a message and an icon: put the checkbox in a Checkbox Group, which always shows both.",
         "example": [
-          {"checked": "unchecked", "invalid": "true", "isInvalid": true, "children": "I accept the terms"}
+          {"checked": "unchecked", "invalid": "true", "isInvalid": true, "errorMessage": "Accept the terms to continue.", "children": "I accept the terms"}
         ]
       }
     ],
@@ -145,6 +145,12 @@
         "text": "Don’t write a negative label: checking “Don’t send emails” is hard to read.",
         "example": [
           {"checked": "checked", "children": "Don’t send me emails"}
+        ]
+      },
+      {
+        "text": "Don’t show an error with a red outline alone: people who don’t see the red miss it.",
+        "example": [
+          {"checked": "unchecked", "invalid": "true", "isInvalid": true, "errorMessage": false, "children": "I accept the terms"}
         ]
       }
     ]

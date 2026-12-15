@@ -7,7 +7,7 @@ Checkboxes let people turn an option on or off, on its own or as one of several 
 - Turns one option on or off when someone clicks or taps the box or its label, or presses Space while it has keyboard focus.
 - Can show a third, in-between look when only some of the options under it are checked.
 - Can be required: an asterisk follows the label, and the form can’t be sent until the box is checked.
-- Can show that something is wrong, with a red outline or, when checked, a red box.
+- Can show an error: in a Checkbox Group, a message with an icon appears under the checkbox, and the box turns red.
 - Takes its size from a Checkbox Group it sits in, unless it sets its own.
 
 ## Anatomy
@@ -37,17 +37,17 @@ Whether the option is on.
 
 ### invalid
 
-Shows that the choice needs fixing.
+Shows that the choice needs fixing. The red box is only a part of it: an invalid checkbox always sits in a Checkbox Group, which adds a message with an icon.
 
 - false: Nothing is wrong.
-- true: The form was checked and this box is the problem, such as a required one left empty. Add a message that says what to do.
+- true: The form was checked and this box is the problem, such as a required one left empty. Write a message that says what to do.
 
 ### required
 
 Whether the box has to be checked to go on.
 
 - false: People can leave it unchecked.
-- true: The form can’t be sent without it, such as accepting the terms.
+- true: The form can’t be sent without it, such as accepting the terms. Put it in a Checkbox Group, so a message says so when it’s left empty.
 
 ## States
 
@@ -74,7 +74,11 @@ When a list has a “select all” checkbox above it, show what is selected belo
 
 ### Errors
 
-The red colour alone isn’t enough: not everyone sees it, and it doesn’t say what to do. Put a message next to the checkbox, such as “Accept the terms to continue”. A Checkbox Group has a place for it.
+Colour alone can’t show an error: not everyone sees the red, and it doesn’t say what to do. This is a basic accessibility rule (WCAG success criterion 1.4.1, Use of Color).
+
+- Put every checkbox that can have an error in a Checkbox Group, even a single one.
+- The group always shows the error with an icon and a message under the checkbox, and screen readers read the message out.
+- Write what to do, not only that something is wrong: “Accept the terms to continue”, not “Error”.
 
 ## Behavior
 

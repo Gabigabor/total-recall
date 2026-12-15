@@ -36,7 +36,7 @@ declare const contract: {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
       readonly "figma": "Invalid";
-      readonly "description": "Shows the error message instead of the helper text, and the error border on every option.";
+      readonly "description": "Shows the error message, always with the error icon, instead of the helper text, and the error border on every option. The message is required: colour alone can’t show an error.";
       readonly "args": {
         readonly "false": {
           readonly "isInvalid": false;
@@ -73,7 +73,7 @@ declare const contract: {
   }];
   readonly "a11y": {
     readonly "role": "group";
-    readonly "requires": readonly ["A visible label (the group’s label), or aria-label"];
+    readonly "requires": readonly ["A visible label (the group’s label), or aria-label", "An error message that says how to fix it, whenever it is invalid"];
     readonly "keyboard": readonly ["Tab moves between the checkboxes", "Space toggles"];
   };
   readonly "rules": {

@@ -59,6 +59,15 @@ const optional = slots.filter(([, s]) => s.toggle);
 const storiesPath = contractPath.replace('.contract.json', '.stories.tsx');
 const sample = (fs.existsSync(storiesPath) && fs.readFileSync(storiesPath, 'utf8').match(/children:\s*'([^']*)'/)?.[1]) || 'Button';
 const shortSample = sample.length > 8 ? 'Label' : sample;
+// An error is never colour alone: an invalid example is drawn with its error message (an example's
+// errorMessage), the Form Helper Text with its icon, as in the group the component sits in.
+const errorMessage = (c.rules?.do ?? []).flatMap((r) => r.example ?? []).find((e) => e.errorMessage)?.errorMessage ?? null;
+const zhTokens = JSON.parse(fs.readFileSync(path.join(repo, 'packages/tokens/zeroheight/total-recall.zeroheight.light.tokens.json'), 'utf8'));
+const px = (dotted) => {
+  let v = `{${dotted}}`;
+  while (/^\{.+\}$/.test(v)) v = v.slice(1, -1).split('.').reduce((n, k) => n[k], zhTokens).$value;
+  return parseFloat(v);
+};
 const isBoolean = (def) => def.values.every((v) => v === 'true' || v === 'false');
 for (const [, slot] of slots) if (!lib.icons[slot.default]) fail(`library.json has no key for icon "${slot.default}"`);
 
@@ -67,9 +76,9 @@ const base = Object.fromEntries(Object.entries(props).map(([k, d]) => [fp(k), ca
 if (states.length > 1) base.State = 'Default';
 // A tile shows on the inverse surface when its instances are inverse.
 const bgFor = (variantProps) => (Object.values(variantProps).includes('Inverse') ? 'surfaceInverse' : 'surfaceMuted');
-const item = (over = {}, label = sample, icons = {}) => {
+const item = (over = {}, label = sample, icons = {}, message = null) => {
   const variant = { ...base, ...over };
-  return { variant, label, icons };
+  return { variant, label, icons, ...(message ? { message } : {}) };
 };
 // Checkable components (a box with a label) stack like a list; buttons sit side by side.
 const stacked = (c.anatomy ?? []).includes('box');
@@ -97,7 +106,7 @@ frames.push({ name: `${name} / Anatomy`, kind: 'anatomy', width: WIDE, item: ana
 
 // One frame per variant prop: a tile per value.
 for (const [prop, def] of Object.entries(props)) {
-  frames.push({ name: `${name} / ${fp(prop)}`, kind: 'row', width: WIDE, tiles: def.values.map((v) => tile(label(v), [item({ [fp(prop)]: cap(v) }, isBoolean(def) ? sample : label(v))])) });
+  frames.push({ name: `${name} / ${fp(prop)}`, kind: 'row', width: WIDE, tiles: def.values.map((v) => tile(label(v), [item({ [fp(prop)]: cap(v) }, isBoolean(def) ? sample : label(v), {}, prop === 'invalid' && v === 'true' ? errorMessage : null)])) });
 }
 
 // Content variants: label only, each optional icon, all of them.
@@ -118,7 +127,7 @@ const toVariant = (ex) => {
   const over = {};
   for (const [k, v] of Object.entries(ex)) if (props[k]) over[fp(k)] = cap(v);
   if (ex.isDisabled) over.State = 'Disabled';
-  return item(over, ex.children ?? sample);
+  return item(over, ex.children ?? sample, {}, ex.errorMessage);
 };
 for (const [type, label] of [['do', 'Do'], ['dont', 'Don’t']]) {
   (c.rules?.[type] ?? []).forEach((r, i) => {
@@ -133,6 +142,7 @@ for (const [type, label] of [['do', 'Do'], ['dont', 'Don’t']]) {
 const spec = {
   page: name,
   setKey,
+  ...(errorMessage ? { messageKey: lib.componentSets['Form Helper Text'], messageGap: px('inputs.size.stack-gap') } : {}),
   iconKeys: Object.fromEntries(slots.map(([, s]) => [s.default, lib.icons[s.default]])),
   slots: Object.fromEntries(slots.map(([part, s]) => [part, { toggle: s.toggle ?? null, swap: s.figma ?? human(part), icon: s.default }])),
   textStyles: lib.textStyles,
@@ -159,6 +169,7 @@ const vars = Object.fromEntries(varList);
 for (const s of Object.values(styles)) await figma.loadFontAsync(s.fontName);
 await figma.loadFontAsync({ family: 'Inter', style: 'Regular' });
 
+const messageSet = SPEC.messageKey && await figma.importComponentSetByKeyAsync(SPEC.messageKey);
 const defs = set.componentPropertyDefinitions;
 const propKey = (prefix) => Object.keys(defs).find((k) => k.split('#')[0] === prefix);
 const labelKey = propKey('Label');
@@ -201,6 +212,19 @@ const instance = (it) => {
   }
   return inst;
 };
+// The instance, with its error message under it when it has one.
+const withMessage = (it) => {
+  const inst = instance(it);
+  if (!it.message) return inst;
+  const group = autoLayout('VERTICAL');
+  group.name = 'With error message';
+  group.itemSpacing = SPEC.messageGap;
+  const msg = messageSet.children.find((v) => v.variantProperties.Invalid === 'True' && v.variantProperties.State === 'Default').createInstance();
+  msg.setProperties({ [Object.keys(msg.componentProperties).find((k) => k.split('#')[0] === 'Label')]: it.message });
+  group.appendChild(inst);
+  group.appendChild(msg);
+  return group;
+};
 const autoLayout = (dir, gap) => {
   const f = figma.createAutoLayout(dir);
   f.fills = [];
@@ -240,7 +264,7 @@ for (const spec of SPEC.frames) {
       const row = autoLayout(t.stacked ? 'VERTICAL' : 'HORIZONTAL', 'gapSmall');
       row.name = 'Items';
       row.counterAxisAlignItems = t.stacked ? 'MIN' : 'CENTER';
-      for (const it of t.items) row.appendChild(instance(it));
+      for (const it of t.items) row.appendChild(withMessage(it));
       tileFrame.appendChild(row);
       if (t.caption) tileFrame.appendChild(text(t.caption, 'caption', t.bg === 'surfaceInverse' ? 'textInverse' : 'textSubtle'));
       frame.appendChild(tileFrame);
