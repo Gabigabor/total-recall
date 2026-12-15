@@ -110,6 +110,16 @@ export interface ComponentRef {
   when?: Readonly<Record<string, readonly string[]>>;
   /** The Figma property (a boolean, on by default) that hides the part, for where a parent shows it instead. */
   toggle?: string;
+  /** The component prop whose text the part shows, listed in the props table of the docs page. */
+  content?: ContentSpec;
+}
+
+export interface ContentSpec {
+  /** The component prop that takes the text, e.g. 'errorMessage'. */
+  prop: string;
+  /** What applies when it is left out, in words: 'none', 'required', 'required with isInvalid'. */
+  default: string;
+  description: string;
 }
 
 /**

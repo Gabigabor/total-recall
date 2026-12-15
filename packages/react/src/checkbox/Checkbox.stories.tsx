@@ -5,6 +5,7 @@ import { CheckboxGroupContext } from '../checkbox-group/CheckboxGroup.tsx';
 import contract from './Checkbox.contract.json';
 
 const { size, checked, invalid } = contract.props;
+const message = contract.components['error-message'].content;
 type Checked = (typeof checked.values)[number];
 
 /**
@@ -57,7 +58,7 @@ const meta = {
     errorMessage: {
       name: 'Error message',
       control: 'text',
-      description: 'Shown under the checkbox while it is invalid: say how to fix it. Prop: `errorMessage`.',
+      description: `${message.description} Prop: \`${message.prop}\`.`,
       table: { type: { summary: 'ReactNode | (validation) => ReactNode' } },
     },
     isInvalid: {

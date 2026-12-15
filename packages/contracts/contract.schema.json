@@ -382,6 +382,17 @@
               "toggle": {
                 "type": "string",
                 "description": "The Figma property (a boolean, on by default) that hides the part, for where a parent shows it instead, e.g. \"Show error message\" on a checkbox in a group."
+              },
+              "content": {
+                "type": "object",
+                "description": "The component prop whose text the part shows; the docs page lists it in the props table.",
+                "additionalProperties": false,
+                "required": ["prop", "default", "description"],
+                "properties": {
+                  "prop": { "type": "string", "description": "The component prop that takes the text, e.g. \"errorMessage\"." },
+                  "default": { "type": "string", "description": "What applies when it is left out, in words: \"none\", \"required\" or \"required with isInvalid\"." },
+                  "description": { "type": "string" }
+                }
               }
             }
           }
