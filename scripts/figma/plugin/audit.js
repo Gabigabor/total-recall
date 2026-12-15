@@ -4,6 +4,7 @@ const DATA = __DATA__;
 const cols = await figma.variables.getLocalVariableCollectionsAsync();
 const prim = cols.find((c) => c.name === 'Primitives');
 const primIds = new Set(prim ? prim.variableIds : []);
+const varById = new Map((await figma.variables.getLocalVariablesAsync()).map((v) => [v.id, v]));
 const results = [];
 for (const name of DATA.componentSets) {
   const page = figma.root.children.find((p) => p.name === name);
@@ -19,6 +20,12 @@ for (const name of DATA.componentSets) {
       for (const p of n[prop]) {
         paints++;
         if (p.type === 'SOLID' && !(p.boundVariables && p.boundVariables.color)) problems.push(where + ' › ' + n.name + ': unbound ' + prop);
+        // The colour stored beside the binding is what is drawn: it must be the variable's value.
+        const v = p.boundVariables && p.boundVariables.color && varById.get(p.boundVariables.color.id);
+        if (v) {
+          const { r, g, b, a = 1 } = v.resolveForConsumer(n).value;
+          if ([[r, p.color.r], [g, p.color.g], [b, p.color.b], [a, p.opacity ?? 1]].some(([x, y]) => Math.abs(x - y) >= 0.002)) problems.push(where + ' › ' + n.name + ': ' + prop + ' shows an old colour, not ' + v.name);
+        }
       }
     }
     for (const [k, b] of Object.entries(n.boundVariables || {})) {

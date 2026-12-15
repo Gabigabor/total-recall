@@ -390,7 +390,33 @@ for (const s of spans) {
 }
 sec.appendChild(set); set.x = 100; set.y = 100;
 sec.resizeWithoutConstraints(set.width + 200, set.height + 200);
+// A paint keeps a copy of its variable's colour, and Figma doesn't always refresh it: the layer then
+// draws in the placeholder black. Store the value the variable has on each layer; the binding stays.
+// A nested set's own layers are left alone: only the icons take their colour from this set.
+const varById = new Map(Object.values(V).map((v) => [v.id, v]));
+const nestedParts = new Set(Object.keys(C.nested));
+let refreshed = 0;
+const refresh = (n) => {
+  for (const prop of ['fills', 'strokes']) {
+    if (!(prop in n) || !Array.isArray(n[prop])) continue;
+    let changed = false;
+    const next = n[prop].map((p) => {
+      const v = p.boundVariables?.color && varById.get(p.boundVariables.color.id);
+      if (!v) return p;
+      const { r, g, b, a = 1 } = v.resolveForConsumer(n).value;
+      const same = [[r, p.color.r], [g, p.color.g], [b, p.color.b], [a, p.opacity ?? 1]].every(([x, y]) => Math.abs(x - y) < 0.002);
+      if (same) return p;
+      changed = true;
+      return figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r, g, b }, opacity: a }, 'color', v);
+    });
+    if (changed) { n[prop] = next; refreshed++; }
+  }
+  if (n.type === 'INSTANCE' && nestedParts.has(n.name)) return;
+  for (const ch of n.children ?? []) refresh(ch);
+};
+refresh(sec);
+
 return {
   page: page.id, section: sec.id, componentSet: set.id, variants: set.children.length, created, updated, removed,
-  properties: Object.keys(set.componentPropertyDefinitions), backgrounds, skipped: [...skipped], sampleWidths: [...sampleWidths],
+  properties: Object.keys(set.componentPropertyDefinitions), backgrounds, skipped: [...skipped], sampleWidths: [...sampleWidths], refreshed,
 };
