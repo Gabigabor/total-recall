@@ -4,6 +4,14 @@ What changed in Total Recall, newest first. Each release lists what’s new for 
 
 Every change in the code is in the [repository’s pull requests](https://github.com/Gabigabor/total-recall/pulls?q=is%3Apr+is%3Amerged).
 
+## 15 December 2026: Tokens, Icons and Layout
+
+Three new pages in the Style group.
+
+- **[Tokens](https://total-recall.zeroheight.com/styleguide/s/121484/p/779387):** how the token system works: its three levels, how names are built and the rules behind them.
+- **[Icons](https://total-recall.zeroheight.com/styleguide/s/121484/p/63106c):** one set of line icons, each named for its meaning, and how to use them accessibly.
+- **[Layout](https://total-recall.zeroheight.com/styleguide/s/121484/p/6333cf):** the page grid on every screen size, page widths and the spacing scale.
+
 ## 13 December 2026: this documentation site
 
 The first release of this site.
