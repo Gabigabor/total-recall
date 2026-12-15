@@ -21,7 +21,7 @@ The raw material: full colour palettes, one scale of sizes, the typeface and its
 
 ### 2. Roles
 
-A role gives a value a job: Primary for the main action, Error for something that went wrong, Subtle for secondary text. This is the level where design decisions are made, and where Light and Dark are set. When you design a screen, you pick from the roles.
+A role gives a value a job: Primary for the main action, Error for something that went wrong, Subtle for secondary text. This is the level where design decisions are made, and where Light and Dark are set.
 
 ### 3. Component families
 
@@ -53,11 +53,10 @@ Primary is violet today. Suppose it becomes blue:
 - **Size and shape:** the heights of controls, icon sizes, rounded corners and line thickness.
 - **Transparency:** how see-through a disabled element or the backdrop behind a dialog is.
 
-## Using tokens in a design
+## How tokens reach a design
 
-- **With components, there’s nothing to do.** Every component in the Figma library already has its tokens.
-- **For your own layouts,** pick a colour by its role, apply a whole text style, and use the gaps from the spacing scale.
-- **When nothing fits,** ask. First we look for an existing role that does the job. If there is none, a new token is added to the code, and the Figma library is updated from it. A one-off need doesn’t get a token.
+- **They come with the components.** Every component in the Figma library already has its tokens, so nobody adds them to a design by hand.
+- **The system grows, not the design.** A new token is added when the system needs a new role, never for one design. It goes into the code first, and the Figma library is updated from it.
 - **Names are a promise.** Designs and products rely on them, so a token is never renamed or removed without a decision.
 
 ## What the system checks for you
@@ -65,11 +64,17 @@ Primary is violet today. Suppose it becomes blue:
 - **Components use only tokens.** A colour or size typed in by hand fails the check that runs on every change to the code.
 - **The levels hold.** A token can only build on the level before it, so no shortcut breaks the chain.
 - **Every token is explained.** Each one has a description that says where to use it.
-- **Everything else is yours to check:** that the role you pick matches what the thing does.
+- **People decide the rest:** which roles the system needs, and whether each one is used for its job.
 
 ## Do’s and don’ts
 
-- Do: Pick a token for its job: Error for an error.
-- Don’t: Pick a token because its colour looks right: when the role changes, your design changes with it.
-- Do: Ask for a new token when no role fits.
-- Don’t: Type in a colour or size of your own: it won’t follow when the system changes or the theme switches.
+These are the rules the token system is built on.
+
+- Do: Build each level on the one before it: a value, then a role, then a component. {design Tokens / Do 1}
+- Don’t: Skip the role and link a component straight to a value: when the role changes, the component is left behind. {design Tokens / Don't 1}
+- Do: Name a role for its job, so the name stays true when the look changes. {design Tokens / Do 2}
+- Don’t: Name a role for its look: after the first change, the name is wrong. {design Tokens / Don't 2}
+- Do: Share one token across a component family, so its parts always match. {design Tokens / Do 3}
+- Don’t: Make a token for a single component: the same decision lives in two places, and they drift apart. {design Tokens / Don't 3}
+- Do: Give every colour its own text colour, checked for contrast. {design Tokens / Do 4}
+- Don’t: Put one colour’s text colour on another: the contrast isn’t checked there, and the text can be hard to read. {design Tokens / Don't 4}

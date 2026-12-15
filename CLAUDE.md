@@ -48,7 +48,7 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
   file by `scripts/figma-docs/colors.mjs` from the token files, while the Typography page
   shows the Total Recall library's text styles live (`{text-styles <Role>}`; all 15, and a "Text styles" page that uses each
   one so zeroheight lists them, are built by `scripts/figma/build.mjs --text-styles`) and only its example and do/don't frames come from
-  `scripts/figma-docs/typography.mjs`; the Icons and Layout pages' do/don't frames come from `scripts/figma-docs/icons.mjs` and `layout.mjs`
+  `scripts/figma-docs/typography.mjs`; the Icons, Layout and Tokens pages' do/don't frames come from `scripts/figma-docs/icons.mjs`, `layout.mjs` and `tokens.mjs`
   (`config.json` → `sitePages`; images uploaded once, `assets` keeps their path and sha256). It builds from `main` only (`--preview`
   for a look from a branch) and writes the commit into the Code tab, so the next sync knows what changed.
 - `apps/storybook/public/`: the logo. `total-recall-logo.svg` follows the viewer's colour scheme (the Storybook

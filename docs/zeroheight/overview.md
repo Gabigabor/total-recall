@@ -8,6 +8,7 @@ Total Recall is a design system built by one person working with AI, with the co
 
 {tiles}
 - [Introduction](https://total-recall.zeroheight.com/styleguide/s/121484/p/973eac): Why Total Recall exists and how it’s made.
+- [Tokens](https://total-recall.zeroheight.com/styleguide/s/121484/p/779387): The named decisions behind every colour, size and gap.
 - [Colors](https://total-recall.zeroheight.com/styleguide/s/121484/p/919449): Every colour, named for its role, in Light and Dark.
 - [Typography](https://total-recall.zeroheight.com/styleguide/s/121484/p/06a69e): One typeface and fifteen text styles.
 - [Button](https://total-recall.zeroheight.com/styleguide/s/121484/p/50619a): Save, send, confirm or move to the next step.
