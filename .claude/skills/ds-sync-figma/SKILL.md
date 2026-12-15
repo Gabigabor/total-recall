@@ -34,7 +34,7 @@ It writes `scripts/figma/out/<Component>/` (git-ignored):
 | `01-variables-<n>.js` | Upserts every variable the component needs, with its whole alias chain (Primitives → semantic → category), scopes, WEB code syntax, description and every mode. Split under 50 000 characters; run them in order. | Yes |
 | `02-styles-icons.js` | Upserts the text styles (bound to Typography variables) and creates missing icon components on the Icons page. Existing icons are kept. | Yes |
 | `03-component-<n>-<Name>.js` | One per component set, nested components first. Builds the set on the page named after it (`contract.figma.componentSet`), in a section with the same name in lower case, or **updates it in place**: variants and layers are matched by name and kept, so instances of the set (in other sets and other files) stay linked. Variants the contract no longer has are removed and listed in `removed`. | Yes |
-| `04-audit.js` | Read-only, for every set built: every solid fill and stroke bound, no binding to a primitive, variant count. | Yes |
+| `04-audit.js` | Read-only, for every set built: every solid fill and stroke bound, no binding to a primitive, no paint that shows another colour than its variable, variant count. | Yes |
 
 Pass each file's whole content as the `code` of one `use_figma` call, in order, one at a time (never
 in parallel). Skip `01` and `02` when the variables, styles and icons are already in the file, and a
@@ -74,7 +74,9 @@ nested set's `03` when it is up to date.
   part is an `Icon/<name>` instance (which icon from `figma.icons` when it depends on the props),
   filling its holder when it has no size of its own; a part's `inset` is its holder's padding (a
   switch thumb in its track); any other part with tokens is a frame.
-- **Properties**: `Label` (text), and per icon slot a boolean (`toggle`, hidden by default) and an
+- **A paint stores its variable's value** beside the binding (Figma doesn't always refresh it, and then
+  draws the placeholder black): the last step of `03` writes it, and reports how many as `refreshed`.
+- **Properties**: `Label` (text), per nested part with a `toggle` a boolean (on by default), and per icon slot a boolean (`toggle`, hidden by default) and an
   instance swap (`figma`), as in the contract's `iconSlots`. Only the set's own layers get them; a
   nested instance's layers belong to its own set.
 - **Layout**: columns are the states; rows nest the props in contract order, with larger gaps between
