@@ -2,11 +2,19 @@
  * Checkbox. Every value comes from a token listed in Checkbox.contract.json; the contract check
  * fails if this file uses a token the contract doesn't list, or misses one it does.
  *
+ * The container stacks the control (the clickable box and label) and the error message.
  * Props arrive as data attributes: data-size. React Aria adds data-selected, data-indeterminate,
  * data-invalid, data-hovered, data-pressed, data-focus-visible and data-disabled.
  */
 
-.checkbox {
+.container {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--tr-input-stack-gap);
+}
+
+.control {
   --_bg: var(--tr-input-surface-default);
   --_border: var(--tr-input-border-default);
   --_mark: var(--tr-input-checked-content);
@@ -63,53 +71,53 @@
   pointer-events: none;
   display: none;
 }
-.checkbox[data-focus-visible] .focusRing {
+.control[data-focus-visible] .focusRing {
   display: block;
 }
 
 /* ---- Size ----------------------------------------------------------------------------- */
-.checkbox[data-size='small'] {
+.control[data-size='small'] {
   --_box: var(--tr-input-small-indicator-size);
   --_gap: var(--tr-input-small-gap);
 }
-.checkbox[data-size='medium'] {
+.control[data-size='medium'] {
   --_box: var(--tr-input-medium-indicator-size);
   --_gap: var(--tr-input-medium-gap);
 }
-.checkbox[data-size='large'] {
+.control[data-size='large'] {
   --_box: var(--tr-input-large-indicator-size);
   --_gap: var(--tr-input-large-gap);
 }
 
 /* ---- Checked, invalid ------------------------------------------------------------------ */
-.checkbox[data-selected],
-.checkbox[data-indeterminate] {
+.control[data-selected],
+.control[data-indeterminate] {
   --_bg: var(--tr-input-checked-background);
   --_border: var(--tr-input-checked-background);
 }
-.checkbox[data-invalid] {
+.control[data-invalid] {
   --_border: var(--tr-input-border-error);
 }
 /* Checked and invalid: the box takes the error colour, and the mark the colour that reads on it. */
-.checkbox[data-invalid][data-selected],
-.checkbox[data-invalid][data-indeterminate] {
+.control[data-invalid][data-selected],
+.control[data-invalid][data-indeterminate] {
   --_bg: var(--tr-input-invalid-background);
   --_mark: var(--tr-input-invalid-content);
 }
 
 /* ---- States (later rules win: focus < hover < pressed) ---------------------------------- */
-.checkbox[data-focus-visible] { --_overlay: var(--tr-color-state-focus); }
-.checkbox[data-hovered] { --_overlay: var(--tr-color-state-hover); }
-.checkbox[data-pressed] { --_overlay: var(--tr-color-state-pressed); }
+.control[data-focus-visible] { --_overlay: var(--tr-color-state-focus); }
+.control[data-hovered] { --_overlay: var(--tr-color-state-hover); }
+.control[data-pressed] { --_overlay: var(--tr-color-state-pressed); }
 
 /* Disabled: two attributes, so it outranks the rules above. */
-.checkbox[data-disabled][data-size] {
+.control[data-disabled][data-size] {
   --_overlay: transparent;
   --_border: var(--tr-color-border-disabled);
   cursor: not-allowed;
 }
-.checkbox[data-disabled][data-selected],
-.checkbox[data-disabled][data-indeterminate] {
+.control[data-disabled][data-selected],
+.control[data-disabled][data-indeterminate] {
   --_bg: var(--tr-color-state-disabled);
   --_border: var(--tr-color-state-disabled);
   --_mark: var(--tr-color-surface-on-surface-disabled);

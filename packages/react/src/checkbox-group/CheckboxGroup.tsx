@@ -1,9 +1,9 @@
 import { createContext, useContext, type ReactNode } from 'react';
-import { CheckboxGroup as AriaCheckboxGroup, type CheckboxGroupProps as AriaCheckboxGroupProps, type ValidationResult } from 'react-aria-components';
+import { CheckboxGroup as AriaCheckboxGroup, type CheckboxGroupProps as AriaCheckboxGroupProps } from 'react-aria-components';
 import type { PropValue } from '@total-recall/contracts';
 import contract from './CheckboxGroup.contract.json';
 import { FormLabel } from '../form-label/FormLabel.tsx';
-import { FormHelperText, FormValidationMessage } from '../form-helper-text/FormHelperText.tsx';
+import { FormHelperText, FormValidationMessage, type ErrorMessage } from '../form-helper-text/FormHelperText.tsx';
 import styles from './CheckboxGroup.module.css';
 
 export type CheckboxGroupSize = PropValue<typeof contract, 'size'>;
@@ -11,8 +11,6 @@ export type CheckboxGroupSize = PropValue<typeof contract, 'size'>;
 /** The group's size, read by the Checkboxes inside it. */
 export const CheckboxGroupContext = createContext<{ size: CheckboxGroupSize } | null>(null);
 export const useCheckboxGroupContext = () => useContext(CheckboxGroupContext);
-
-type ErrorMessage = NonNullable<ReactNode> | ((validation: ValidationResult) => ReactNode);
 
 interface CheckboxGroupBaseProps extends Omit<AriaCheckboxGroupProps, 'className' | 'style' | 'children' | 'isInvalid'> {
   /** Size of the label, the Checkboxes and the gaps. */

@@ -44,6 +44,9 @@ export function FormHelperText({ isInvalid, isDisabled, children, className, ...
   );
 }
 
+/** What a control that is invalid must say: colour alone can't show an error (WCAG 1.4.1). */
+export type ErrorMessage = Exclude<ReactNode, null | undefined | boolean> | ((validation: ValidationResult) => ReactNode);
+
 export interface FormValidationMessageProps extends Omit<FormHelperTextProps, 'isInvalid' | 'children'> {
   /** The message; a function gets React Aria's validation result. Default: the built-in messages. */
   errorMessage?: ReactNode | ((validation: ValidationResult) => ReactNode);

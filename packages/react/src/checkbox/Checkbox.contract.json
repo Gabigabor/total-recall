@@ -4,7 +4,7 @@
   "status": "beta",
   "description": "Turns one option on or off, or shows that some of a group is selected (indeterminate). Hovered, Pressed and Focused come from React Aria.",
   "category": "inputs",
-  "anatomy": ["container", "box", "mark", "label", "state-overlay", "focus-ring"],
+  "anatomy": ["container", "control", "box", "mark", "label", "error-message", "state-overlay", "focus-ring"],
   "icons": {
     "mark": ["check", "remove"]
   },
@@ -15,9 +15,27 @@
         "size": "{size}",
         "required": "{required}"
       }
+    },
+    "error-message": {
+      "component": "FormHelperText",
+      "props": {
+        "invalid": "true"
+      },
+      "when": {
+        "invalid": ["true"]
+      },
+      "toggle": "Show error message"
     }
   },
   "layout": {
+    "container": {
+      "direction": "vertical",
+      "align": "start",
+      "children": ["control", "error-message"]
+    },
+    "control": {
+      "children": ["box", "label"]
+    },
     "box": {
       "direction": "stack",
       "children": ["state-overlay", "mark", "focus-ring"]
@@ -53,7 +71,7 @@
       "values": ["false", "true"],
       "default": "false",
       "figma": "Invalid",
-      "description": "Shows the error border, e.g. when a required box is left unchecked. Only inside a Checkbox Group, which adds the error message and its icon: colour alone can’t show an error.",
+      "description": "Shows the error border, e.g. when a required box is left unchecked. Always with the error message under it and its icon, because colour alone can’t show an error; in a Checkbox Group the group shows the message.",
       "args": {
         "false": {
           "isInvalid": false
@@ -85,7 +103,8 @@
     "focused": "focus"
   },
   "tokens": [
-    {"part": "container", "property": "gap", "token": "size/{size}/gap"},
+    {"part": "container", "property": "gap", "token": "size/stack-gap"},
+    {"part": "control", "property": "gap", "token": "size/{size}/gap"},
     {"part": "box", "property": "width", "token": "size/{size}/indicator-size"},
     {"part": "box", "property": "height", "token": "size/{size}/indicator-size"},
     {"part": "box", "property": "corner-radius", "token": "size/border-radius"},
@@ -109,7 +128,7 @@
   ],
   "a11y": {
     "role": "checkbox",
-    "requires": ["A visible label, or aria-label when the box stands alone", "An error message with the error icon whenever it is invalid: put it in a Checkbox Group, which always shows one (WCAG 1.4.1, Use of Color)"],
+    "requires": ["A visible label, or aria-label when the box stands alone", "An error message that says how to fix it, whenever it is invalid; it always comes with the error icon (WCAG 1.4.1, Use of Color)"],
     "keyboard": ["Space"]
   },
   "rules": {
@@ -128,7 +147,7 @@
         ]
       },
       {
-        "text": "Show an error with a message and an icon: put the checkbox in a Checkbox Group, which always shows both.",
+        "text": "Say how to fix an error in the message under the checkbox; the icon comes with it.",
         "example": [
           {"checked": "unchecked", "invalid": "true", "isInvalid": true, "errorMessage": "Accept the terms to continue.", "children": "I accept the terms"}
         ]

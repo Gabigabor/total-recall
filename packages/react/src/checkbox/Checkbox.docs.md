@@ -7,15 +7,17 @@ Checkboxes let people turn an option on or off, on its own or as one of several 
 - Turns one option on or off when someone clicks or taps the box or its label, or presses Space while it has keyboard focus.
 - Can show a third, in-between look when only some of the options under it are checked.
 - Can be required: an asterisk follows the label, and the form can’t be sent until the box is checked.
-- Can show an error: in a Checkbox Group, a message with an icon appears under the checkbox, and the box turns red.
+- Can show an error: a message with an icon appears under the checkbox, and the box turns red.
 - Takes its size from a Checkbox Group it sits in, unless it sets its own.
 
 ## Anatomy
 
-- container: The whole clickable area: the box, its label and the space between them.
+- container: Everything together: the control and, when there is one, the error message.
+- control: The clickable area: the box, its label and the space between them.
 - box: The square that shows whether the option is on.
 - mark: A check when the option is on, a line when only some of a group is.
 - label: Says what the option is. Clicking it works like clicking the box.
+- error-message: Only when the checkbox is invalid. An icon and a message that says how to fix it.
 
 ## Properties
 
@@ -37,7 +39,7 @@ Whether the option is on.
 
 ### invalid
 
-Shows that the choice needs fixing. The red box is only a part of it: an invalid checkbox always sits in a Checkbox Group, which adds a message with an icon.
+Shows that the choice needs fixing. The red box is only a part of it: a message with an icon always appears under the checkbox.
 
 - false: Nothing is wrong.
 - true: The form was checked and this box is the problem, such as a required one left empty. Write a message that says what to do.
@@ -47,7 +49,7 @@ Shows that the choice needs fixing. The red box is only a part of it: an invalid
 Whether the box has to be checked to go on.
 
 - false: People can leave it unchecked.
-- true: The form can’t be sent without it, such as accepting the terms. Put it in a Checkbox Group, so a message says so when it’s left empty.
+- true: The form can’t be sent without it, such as accepting the terms. If it’s left empty, a message says so.
 
 ## States
 
@@ -76,8 +78,8 @@ When a list has a “select all” checkbox above it, show what is selected belo
 
 Colour alone can’t show an error: not everyone sees the red, and it doesn’t say what to do. This is a basic accessibility rule (WCAG success criterion 1.4.1, Use of Color).
 
-- Put every checkbox that can have an error in a Checkbox Group, even a single one.
-- The group always shows the error with an icon and a message under the checkbox, and screen readers read the message out.
+- An invalid checkbox always shows an icon and a message under it, and screen readers read the message out.
+- In a Checkbox Group the group shows the message, once for all its options. In Figma, switch off Show error message on the checkboxes inside a group.
 - Write what to do, not only that something is wrong: “Accept the terms to continue”, not “Error”.
 
 ## Behavior

@@ -5,7 +5,7 @@ declare const contract: {
   readonly "status": "beta";
   readonly "description": "Turns one option on or off, or shows that some of a group is selected (indeterminate). Hovered, Pressed and Focused come from React Aria.";
   readonly "category": "inputs";
-  readonly "anatomy": readonly ["container", "box", "mark", "label", "state-overlay", "focus-ring"];
+  readonly "anatomy": readonly ["container", "control", "box", "mark", "label", "error-message", "state-overlay", "focus-ring"];
   readonly "icons": {
     readonly "mark": readonly ["check", "remove"];
   };
@@ -17,8 +17,26 @@ declare const contract: {
         readonly "required": "{required}";
       };
     };
+    readonly "error-message": {
+      readonly "component": "FormHelperText";
+      readonly "props": {
+        readonly "invalid": "true";
+      };
+      readonly "when": {
+        readonly "invalid": readonly ["true"];
+      };
+      readonly "toggle": "Show error message";
+    };
   };
   readonly "layout": {
+    readonly "container": {
+      readonly "direction": "vertical";
+      readonly "align": "start";
+      readonly "children": readonly ["control", "error-message"];
+    };
+    readonly "control": {
+      readonly "children": readonly ["box", "label"];
+    };
     readonly "box": {
       readonly "direction": "stack";
       readonly "children": readonly ["state-overlay", "mark", "focus-ring"];
@@ -54,7 +72,7 @@ declare const contract: {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
       readonly "figma": "Invalid";
-      readonly "description": "Shows the error border, e.g. when a required box is left unchecked. Only inside a Checkbox Group, which adds the error message and its icon: colour alone can’t show an error.";
+      readonly "description": "Shows the error border, e.g. when a required box is left unchecked. Always with the error message under it and its icon, because colour alone can’t show an error; in a Checkbox Group the group shows the message.";
       readonly "args": {
         readonly "false": {
           readonly "isInvalid": false;
@@ -87,6 +105,10 @@ declare const contract: {
   };
   readonly "tokens": readonly [{
     readonly "part": "container";
+    readonly "property": "gap";
+    readonly "token": "size/stack-gap";
+  }, {
+    readonly "part": "control";
     readonly "property": "gap";
     readonly "token": "size/{size}/gap";
   }, {
@@ -237,7 +259,7 @@ declare const contract: {
   }];
   readonly "a11y": {
     readonly "role": "checkbox";
-    readonly "requires": readonly ["A visible label, or aria-label when the box stands alone", "An error message with the error icon whenever it is invalid: put it in a Checkbox Group, which always shows one (WCAG 1.4.1, Use of Color)"];
+    readonly "requires": readonly ["A visible label, or aria-label when the box stands alone", "An error message that says how to fix it, whenever it is invalid; it always comes with the error icon (WCAG 1.4.1, Use of Color)"];
     readonly "keyboard": readonly ["Space"];
   };
   readonly "rules": {
@@ -257,7 +279,7 @@ declare const contract: {
         readonly "children": "All notifications";
       }];
     }, {
-      readonly "text": "Show an error with a message and an icon: put the checkbox in a Checkbox Group, which always shows both.";
+      readonly "text": "Say how to fix an error in the message under the checkbox; the icon comes with it.";
       readonly "example": readonly [{
         readonly "checked": "unchecked";
         readonly "invalid": "true";

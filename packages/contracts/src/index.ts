@@ -108,6 +108,8 @@ export interface ComponentRef {
   count?: number;
   /** Shown only in these combinations (like a token binding's when), e.g. an error message only when invalid. */
   when?: Readonly<Record<string, readonly string[]>>;
+  /** The Figma property (a boolean, on by default) that hides the part, for where a parent shows it instead. */
+  toggle?: string;
 }
 
 /**

@@ -378,6 +378,10 @@
                 "type": "object",
                 "description": "Shown only in these combinations (like a token binding's when), e.g. an error message only when invalid.",
                 "additionalProperties": { "type": "array", "items": { "type": "string" } }
+              },
+              "toggle": {
+                "type": "string",
+                "description": "The Figma property (a boolean, on by default) that hides the part, for where a parent shows it instead, e.g. \"Show error message\" on a checkbox in a group."
               }
             }
           }

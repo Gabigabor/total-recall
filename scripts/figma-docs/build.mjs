@@ -59,15 +59,10 @@ const optional = slots.filter(([, s]) => s.toggle);
 const storiesPath = contractPath.replace('.contract.json', '.stories.tsx');
 const sample = (fs.existsSync(storiesPath) && fs.readFileSync(storiesPath, 'utf8').match(/children:\s*'([^']*)'/)?.[1]) || 'Button';
 const shortSample = sample.length > 8 ? 'Label' : sample;
-// An error is never colour alone: an invalid example is drawn with its error message (an example's
-// errorMessage), the Form Helper Text with its icon, as in the group the component sits in.
+// An error is never colour alone: an invalid example shows its error message (an example's errorMessage)
+// in the component's own error-message part. An example without one (a Don't) hides the part.
 const errorMessage = (c.rules?.do ?? []).flatMap((r) => r.example ?? []).find((e) => e.errorMessage)?.errorMessage ?? null;
-const zhTokens = JSON.parse(fs.readFileSync(path.join(repo, 'packages/tokens/zeroheight/total-recall.zeroheight.light.tokens.json'), 'utf8'));
-const px = (dotted) => {
-  let v = `{${dotted}}`;
-  while (/^\{.+\}$/.test(v)) v = v.slice(1, -1).split('.').reduce((n, k) => n[k], zhTokens).$value;
-  return parseFloat(v);
-};
+const messagePart = c.components?.['error-message'];
 const isBoolean = (def) => def.values.every((v) => v === 'true' || v === 'false');
 for (const [, slot] of slots) if (!lib.icons[slot.default]) fail(`library.json has no key for icon "${slot.default}"`);
 
@@ -142,7 +137,7 @@ for (const [type, label] of [['do', 'Do'], ['dont', 'Don’t']]) {
 const spec = {
   page: name,
   setKey,
-  ...(errorMessage ? { messageKey: lib.componentSets['Form Helper Text'], messageGap: px('inputs.size.stack-gap') } : {}),
+  messageToggle: messagePart?.toggle ?? null,
   iconKeys: Object.fromEntries(slots.map(([, s]) => [s.default, lib.icons[s.default]])),
   slots: Object.fromEntries(slots.map(([part, s]) => [part, { toggle: s.toggle ?? null, swap: s.figma ?? human(part), icon: s.default }])),
   textStyles: lib.textStyles,
@@ -169,7 +164,6 @@ const vars = Object.fromEntries(varList);
 for (const s of Object.values(styles)) await figma.loadFontAsync(s.fontName);
 await figma.loadFontAsync({ family: 'Inter', style: 'Regular' });
 
-const messageSet = SPEC.messageKey && await figma.importComponentSetByKeyAsync(SPEC.messageKey);
 const defs = set.componentPropertyDefinitions;
 const propKey = (prefix) => Object.keys(defs).find((k) => k.split('#')[0] === prefix);
 const labelKey = propKey('Label');
@@ -210,20 +204,10 @@ const instance = (it) => {
     const key = nested && Object.keys(nested.componentProperties).find((k) => k.split('#')[0] === 'Label');
     if (key) nested.setProperties({ [key]: it.label });
   }
+  const message = inst.findOne((n) => n.type === 'INSTANCE' && n.name === 'error-message');
+  if (message && it.message) message.setProperties({ [Object.keys(message.componentProperties).find((k) => k.split('#')[0] === 'Label')]: it.message });
+  else if (message && SPEC.messageToggle) inst.setProperties({ [propKey(SPEC.messageToggle)]: false });
   return inst;
-};
-// The instance, with its error message under it when it has one.
-const withMessage = (it) => {
-  const inst = instance(it);
-  if (!it.message) return inst;
-  const group = autoLayout('VERTICAL');
-  group.name = 'With error message';
-  group.itemSpacing = SPEC.messageGap;
-  const msg = messageSet.children.find((v) => v.variantProperties.Invalid === 'True' && v.variantProperties.State === 'Default').createInstance();
-  msg.setProperties({ [Object.keys(msg.componentProperties).find((k) => k.split('#')[0] === 'Label')]: it.message });
-  group.appendChild(inst);
-  group.appendChild(msg);
-  return group;
 };
 const autoLayout = (dir, gap) => {
   const f = figma.createAutoLayout(dir);
@@ -264,7 +248,7 @@ for (const spec of SPEC.frames) {
       const row = autoLayout(t.stacked ? 'VERTICAL' : 'HORIZONTAL', 'gapSmall');
       row.name = 'Items';
       row.counterAxisAlignItems = t.stacked ? 'MIN' : 'CENTER';
-      for (const it of t.items) row.appendChild(withMessage(it));
+      for (const it of t.items) row.appendChild(instance(it));
       tileFrame.appendChild(row);
       if (t.caption) tileFrame.appendChild(text(t.caption, 'caption', t.bg === 'surfaceInverse' ? 'textInverse' : 'textSubtle'));
       frame.appendChild(tileFrame);
