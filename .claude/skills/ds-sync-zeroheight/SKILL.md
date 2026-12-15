@@ -139,10 +139,12 @@ node scripts/zeroheight/build-site-page.mjs <slug>
 - The Tokens page's do's and don'ts are `Tokens / …` Docs frames (`node scripts/figma-docs/tokens.mjs`): rebuild
   them after a change to a colour, size or font they show. Its diagram is
   `docs/zeroheight/images/tokens-levels.svg` (plain ASCII labels: the upload breaks curly apostrophes).
-- The Cover page (`cover.md`) holds the logo, the tiles and where to start. Its own shortcut tiles
+- The Cover page (`cover.md`) is the site's home: its introduction is the description under the title, then the
+  tiles, where to start, the components' status and the latest release. The OVERVIEW group has no page of its own.
+  The mark behind the title is the cover image, set by hand (`docs/processes.md`, Done by hand). Its own shortcut tiles
   (`<zh-cover-tiles>`) stay empty: they always sit above the content, so the tiles are a `{tiles}` block.
 - The Release notes page is `docs/zeroheight/release-notes.md`, one `## <date>: <title>` per release,
-  newest first; the Overview shows the newest through `{latest-release}`. zeroheight's own Releases
+  newest first; the Cover page shows the newest through `{latest-release}`. zeroheight's own Releases
   aren't on this plan. After a release is added, rebuild and sync both pages.
 - An image is uploaded once: `config.json` → `assets` holds its upload path and sha256. When the
   build says an image is missing or changed, `upload-asset` it (`type: "image"`, base64 of the

@@ -314,7 +314,7 @@ if (body.some((b) => b?.tab)) {
 } else content = body.join('');
 if (problems.length) fail(`docs/zeroheight/${slug}.md:\n  - ${problems.join('\n  - ')}`);
 // The cover page has its own shortcut tiles, always above its content. Total Recall’s tiles are a {tiles} block
-// below the logo instead, so the cover’s own stay empty.
+// in the content instead, so the cover’s own stay empty.
 const coverTiles = slug === 'cover' ? '<zh-cover-tiles/>' : '';
 const xml = `<zh-doc>${hasIntro ? `<zh-intro><p>${md(blocks[0].text)}</p></zh-intro>` : ''}${coverTiles}${content}</zh-doc>\n`;
 const outDir = path.join(here, 'out');
