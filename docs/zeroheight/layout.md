@@ -9,12 +9,12 @@ Every Total Recall page sits on one layout grid that adapts to the screen, and e
 - **Smallest screen first.** A layout is designed for a phone first, then changes from a breakpoint up as the screen gets wider. Anything that doesn’t change carries on to the larger screens.
 - **One grid.** 4 columns on small screens, 8 on tablets and 12 on desktops, with a gutter between the columns and a margin on each side of the page. The Grid tab shows it at each size.
 - **Components fit their space, not the screen.** A card in a narrow sidebar and the same card in the main column each lay out for the width they get, so a component works wherever you put it.
-- **One spacing scale.** The gaps between things come from seven steps, from none to 32 px.
+- **One spacing scale.** The gaps between things come from seven steps, from none to 32 px, the same on every screen.
 - **From the code.** The tables and pictures on this page are built from the code’s values, so they match what’s built.
 
 ## Spacing
 
-Inside a section, a Stack puts items in a row or a column with an even gap: a form’s fields, a row of buttons, the content of a card. Space items with the Stack’s gap, not with space around each item, so the gaps stay even.
+Inside a section, a Stack puts items in a row or a column with an even gap: a form’s fields, a row of buttons, the content of a card. Space items with the Stack’s gap, not with space around each item, so the gaps stay even. The gaps are the same on every screen size: they don’t change at the breakpoints.
 
 {layout spacing}
 
@@ -29,7 +29,7 @@ Use small gaps for things that belong together and larger ones between groups, s
 
 ## Breakpoints and the grid
 
-Each row starts at a screen width and holds until the next one. The grid’s columns, the gutters between them and the page margins grow with the screen.
+Each row starts at a screen width and holds until the next one. The margins and gutters change in steps, at each breakpoint, and stay the same between two. Only the columns get wider as the window grows.
 
 {layout breakpoints}
 
