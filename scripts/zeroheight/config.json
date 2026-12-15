@@ -12,7 +12,8 @@
     "colors": 5901222,
     "typography": 5901223,
     "overview": 9297175,
-    "release-notes": 5901221
+    "release-notes": 5901221,
+    "icons": 5901225
   },
   "assets": {
     "apps/storybook/public/total-recall-logo-on-light.svg": {

@@ -5,6 +5,8 @@
 //   node scripts/figma/build.mjs <Component> [--only]   e.g. Button, IconButton, "Split Button"
 //   node scripts/figma/build.mjs --text-styles          every text style, used by a component or not, and
 //                                                       a "Text styles" page that uses each (03-text-styles-page.js)
+//   node scripts/figma/build.mjs --icons                every icon of icons.json, used by a component or not
+//                                                       (the zeroheight Icons page shows them all)
 //
 // Writes scripts/figma/out/<Component>/ (git-ignored; --text-styles: out/text-styles/, 01 and 02 only),
 // to run in order with the use_figma tool:
@@ -25,6 +27,9 @@ if (!arg) { console.error('Usage: node scripts/figma/build.mjs <Component> | --t
 // --text-styles: every text style in the token JSON with its Typography variables, so the library
 // (and zeroheight's Typography page, which shows the library's text styles) has the whole scale.
 const ALL_TEXT_STYLES = arg === '--text-styles';
+// --icons: every icon of icons.json as a library component, for the zeroheight Icons page.
+const ALL_ICONS = arg === '--icons';
+const FOUNDATION = ALL_TEXT_STYLES || ALL_ICONS;
 
 const tokens = JSON.parse(fs.readFileSync(path.join(repo, 'packages/tokens/src/total-recall.tokens.json'), 'utf8'));
 const meta = tokens.$extensions['com.figma'];
@@ -43,14 +48,14 @@ for (const dir of fs.readdirSync(srcDir)) {
     contracts.set(c.name, c);
   }
 }
-const target = ALL_TEXT_STYLES ? { name: 'text-styles' } : [...contracts.values()].find((c) => c.name === arg || c.figma?.componentSet === arg);
+const target = FOUNDATION ? { name: ALL_ICONS ? 'icons' : 'text-styles' } : [...contracts.values()].find((c) => c.name === arg || c.figma?.componentSet === arg);
 if (!target) { console.error(`No contract named "${arg}"`); process.exit(1); }
 const refOf = (r) => (typeof r === 'string' ? { component: r } : r);
 const nestedRefs = (c) => Object.entries(c.components ?? {}).map(([part, r]) => [part, refOf(r)]).filter(([, r]) => !r.overlay);
 
 // Nested components first, each once.
 const order = [];
-if (!ALL_TEXT_STYLES) (function visit(c, trail) {
+if (!FOUNDATION) (function visit(c, trail) {
   if (trail.includes(c.name)) throw new Error(`Nested components loop: ${[...trail, c.name].join(' → ')}`);
   for (const [, r] of nestedRefs(c)) visit(contracts.get(r.component), [...trail, c.name]);
   if (!order.includes(c)) order.push(c);
@@ -76,7 +81,7 @@ const tokenPathFor = (c) => (t) => {
   return SEMANTIC.has(head) ? [head, ...rest] : [c.category, ...t.split('/')];
 };
 
-const usedTokens = new Set(ALL_TEXT_STYLES ? ['colors.surface.default', 'colors.surface.on-surface.default'] : ['colors.surface.inverse', 'colors.surface.default']);
+const usedTokens = new Set(FOUNDATION ? ['colors.surface.default', 'colors.surface.on-surface.default'] : ['colors.surface.inverse', 'colors.surface.default']);
 const usedTextStyles = new Set(ALL_TEXT_STYLES ? meta.textStyles.map((s) => s.name) : []);
 let variantCount = 0;
 for (const c of build) {
@@ -138,7 +143,7 @@ for (const [key, t] of seen) if (t.$type === 'number') numbers[varName(key).join
 // ---- icons ---------------------------------------------------------------------------------------
 const iconsDoc = JSON.parse(fs.readFileSync(path.join(repo, 'packages/icons/icons.json'), 'utf8'));
 const setDir = fs.readdirSync(path.join(repo, 'packages/icons/sets'))[0];
-const iconNames = new Set(build.flatMap((c) => [
+const iconNames = new Set(ALL_ICONS ? Object.keys(iconsDoc.icons) : build.flatMap((c) => [
   ...Object.values(c.iconSlots ?? {}).map((s) => s.default),
   ...Object.values(c.icons ?? {}).flat(),
   // icons a parent sets on a nested component's icon slot
