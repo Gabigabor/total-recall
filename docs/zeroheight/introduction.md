@@ -2,8 +2,6 @@
 
 Total Recall is my own design system, and an experiment: how far can one person get, working with AI, in building a design system that is AI-ready from the start?
 
-![Total Recall logo](apps/storybook/public/total-recall-logo-on-light.svg)
-
 ## Why I’m building it
 
 Design systems usually take a team. I wanted to find out what one person can build with an AI partner, and what a design system needs so that AI can use it as reliably as people do. Total Recall is where I try that out.

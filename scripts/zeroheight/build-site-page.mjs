@@ -6,7 +6,7 @@
 // page config.json → sitePages[<slug>]. The ds-sync-zeroheight skill writes it to zeroheight.
 //
 // The Markdown is a small subset: "# Title" (the page's name, not written), the first paragraph
-// (the page introduction), "## " and "### " headings, paragraphs, "- " bullets, **bold**, `code`,
+// (the page introduction; a page that starts with an image instead has none, so the image is on top), "## " and "### " headings, paragraphs, "- " bullets, **bold**, `code`,
 // [links](https://…) and images "![alt](repo/path.svg)" (small, left-aligned; "![alt](repo/path.svg){full}"
 // spans the content column, for swatches and diagrams). An image is uploaded to zeroheight once:
 // config.json → assets[<repo path>] holds its upload path and the file's sha256, and the build
@@ -27,6 +27,12 @@
 //   --text-styles), drawn live by zeroheight with the sample text after the colon. Their design ids
 //   are in out/<slug>.designs.json under the style names ("Headline/Large"), from get-designs on the
 //   Total Recall library (kind text_style).
+// - "{tiles}" on its own line, then a bullet list of "[Title](https://…): description": shortcut
+//   tiles, three to a row. A link off the zeroheight site opens in a new tab.
+// - "{status-table}" on its own line, then a bullet list of "[Name](https://total-recall.zeroheight.com/…/p/<uid>)":
+//   zeroheight's live status table of those pages.
+// - "{latest-release}" on its own line: the newest "## " section of docs/zeroheight/release-notes.md
+//   (the top one), its heading one level down. The Release notes page is built from that file too.
 // - "{tab Overview}" on its own line: everything after it, up to the next {tab …}, is one page tab.
 //   Once a page has a tab, every block after the introduction must be in one.
 // - A bullet list whose every item starts with "Do:", "Don't:" or "Caution:": a do's and don'ts block.
@@ -124,16 +130,17 @@ const RULE = /^(Do|Don’t|Don't|Caution):\s*(.+)$/;
 const ruleType = { Do: 'do', 'Don’t': 'dont', "Don't": 'dont', Caution: 'caution' };
 
 // Group lines into blocks: headings, images, bullet lists and paragraphs (blank lines separate).
+const parse = (lines) => {
 const blocks = [];
 let para = [];
 let list = null;
+let title = null;
 const flush = () => {
   if (para.length) blocks.push({ type: 'p', text: para.join(' ') });
   if (list) blocks.push({ type: 'ul', items: list });
   para = [];
   list = null;
 };
-let title = null;
 for (const line of lines) {
   const t = line.trim();
   let m;
@@ -145,6 +152,7 @@ for (const line of lines) {
   else if ((m = /^\{design (.+)\}$/.exec(t))) (flush(), blocks.push({ type: 'design', frame: m[1] }));
   else if ((m = /^\{text-styles ([A-Za-z]+)(?::\s*(.+))?\}$/.exec(t))) (flush(), blocks.push({ type: 'text-styles', role: m[1], sample: m[2] ?? '' }));
   else if ((m = /^\{tab (.+)\}$/.exec(t))) (flush(), blocks.push({ type: 'tab', name: m[1] }));
+  else if ((m = /^\{(tiles|status-table|latest-release)\}$/.exec(t))) (flush(), blocks.push({ type: m[1] }));
   else if ((m = /^- (.+)$/.exec(t))) {
     if (para.length) flush();
     (list ??= []).push(m[1]);
@@ -155,17 +163,55 @@ for (const line of lines) {
   }
 }
 flush();
+// "{tiles}" and "{status-table}" take the bullet list after them.
+for (let i = blocks.length - 1; i >= 0; i--)
+  if (blocks[i].type === 'tiles' || blocks[i].type === 'status-table') {
+    if (blocks[i + 1]?.type !== 'ul') problems.push(`{${blocks[i].type}} needs a bullet list right after it`);
+    else blocks[i].items = blocks.splice(i + 1, 1)[0].items;
+  }
+return { blocks, title };
+};
+const { blocks, title } = parse(lines);
 if (!title) problems.push('no "# Title" line');
-const introIndex = blocks.findIndex((b) => b.type === 'p');
-if (introIndex !== 0) problems.push('the first block after the title must be a paragraph: the page introduction');
+const hasIntro = blocks[0]?.type === 'p';
+if (!hasIntro && blocks[0]?.type !== 'img') problems.push('the first block after the title must be a paragraph (the page introduction) or an image (a page without one)');
 
-const body = blocks.slice(1).map((b) => {
+const ZH = 'https://total-recall.zeroheight.com/';
+const LINK = /^\[([^\]]+)\]\((https?:[^)\s]+)\)(?::\s*(.+))?$/;
+const tiles = (items) => `<shortcut-tiles shortcut-columns="3">${items.map((i) => {
+  const m = LINK.exec(i);
+  if (!m) return problems.push(`{tiles}: "${i}" isn't "[Title](https://…): description"`), '';
+  return `<tile title="${esc(m[1])}"${m[3] ? ` description="${esc(m[3])}"` : ''} link="${esc(m[2])}"${m[2].startsWith(ZH) ? '' : ' open-in-new-tab="true"'}/>`;
+}).join('')}</shortcut-tiles>`;
+const statusTable = (items) => {
+  const uids = items.map((i) => {
+    const m = LINK.exec(i);
+    const uid = m && m[2].startsWith(ZH) && /\/p\/([0-9a-f]+)(?:[-/?#]|$)/.exec(m[2])?.[1];
+    if (!uid) problems.push(`{status-table}: "${i}" isn't "[Name](${ZH}…/p/<uid>)"`);
+    return uid;
+  });
+  return `<status-table selected-pages="${uids.filter(Boolean).join(',')}"/>`;
+};
+const latestRelease = () => {
+  const file = path.join(repo, 'docs/zeroheight/release-notes.md');
+  if (!fs.existsSync(file)) return problems.push('{latest-release}: no docs/zeroheight/release-notes.md'), '';
+  const notes = parse(fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n').split('\n')).blocks;
+  const start = notes.findIndex((b) => b.type === 'h' && b.level === 2);
+  if (start < 0) return problems.push('{latest-release}: docs/zeroheight/release-notes.md has no "## " release yet'), '';
+  const end = notes.findIndex((b, i) => i > start && b.type === 'h' && b.level === 2);
+  return notes.slice(start, end < 0 ? undefined : end).map((b) => render(b.type === 'h' ? { ...b, level: b.level + 1 } : b)).join('');
+};
+
+const render = (b) => {
   if (b.type === 'tab') return { tab: b.name };
   if (b.type === 'h') return `<heading level="${b.level}">${esc(b.text)}</heading>`;
   if (b.type === 'img') return image(b.alt, b.file, b.full);
   if (b.type === 'tokens') return tokenTable(b.path);
   if (b.type === 'design') return designBlock(b.frame);
   if (b.type === 'text-styles') return textStylesBlock(b.role, b.sample);
+  if (b.type === 'tiles') return tiles(b.items);
+  if (b.type === 'status-table') return statusTable(b.items);
+  if (b.type === 'latest-release') return latestRelease();
   if (b.type === 'ul' && b.items.every((i) => RULE.test(i)))
     return `<rules>${b.items.map((i) => {
       const [, type, rest] = RULE.exec(i);
@@ -181,7 +227,8 @@ const body = blocks.slice(1).map((b) => {
     }).join('')}</rules>`;
   if (b.type === 'ul') return `<ul>${b.items.map((i) => `<li>${md(i)}</li>`).join('')}</ul>`;
   return `<p>${md(b.text)}</p>`;
-});
+};
+const body = blocks.slice(hasIntro ? 1 : 0).map(render);
 if (problems.length) fail(`docs/zeroheight/${slug}.md:\n  - ${problems.join('\n  - ')}`);
 
 // Group the blocks into tabs when the page has any.
@@ -196,7 +243,7 @@ if (body.some((b) => b?.tab)) {
   if (open) content += '</doc-tab>';
 } else content = body.join('');
 if (problems.length) fail(`docs/zeroheight/${slug}.md:\n  - ${problems.join('\n  - ')}`);
-const xml = `<zh-doc><zh-intro><p>${md(blocks[0].text)}</p></zh-intro>${content}</zh-doc>\n`;
+const xml = `<zh-doc>${hasIntro ? `<zh-intro><p>${md(blocks[0].text)}</p></zh-intro>` : ''}${content}</zh-doc>\n`;
 const outDir = path.join(here, 'out');
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, `${slug}.xml`), xml);

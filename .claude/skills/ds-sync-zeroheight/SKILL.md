@@ -128,6 +128,9 @@ bold, links, images from the repo). Their text changes through pull requests lik
 node scripts/zeroheight/build-site-page.mjs <slug>
 ```
 
+- The Release notes page is `docs/zeroheight/release-notes.md`, one `## <date>: <title>` per release,
+  newest first; the Overview shows the newest through `{latest-release}`. zeroheight's own Releases
+  aren't on this plan. After a release is added, rebuild and sync both pages.
 - An image is uploaded once: `config.json` → `assets` holds its upload path and sha256. When the
   build says an image is missing or changed, `upload-asset` it (`type: "image"`, base64 of the
   file) and write the returned path and the sha256 the build printed into `assets` (a repo change,
