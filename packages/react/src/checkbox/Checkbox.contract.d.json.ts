@@ -54,7 +54,7 @@ declare const contract: {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
       readonly "figma": "Invalid";
-      readonly "description": "Shows the error border, e.g. when a required box is left unchecked.";
+      readonly "description": "Shows the error border, e.g. when a required box is left unchecked. Only inside a Checkbox Group, which adds the error message and its icon: colour alone can’t show an error.";
       readonly "args": {
         readonly "false": {
           readonly "isInvalid": false;
@@ -237,7 +237,7 @@ declare const contract: {
   }];
   readonly "a11y": {
     readonly "role": "checkbox";
-    readonly "requires": readonly ["A visible label, or aria-label when the box stands alone"];
+    readonly "requires": readonly ["A visible label, or aria-label when the box stands alone", "An error message with the error icon whenever it is invalid: put it in a Checkbox Group, which always shows one (WCAG 1.4.1, Use of Color)"];
     readonly "keyboard": readonly ["Space"];
   };
   readonly "rules": {
@@ -257,11 +257,12 @@ declare const contract: {
         readonly "children": "All notifications";
       }];
     }, {
-      readonly "text": "Mark a required box as invalid if it’s left unchecked.";
+      readonly "text": "Show an error with a message and an icon: put the checkbox in a Checkbox Group, which always shows both.";
       readonly "example": readonly [{
         readonly "checked": "unchecked";
         readonly "invalid": "true";
         readonly "isInvalid": true;
+        readonly "errorMessage": "Accept the terms to continue.";
         readonly "children": "I accept the terms";
       }];
     }];
@@ -276,6 +277,15 @@ declare const contract: {
       readonly "example": readonly [{
         readonly "checked": "checked";
         readonly "children": "Don’t send me emails";
+      }];
+    }, {
+      readonly "text": "Don’t show an error with a red outline alone: people who don’t see the red miss it.";
+      readonly "example": readonly [{
+        readonly "checked": "unchecked";
+        readonly "invalid": "true";
+        readonly "isInvalid": true;
+        readonly "errorMessage": false;
+        readonly "children": "I accept the terms";
       }];
     }];
   };

@@ -12,21 +12,29 @@ export type CheckboxGroupSize = PropValue<typeof contract, 'size'>;
 export const CheckboxGroupContext = createContext<{ size: CheckboxGroupSize } | null>(null);
 export const useCheckboxGroupContext = () => useContext(CheckboxGroupContext);
 
-export interface CheckboxGroupProps extends Omit<AriaCheckboxGroupProps, 'className' | 'style' | 'children'> {
+type ErrorMessage = NonNullable<ReactNode> | ((validation: ValidationResult) => ReactNode);
+
+interface CheckboxGroupBaseProps extends Omit<AriaCheckboxGroupProps, 'className' | 'style' | 'children' | 'isInvalid'> {
   /** Size of the label, the Checkboxes and the gaps. */
   size?: CheckboxGroupSize;
   /** Visible label above the options. Without one, give the group an aria-label. */
   label?: ReactNode;
   /** Helper text under the options; replaced by the error message while the group is invalid. */
   description?: ReactNode;
-  /** Shown under the options while the group is invalid: say how to fix it. */
-  errorMessage?: ReactNode | ((validation: ValidationResult) => ReactNode);
   /** A list (vertical, the default) or a row (horizontal). */
   orientation?: 'vertical' | 'horizontal';
   /** The Checkbox items. */
   children?: ReactNode;
   className?: string;
 }
+
+/**
+ * The error is never shown by colour alone (WCAG 1.4.1): a group that sets isInvalid must have an
+ * errorMessage, shown under the options with the error icon. Say how to fix it. Without isInvalid
+ * it is optional: isRequired and validate bring their own messages.
+ */
+export type CheckboxGroupProps = CheckboxGroupBaseProps &
+  ({ isInvalid?: false; errorMessage?: ErrorMessage } | { isInvalid: boolean; errorMessage: ErrorMessage });
 
 // Invalid and Disabled are React Aria props; React Aria reflects them as data-invalid and
 // data-disabled, and passes them to every
