@@ -31,6 +31,9 @@
 //   Total Recall library's icon components (built by scripts/figma/build.mjs --icons; their design ids
 //   in out/<slug>.designs.json under "Icon/<name>", from get-designs on the Total Recall library), each
 //   shown with its name.
+// - "{layout breakpoints}" / "{layout spacing}" on its own line: a table read from the token file. Breakpoints:
+//   each screen width with the layout grid's columns, gutter and page margin. Spacing: the gap scale of
+//   Stack and Grid. Plain values only, no token names.
 // - "{tiles}" on its own line, then a bullet list of "[Title](https://…): description": shortcut
 //   tiles, three to a row. A link off the zeroheight site opens in a new tab.
 // - "{status-table}" on its own line, then a bullet list of "[Name](https://total-recall.zeroheight.com/…/p/<uid>)":
@@ -112,6 +115,27 @@ const iconsBlock = (group) => {
   return `<design-uploads item-layout="row" component-alignment="left" preview-percent="2">${names.map((n) => `<design version-id="${designs[`Icon/${n}`].version_id}" display-name="${esc(n)}"/>`).join('')}</design-uploads>`;
 };
 
+const px = (v) => String(resolve(v)).replace(/px$/, ' px');
+const table = (head, rows) => `<table show-header="true" border-style="rows"><tr>${head.map((h) => `<td><p>${esc(h)}</p></td>`).join('')}</tr>${rows.map((r) => `<tr>${r.map((c, i) => `<td><p>${i ? esc(c) : `<strong>${esc(c)}</strong>`}</p></td>`).join('')}</tr>`).join('')}</table>`;
+const layoutBlock = (what) => {
+  const grid = tokenAt('layout.size');
+  if (!grid) return problems.push('{layout}: no layout.size in the token file'), '';
+  if (what === 'breakpoints') {
+    const bp = tokenAt('sizes.breakpoint');
+    const steps = [['base', 'Smallest screens', '0 px'], ...Object.keys(bp).filter((k) => !k.startsWith('$')).map((k) => [k, k, px(bp[k].$value)])];
+    return table(['Screen', 'From', 'Columns', 'Gutter', 'Page margin'], steps.map(([k, label, from]) => {
+      const g = grid[k];
+      if (!g) return problems.push(`{layout breakpoints}: no layout grid for ${k}`), [];
+      return [label, from, String(resolve(g.columns.$value)), px(g.gutter.$value), px(g.margin.$value)];
+    }));
+  }
+  if (what === 'spacing') {
+    const gap = grid.gap;
+    return table(['Gap', 'Size'], Object.keys(gap).filter((k) => !k.startsWith('$')).map((k) => [k, px(gap[k].$value)]));
+  }
+  return problems.push(`{layout ${what}}: use breakpoints or spacing`), '';
+};
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const md = (s) =>
   String(s)
@@ -170,6 +194,7 @@ for (const line of lines) {
   else if ((m = /^\{design (.+)\}$/.exec(t))) (flush(), blocks.push({ type: 'design', frame: m[1] }));
   else if ((m = /^\{text-styles ([A-Za-z]+)(?::\s*(.+))?\}$/.exec(t))) (flush(), blocks.push({ type: 'text-styles', role: m[1], sample: m[2] ?? '' }));
   else if ((m = /^\{tab (.+)\}$/.exec(t))) (flush(), blocks.push({ type: 'tab', name: m[1] }));
+  else if ((m = /^\{layout (\w+)\}$/.exec(t))) (flush(), blocks.push({ type: 'layout', what: m[1] }));
   else if ((m = /^\{icons (.+)\}$/.exec(t))) (flush(), blocks.push({ type: 'icons', group: m[1] }));
   else if ((m = /^\{(tiles|status-table|component-status|latest-release)\}$/.exec(t))) (flush(), blocks.push({ type: m[1] }));
   else if ((m = /^- (.+)$/.exec(t))) {
@@ -252,6 +277,7 @@ const render = (b) => {
   if (b.type === 'design') return designBlock(b.frame);
   if (b.type === 'text-styles') return textStylesBlock(b.role, b.sample);
   if (b.type === 'icons') return iconsBlock(b.group);
+  if (b.type === 'layout') return layoutBlock(b.what);
   if (b.type === 'tiles') return tiles(b.items);
   if (b.type === 'status-table') return statusTable(b.items);
   if (b.type === 'component-status') return componentStatus(b.items);

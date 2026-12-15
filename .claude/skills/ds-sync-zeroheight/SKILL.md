@@ -133,6 +133,9 @@ node scripts/zeroheight/build-site-page.mjs <slug>
   file, ask for the library to be published and synced in zeroheight, then add `"Icon/<name>"` to
   `out/icons.designs.json` from `get-designs` (`libraryUid: "v6m6whiSZfEy1w948JjJBr"`, `search: "Icon/"`).
   Its do's and don'ts are `Icons / …` Docs frames (`node scripts/figma-docs/icons.mjs`).
+- The Layout page's tables (`{layout …}`) are read from the token file at build time; its do's and
+  don'ts are `Layout / …` Docs frames (`node scripts/figma-docs/layout.mjs`): rebuild them after a
+  layout token change.
 - The Release notes page is `docs/zeroheight/release-notes.md`, one `## <date>: <title>` per release,
   newest first; the Overview shows the newest through `{latest-release}`. zeroheight's own Releases
   aren't on this plan. After a release is added, rebuild and sync both pages.
