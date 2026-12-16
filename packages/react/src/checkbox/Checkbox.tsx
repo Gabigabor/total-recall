@@ -31,12 +31,12 @@ export type CheckboxProps = CheckboxBaseProps &
 // isInvalid); React Aria reflects them as data-selected, data-indeterminate and data-invalid.
 // CheckboxField links the error message to the checkbox (aria-describedby); CheckboxButton is the
 // clickable label. The label is the ControlLabel building block, the message FormHelperText.
-// A parent can pass data-part with its own anatomy name (e.g. "checkbox" in a Table).
+// A parent can pass data-part with its own anatomy name (e.g. "checkbox" in a Table); a Checkbox Group names it "item".
 export function Checkbox({ size: sizeProp, children, errorMessage, className, ...rest }: CheckboxProps) {
   const group = useCheckboxGroupContext();
   const size = sizeProp ?? group?.size ?? contract.props.size.default;
   return (
-    <CheckboxField data-part="container" {...rest} className={[styles.container, className].filter(Boolean).join(' ')} data-size={size}>
+    <CheckboxField data-part="container" {...group?.itemProps} {...rest} className={[styles.container, className].filter(Boolean).join(' ')} data-size={size}>
       {({ isInvalid, isDisabled }) => (
         <>
           <CheckboxButton className={styles.control} data-part="control" data-size={size}>

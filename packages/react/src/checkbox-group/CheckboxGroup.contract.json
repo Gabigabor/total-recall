@@ -2,13 +2,74 @@
   "$schema": "../../../contracts/contract.schema.json",
   "name": "CheckboxGroup",
   "status": "beta",
-  "description": "A labelled set of checkboxes: the user picks any number of options. Holds Checkbox items, the Form Label and the Form Helper Text (hint or error message).",
+  "description": "A set of checkboxes: the user picks any number of options. Holds Checkbox items, with an optional Form Label above and Form Helper Text (hint or error message) below.",
   "category": "inputs",
-  "anatomy": ["container", "label", "items", "description", "error-message"],
+  "anatomy": ["container", "label", "items", "item", "description", "error-message"],
   "components": {
-    "label": "FormLabel",
-    "description": "FormHelperText",
-    "error-message": "FormHelperText"
+    "label": {
+      "component": "FormLabel",
+      "props": {
+        "size": "{size}",
+        "required": "{required}"
+      },
+      "toggle": "Show label",
+      "content": {
+        "prop": "label",
+        "default": "none",
+        "description": "The group’s title, above the options. Optional: without one, give the group an aria-label."
+      }
+    },
+    "item": {
+      "component": "Checkbox",
+      "props": {
+        "size": "{size}",
+        "invalid": "{invalid}"
+      },
+      "count": 3,
+      "hide": ["error-message"]
+    },
+    "description": {
+      "component": "FormHelperText",
+      "props": {
+        "invalid": "false"
+      },
+      "when": {
+        "invalid": ["false"]
+      },
+      "toggle": "Show description",
+      "content": {
+        "prop": "description",
+        "default": "none",
+        "description": "Helper text under the options; the error message replaces it while the group is invalid."
+      }
+    },
+    "error-message": {
+      "component": "FormHelperText",
+      "props": {
+        "invalid": "true"
+      },
+      "when": {
+        "invalid": ["true"]
+      },
+      "content": {
+        "prop": "errorMessage",
+        "default": "required with `isInvalid`",
+        "description": "What is wrong and how to fix it, e.g. “Choose at least one way to be notified.” Shown once, under the options, with the error icon while the group is invalid. Without it, `isRequired` and `validate` show their own messages."
+      }
+    }
+  },
+  "layout": {
+    "container": {
+      "direction": "vertical",
+      "align": "start",
+      "children": ["label", "items", "description", "error-message"]
+    },
+    "items": {
+      "direction": "{orientation}",
+      "align": "start",
+      "children": ["item"],
+      "slot": "Options"
+    }
   },
   "props": {
     "size": {
@@ -79,17 +140,23 @@
         ]
       },
       {
-        "text": "Say in the helper text if at least one option is required."
+        "text": "Say in the helper text if at least one option is required.",
+        "example": [
+          {"label": "Notifications", "description": "Choose at least one.", "required": "true", "isRequired": true, "checked": ""}
+        ]
       }
     ],
     "dont": [
       {
-        "text": "Don’t use it when only one option may be chosen; use a radio group."
+        "text": "Don’t use it when only one option may be chosen; use a radio group.",
+        "example": [
+          {"label": "Delivery", "description": "Choose one.", "options": "Standard, Express, Pick-up point", "checked": "Standard"}
+        ]
       },
       {
         "text": "Don’t lay out more than three options horizontally.",
         "example": [
-          {"label": "Notifications", "orientation": "horizontal"}
+          {"label": "Notifications", "orientation": "horizontal", "options": "Email, Text message, Push notification, Phone call, Post"}
         ]
       }
     ]

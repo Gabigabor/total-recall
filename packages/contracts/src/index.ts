@@ -108,8 +108,10 @@ export interface ComponentRef {
   count?: number;
   /** Shown only in these combinations (like a token binding's when), e.g. an error message only when invalid. */
   when?: Readonly<Record<string, readonly string[]>>;
-  /** The Figma property (a boolean, on by default) that hides the part, for where a parent shows it instead. */
+  /** The Figma property (a boolean, on by default) that hides the part: an optional one, or one a parent shows instead. */
   toggle?: string;
+  /** Parts of the nested component switched off here, each by its own `toggle`, e.g. a checkbox's error message in a group. */
+  hide?: readonly string[];
   /** The component prop whose text the part shows, listed in the props table of the docs page. */
   content?: ContentSpec;
 }
@@ -140,6 +142,11 @@ export interface LayoutNode {
   justify?: PropDrivenValue;
   /** hug (default) or fill: fills its parent along the parent's main axis. */
   width?: 'hug' | 'fill';
+  /**
+   * The Figma slot property of a part that takes any number of the same component (a group's options):
+   * designers add, remove and reorder them there. It starts with the component's `count` instances.
+   */
+  slot?: string;
 }
 
 export interface Contract {

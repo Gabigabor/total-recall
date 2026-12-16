@@ -381,7 +381,12 @@
               },
               "toggle": {
                 "type": "string",
-                "description": "The Figma property (a boolean, on by default) that hides the part, for where a parent shows it instead, e.g. \"Show error message\" on a checkbox in a group."
+                "description": "The Figma property (a boolean, on by default) that hides the part: an optional one, or one a parent shows instead, e.g. \"Show error message\" on a checkbox in a group."
+              },
+              "hide": {
+                "type": "array",
+                "description": "Parts of the nested component switched off here, each by its own toggle, e.g. a checkbox's error-message in a group.",
+                "items": { "type": "string" }
               },
               "content": {
                 "type": "object",
@@ -411,7 +416,11 @@
           "direction": { "oneOf": [ { "type": "string" }, { "type": "object", "minProperties": 1, "maxProperties": 1, "additionalProperties": { "type": "object", "additionalProperties": { "type": "string" } } } ] },
           "align": { "oneOf": [ { "type": "string" }, { "type": "object", "minProperties": 1, "maxProperties": 1, "additionalProperties": { "type": "object", "additionalProperties": { "type": "string" } } } ] },
           "justify": { "oneOf": [ { "type": "string" }, { "type": "object", "minProperties": 1, "maxProperties": 1, "additionalProperties": { "type": "object", "additionalProperties": { "type": "string" } } } ] },
-          "width": { "enum": ["hug", "fill"] }
+          "width": { "enum": ["hug", "fill"] },
+          "slot": {
+            "type": "string",
+            "description": "The Figma slot property of a part that takes any number of the same component (a group's options), e.g. \"Options\". It starts with the component's count instances."
+          }
         }
       }
     },
