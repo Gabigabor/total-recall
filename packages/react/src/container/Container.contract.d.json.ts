@@ -3,14 +3,14 @@
 declare const contract: {
   readonly "name": "Container";
   readonly "status": "beta";
-  readonly "description": "The page’s content column. Contained (default): as wide as the screen minus the page margins, never wider than the layout’s max width (80rem), centred. Full: as wide as the screen, with the page margins (no max width). Bleed: edge to edge, no margins, for full-width content such as a hero image, a banner or a map. The margins step up at the breakpoints (16, 24, 32, 48px) and stay the same between two.";
+  readonly "description": "The page’s content column. contained (default): as wide as the screen minus the page margins, never wider than the layout’s max width (80rem), centred. full: as wide as the screen, with the page margins (no max width). bleed: edge to edge, no margins, for full-width content such as a hero image, a banner or a map. The margins step up at the breakpoints (16, 24, 32, 48px) and stay the same between two.";
   readonly "category": "layout";
   readonly "anatomy": readonly ["container"];
   readonly "props": {
     readonly "width": {
       readonly "values": readonly ["contained", "full", "bleed"];
       readonly "default": "contained";
-      readonly "description": "Contained: the page margins and at most 80rem (1280px) wide, centred. Full: the page margins, no max width. Bleed: edge to edge, no margins and no max width.";
+      readonly "description": "contained: the page margins and at most 80rem (1280px) wide, centred. full: the page margins, no max width. bleed: edge to edge, no margins and no max width.";
     };
   };
   readonly "states": readonly ["default"];
@@ -73,12 +73,12 @@ declare const contract: {
     readonly "do": readonly [{
       readonly "text": "Wrap a page’s content in one Container, and put a Grid or Stacks inside it.";
     }, {
-      readonly "text": "Use Bleed only for content that should touch the screen edges (an image, a map, a coloured band), and put a Contained Container inside it for any text.";
+      readonly "text": "Use bleed only for content that should touch the screen edges (an image, a map, a coloured band), and put a contained Container inside it for any text.";
     }];
     readonly "dont": readonly [{
       readonly "text": "Don’t nest Containers; the margins would add up.";
     }, {
-      readonly "text": "Don’t use Full for long text: lines that run across a wide screen are hard to read.";
+      readonly "text": "Don’t use full for long text: lines that run across a wide screen are hard to read.";
     }];
   };
   readonly "figma": {

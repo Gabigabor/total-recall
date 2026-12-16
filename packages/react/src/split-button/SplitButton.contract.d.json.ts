@@ -38,7 +38,7 @@ declare const contract: {
     readonly "appearance": {
       readonly "values": readonly ["filled", "outlined"];
       readonly "default": "filled";
-      readonly "description": "Filled for the main action of a view (the two halves are divided by a thin gap), Outlined for secondary ones (they share one border).";
+      readonly "description": "filled for the main action of a view (the two halves are divided by a thin gap), outlined for secondary ones (they share one border).";
       readonly "args": {
         readonly "filled": {
           readonly "appearance": "filled";
@@ -51,7 +51,7 @@ declare const contract: {
     readonly "variant": {
       readonly "values": readonly ["primary", "neutral"];
       readonly "default": "primary";
-      readonly "description": "Primary for the main action, Neutral for secondary ones.";
+      readonly "description": "primary for the main action, neutral for secondary ones.";
       readonly "args": {
         readonly "primary": {
           readonly "variant": "primary";
@@ -64,7 +64,7 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "description": "Height of both halves: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px).";
+      readonly "description": "Height of both halves: small 1.5rem (24px), medium 2rem (32px), large 2.75rem (44px).";
     };
   };
   readonly "states": readonly ["default", "disabled"];

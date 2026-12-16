@@ -18,12 +18,12 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "description": "Height: Small 2rem (32px), Medium 2.5rem (40px), Large 3rem (48px). Set on Tabs.";
+      readonly "description": "Height: small 2rem (32px), medium 2.5rem (40px), large 3rem (48px). Set on Tabs.";
     };
     readonly "appearance": {
       readonly "values": readonly ["underline", "contained"];
       readonly "default": "underline";
-      readonly "description": "How the selected tab is marked: Underline, a primary line along the tab; Contained, a tinted background. Set on Tabs.";
+      readonly "description": "How the selected tab is marked: underline, a primary line along the tab; contained, a tinted background. Set on Tabs.";
     };
     readonly "isSelected": {
       readonly "values": readonly ["false", "true"];

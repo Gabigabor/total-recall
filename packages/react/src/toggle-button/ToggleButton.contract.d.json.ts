@@ -18,7 +18,7 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "description": "Height: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px). In a Toggle Button Group it follows the group.";
+      readonly "description": "Height: small 1.5rem (24px), medium 2rem (32px), large 2.75rem (44px). In a Toggle Button Group it follows the group.";
     };
     readonly "isSelected": {
       readonly "values": readonly ["false", "true"];

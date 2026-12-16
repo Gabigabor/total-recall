@@ -51,12 +51,12 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "description": "Box: Small 1rem (16px), Medium 1.25rem (20px), Large 1.5rem (24px).";
+      readonly "description": "Box: small 1rem (16px), medium 1.25rem (20px), large 1.5rem (24px).";
     };
     readonly "checked": {
       readonly "values": readonly ["unchecked", "checked", "indeterminate"];
       readonly "default": "unchecked";
-      readonly "description": "Unchecked, Checked, or Indeterminate (part of a group is selected).";
+      readonly "description": "isSelected: the option is on. isIndeterminate: only some of the options under it are on, for a parent checkbox.";
       readonly "args": {
         readonly "unchecked": {
           readonly "isSelected": false;

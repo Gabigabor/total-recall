@@ -80,7 +80,7 @@
     "orientation": {
       "values": ["vertical", "horizontal"],
       "default": "vertical",
-      "description": "Vertical (a list, the default) or Horizontal (a row, only for two or three short options).",
+      "description": "vertical (a list, the default) or horizontal (a row, only for two or three short options).",
       "args": {
         "vertical": {
           "orientation": "vertical"

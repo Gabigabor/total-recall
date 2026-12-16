@@ -20,12 +20,12 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "description": "Width: Small 20rem (320px), Medium 24rem (384px), Large 30rem (480px); never wider than the screen.";
+      readonly "description": "Width: small 20rem (320px), medium 24rem (384px), large 30rem (480px); never wider than the screen.";
     };
     readonly "isDismissable": {
       readonly "values": readonly ["true", "false"];
       readonly "default": "true";
-      readonly "description": "Dismissable: the close button, Escape and a click on the backdrop close it. Not dismissable: no close button; only the footer actions close it, for a decision that needs an answer.";
+      readonly "description": "true: the close button, Escape and a click on the backdrop close it. false: no close button; only the footer actions close it, for a decision that needs an answer.";
       readonly "args": {
         readonly "true": {
           readonly "isDismissable": true;

@@ -24,17 +24,17 @@ declare const contract: {
     readonly "appearance": {
       readonly "values": readonly ["filled", "outlined", "text"];
       readonly "default": "filled";
-      readonly "description": "Emphasis: Filled (highest), Outlined (medium), Text (lowest).";
+      readonly "description": "Emphasis: filled (highest), outlined (medium), text (lowest).";
     };
     readonly "variant": {
       readonly "values": readonly ["primary", "neutral", "destructive", "inverse"];
       readonly "default": "primary";
-      readonly "description": "Primary for the main action, Neutral for secondary actions, Destructive for actions that delete or can’t be undone, Inverse only on dark backgrounds (surface/inverse).";
+      readonly "description": "primary for the main action, neutral for secondary actions, destructive for actions that delete or can’t be undone, inverse only on dark backgrounds (surface/inverse).";
     };
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "description": "Height: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px).";
+      readonly "description": "Height: small 1.5rem (24px), medium 2rem (32px), large 2.75rem (44px).";
     };
   };
   readonly "states": readonly ["default", "hovered", "pressed", "focused", "disabled"];
@@ -322,7 +322,7 @@ declare const contract: {
         readonly "children": "Later";
       }];
     }, {
-      readonly "text": "Use the Disabled option (isDisabled) when an action isn’t available yet.";
+      readonly "text": "Use isDisabled when an action isn’t available yet.";
       readonly "example": readonly [{
         readonly "appearance": "filled";
         readonly "variant": "primary";
@@ -362,7 +362,7 @@ declare const contract: {
         readonly "children": "Got it";
       }];
     }, {
-      readonly "text": "Don’t make a button look faded by hand; the Disabled option already does it.";
+      readonly "text": "Don’t make a button look faded by hand; isDisabled already does it.";
     }];
   };
   readonly "figma": {

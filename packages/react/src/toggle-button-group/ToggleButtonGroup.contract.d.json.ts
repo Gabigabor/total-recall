@@ -3,7 +3,7 @@
 declare const contract: {
   readonly "name": "ToggleButtonGroup";
   readonly "status": "beta";
-  readonly "description": "A set of Toggle Buttons for one choice (single, like a segmented control) or several (multiple, like text formats). Attached by default.";
+  readonly "description": "A set of Toggle Buttons for one choice (single, like a segmented control) or several (multiple, like text formats). The buttons touch by default (isAttached).";
   readonly "category": "inputs";
   readonly "anatomy": readonly ["container", "item"];
   readonly "components": {
@@ -23,7 +23,7 @@ declare const contract: {
     readonly "isAttached": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "true";
-      readonly "description": "Attached: the buttons touch and share their borders, with rounded corners only at the ends. Spaced: the group gap between them.";
+      readonly "description": "true: the buttons touch and share their borders, with rounded corners only at the ends. false: the group gap between them.";
       readonly "args": {
         readonly "false": {
           readonly "isAttached": false;
@@ -49,7 +49,7 @@ declare const contract: {
     readonly "selectionMode": {
       readonly "values": readonly ["single", "multiple"];
       readonly "default": "single";
-      readonly "description": "Single: one button is on at a time (a segmented choice). Multiple: any combination.";
+      readonly "description": "single: one button is on at a time (a segmented choice). multiple: any combination.";
       readonly "args": {
         readonly "single": {
           readonly "selectionMode": "single";

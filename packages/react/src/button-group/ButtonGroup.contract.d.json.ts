@@ -3,7 +3,7 @@
 declare const contract: {
   readonly "name": "ButtonGroup";
   readonly "status": "beta";
-  readonly "description": "Lays out related Buttons and Icon Buttons together and gives them one Size, Appearance and Variant. Spaced by default; Attached joins them into one bar.";
+  readonly "description": "Lays out related Buttons and Icon Buttons together and gives them one size, appearance and variant. Spaced by default; isAttached joins them into one bar.";
   readonly "category": "inputs";
   readonly "anatomy": readonly ["container", "item"];
   readonly "components": {
@@ -25,7 +25,7 @@ declare const contract: {
     readonly "isAttached": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "description": "Attached: the buttons touch and share their borders, with rounded corners only at the ends. Spaced: the group gap between them.";
+      readonly "description": "true: the buttons touch and share their borders, with rounded corners only at the ends. false: the group gap between them.";
       readonly "args": {
         readonly "false": {
           readonly "isAttached": false;
@@ -67,7 +67,7 @@ declare const contract: {
     readonly "variant": {
       readonly "values": readonly ["primary", "neutral"];
       readonly "default": "neutral";
-      readonly "description": "Variant of every button in the group: Neutral for most groups, Primary for the main actions.";
+      readonly "description": "Variant of every button in the group: neutral for most groups, primary for the main actions.";
       readonly "args": {
         readonly "primary": {
           readonly "variant": "primary";

@@ -19,12 +19,12 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "description": "Size of every Nav Link (height Small 2rem (32px), Medium 2.5rem (40px), Large 3rem (48px)) and the gap between them.";
+      readonly "description": "Size of every Nav Link (height small 2rem (32px), medium 2.5rem (40px), large 3rem (48px)) and the gap between them.";
     };
     readonly "appearance": {
       readonly "values": readonly ["underline", "contained"];
       readonly "default": "underline";
-      readonly "description": "How the current link is marked: Underline, a primary line under it; Contained, a tinted background.";
+      readonly "description": "How the current link is marked: underline, a primary line under it; contained, a tinted background.";
     };
   };
   readonly "states": readonly ["default"];

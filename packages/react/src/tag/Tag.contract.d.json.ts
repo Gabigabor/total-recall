@@ -21,12 +21,12 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "description": "Height: Small 1.25rem (20px), Medium 1.5rem (24px), Large 2rem (32px). Set on Tag Group.";
+      readonly "description": "Height: small 1.25rem (20px), medium 1.5rem (24px), large 2rem (32px). Set on Tag Group.";
     };
     readonly "variant": {
       readonly "values": readonly ["neutral", "info", "success", "warning", "error"];
       readonly "default": "neutral";
-      readonly "description": "Colour role: Neutral for categories and values; Info, Success, Warning and Error when the tag shows a status (Approved, Overdue).";
+      readonly "description": "Colour role: neutral for categories and values; info, success, warning and error when the tag shows a status (Approved, Overdue).";
     };
     readonly "isSelected": {
       readonly "values": readonly ["false", "true"];

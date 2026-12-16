@@ -18,7 +18,7 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "description": "Size of the items inside: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px) high.";
+      readonly "description": "Size of the items inside: small 1.5rem (24px), medium 2rem (32px), large 2.75rem (44px) high.";
     };
   };
   readonly "states": readonly ["default"];

@@ -18,12 +18,12 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "description": "Height: Small 2rem (32px), Medium 2.5rem (40px), Large 3rem (48px). In a Navigation Bar the bar sets it.";
+      readonly "description": "Height: small 2rem (32px), medium 2.5rem (40px), large 3rem (48px). In a Navigation Bar the bar sets it.";
     };
     readonly "appearance": {
       readonly "values": readonly ["underline", "contained"];
       readonly "default": "underline";
-      readonly "description": "How the current link is marked: Underline, a primary line along the link; Contained, a tinted background. In a Navigation Bar the bar sets it.";
+      readonly "description": "How the current link is marked: underline, a primary line along the link; contained, a tinted background. In a Navigation Bar the bar sets it.";
     };
     readonly "isCurrent": {
       readonly "values": readonly ["false", "true"];

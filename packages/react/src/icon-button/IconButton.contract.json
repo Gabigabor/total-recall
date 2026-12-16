@@ -16,17 +16,17 @@
     "appearance": {
       "values": ["filled", "outlined", "text"],
       "default": "filled",
-      "description": "Emphasis: Filled (highest), Outlined (medium), Text (lowest)."
+      "description": "Emphasis: filled (highest), outlined (medium), text (lowest)."
     },
     "variant": {
       "values": ["primary", "neutral", "destructive", "inverse"],
       "default": "primary",
-      "description": "Primary for the main action, Neutral for secondary actions, Destructive for actions that delete or can’t be undone, Inverse only on dark backgrounds (surface/inverse)."
+      "description": "primary for the main action, neutral for secondary actions, destructive for actions that delete or can’t be undone, inverse only on dark backgrounds (surface/inverse)."
     },
     "size": {
       "values": ["xsmall", "small", "medium", "large"],
       "default": "medium",
-      "description": "Square: Extra small 1.25rem (20px), Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px). Extra small is for buttons inside small fields; a button inside a field is always one size smaller than the field."
+      "description": "Square: xsmall 1.25rem (20px), small 1.5rem (24px), medium 2rem (32px), large 2.75rem (44px). xsmall is for buttons inside small fields; a button inside a field is always one size smaller than the field."
     }
   },
   "states": ["default", "hovered", "pressed", "focused", "disabled"],

@@ -2,7 +2,7 @@
   "$schema": "../../../contracts/contract.schema.json",
   "name": "ButtonGroup",
   "status": "beta",
-  "description": "Lays out related Buttons and Icon Buttons together and gives them one Size, Appearance and Variant. Spaced by default; Attached joins them into one bar.",
+  "description": "Lays out related Buttons and Icon Buttons together and gives them one size, appearance and variant. Spaced by default; isAttached joins them into one bar.",
   "category": "inputs",
   "anatomy": ["container", "item"],
   "components": {
@@ -24,7 +24,7 @@
     "isAttached": {
       "values": ["false", "true"],
       "default": "false",
-      "description": "Attached: the buttons touch and share their borders, with rounded corners only at the ends. Spaced: the group gap between them.",
+      "description": "true: the buttons touch and share their borders, with rounded corners only at the ends. false: the group gap between them.",
       "args": {
         "false": {
           "isAttached": false
@@ -66,7 +66,7 @@
     "variant": {
       "values": ["primary", "neutral"],
       "default": "neutral",
-      "description": "Variant of every button in the group: Neutral for most groups, Primary for the main actions.",
+      "description": "Variant of every button in the group: neutral for most groups, primary for the main actions.",
       "args": {
         "primary": {
           "variant": "primary"

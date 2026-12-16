@@ -29,7 +29,7 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "description": "Track: Small 2rem × 1rem (32 × 16px), Medium 2.5rem × 1.25rem (40 × 20px), Large 3rem × 1.5rem (48 × 24px).";
+      readonly "description": "Track: small 2rem × 1rem (32 × 16px), medium 2.5rem × 1.25rem (40 × 20px), large 3rem × 1.5rem (48 × 24px).";
     };
     readonly "isSelected": {
       readonly "values": readonly ["false", "true"];

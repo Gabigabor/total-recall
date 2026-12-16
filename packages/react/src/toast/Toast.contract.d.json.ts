@@ -13,7 +13,7 @@ declare const contract: {
     readonly "variant": {
       readonly "values": readonly ["neutral", "info", "success", "warning", "error"];
       readonly "default": "neutral";
-      readonly "description": "Neutral for plain confirmations (Saved); Info, Success, Warning and Error when the toast reports a status, with a matching icon.";
+      readonly "description": "neutral for plain confirmations (Saved); info, success, warning and error when the toast reports a status, with a matching icon.";
     };
   };
   readonly "states": readonly ["default"];

@@ -55,7 +55,7 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "description": "Padding and text size: Small 0.25rem (4px) × 0.5rem (8px) with Body/Small, Medium 0.5rem (8px) × 0.75rem (12px) with Body/Medium, Large 0.75rem (12px) × 1rem (16px) with Body/Large."
+      "description": "Padding and text size: small 0.25rem (4px) × 0.5rem (8px) with Body/Small, medium 0.5rem (8px) × 0.75rem (12px) with Body/Medium, large 0.75rem (12px) × 1rem (16px) with Body/Large."
     },
     "isInvalid": {
       "values": ["false", "true"],

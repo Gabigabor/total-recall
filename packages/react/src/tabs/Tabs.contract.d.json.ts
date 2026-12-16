@@ -24,12 +24,12 @@ declare const contract: {
     readonly "appearance": {
       readonly "values": readonly ["underline", "contained"];
       readonly "default": "underline";
-      readonly "description": "Underline: a divider along the tab list and a primary line on the selected tab. Contained: no divider; the selected tab gets a tinted background.";
+      readonly "description": "underline: a divider along the tab list and a primary line on the selected tab. contained: no divider; the selected tab gets a tinted background.";
     };
     readonly "orientation": {
       readonly "values": readonly ["horizontal", "vertical"];
       readonly "default": "horizontal";
-      readonly "description": "Horizontal: the tab list above the panel. Vertical: the tab list beside the panel, at its start.";
+      readonly "description": "horizontal: the tab list above the panel. vertical: the tab list beside the panel, at its start.";
     };
   };
   readonly "states": readonly ["default", "focused"];
