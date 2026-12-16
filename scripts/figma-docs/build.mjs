@@ -68,7 +68,10 @@ for (const [, slot] of slots) if (!lib.icons[slot.default]) fail(`library.json h
 
 // The showcase defaults: every prop at its default, medium size when there is one.
 const base = Object.fromEntries(Object.entries(props).map(([k, d]) => [fp(k), cap(k === 'size' && d.values.includes('medium') ? 'medium' : d.default)]));
-if (states.length > 1) base.State = 'Default';
+// As in the library: Disabled is a boolean of its own, State holds the other states.
+if (states.includes('disabled')) base.Disabled = 'False';
+if (states.filter((s) => s !== 'disabled').length > 1) base.State = 'Default';
+const stateProps = (s) => (s === 'disabled' ? { Disabled: 'True' } : base.State ? { State: cap(s) } : {});
 // A tile shows on the inverse surface when its instances are inverse.
 const bgFor = (variantProps) => (Object.values(variantProps).includes('Inverse') ? 'surfaceInverse' : 'surfaceMuted');
 const item = (over = {}, label = sample, icons = {}, message = null) => {
@@ -116,14 +119,14 @@ if (optional.length) {
 
 // States.
 if (states.length > 1) {
-  frames.push({ name: `${name} / States`, kind: 'row', width: WIDE, tiles: states.map((s) => tile(cap(s), [item({ State: cap(s) }, shortSample)])) });
+  frames.push({ name: `${name} / States`, kind: 'row', width: WIDE, tiles: states.map((s) => tile(cap(s), [item(stateProps(s), shortSample)])) });
 }
 
 // Rules with an example: one frame each, the example's buttons side by side.
 const toVariant = (ex) => {
   const over = {};
   for (const [k, v] of Object.entries(ex)) if (props[k]) over[fp(k)] = cap(v);
-  if (ex.isDisabled) over.State = 'Disabled';
+  if (ex.isDisabled) over.Disabled = 'True';
   return item(over, ex.children ?? sample, {}, ex.errorMessage);
 };
 for (const [type, label] of [['do', 'Do'], ['dont', 'Don’t']]) {

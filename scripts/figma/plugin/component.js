@@ -70,7 +70,17 @@ const rows = [];
   if (i === propNames.length) { rows.push(acc); return; }
   for (const v of C.props[propNames[i]].values) walk(i + 1, { ...acc, [propNames[i]]: v });
 })(0, {});
-const variantName = (combo) => [...propNames.map((p) => `${C.props[p].figma}=${cap(combo[p])}`), `${C.stateProperty}=${cap(combo.state)}`].join(', ');
+// Disabled is a prop in code (isDisabled), so it is a boolean of its own in Figma too; State keeps only
+// what people cause (hovered, pressed, focused), and is left out when there is nothing but default.
+const stateProps = (states, stateProperty, state) => {
+  const out = [];
+  if (states.includes('disabled')) out.push(`Disabled=${state === 'disabled' ? 'True' : 'False'}`);
+  if (states.filter((s) => s !== 'disabled').length > 1 || !out.length) out.push(`${stateProperty}=${cap(state === 'disabled' ? states[0] : state)}`);
+  return out;
+};
+const variantName = (combo) => [...propNames.map((p) => `${C.props[p].figma}=${cap(combo[p])}`), ...stateProps(C.states, C.stateProperty, combo.state)].join(', ');
+// The name from before Disabled had its own property: such a variant is renamed, so its instances stay linked.
+const formerName = (combo) => [...propNames.map((p) => `${C.props[p].figma}=${cap(combo[p])}`), `${C.stateProperty}=${cap(combo.state)}`].join(', ');
 
 let page = figma.root.children.find((p) => p.name === C.componentSet);
 if (!page) { page = figma.createPage(); page.name = C.componentSet; }
@@ -156,8 +166,9 @@ for (const row of rows) {
     const combo = { ...row, state };
     const B = bindingsFor(combo);
     const name = variantName(combo);
-    let c = existing.get(name);
-    if (c) { existing.delete(name); updated++; } else { c = figma.createComponent(); c.name = name; created++; }
+    const found = [name, formerName(combo)].find((n) => existing.has(n));
+    let c = existing.get(found);
+    if (c) { existing.delete(found); c.name = name; updated++; } else { c = figma.createComponent(); c.name = name; created++; }
     const root = applyLayout(c, 'container', combo);
     applyFrame(c, B.container ?? {}, 'container');
     // A vertical variant whose parts stretch needs a width; with no width token it gets a sample one.
@@ -214,9 +225,9 @@ for (const row of rows) {
           const nset = nestedSets[part];
           const values = Object.fromEntries(n.props.map((p) => [p.name, n.set[p.name] !== undefined ? nestedValue(n.set[p.name], combo) : p.default]));
           const nstate = n.set.state !== undefined ? nestedValue(n.set.state, combo) : state === 'disabled' && n.states.includes('disabled') ? 'disabled' : n.states[0];
-          const vname = [...n.props.map((p) => `${p.figma}=${cap(values[p.name])}`), `${n.stateProperty}=${cap(nstate)}`].join(', ');
+          const vname = [...n.props.map((p) => `${p.figma}=${cap(values[p.name])}`), ...stateProps(n.states, n.stateProperty, nstate)].join(', ');
           const variant = nset.children.find((x) => x.name === vname);
-          if (!variant) throw new Error(`${part}: ${n.componentSet} has no variant ${vname}`);
+          if (!variant) throw new Error(`${part}: ${n.componentSet} has no variant ${vname}: run its 03 script first`);
           for (let k = 0; k < (n.count ?? 1); k++) {
             let inst = findOwn(c, part).find((x) => x.type === 'INSTANCE' && x.mainComponent?.parent === nset && !kept.has(x));
             if (!inst) { inst = variant.createInstance(); inst.name = part; }

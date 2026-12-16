@@ -196,6 +196,7 @@ export interface Contract {
   };
   figma: {
     componentSet: string;
+    /** The property for hovered, pressed, focused…. The disabled state is a boolean of its own, Disabled (isDisabled in code). */
     stateProperty: string;
     /** Combinations that keep the Light Colors mode in both themes (Total Recall: inverse). */
     lockLightMode?: Readonly<Record<string, readonly string[]>>;

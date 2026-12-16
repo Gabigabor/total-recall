@@ -52,8 +52,10 @@ nested set's `03` when it is up to date.
   contract's `figma.lockLightMode` (Total Recall: `variant: inverse`) and the `surface/inverse` backgrounds
   behind them get the Fixed mode explicitly, so they look the same in a Dark frame. Code does the same
   with `data-theme="light"`.
-- **One variant per prop combination × state**, named `Prop=Value, …, State=Value` with the contract's
-  Figma names. Each anatomy part is a layer with the part's name: `container` is the variant itself
+- **One variant per prop combination × state**, named `Prop=Value, …, Disabled=False, State=Value` with the
+  contract's Figma names. `Disabled` is a boolean of its own, because it is a prop in code (`isDisabled`); `State`
+  holds only what people cause (hovered, pressed, focused), is always Default when Disabled, and is left out when
+  there is nothing else. A variant from before (`State=Disabled`) is renamed in place, so instances stay linked. Each anatomy part is a layer with the part's name: `container` is the variant itself
   (auto layout, hugging unless the contract binds a width or height); `state-overlay` is an absolute
   rectangle covering it; `focus-ring` is an absolute rectangle offset + width outside it; icon parts are
   instances of `Icon/<name>`; `label` is a text layer with its text style.

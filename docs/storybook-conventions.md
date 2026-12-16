@@ -29,8 +29,11 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   (primary, neutral, destructive, inverse), `size` (small, medium, large). `figma` is the Figma
   property name (Appearance, Variant, Size) and becomes the Storybook control name.
   `description` is one sentence; write sizes as rem with px: `Small 1.5rem (24px)`.
-- **States**: `default` first **(checked)**, then hovered, pressed, focused, disabled. States are
-  not props: they come from React Aria.
+- **States**: `default` first **(checked)**, then hovered, pressed, focused, disabled. States come
+  from React Aria, not from props, except disabled (`isDisabled`).
+  In Figma, disabled is a boolean property named **Disabled**, like its Storybook control, because it is a prop in
+  code (`isDisabled`); **State** holds the rest. Figma property names follow the prop without its `is`: `isInvalid` →
+  Invalid, `isRequired` → Required, `isDisabled` → Disabled.
 - **Anatomy**: every layer the Figma component will have, including `state-overlay` and
   `focus-ring`. Each one is a real element marked `data-part="<name>"` in `<Name>.tsx`
   **(checked)**; the root is `container`.

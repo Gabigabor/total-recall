@@ -380,6 +380,8 @@ for (const file of files.sort()) {
       seen.add(p);
     }
   }
+  // Figma's Disabled boolean comes from the disabled state (isDisabled in code).
+  if (contract.states.includes('disabled') && Object.values(contract.props).some((d) => d.figma === 'Disabled')) err('a prop can\'t be named "Disabled" in Figma: the disabled state makes that property');
   for (const part of Object.keys(contract.figma?.text ?? {})) if (!contract.anatomy.includes(part)) err(`figma.text.${part}: "${part}" is not an anatomy part`);
   for (const [part, ref] of Object.entries(contract.components ?? {})) {
     if (typeof ref !== 'object' || !ref.when) continue;
