@@ -140,7 +140,7 @@
       {
         "text": "Say in the helper text if at least one option is required.",
         "example": [
-          {"label": "Notifications", "description": "Choose at least one.", "required": "true", "checked": ""}
+          {"label": "Notifications", "description": "Choose at least one.", "required": "true", "isRequired": true, "checked": ""}
         ]
       }
     ],

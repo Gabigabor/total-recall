@@ -147,6 +147,7 @@ declare const contract: {
         readonly "label": "Notifications";
         readonly "description": "Choose at least one.";
         readonly "required": "true";
+        readonly "isRequired": true;
         readonly "checked": "";
       }];
     }];
