@@ -186,7 +186,9 @@ const statusLine = [
   ...(dep ? [md(dep.reason), ...(dep.replacedBy ? [`Use <strong>${esc(displayName(dep.replacedBy))}</strong> instead.`] : []), `It will be removed: ${esc(dep.removal)}.`] : []),
 ].join(' ');
 usage.push(`<callout background="2">${p(`<strong>Status:</strong> ${statusLine}`)}</callout>`);
-usage.push(h(2, 'Example'), storybook(exampleId, { height: 120, code: false, controls: false }));
+// A component that holds a list of others (a Checkbox Group) needs more room.
+const tall = Object.values(c.layout ?? {}).some((n) => n.slot);
+usage.push(h(2, 'Example'), storybook(exampleId, { height: tall ? 210 : 120, code: false, controls: false }));
 
 usage.push(h(2, 'What it does'), ul(bullets(sec('What it does').body).map(md)));
 
@@ -252,7 +254,7 @@ const code = [];
 // The commit tells ds-sync-zeroheight what the page was built from (the next sync diffs from it).
 code.push(`<callout>${p(`Generated from <code>${esc(name)}.docs.md</code>, <code>${esc(name)}.contract.json</code> and the Storybook stories${preview ? '' : ` at commit <code>${commit}</code> on main`}. Change the code, not this page.`)}</callout>`);
 if (storyIds.some((s) => s.id === 'playground')) {
-  code.push(h(2, 'Playground'), p('Change the controls to try every property. Select <strong>Show code</strong> to copy the snippet.'), storybook('playground', { height: 146 }));
+  code.push(h(2, 'Playground'), p('Change the controls to try every property. Select <strong>Show code</strong> to copy the snippet.'), storybook('playground', { height: tall ? 236 : 146 }));
 }
 // A copyable code block (zeroheight's code-only jsx livecode): the import and the component with
 // every prop at its default, the first icon slot with its Figma icon and the stories' label: the
@@ -272,8 +274,15 @@ const attrs = [
     : [`${prop}="${def.default}"`])),
   ...(slot ? [`${slot.prop}="${slot.default}"`] : []),
 ];
+// A component that holds others in a slot (a Checkbox Group) is shown with its title and the stories' options.
+const slotNode = Object.values(c.layout ?? {}).find((n) => n.slot);
+const slotItem = slotNode && c.components[slotNode.children[0]].component;
+const slotOptions = slotNode ? (storiesSrc.match(/const OPTIONS = '([^']*)'/)?.[1] ?? '').split(',').map((x) => x.trim()).filter(Boolean) : [];
+const groupLabel = slotNode && storiesSrc.match(/\n    label:\s*'([^']*)'/)?.[1];
+if (groupLabel) attrs.unshift(`label="${groupLabel}"`);
+const slotCode = slotOptions.map((x) => `  <${slotItem} value="${kebab(x).replace(/ /g, '-')}">${x}</${slotItem}>\n`).join('');
 const open = `<${name}\n${attrs.map((a) => `  ${a}\n`).join('')}`;
-const snippet = `import { ${name} } from '@total-recall/react';\n\n${label === undefined ? `${open}/>` : `${open}>\n  ${label}\n</${name}>`}`;
+const snippet = `import { ${[name, slotItem].filter(Boolean).sort().join(', ')} } from '@total-recall/react';\n\n${slotCode ? `${open}>\n${slotCode}</${name}>` : label === undefined ? `${open}/>` : `${open}>\n  ${label}\n</${name}>`}`;
 if (snippet.includes(']]>')) fail('the code snippet can\'t contain "]]>"');
 code.push(h(2, 'Usage'), p(`The options are at their default values${slot?.toggle ? `; <code>${esc(slot.prop)}</code> is optional` : ''}. Select the copy button to copy the code.`),
   `<livecode template="jsx"><code-file name="/main.jsx"><![CDATA[${snippet}]]></code-file></livecode>`);
@@ -289,6 +298,7 @@ const contentRows = Object.values(c.components ?? {}).filter((r) => r.content).m
 }));
 const addContent = (prop) => propTable.push(...contentRows.filter((r) => r.after === prop).map((r) => r.row));
 addContent(null);
+if (slotNode) propTable.push([`<code>${esc(slotNode.slot)}</code>`, `<code>${esc(slotItem)}</code> elements`, 'required', 'The options: any number of them, in order.']);
 for (const [prop, def] of Object.entries(c.props ?? {})) {
   if (def.args) {
     for (const key of codeProps(def)) {

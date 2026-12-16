@@ -64,11 +64,24 @@ const slots = Object.entries(c.iconSlots ?? {});
 const optional = slots.filter(([, s]) => s.toggle);
 // The stories' label, as on the Code tab; a narrow tile (one per state) shows a long one as "Label".
 const storiesPath = contractPath.replace('.contract.json', '.stories.tsx');
-const sample = (fs.existsSync(storiesPath) && fs.readFileSync(storiesPath, 'utf8').match(/children:\s*'([^']*)'/)?.[1]) || 'Button';
+const storiesSrc = fs.existsSync(storiesPath) ? fs.readFileSync(storiesPath, 'utf8') : '';
+const storyArg = (prop) => storiesSrc.match(new RegExp(`\\n    ${prop}:\\s*'([^']*)'`))?.[1] ?? null;
+const sample = storiesSrc.match(/children:\s*'([^']*)'/)?.[1] || 'Button';
+// A component that holds others in a slot (a Checkbox Group): its texts and options come from the stories'
+// args, or from a rule's example (label, description, errorMessage, options and checked, comma-separated).
+const slotPart = Object.entries(c.layout ?? {}).find(([, n]) => n.slot)?.[0] ?? null;
+const contentParts = Object.entries(c.components ?? {}).filter(([, r]) => r.content).map(([part, r]) => [part, r.content.prop]);
+const names = (list) => (list ?? '').split(',').map((n) => n.trim()).filter(Boolean);
+const storyOptions = storiesSrc.match(/const OPTIONS = '([^']*)'/)?.[1];
+const groupContent = (ex = {}) => (slotPart ? {
+  texts: Object.fromEntries(contentParts.map(([part, prop]) => [part, ex[prop] ?? storyArg(prop)])),
+  options: names(ex.options ?? storyOptions),
+  checked: names(ex.checked ?? storyArg('checked')),
+} : {});
 const shortSample = sample.length > 8 ? 'Label' : sample;
 // An error is never colour alone: an invalid example shows its error message (an example's errorMessage)
 // in the component's own error-message part. An example without one (a Don't) hides the part.
-const errorMessage = (c.rules?.do ?? []).flatMap((r) => r.example ?? []).find((e) => e.errorMessage)?.errorMessage ?? null;
+const errorMessage = (c.rules?.do ?? []).flatMap((r) => r.example ?? []).find((e) => e.errorMessage)?.errorMessage ?? storyArg('errorMessage');
 const messagePart = c.components?.['error-message'];
 const isBoolean = (def) => def.values.every((v) => v === 'true' || v === 'false');
 for (const [, slot] of slots) if (!lib.icons[slot.default]) fail(`library.json has no key for icon "${slot.default}"`);
@@ -83,10 +96,10 @@ const stateProps = (s) => (s === 'disabled' ? { isDisabled: 'true' } : base.Stat
 const bgFor = (variantProps) => (Object.values(variantProps).includes('inverse') ? 'surfaceInverse' : 'surfaceMuted');
 const item = (over = {}, label = sample, icons = {}, message = null) => {
   const variant = { ...base, ...over };
-  return { variant, label, icons, ...(message ? { message } : {}) };
+  return { variant, label, icons, ...(message ? { message } : {}), ...groupContent(variant.isInvalid === 'true' ? { checked: '' } : {}) };
 };
 // Checkable components (a box with a label) stack like a list; buttons sit side by side.
-const stacked = (c.anatomy ?? []).includes('box');
+const stacked = (c.anatomy ?? []).includes('box') || !!slotPart;
 const tile = (caption, items) => ({ caption, bg: bgFor(Object.assign({}, ...items.map((i) => i.variant))), items, stacked });
 
 // Frame widths: zeroheight's content column (848 px) for the property, content, states and anatomy
@@ -102,11 +115,11 @@ const anatomyItem = item({
   // A checkable component is shown checked, so its mark is there to point at.
   ...(props.checked?.values.includes('checked') ? valuesOf('checked', 'checked') : {}),
   // And one with its own error message is shown invalid, so the message is there too.
-  ...(messagePart && props.isInvalid ? { isInvalid: 'true' } : {}),
+  ...(messagePart && !slotPart && props.isInvalid ? { isInvalid: 'true' } : {}),
 }, sample, Object.fromEntries(optional.map(([part]) => [part, true])), messagePart && 'Error message');
-const layers = ['container', 'control', 'box', 'mark', 'label', 'error-message', ...slots.map(([part]) => part)];
+const layers = ['container', 'control', 'box', 'mark', 'label', 'items', 'item', 'description', 'error-message', ...slots.map(([part]) => part)];
 const parts = (c.anatomy ?? []).filter((p) => layers.includes(p)).map((p) => ({
-  layer: p,
+  layer: c.layout?.[p]?.slot ?? p, // Figma names a slot's layer after its property
   label: `${human(p)}${optional.some(([s]) => s === p) ? ' (optional)' : ''}`,
 }));
 frames.push({ name: `${name} / Anatomy`, kind: 'anatomy', width: WIDE, item: anatomyItem, parts });
@@ -133,7 +146,7 @@ if (states.length > 1) {
 const toVariant = (ex) => {
   const over = {};
   for (const [k, v] of Object.entries(ex)) if (k in base) over[k] = String(v);
-  return item(over, ex.children ?? sample, {}, ex.errorMessage);
+  return { ...item(over, ex.children ?? sample, {}, ex.errorMessage), ...groupContent(ex) };
 };
 for (const [type, label] of [['do', 'Do'], ['dont', 'Don’t']]) {
   (c.rules?.[type] ?? []).forEach((r, i) => {
@@ -149,6 +162,7 @@ const spec = {
   page: name,
   setKey,
   messageToggle: messagePart?.toggle ?? null,
+  itemHide: slotPart ? Object.values(c.components).flatMap((r) => r.hide ?? []).map((p) => `show${p.split('-').map(cap).join('')}`) : [],
   iconKeys: Object.fromEntries(slots.map(([, s]) => [s.default, lib.icons[s.default]])),
   slots: Object.fromEntries(slots.map(([part, s]) => [part, { toggle: s.toggle ?? null, swap: s.prop, icon: s.default }])),
   textStyles: lib.textStyles,
@@ -215,6 +229,21 @@ const instance = (it) => {
     const key = nested && Object.keys(nested.componentProperties).find((k) => k.split('#')[0] === 'children');
     if (key) nested.setProperties({ [key]: it.label });
   }
+  if (it.options) {
+    const own = (n, name) => n.children.find((x) => x.name === name && x.type === 'INSTANCE');
+    const setText = (n, value) => n.setProperties({ [Object.keys(n.componentProperties).find((k) => k.split('#')[0] === 'children')]: value });
+    for (const [part, value] of Object.entries(it.texts)) if (value && own(inst, part)) setText(own(inst, part), value);
+    // The slot: one item per option, with the first one's variant; read it again after every change.
+    const slot = () => inst.children.find((n) => n.type === 'SLOT');
+    while (slot().children.length > it.options.length) slot().children[slot().children.length - 1].remove();
+    while (slot().children.length < it.options.length) slot().appendChild(slot().children[0].mainComponent.createInstance());
+    it.options.forEach((option, i) => {
+      const hide = Object.keys(slot().children[i].componentProperties).filter((k) => SPEC.itemHide.includes(k.split('#')[0]));
+      slot().children[i].setProperties({ ...Object.fromEntries(hide.map((k) => [k, false])), ...(it.checked.includes(option) ? { isSelected: 'true' } : {}) });
+      setText(slot().children[i].findOne((n) => n.type === 'INSTANCE' && n.name === 'label'), option);
+    });
+    return inst;
+  }
   const message = inst.findOne((n) => n.type === 'INSTANCE' && n.name === 'error-message');
   if (message && it.message) message.setProperties({ [Object.keys(message.componentProperties).find((k) => k.split('#')[0] === 'children')]: it.message });
   else if (message && SPEC.messageToggle) inst.setProperties({ [propKey(SPEC.messageToggle)]: false });
@@ -264,6 +293,17 @@ for (const spec of SPEC.frames) {
       if (t.caption) tileFrame.appendChild(text(t.caption, 'caption', t.bg === 'surfaceInverse' ? 'textInverse' : 'textSubtle'));
       frame.appendChild(tileFrame);
       tileFrame.layoutSizingHorizontal = 'FILL';
+      // Options that don't fit in a row continue in the next one, as in code.
+      const room = tileFrame.width - tileFrame.paddingLeft - tileFrame.paddingRight;
+      for (const inst of row.children) {
+        const slot = inst.width > room && inst.children.find((n) => n.type === 'SLOT' && n.layoutMode === 'HORIZONTAL');
+        if (!slot) continue;
+        slot.layoutWrap = 'WRAP';
+        slot.layoutSizingHorizontal = 'FIXED';
+        slot.resize(room, slot.height);
+        slot.layoutSizingVertical = 'HUG';
+        slot.counterAxisSpacing = slot.itemSpacing;
+      }
     }
   } else {
     const inst = instance(spec.item);
@@ -303,6 +343,8 @@ for (const spec of SPEC.frames) {
     const paths = Object.fromEntries(spec.parts.map((p) => [p.layer, pathTo(main, p.layer)]));
     const holds = (layer) => paths[layer] && Object.entries(paths).some(([k, p]) => k !== layer && p && p.length > paths[layer].length && paths[layer].every((v, i) => p[i] === v));
     const holders = spec.parts.filter((p) => holds(p.layer)).map((p) => p.layer);
+    // Inside a part that isn't the first of a vertical stack (an option): on the left, level with it.
+    const left = (layer) => paths[layer]?.length > 1 && paths[layer][0] > 0 && main.layoutMode === 'VERTICAL';
     // On the right, so it doesn't cover a marker on the left or on top: a part that holds another
     // holder (a control around its box), and a part under the first one (an error message).
     const right = (layer) => {
@@ -343,7 +385,7 @@ for (const spec of SPEC.frames) {
         marker.x = Math.round(inst.x + inst.width + 24); marker.y = Math.round(cy - 10);
         line.resize(Math.max(1, marker.x - from), 1);
         line.x = Math.round(from); line.y = Math.round(cy);
-      } else if (holds(p.layer)) {
+      } else if (holds(p.layer) || left(p.layer)) {
         const cy = inst.y + (box.y - ib.y) + box.height / 2;
         line.resize(14, 1);
         marker.x = inst.x - 40; marker.y = Math.round(cy - 10);

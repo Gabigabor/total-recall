@@ -79,7 +79,7 @@ When a list has a “select all” checkbox above it, show what is selected belo
 Colour alone can’t show an error: not everyone sees the red, and it doesn’t say what to do. This is a basic accessibility rule (WCAG success criterion 1.4.1, Use of Color).
 
 - An invalid checkbox always shows an icon and a message under it, and screen readers read the message out.
-- In a Checkbox Group the group shows the message, once for all its options. In Figma, switch off `showErrorMessage` on the checkboxes inside a group.
+- In a Checkbox Group the group shows the message, once for all its options.
 - Write what to do, not only that something is wrong: “Accept the terms to continue”, not “Error”.
 
 ## Behavior

@@ -44,7 +44,8 @@ These decide what goes on a component page and how. Change this list first when 
 
 5. **For people who don't write code first.** The Usage and Content tabs are for designers,
    product owners and stakeholders: plain words, no token names, no jargon, and no code beyond the names of
-   properties and their values. Code and
+   properties and their values. No instructions for using Figma either (slots, layers, which switch to turn off):
+   the page says how the component works, not how to operate a tool. Code and
    Accessibility are for developers.
 6. **The same names everywhere.** Properties and values have exactly their code names (`appearance`,
    `isInvalid`; `filled`, `true`), because Figma and Storybook use those too, so people can find them in every tool.
