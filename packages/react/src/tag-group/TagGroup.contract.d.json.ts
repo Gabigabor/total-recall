@@ -25,7 +25,6 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "figma": "Size";
       readonly "description": "Size of every tag and the gap between them.";
     };
   };

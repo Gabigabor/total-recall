@@ -16,7 +16,6 @@ const meta = {
   args: { gap: gap.default },
   argTypes: {
     gap: {
-      name: gap.figma,
       control: 'select',
       options: gap.values,
       description: `${gap.description} Prop: \`gap\`.`,
@@ -33,7 +32,7 @@ const meta = {
     tokenInspector: { selector: '[data-part="container"]' },
     contract,
     contractDocs: { selector: '[data-part="container"]', anatomy: {} },
-    controls: { include: [gap.figma] },
+    controls: { include: ['gap'] },
   },
   render: (args: GridProps) => (
     <Container>

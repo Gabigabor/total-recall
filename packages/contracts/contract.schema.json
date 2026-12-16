@@ -68,14 +68,13 @@
     },
     "props": {
       "type": "object",
-      "description": "Variant props. Each becomes a Figma variant property.",
+      "description": "Variant props, keyed by the component prop. Figma and Storybook use that exact name and these values (checked). A key that stands for several props at once (a checkbox's checked) lists them in args, and those are the properties.",
       "additionalProperties": {
         "type": "object",
         "additionalProperties": false,
         "required": [
           "values",
-          "default",
-          "figma"
+          "default"
         ],
         "properties": {
           "values": {
@@ -89,16 +88,12 @@
           "default": {
             "type": "string"
           },
-          "figma": {
-            "type": "string",
-            "description": "Figma component property name, e.g. \"Appearance\"."
-          },
           "description": {
             "type": "string"
           },
           "args": {
             "type": "object",
-            "description": "For props that are React Aria booleans in code (Checked, Selected, Invalid): the component props each value stands for, e.g. {\"false\": {\"isSelected\": false}, \"true\": {\"isSelected\": true}}.",
+            "description": "For props that are React Aria booleans in code (isSelected, isInvalid): the component props each value stands for, e.g. {\"false\": {\"isSelected\": false}, \"true\": {\"isSelected\": true}}.",
             "additionalProperties": {
               "type": "object",
               "additionalProperties": {
@@ -381,7 +376,7 @@
               },
               "toggle": {
                 "type": "string",
-                "description": "The Figma property (a boolean, on by default) that hides the part: an optional one, or one a parent shows instead, e.g. \"Show error message\" on a checkbox in a group."
+                "description": "The Figma property (a boolean, on by default) that hides the part: an optional one, or one a parent shows instead, named show + the prop, e.g. \"showErrorMessage\" on a checkbox in a group."
               },
               "hide": {
                 "type": "array",
@@ -419,7 +414,7 @@
           "width": { "enum": ["hug", "fill"] },
           "slot": {
             "type": "string",
-            "description": "The Figma slot property of a part that takes any number of the same component (a group's options), e.g. \"Options\". It starts with the component's count instances."
+            "description": "The Figma slot property of a part that takes any number of the same component (a group's options), named after the prop that takes them: \"children\". It starts with the component's count instances."
           }
         }
       }
@@ -443,7 +438,6 @@
         "type": "object",
         "required": [
           "prop",
-          "figma",
           "default",
           "description"
         ],
@@ -451,15 +445,11 @@
         "properties": {
           "prop": {
             "type": "string",
-            "description": "The component prop that takes the icon, e.g. leadingIcon."
-          },
-          "figma": {
-            "type": "string",
-            "description": "The Figma instance-swap property name; also the Storybook control name."
+            "description": "The component prop that takes the icon, e.g. leadingIcon; also the Figma instance-swap property and the Storybook control."
           },
           "toggle": {
             "type": "string",
-            "description": "Only for optional slots: the Figma boolean property (and Storybook control) that shows or hides the icon, e.g. \"Show leading icon\"."
+            "description": "Only for optional slots: the Figma boolean property (and Storybook switch) that shows or hides the icon: show + the prop, e.g. \"showLeadingIcon\"."
           },
           "default": {
             "type": "string",

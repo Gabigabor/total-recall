@@ -5,7 +5,7 @@ import { parseDate, today, getLocalTimeZone } from '@internationalized/date';
 import { DateField } from './DateField.tsx';
 import contract from './DateField.contract.json';
 
-const { size, invalid, required } = contract.props;
+const { size, isInvalid: invalid, isRequired: required } = contract.props;
 
 type StoryArgs = ComponentProps<typeof DateField<DateValue>>;
 
@@ -27,30 +27,26 @@ const meta = {
     isDisabled: false,
   },
   argTypes: {
-    label: { name: 'Label', control: 'text', description: 'Visible label above the field. Prop: `label`.', table: { type: { summary: 'ReactNode' } } },
-    description: { name: 'Description', control: 'text', description: 'Helper text under the field; the error message replaces it while invalid. Prop: `description`.', table: { type: { summary: 'ReactNode' } } },
-    errorMessage: { name: 'Error message', control: 'text', description: 'Shown while the field is invalid: say what is allowed. Prop: `errorMessage`.', table: { type: { summary: 'ReactNode' } } },
+    label: { control: 'text', description: 'Visible label above the field. Prop: `label`.', table: { type: { summary: 'ReactNode' } } },
+    description: { control: 'text', description: 'Helper text under the field; the error message replaces it while invalid. Prop: `description`.', table: { type: { summary: 'ReactNode' } } },
+    errorMessage: { control: 'text', description: 'Shown while the field is invalid: say what is allowed. Prop: `errorMessage`.', table: { type: { summary: 'ReactNode' } } },
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\`.`,
       table: { type: { summary: union(size.values) }, defaultValue: { summary: size.default } },
     },
     isInvalid: {
-      name: invalid.figma,
       control: 'boolean',
       description: `${invalid.description} Prop: \`isInvalid\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     isRequired: {
-      name: required.figma,
       control: 'boolean',
       description: `${required.description} Prop: \`isRequired\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     isDisabled: {
-      name: 'Disabled',
       control: 'boolean',
       description: 'Uses the shared disabled colours; it can’t be edited. Prop: `isDisabled`.',
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
@@ -66,7 +62,7 @@ const meta = {
     tokenInspector: { selector: '[data-part="container"]' },
     contract,
     contractDocs: { selector: '[data-part="container"]', anatomy: {} },
-    controls: { include: ['Label', 'Description', 'Error message', size.figma, invalid.figma, required.figma, 'Disabled'] },
+    controls: { include: ['label', 'description', 'errorMessage', 'size', 'isInvalid', 'isRequired', 'isDisabled'] },
   },
 } satisfies Meta<StoryArgs>;
 

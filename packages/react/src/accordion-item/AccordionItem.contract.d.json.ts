@@ -13,13 +13,11 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "figma": "Size";
       readonly "description": "Header at least Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px) high; padding Small 0.75rem (12px), Medium 1rem (16px), Large 1.5rem (24px). Set on the Accordion.";
     };
-    readonly "expanded": {
+    readonly "isExpanded": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "figma": "Expanded";
       readonly "description": "Open: the panel shows and the chevron points up.";
       readonly "args": {
         readonly "false": {
@@ -147,21 +145,21 @@ declare const contract: {
     readonly "property": "padding-x";
     readonly "token": "size/{size}/padding";
     readonly "when": {
-      readonly "expanded": readonly ["true"];
+      readonly "isExpanded": readonly ["true"];
     };
   }, {
     readonly "part": "panel";
     readonly "property": "padding-bottom";
     readonly "token": "size/{size}/padding";
     readonly "when": {
-      readonly "expanded": readonly ["true"];
+      readonly "isExpanded": readonly ["true"];
     };
   }, {
     readonly "part": "panel";
     readonly "property": "color";
     readonly "token": "color/content/default";
     readonly "when": {
-      readonly "expanded": readonly ["true"];
+      readonly "isExpanded": readonly ["true"];
     };
   }, {
     readonly "part": "panel";
@@ -169,7 +167,7 @@ declare const contract: {
     readonly "token": "Body/Small";
     readonly "when": {
       readonly "size": readonly ["small"];
-      readonly "expanded": readonly ["true"];
+      readonly "isExpanded": readonly ["true"];
     };
   }, {
     readonly "part": "panel";
@@ -177,7 +175,7 @@ declare const contract: {
     readonly "token": "Body/Medium";
     readonly "when": {
       readonly "size": readonly ["medium"];
-      readonly "expanded": readonly ["true"];
+      readonly "isExpanded": readonly ["true"];
     };
   }, {
     readonly "part": "panel";
@@ -185,7 +183,7 @@ declare const contract: {
     readonly "token": "Body/Large";
     readonly "when": {
       readonly "size": readonly ["large"];
-      readonly "expanded": readonly ["true"];
+      readonly "isExpanded": readonly ["true"];
     };
   }];
   readonly "a11y": {
@@ -198,14 +196,14 @@ declare const contract: {
       readonly "text": "Write titles that say what is inside, so people can find the right section without opening them all.";
       readonly "example": readonly [{
         readonly "title": "Can I change my plan later?";
-        readonly "expanded": "true";
+        readonly "isExpanded": true;
       }];
     }];
     readonly "dont": readonly [{
       readonly "text": "Don’t put actions people need often in a closed item.";
       readonly "example": readonly [{
         readonly "title": "Actions";
-        readonly "expanded": "false";
+        readonly "isExpanded": false;
       }];
     }];
   };

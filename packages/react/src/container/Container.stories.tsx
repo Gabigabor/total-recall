@@ -11,7 +11,6 @@ const meta = {
   args: { width: contract.props.width.default },
   argTypes: {
     width: {
-      name: contract.props.width.figma,
       control: 'radio',
       options: contract.props.width.values,
       description: `${contract.props.width.description} Prop: \`width\`.`,
@@ -28,7 +27,7 @@ const meta = {
     tokenInspector: { selector: '[data-part="container"]' },
     contract,
     contractDocs: { selector: '[data-part="container"]', anatomy: {} },
-    controls: { include: [contract.props.width.figma] },
+    controls: { include: ['width'] },
   },
   render: (args: ContainerProps) => (
     <Container {...args}>

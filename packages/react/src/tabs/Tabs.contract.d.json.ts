@@ -19,19 +19,16 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "figma": "Size";
       readonly "description": "Size of every tab and the gap between the tab list and the panel.";
     };
     readonly "appearance": {
       readonly "values": readonly ["underline", "contained"];
       readonly "default": "underline";
-      readonly "figma": "Appearance";
       readonly "description": "Underline: a divider along the tab list and a primary line on the selected tab. Contained: no divider; the selected tab gets a tinted background.";
     };
     readonly "orientation": {
       readonly "values": readonly ["horizontal", "vertical"];
       readonly "default": "horizontal";
-      readonly "figma": "Orientation";
       readonly "description": "Horizontal: the tab list above the panel. Vertical: the tab list beside the panel, at its start.";
     };
   };

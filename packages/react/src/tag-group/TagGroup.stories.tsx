@@ -40,17 +40,15 @@ const meta = {
   tags: ['autodocs'],
   args: { label: 'Categories', description: 'Pick the teams to show.', size: size.default, selectionMode: 'multiple' },
   argTypes: {
-    label: { name: 'Label', control: 'text', description: 'Visible label. Without one, give the group an aria-label. Prop: `label`.', table: { type: { summary: 'ReactNode' } } },
-    description: { name: 'Description', control: 'text', description: 'Helper text under the tags. Prop: `description`.', table: { type: { summary: 'ReactNode' } } },
+    label: { control: 'text', description: 'Visible label. Without one, give the group an aria-label. Prop: `label`.', table: { type: { summary: 'ReactNode' } } },
+    description: { control: 'text', description: 'Helper text under the tags. Prop: `description`.', table: { type: { summary: 'ReactNode' } } },
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\`.`,
       table: { type: { summary: union(size.values) }, defaultValue: { summary: size.default } },
     },
     selectionMode: {
-      name: 'Selection',
       control: 'radio',
       options: ['none', 'single', 'multiple'],
       description: 'Whether tags can be selected, one or several (as filters). Prop: `selectionMode`.',
@@ -66,7 +64,7 @@ const meta = {
     tokenInspector: { selector: 'div[data-part="container"]' },
     contract,
     contractDocs: { selector: 'div[data-part="container"]', anatomy: {} },
-    controls: { include: ['Label', 'Description', size.figma, 'Selection'] },
+    controls: { include: ['label', 'description', 'size', 'selectionMode'] },
   },
   render: (args) => (
     <TagGroup {...args} defaultSelectedKeys={['Design']}>

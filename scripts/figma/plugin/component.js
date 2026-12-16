@@ -70,17 +70,16 @@ const rows = [];
   if (i === propNames.length) { rows.push(acc); return; }
   for (const v of C.props[propNames[i]].values) walk(i + 1, { ...acc, [propNames[i]]: v });
 })(0, {});
-// Disabled is a prop in code (isDisabled), so it is a boolean of its own in Figma too; State keeps only
+// Property names and values are the code's own. isDisabled is a prop, so it is a boolean here too; State keeps only
 // what people cause (hovered, pressed, focused), and is left out when there is nothing but default.
 const stateProps = (states, stateProperty, state) => {
   const out = [];
-  if (states.includes('disabled')) out.push(`Disabled=${state === 'disabled' ? 'True' : 'False'}`);
+  if (states.includes('disabled')) out.push(`isDisabled=${state === 'disabled'}`);
   if (states.filter((s) => s !== 'disabled').length > 1 || !out.length) out.push(`${stateProperty}=${cap(state === 'disabled' ? states[0] : state)}`);
   return out;
 };
-const variantName = (combo) => [...propNames.map((p) => `${C.props[p].figma}=${cap(combo[p])}`), ...stateProps(C.states, C.stateProperty, combo.state)].join(', ');
-// The name from before Disabled had its own property: such a variant is renamed, so its instances stay linked.
-const formerName = (combo) => [...propNames.map((p) => `${C.props[p].figma}=${cap(combo[p])}`), `${C.stateProperty}=${cap(combo.state)}`].join(', ');
+const pairs = (values) => Object.entries(values).map(([k, v]) => `${k}=${v}`);
+const variantName = (combo) => [...propNames.flatMap((p) => pairs(C.props[p].figma[combo[p]])), ...stateProps(C.states, C.stateProperty, combo.state)].join(', ');
 
 let page = figma.root.children.find((p) => p.name === C.componentSet);
 if (!page) { page = figma.createPage(); page.name = C.componentSet; }
@@ -166,9 +165,8 @@ for (const row of rows) {
     const combo = { ...row, state };
     const B = bindingsFor(combo);
     const name = variantName(combo);
-    const found = [name, formerName(combo)].find((n) => existing.has(n));
-    let c = existing.get(found);
-    if (c) { existing.delete(found); c.name = name; updated++; } else { c = figma.createComponent(); c.name = name; created++; }
+    let c = existing.get(name);
+    if (c) { existing.delete(name); updated++; } else { c = figma.createComponent(); c.name = name; created++; }
     const root = applyLayout(c, 'container', combo);
     applyFrame(c, B.container ?? {}, 'container');
     // A vertical variant whose parts stretch needs a width; with no width token it gets a sample one.
@@ -179,7 +177,7 @@ for (const row of rows) {
     const absolutes = [];
     // Get (or make) the layer for `part` inside `holder`, reusing the variant's own layer of that name.
     const take = (holder, part, type, make, index) => {
-      // Figma names a slot's layer after its property (Options), not after the part.
+      // Figma names a slot's layer after its property (children), not after the part.
       const own = [...findOwn(c, part), ...(LAYOUT[part]?.slot ? findOwn(c, LAYOUT[part].slot) : [])];
       let n = own.find((x) => (x.type === type || (type === 'FRAME' && x.type === 'SLOT')) && !kept.has(x));
       if (!n) { n = make(); n.name = part; }
@@ -225,7 +223,7 @@ for (const row of rows) {
           const nset = nestedSets[part];
           const values = Object.fromEntries(n.props.map((p) => [p.name, n.set[p.name] !== undefined ? nestedValue(n.set[p.name], combo) : p.default]));
           const nstate = n.set.state !== undefined ? nestedValue(n.set.state, combo) : state === 'disabled' && n.states.includes('disabled') ? 'disabled' : n.states[0];
-          const vname = [...n.props.map((p) => `${p.figma}=${cap(values[p.name])}`), ...stateProps(n.states, n.stateProperty, nstate)].join(', ');
+          const vname = [...n.props.flatMap((p) => pairs(p.figma[values[p.name]])), ...stateProps(n.states, n.stateProperty, nstate)].join(', ');
           const variant = nset.children.find((x) => x.name === vname);
           if (!variant) throw new Error(`${part}: ${n.componentSet} has no variant ${vname}: run its 03 script first`);
           for (let k = 0; k < (n.count ?? 1); k++) {
@@ -235,10 +233,10 @@ for (const row of rows) {
             holder.insertChild(Math.min(i++, holder.children.length), inst);
             kept.add(inst);
             const props = {};
-            if (n.set.children !== undefined) { const key = propKey(nset, 'Label'); if (key) props[key] = nestedValue(n.set.children, combo); }
-            for (const [prop, figmaName] of Object.entries(n.iconSlots)) {
+            if (n.set.children !== undefined) { const key = propKey(nset, 'children'); if (key) props[key] = nestedValue(n.set.children, combo); }
+            for (const prop of n.iconSlots) {
               if (n.set[prop] === undefined) continue;
-              const key = propKey(nset, figmaName);
+              const key = propKey(nset, prop);
               if (key) props[key] = iconComp(nestedValue(n.set[prop], combo)).id;
             }
             for (const name of n.hide) {
@@ -331,11 +329,11 @@ set.description = C.description + ' Generated from the contract by scripts/figma
 // Component properties: the label text, and each icon slot (show toggle + instance swap).
 const ensureProp = (name, type, value) => propKey(set, name) ?? set.addComponentProperty(name, type, value);
 const refs = {};
-if (comps.some(({ c }) => findOwn(c, 'label').some((n) => n.type === 'TEXT'))) refs.label = ensureProp('Label', 'TEXT', (C.text && C.text.container) ?? C.label);
+if (comps.some(({ c }) => findOwn(c, 'label').some((n) => n.type === 'TEXT'))) refs.label = ensureProp('children', 'TEXT', (C.text && C.text.container) ?? C.label);
 for (const [part, slot] of Object.entries(C.iconSlots)) {
   refs[part] = {
     show: slot.toggle ? ensureProp(slot.toggle, 'BOOLEAN', false) : null,
-    swap: ensureProp(slot.figma, 'INSTANCE_SWAP', iconComp(slot.default).id),
+    swap: ensureProp(slot.prop, 'INSTANCE_SWAP', iconComp(slot.default).id),
   };
 }
 for (const { c } of comps) {

@@ -14,13 +14,11 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "figma": "Size",
       "description": "Size of the label, the radioes and the gaps: the radioes take it from the group."
     },
     "orientation": {
       "values": ["vertical", "horizontal"],
       "default": "vertical",
-      "figma": "Orientation",
       "description": "Vertical (a list, the default) or Horizontal (a row, only for two or three short options).",
       "args": {
         "vertical": {
@@ -31,10 +29,9 @@
         }
       }
     },
-    "invalid": {
+    "isInvalid": {
       "values": ["false", "true"],
       "default": "false",
-      "figma": "Invalid",
       "description": "Shows the error message instead of the helper text, and the error border on every option.",
       "args": {
         "false": {
@@ -45,10 +42,9 @@
         }
       }
     },
-    "required": {
+    "isRequired": {
       "values": ["false", "true"],
       "default": "false",
-      "figma": "Required",
       "description": "An option must be chosen: an asterisk after the group label, and a required check on submit.",
       "args": {
         "false": {

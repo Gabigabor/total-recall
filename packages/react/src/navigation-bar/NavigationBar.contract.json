@@ -18,13 +18,11 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "figma": "Size",
       "description": "Size of every Nav Link (height Small 2rem (32px), Medium 2.5rem (40px), Large 3rem (48px)) and the gap between them."
     },
     "appearance": {
       "values": ["underline", "contained"],
       "default": "underline",
-      "figma": "Appearance",
       "description": "How the current link is marked: Underline, a primary line under it; Contained, a tinted background."
     }
   },

@@ -23,13 +23,11 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "figma": "Size",
       "description": "Circle: Small 1rem (16px), Medium 1.25rem (20px), Large 1.5rem (24px). Set on the Radio Group."
     },
-    "selected": {
+    "isSelected": {
       "values": ["false", "true"],
       "default": "false",
-      "figma": "Selected",
       "description": "The chosen option: a heavy ring in the selection colour around the dot. Set by the group’s value.",
       "args": {
         "false": {
@@ -40,10 +38,9 @@
         }
       }
     },
-    "invalid": {
+    "isInvalid": {
       "values": ["false", "true"],
       "default": "false",
-      "figma": "Invalid",
       "description": "Shows the error colour on the ring; set on the Radio Group.",
       "args": {
         "false": {
@@ -66,16 +63,16 @@
     {"part": "circle", "property": "width", "token": "size/{size}/indicator-size"},
     {"part": "circle", "property": "height", "token": "size/{size}/indicator-size"},
     {"part": "circle", "property": "corner-radius", "token": "size/border-radius-full"},
-    {"part": "circle", "property": "border-width", "token": "size/border-width", "when": {"selected": ["false"]}},
-    {"part": "circle", "property": "border-width", "token": "size/border-width-heavy", "when": {"selected": ["true"]}},
-    {"part": "circle", "property": "background", "token": "color/surface/default", "when": {"selected": ["false"]}},
-    {"part": "circle", "property": "background", "token": "color/checked/content", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "circle", "property": "background", "token": "colors/surface/on-surface/disabled", "when": {"selected": ["true"], "state": ["disabled"]}},
-    {"part": "circle", "property": "border", "token": "color/border/default", "when": {"selected": ["false"], "invalid": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "circle", "property": "border", "token": "color/checked/background", "when": {"selected": ["true"], "invalid": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "circle", "property": "border", "token": "color/border/error", "when": {"invalid": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "circle", "property": "border", "token": "colors/border/disabled", "when": {"selected": ["false"], "state": ["disabled"]}},
-    {"part": "circle", "property": "border", "token": "colors/state/disabled", "when": {"selected": ["true"], "state": ["disabled"]}},
+    {"part": "circle", "property": "border-width", "token": "size/border-width", "when": {"isSelected": ["false"]}},
+    {"part": "circle", "property": "border-width", "token": "size/border-width-heavy", "when": {"isSelected": ["true"]}},
+    {"part": "circle", "property": "background", "token": "color/surface/default", "when": {"isSelected": ["false"]}},
+    {"part": "circle", "property": "background", "token": "color/checked/content", "when": {"isSelected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "circle", "property": "background", "token": "colors/surface/on-surface/disabled", "when": {"isSelected": ["true"], "state": ["disabled"]}},
+    {"part": "circle", "property": "border", "token": "color/border/default", "when": {"isSelected": ["false"], "isInvalid": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "circle", "property": "border", "token": "color/checked/background", "when": {"isSelected": ["true"], "isInvalid": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "circle", "property": "border", "token": "color/border/error", "when": {"isInvalid": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "circle", "property": "border", "token": "colors/border/disabled", "when": {"isSelected": ["false"], "state": ["disabled"]}},
+    {"part": "circle", "property": "border", "token": "colors/state/disabled", "when": {"isSelected": ["true"], "state": ["disabled"]}},
     {"part": "state-overlay", "property": "fill", "token": "colors/state/{state}", "when": {"state": ["hovered", "pressed", "focused"]}},
     {"part": "focus-ring", "property": "stroke", "token": "colors/focus-ring", "when": {"state": ["focused"]}},
     {"part": "focus-ring", "property": "stroke-width", "token": "sizes/focus-ring/width", "when": {"state": ["focused"]}},
@@ -91,8 +88,8 @@
       {
         "text": "Label each option with a few words that are easy to tell apart.",
         "example": [
-          {"selected": "true", "children": "Standard delivery"},
-          {"selected": "false", "children": "Express delivery"}
+          {"isSelected": true, "children": "Standard delivery"},
+          {"isSelected": false, "children": "Express delivery"}
         ]
       }
     ],
@@ -100,7 +97,7 @@
       {
         "text": "Don’t use a single radio on its own; use a checkbox.",
         "example": [
-          {"selected": "false", "children": "I agree"}
+          {"isSelected": false, "children": "I agree"}
         ]
       }
     ]

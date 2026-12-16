@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Alert } from './Alert.tsx';
 import contract from './Alert.contract.json';
 
-const { variant, dismissable } = contract.props;
+const { variant, isDismissable: dismissable } = contract.props;
 
 const union = (values: readonly string[]) => values.map((v) => `'${v}'`).join(' | ');
 
@@ -26,22 +26,20 @@ const meta = {
     isDismissable: false,
   },
   argTypes: {
-    title: { name: 'Title', control: 'text', description: 'What happened, in a few words. Prop: `title`.', table: { type: { summary: 'ReactNode' } } },
-    children: { name: 'Description', control: 'text', description: 'More detail, and what to do next. Prop: `children`.', table: { type: { summary: 'ReactNode' } } },
+    title: { control: 'text', description: 'What happened, in a few words. Prop: `title`.', table: { type: { summary: 'ReactNode' } } },
+    children: { control: 'text', description: 'More detail, and what to do next. Prop: `children`.', table: { type: { summary: 'ReactNode' } } },
     variant: {
-      name: variant.figma,
       control: 'radio',
       options: variant.values,
       description: `${variant.description} Prop: \`variant\`.`,
       table: { type: { summary: union(variant.values) }, defaultValue: { summary: variant.default } },
     },
     isDismissable: {
-      name: dismissable.figma,
       control: 'boolean',
       description: `${dismissable.description} Prop: \`isDismissable\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
-    action: { name: 'Action', control: 'object', description: 'One action, `{ label, onAction }`, drawn as a text Button. Prop: `action`.', table: { type: { summary: '{ label: string; onAction?: () => void }' } } },
+    action: { control: 'object', description: 'One action, `{ label, onAction }`, drawn as a text Button. Prop: `action`.', table: { type: { summary: '{ label: string; onAction?: () => void }' } } },
   },
   parameters: {
     docs: {
@@ -56,7 +54,7 @@ const meta = {
       anatomy: { isDismissable: true, action: { label: 'Reload' } },
       stackVariants: true,
     },
-    controls: { include: ['Title', 'Description', variant.figma, dismissable.figma, 'Action'] },
+    controls: { include: ['title', 'children', 'variant', 'isDismissable', 'action'] },
   },
   render: (args) => (
     <div style={{ maxWidth: 560 }}>

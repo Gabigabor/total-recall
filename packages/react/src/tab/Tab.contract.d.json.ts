@@ -9,8 +9,7 @@ declare const contract: {
   readonly "iconSlots": {
     readonly "icon": {
       readonly "prop": "icon";
-      readonly "figma": "Icon";
-      readonly "toggle": "Show icon";
+      readonly "toggle": "showIcon";
       readonly "default": "settings";
       readonly "description": "Icon before the label, by name from the Icons page. Use icons on every tab of a list or on none.";
     };
@@ -19,19 +18,16 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "figma": "Size";
       readonly "description": "Height: Small 2rem (32px), Medium 2.5rem (40px), Large 3rem (48px). Set on Tabs.";
     };
     readonly "appearance": {
       readonly "values": readonly ["underline", "contained"];
       readonly "default": "underline";
-      readonly "figma": "Appearance";
       readonly "description": "How the selected tab is marked: Underline, a primary line along the tab; Contained, a tinted background. Set on Tabs.";
     };
-    readonly "selected": {
+    readonly "isSelected": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "figma": "Selected";
       readonly "description": "The tab whose panel is shown: default content colour and the indicator or selected background; the others use the subtle content colour.";
       readonly "args": {
         readonly "false": {
@@ -71,7 +67,7 @@ declare const contract: {
     readonly "token": "color/selected/background";
     readonly "when": {
       readonly "appearance": readonly ["contained"];
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -80,7 +76,7 @@ declare const contract: {
     readonly "token": "colors/state/disabled";
     readonly "when": {
       readonly "appearance": readonly ["contained"];
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["disabled"];
     };
   }, {
@@ -99,7 +95,7 @@ declare const contract: {
     readonly "property": "color";
     readonly "token": "color/content/subtle";
     readonly "when": {
-      readonly "selected": readonly ["false"];
+      readonly "isSelected": readonly ["false"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -107,7 +103,7 @@ declare const contract: {
     readonly "property": "color";
     readonly "token": "color/content/default";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -122,7 +118,7 @@ declare const contract: {
     readonly "property": "color";
     readonly "token": "color/content/subtle";
     readonly "when": {
-      readonly "selected": readonly ["false"];
+      readonly "isSelected": readonly ["false"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -130,7 +126,7 @@ declare const contract: {
     readonly "property": "color";
     readonly "token": "color/content/default";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -167,7 +163,7 @@ declare const contract: {
     readonly "token": "color/selected/indicator";
     readonly "when": {
       readonly "appearance": readonly ["underline"];
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -176,7 +172,7 @@ declare const contract: {
     readonly "token": "colors/surface/on-surface/disabled";
     readonly "when": {
       readonly "appearance": readonly ["underline"];
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["disabled"];
     };
   }, {
@@ -185,7 +181,7 @@ declare const contract: {
     readonly "token": "size/indicator-thickness";
     readonly "when": {
       readonly "appearance": readonly ["underline"];
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
     };
   }, {
     readonly "part": "focus-ring";
@@ -218,7 +214,7 @@ declare const contract: {
     readonly "do": readonly [{
       readonly "text": "Keep tab labels short, one or two words, and in the same form (all nouns).";
       readonly "example": readonly [{
-        readonly "selected": "true";
+        readonly "isSelected": true;
         readonly "children": "Overview";
         readonly "showIcon": false;
       }];
@@ -226,7 +222,7 @@ declare const contract: {
     readonly "dont": readonly [{
       readonly "text": "Don’t use tabs to run an action or change a value; use a button, or a toggle button group for a setting.";
       readonly "example": readonly [{
-        readonly "selected": "false";
+        readonly "isSelected": false;
         readonly "children": "Save";
       }];
     }, {

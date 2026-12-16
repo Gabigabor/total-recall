@@ -10,7 +10,6 @@ declare const contract: {
     readonly "gap": {
       readonly "values": readonly ["gutter", "none", "2xs", "xs", "sm", "md", "lg", "xl"];
       readonly "default": "gutter";
-      readonly "figma": "Gap";
       readonly "description": "Gutter: the layout grid’s gutter of each breakpoint (16 / 24px). Or a fixed gap from the spacing scale, the same at every size.";
     };
   };

@@ -4,7 +4,7 @@ import { ToggleButton } from './ToggleButton.tsx';
 import contract from './ToggleButton.contract.json';
 import { iconSlotArgs } from '../_stories/icon-slots.ts';
 
-const { size, selected } = contract.props;
+const { size, isSelected: selected } = contract.props;
 
 // "Show icon" + "Icon" (which icon) from the contract's iconSlots.
 const slots = iconSlotArgs(contract);
@@ -28,27 +28,23 @@ const meta = {
   },
   argTypes: {
     children: {
-      name: 'Label',
       control: 'text',
       description: 'The label. Leave it empty for an icon-only toggle, and give it an aria-label. Prop: `children`.',
       table: { type: { summary: 'ReactNode' } },
     },
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\`.`,
       table: { type: { summary: union(size.values) }, defaultValue: { summary: size.default } },
     },
     isSelected: {
-      name: selected.figma,
       control: 'boolean',
       description: `${selected.description} Props: \`isSelected\` / \`defaultSelected\`, \`onChange\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     ...slots.argTypes,
     isDisabled: {
-      name: 'Disabled',
       control: 'boolean',
       description: 'Uses the shared 25% disabled colours and ignores presses. Prop: `isDisabled`.',
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
@@ -63,7 +59,7 @@ const meta = {
     tokenInspector: { selector: 'button[data-part]' },
     contract,
     contractDocs: { selector: 'button[data-part]', anatomy: { isSelected: true, ...slots.allOn } },
-    controls: { include: ['Label', size.figma, selected.figma, ...slots.include, 'Disabled'] },
+    controls: { include: ['children', 'size', 'isSelected', ...slots.include, 'isDisabled'] },
   },
   // Selected starts the toggle on; pressing still toggles it. Changing the control remounts it.
   render: (args) => {

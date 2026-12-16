@@ -17,13 +17,11 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "figma": "Size",
       "description": "Size of every button in the group."
     },
-    "attached": {
+    "isAttached": {
       "values": ["false", "true"],
       "default": "true",
-      "figma": "Attached",
       "description": "Attached: the buttons touch and share their borders, with rounded corners only at the ends. Spaced: the group gap between them.",
       "args": {
         "false": {
@@ -37,7 +35,6 @@
     "orientation": {
       "values": ["horizontal", "vertical"],
       "default": "horizontal",
-      "figma": "Orientation",
       "description": "A row (the default) or a column.",
       "args": {
         "horizontal": {
@@ -48,10 +45,9 @@
         }
       }
     },
-    "selection": {
+    "selectionMode": {
       "values": ["single", "multiple"],
       "default": "single",
-      "figma": "Selection",
       "description": "Single: one button is on at a time (a segmented choice). Multiple: any combination.",
       "args": {
         "single": {
@@ -65,8 +61,8 @@
   },
   "states": ["default", "disabled"],
   "tokens": [
-    {"part": "container", "property": "gap", "token": "size/{size}/group-gap", "when": {"attached": ["false"]}},
-    {"part": "container", "property": "overlap", "token": "size/border-width", "when": {"attached": ["true"]}}
+    {"part": "container", "property": "gap", "token": "size/{size}/group-gap", "when": {"isAttached": ["false"]}},
+    {"part": "container", "property": "overlap", "token": "size/border-width", "when": {"isAttached": ["true"]}}
   ],
   "a11y": {
     "role": "radiogroup (single) or toolbar-like group (multiple)",
@@ -78,7 +74,7 @@
       {
         "text": "Use a single-selection group for two to five mutually exclusive views, like List / Grid.",
         "example": [
-          {"selection": "single", "attached": "true"}
+          {"selectionMode": "single", "isAttached": true}
         ]
       }
     ],

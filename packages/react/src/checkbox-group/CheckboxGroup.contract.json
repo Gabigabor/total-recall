@@ -10,9 +10,9 @@
       "component": "FormLabel",
       "props": {
         "size": "{size}",
-        "required": "{required}"
+        "isRequired": "{isRequired}"
       },
-      "toggle": "Show label",
+      "toggle": "showLabel",
       "content": {
         "prop": "label",
         "default": "none",
@@ -23,7 +23,7 @@
       "component": "Checkbox",
       "props": {
         "size": "{size}",
-        "invalid": "{invalid}"
+        "isInvalid": "{isInvalid}"
       },
       "count": 3,
       "hide": ["error-message"]
@@ -31,12 +31,12 @@
     "description": {
       "component": "FormHelperText",
       "props": {
-        "invalid": "false"
+        "isInvalid": "false"
       },
       "when": {
-        "invalid": ["false"]
+        "isInvalid": ["false"]
       },
-      "toggle": "Show description",
+      "toggle": "showDescription",
       "content": {
         "prop": "description",
         "default": "none",
@@ -46,10 +46,10 @@
     "error-message": {
       "component": "FormHelperText",
       "props": {
-        "invalid": "true"
+        "isInvalid": "true"
       },
       "when": {
-        "invalid": ["true"]
+        "isInvalid": ["true"]
       },
       "content": {
         "prop": "errorMessage",
@@ -68,20 +68,18 @@
       "direction": "{orientation}",
       "align": "start",
       "children": ["item"],
-      "slot": "Options"
+      "slot": "children"
     }
   },
   "props": {
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "figma": "Size",
       "description": "Size of the label, the checkboxes and the gaps: the checkboxes take it from the group."
     },
     "orientation": {
       "values": ["vertical", "horizontal"],
       "default": "vertical",
-      "figma": "Orientation",
       "description": "Vertical (a list, the default) or Horizontal (a row, only for two or three short options).",
       "args": {
         "vertical": {
@@ -92,10 +90,9 @@
         }
       }
     },
-    "invalid": {
+    "isInvalid": {
       "values": ["false", "true"],
       "default": "false",
-      "figma": "Invalid",
       "description": "Shows the error message, always with the error icon, instead of the helper text, and the error border on every option. The message is required: colour alone can’t show an error.",
       "args": {
         "false": {
@@ -106,10 +103,9 @@
         }
       }
     },
-    "required": {
+    "isRequired": {
       "values": ["false", "true"],
       "default": "false",
-      "figma": "Required",
       "description": "At least one option must be checked: an asterisk after the group label, and a required check on submit.",
       "args": {
         "false": {
@@ -142,7 +138,7 @@
       {
         "text": "Say in the helper text if at least one option is required.",
         "example": [
-          {"label": "Notifications", "description": "Choose at least one.", "required": "true", "isRequired": true, "checked": ""}
+          {"label": "Notifications", "description": "Choose at least one.", "isRequired": true, "checked": ""}
         ]
       }
     ],

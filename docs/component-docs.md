@@ -43,10 +43,11 @@ These decide what goes on a component page and how. Change this list first when 
 **Audience and language**
 
 5. **For people who don't write code first.** The Usage and Content tabs are for designers,
-   product owners and stakeholders: plain words, no prop names, no token names, no jargon. Code and
+   product owners and stakeholders: plain words, no token names, no jargon, and no code beyond the names of
+   properties and their values. Code and
    Accessibility are for developers.
-6. **The same names everywhere.** Options are called what Figma, Storybook and code call them
-   (Appearance, Variant, Size; Filled, Outlined…), so people can find them in every tool.
+6. **The same names everywhere.** Properties and values have exactly their code names (`appearance`,
+   `isInvalid`; `filled`, `true`), because Figma and Storybook use those too, so people can find them in every tool.
 7. **Plain, short English.** Sentence case, active voice, one idea per sentence. Say when to use
    an option, not what it is made of. Do’s and don’ts are one sentence each and say why.
 8. **Depth like a mature design system** (the [Base Button page](https://base.uber.com/6d2425e9f/p/756216-button/b/336373)

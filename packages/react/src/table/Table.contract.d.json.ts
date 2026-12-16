@@ -13,13 +13,11 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "figma": "Size";
       readonly "description": "Row height and text size: Small 2rem (32px) with Body/Small, Medium 2.5rem (40px) with Body/Medium, Large 3rem (48px) with Body/Large.";
     };
-    readonly "striped": {
+    readonly "isStriped": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "figma": "Striped";
       readonly "description": "Off: rows are separated by lines. On: every second row is tinted too, for wide tables that are hard to follow across.";
       readonly "args": {
         readonly "false": {
@@ -114,14 +112,14 @@ declare const contract: {
     readonly "property": "background";
     readonly "token": "color/surface/default";
     readonly "when": {
-      readonly "striped": readonly ["false"];
+      readonly "isStriped": readonly ["false"];
     };
   }, {
     readonly "part": "row";
     readonly "property": "background";
     readonly "token": "color/surface/striped";
     readonly "when": {
-      readonly "striped": readonly ["true"];
+      readonly "isStriped": readonly ["true"];
     };
   }, {
     readonly "part": "row";

@@ -41,14 +41,12 @@ const meta = {
   },
   argTypes: {
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\`.`,
       table: { type: { summary: union(size.values) }, defaultValue: { summary: size.default } },
     },
     appearance: {
-      name: appearance.figma,
       control: 'radio',
       options: appearance.values,
       description: `${appearance.description} Prop: \`appearance\`.`,
@@ -64,7 +62,7 @@ const meta = {
     tokenInspector: { selector: 'nav[data-part="container"]' },
     contract,
     contractDocs: { selector: 'nav[data-part="container"]', anatomy: {} },
-    controls: { include: [size.figma, appearance.figma] },
+    controls: { include: ['size', 'appearance'] },
   },
   render: (args) => withRouter((current) => <NavigationBar {...args}>{links(current)}</NavigationBar>),
 } satisfies Meta<NavigationBarStoryArgs>;

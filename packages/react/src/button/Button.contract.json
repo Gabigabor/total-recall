@@ -8,15 +8,13 @@
   "iconSlots": {
     "leading-icon": {
       "prop": "leadingIcon",
-      "figma": "Leading icon",
-      "toggle": "Show leading icon",
+      "toggle": "showLeadingIcon",
       "default": "add",
       "description": "Icon before the label, by name from the Icons page. Use it to make the action easier to recognise, e.g. add or download."
     },
     "trailing-icon": {
       "prop": "trailingIcon",
-      "figma": "Trailing icon",
-      "toggle": "Show trailing icon",
+      "toggle": "showTrailingIcon",
       "default": "chevron-down",
       "description": "Icon after the label, by name from the Icons page. Use it for what happens next, e.g. chevron-down for a menu or external-link."
     }
@@ -25,19 +23,16 @@
     "appearance": {
       "values": ["filled", "outlined", "text"],
       "default": "filled",
-      "figma": "Appearance",
       "description": "Emphasis: Filled (highest), Outlined (medium), Text (lowest)."
     },
     "variant": {
       "values": ["primary", "neutral", "destructive", "inverse"],
       "default": "primary",
-      "figma": "Variant",
       "description": "Primary for the main action, Neutral for secondary actions, Destructive for actions that delete or can’t be undone, Inverse only on dark backgrounds (surface/inverse)."
     },
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "figma": "Size",
       "description": "Height: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px)."
     }
   },

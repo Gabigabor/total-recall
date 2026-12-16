@@ -4,7 +4,7 @@ import type { SortDescriptor } from 'react-aria-components';
 import { Cell, Column, Row, Table, TableBody, TableHeader, TableLoadMoreItem, type TableProps } from './Table.tsx';
 import contract from './Table.contract.json';
 
-const { size, striped } = contract.props;
+const { size, isStriped: striped } = contract.props;
 
 const union = (values: readonly string[]) => values.map((v) => `'${v}'`).join(' | ');
 
@@ -61,20 +61,17 @@ const meta = {
   args: { size: size.default, isStriped: false, selectionMode: 'multiple' },
   argTypes: {
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\`.`,
       table: { type: { summary: union(size.values) }, defaultValue: { summary: size.default } },
     },
     isStriped: {
-      name: striped.figma,
       control: 'boolean',
       description: `${striped.description} Prop: \`isStriped\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     selectionMode: {
-      name: 'Selection',
       control: 'radio',
       options: ['none', 'single', 'multiple'],
       description: 'Rows can be selected, one or several, with a Checkbox column. Prop: `selectionMode` (and `selectedKeys`, `onSelectionChange`).',
@@ -90,7 +87,7 @@ const meta = {
     tokenInspector: { selector: 'div[data-part="container"]' },
     contract,
     contractDocs: { selector: 'div[data-part="container"]', anatomy: { selectionMode: 'multiple' }, stackVariants: true },
-    controls: { include: [size.figma, striped.figma, 'Selection'] },
+    controls: { include: ['size', 'isStriped', 'selectionMode'] },
   },
   render: (args) => (
     <div style={{ maxWidth: 720 }}>

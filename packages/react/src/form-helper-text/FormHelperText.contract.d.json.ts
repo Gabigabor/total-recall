@@ -12,10 +12,9 @@ declare const contract: {
     };
   };
   readonly "props": {
-    readonly "invalid": {
+    readonly "isInvalid": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "figma": "Invalid";
       readonly "description": "Hint text, or the error message of a failed validation, always with the error icon before it.";
       readonly "args": {
         readonly "false": {
@@ -33,7 +32,7 @@ declare const contract: {
     readonly "property": "color";
     readonly "token": "color/content/subtle";
     readonly "when": {
-      readonly "invalid": readonly ["false"];
+      readonly "isInvalid": readonly ["false"];
       readonly "state": readonly ["default"];
     };
   }, {
@@ -41,7 +40,7 @@ declare const contract: {
     readonly "property": "color";
     readonly "token": "color/content/error";
     readonly "when": {
-      readonly "invalid": readonly ["true"];
+      readonly "isInvalid": readonly ["true"];
       readonly "state": readonly ["default"];
     };
   }, {
@@ -60,21 +59,21 @@ declare const contract: {
     readonly "property": "gap";
     readonly "token": "size/small/gap";
     readonly "when": {
-      readonly "invalid": readonly ["true"];
+      readonly "isInvalid": readonly ["true"];
     };
   }, {
     readonly "part": "icon";
     readonly "property": "size";
     readonly "token": "size/small/icon-size";
     readonly "when": {
-      readonly "invalid": readonly ["true"];
+      readonly "isInvalid": readonly ["true"];
     };
   }, {
     readonly "part": "icon";
     readonly "property": "color";
     readonly "token": "color/content/error";
     readonly "when": {
-      readonly "invalid": readonly ["true"];
+      readonly "isInvalid": readonly ["true"];
       readonly "state": readonly ["default"];
     };
   }, {
@@ -82,7 +81,7 @@ declare const contract: {
     readonly "property": "color";
     readonly "token": "colors/surface/on-surface/disabled";
     readonly "when": {
-      readonly "invalid": readonly ["true"];
+      readonly "isInvalid": readonly ["true"];
       readonly "state": readonly ["disabled"];
     };
   }];
@@ -100,7 +99,6 @@ declare const contract: {
     }, {
       readonly "text": "In an error, say how to fix the value.";
       readonly "example": readonly [{
-        readonly "invalid": "true";
         readonly "isInvalid": true;
         readonly "children": "Add the part after @, e.g. name@example.com.";
       }];
@@ -108,7 +106,6 @@ declare const contract: {
     readonly "dont": readonly [{
       readonly "text": "Don’t write an error that only says something is wrong.";
       readonly "example": readonly [{
-        readonly "invalid": "true";
         readonly "isInvalid": true;
         readonly "children": "Invalid input.";
       }];

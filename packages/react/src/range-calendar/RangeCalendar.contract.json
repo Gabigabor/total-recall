@@ -42,7 +42,6 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "figma": "Size",
       "description": "Day size: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px), with the matching text sizes."
     }
   },

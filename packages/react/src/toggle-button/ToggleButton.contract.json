@@ -8,8 +8,7 @@
   "iconSlots": {
     "icon": {
       "prop": "icon",
-      "figma": "Icon",
-      "toggle": "Show icon",
+      "toggle": "showIcon",
       "default": "edit",
       "description": "Icon before the label, by name from the Icons page. Without a label the button shows only the icon and needs an aria-label."
     }
@@ -18,13 +17,11 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "figma": "Size",
       "description": "Height: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px). In a Toggle Button Group it follows the group."
     },
-    "selected": {
+    "isSelected": {
       "values": ["false", "true"],
       "default": "false",
-      "figma": "Selected",
       "description": "On: the selected background, border and label.",
       "args": {
         "false": {
@@ -48,18 +45,18 @@
     {"part": "container", "property": "gap", "token": "size/{size}/gap"},
     {"part": "container", "property": "corner-radius", "token": "size/border-radius"},
     {"part": "container", "property": "border-width", "token": "size/border-width"},
-    {"part": "container", "property": "background", "token": "color/selected/background", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "container", "property": "background", "token": "colors/state/disabled", "when": {"selected": ["true"], "state": ["disabled"]}},
-    {"part": "container", "property": "border", "token": "color/neutral/outlined/border", "when": {"selected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "container", "property": "border", "token": "color/selected/border", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "container", "property": "background", "token": "color/selected/background", "when": {"isSelected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "container", "property": "background", "token": "colors/state/disabled", "when": {"isSelected": ["true"], "state": ["disabled"]}},
+    {"part": "container", "property": "border", "token": "color/neutral/outlined/border", "when": {"isSelected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "container", "property": "border", "token": "color/selected/border", "when": {"isSelected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
     {"part": "container", "property": "border", "token": "colors/border/disabled", "when": {"state": ["disabled"]}},
     {"part": "state-overlay", "property": "fill", "token": "colors/state/{state}", "when": {"state": ["hovered", "pressed", "focused"]}},
     {"part": "icon", "property": "size", "token": "size/{size}/icon-size"},
-    {"part": "icon", "property": "color", "token": "color/neutral/outlined/label", "when": {"selected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "icon", "property": "color", "token": "color/selected/label", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "icon", "property": "color", "token": "color/neutral/outlined/label", "when": {"isSelected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "icon", "property": "color", "token": "color/selected/label", "when": {"isSelected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
     {"part": "icon", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
-    {"part": "label", "property": "color", "token": "color/neutral/outlined/label", "when": {"selected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "label", "property": "color", "token": "color/selected/label", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "label", "property": "color", "token": "color/neutral/outlined/label", "when": {"isSelected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "label", "property": "color", "token": "color/selected/label", "when": {"isSelected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
     {"part": "label", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
     {"part": "label", "property": "textStyle", "token": "Label/Small", "when": {"size": ["small"]}},
     {"part": "label", "property": "textStyle", "token": "Label/Medium", "when": {"size": ["medium"]}},
@@ -78,13 +75,13 @@
       {
         "text": "Use a toggle button for a state that stays on, like a text format or a view mode.",
         "example": [
-          {"selected": "true", "children": "Bold", "showIcon": false}
+          {"isSelected": true, "children": "Bold", "showIcon": false}
         ]
       },
       {
         "text": "Give an icon-only toggle an aria-label that names the state it turns on.",
         "example": [
-          {"selected": "false", "children": "", "showIcon": true, "icon": "filter", "aria-label": "Show filters"}
+          {"isSelected": false, "children": "", "showIcon": true, "icon": "filter", "aria-label": "Show filters"}
         ]
       }
     ],
@@ -92,7 +89,7 @@
       {
         "text": "Don’t use a toggle button to run an action once (Save, Delete); use a button.",
         "example": [
-          {"selected": "true", "children": "Save"}
+          {"isSelected": true, "children": "Save"}
         ]
       },
       {

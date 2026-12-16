@@ -11,8 +11,7 @@
   "iconSlots": {
     "icon": {
       "prop": "icon",
-      "figma": "Icon",
-      "toggle": "Show icon",
+      "toggle": "showIcon",
       "default": "filter",
       "description": "Icon before the label, by name from the Icons page."
     }
@@ -21,19 +20,16 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "figma": "Size",
       "description": "Height: Small 1.25rem (20px), Medium 1.5rem (24px), Large 2rem (32px). Set on Tag Group."
     },
     "variant": {
       "values": ["neutral", "info", "success", "warning", "error"],
       "default": "neutral",
-      "figma": "Variant",
       "description": "Colour role: Neutral for categories and values; Info, Success, Warning and Error when the tag shows a status (Approved, Overdue)."
     },
-    "selected": {
+    "isSelected": {
       "values": ["false", "true"],
       "default": "false",
-      "figma": "Selected",
       "description": "A selected tag (with Tag Group selectionMode): the primary fill, whatever its variant.",
       "args": {
         "false": {
@@ -44,10 +40,9 @@
         }
       }
     },
-    "removable": {
+    "isRemovable": {
       "values": ["false", "true"],
       "default": "false",
-      "figma": "Removable",
       "description": "Shows a remove button (when the Tag Group has onRemove).",
       "args": {
         "false": {
@@ -71,22 +66,22 @@
     {"part": "container", "property": "gap", "token": "size/{size}/gap"},
     {"part": "container", "property": "corner-radius", "token": "size/border-radius"},
     {"part": "container", "property": "border-width", "token": "size/border-width"},
-    {"part": "container", "property": "background", "token": "color/{variant}/background", "when": {"selected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "container", "property": "background", "token": "color/selected/background", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "container", "property": "background", "token": "color/{variant}/background", "when": {"isSelected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "container", "property": "background", "token": "color/selected/background", "when": {"isSelected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
     {"part": "container", "property": "background", "token": "colors/state/disabled", "when": {"state": ["disabled"]}},
-    {"part": "container", "property": "border", "token": "color/{variant}/border", "when": {"selected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "container", "property": "border", "token": "color/selected/border", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "container", "property": "border", "token": "color/{variant}/border", "when": {"isSelected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "container", "property": "border", "token": "color/selected/border", "when": {"isSelected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
     {"part": "container", "property": "border", "token": "colors/border/disabled", "when": {"state": ["disabled"]}},
     {"part": "state-overlay", "property": "fill", "token": "colors/state/{state}", "when": {"state": ["hovered", "pressed", "focused"]}},
-    {"part": "icon", "property": "color", "token": "color/{variant}/content", "when": {"selected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "icon", "property": "color", "token": "color/selected/content", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "icon", "property": "color", "token": "color/{variant}/content", "when": {"isSelected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "icon", "property": "color", "token": "color/selected/content", "when": {"isSelected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
     {"part": "icon", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
     {"part": "icon", "property": "size", "token": "size/{size}/icon-size"},
-    {"part": "label", "property": "color", "token": "color/{variant}/content", "when": {"selected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "label", "property": "color", "token": "color/selected/content", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "label", "property": "color", "token": "color/{variant}/content", "when": {"isSelected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "label", "property": "color", "token": "color/selected/content", "when": {"isSelected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
     {"part": "label", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
-    {"part": "remove", "property": "color", "token": "color/{variant}/content", "when": {"selected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "remove", "property": "color", "token": "color/selected/content", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "remove", "property": "color", "token": "color/{variant}/content", "when": {"isSelected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "remove", "property": "color", "token": "color/selected/content", "when": {"isSelected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
     {"part": "remove", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
     {"part": "remove", "property": "size", "token": "size/{size}/icon-size"},
     {"part": "label", "property": "textStyle", "token": "Label/Small", "when": {"size": ["small"]}},

@@ -4,7 +4,7 @@ import { AccordionItem } from './AccordionItem.tsx';
 import contract from './AccordionItem.contract.json';
 import { Accordion } from '../accordion/Accordion.tsx';
 
-const { size, expanded } = contract.props;
+const { size, isExpanded: expanded } = contract.props;
 
 /** Story-only: Size is set on the Accordion in code; Expanded starts the item open. */
 type AccordionItemStoryArgs = ComponentProps<typeof AccordionItem>;
@@ -24,23 +24,20 @@ const meta = {
     isDisabled: false,
   },
   argTypes: {
-    title: { name: 'Title', control: 'text', description: 'The header text. Prop: `title`.', table: { type: { summary: 'ReactNode' } } },
-    children: { name: 'Content', control: 'text', description: 'The content of the panel. Prop: `children`.', table: { type: { summary: 'ReactNode' } } },
+    title: { control: 'text', description: 'The header text. Prop: `title`.', table: { type: { summary: 'ReactNode' } } },
+    children: { control: 'text', description: 'The content of the panel. Prop: `children`.', table: { type: { summary: 'ReactNode' } } },
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\` (on the Accordion).`,
       table: { type: { summary: union(size.values) }, defaultValue: { summary: size.default } },
     },
     isExpanded: {
-      name: expanded.figma,
       control: 'boolean',
       description: `${expanded.description} Props: \`isExpanded\` / \`defaultExpanded\`, or the Accordion’s \`expandedKeys\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     isDisabled: {
-      name: 'Disabled',
       control: 'boolean',
       description: 'Uses the shared disabled colours; the item can’t be opened. Prop: `isDisabled`.',
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
@@ -51,7 +48,7 @@ const meta = {
     tokenInspector: { selector: '[data-part="item"]' },
     contract,
     contractDocs: { selector: '[data-part="item"]', anatomy: { isExpanded: true } },
-    controls: { include: ['Title', 'Content', size.figma, expanded.figma, 'Disabled'] },
+    controls: { include: ['title', 'children', 'size', 'isExpanded', 'isDisabled'] },
   },
   // An item lives in an Accordion; Expanded starts it open (pressing still toggles it).
   render: ({ isExpanded, size: s, ...args }) => (

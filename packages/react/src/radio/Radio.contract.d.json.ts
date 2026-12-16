@@ -24,13 +24,11 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "figma": "Size";
       readonly "description": "Circle: Small 1rem (16px), Medium 1.25rem (20px), Large 1.5rem (24px). Set on the Radio Group.";
     };
-    readonly "selected": {
+    readonly "isSelected": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "figma": "Selected";
       readonly "description": "The chosen option: a heavy ring in the selection colour around the dot. Set by the group’s value.";
       readonly "args": {
         readonly "false": {
@@ -41,10 +39,9 @@ declare const contract: {
         };
       };
     };
-    readonly "invalid": {
+    readonly "isInvalid": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "figma": "Invalid";
       readonly "description": "Shows the error colour on the ring; set on the Radio Group.";
       readonly "args": {
         readonly "false": {
@@ -83,28 +80,28 @@ declare const contract: {
     readonly "property": "border-width";
     readonly "token": "size/border-width";
     readonly "when": {
-      readonly "selected": readonly ["false"];
+      readonly "isSelected": readonly ["false"];
     };
   }, {
     readonly "part": "circle";
     readonly "property": "border-width";
     readonly "token": "size/border-width-heavy";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
     };
   }, {
     readonly "part": "circle";
     readonly "property": "background";
     readonly "token": "color/surface/default";
     readonly "when": {
-      readonly "selected": readonly ["false"];
+      readonly "isSelected": readonly ["false"];
     };
   }, {
     readonly "part": "circle";
     readonly "property": "background";
     readonly "token": "color/checked/content";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -112,7 +109,7 @@ declare const contract: {
     readonly "property": "background";
     readonly "token": "colors/surface/on-surface/disabled";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["disabled"];
     };
   }, {
@@ -120,8 +117,8 @@ declare const contract: {
     readonly "property": "border";
     readonly "token": "color/border/default";
     readonly "when": {
-      readonly "selected": readonly ["false"];
-      readonly "invalid": readonly ["false"];
+      readonly "isSelected": readonly ["false"];
+      readonly "isInvalid": readonly ["false"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -129,8 +126,8 @@ declare const contract: {
     readonly "property": "border";
     readonly "token": "color/checked/background";
     readonly "when": {
-      readonly "selected": readonly ["true"];
-      readonly "invalid": readonly ["false"];
+      readonly "isSelected": readonly ["true"];
+      readonly "isInvalid": readonly ["false"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -138,7 +135,7 @@ declare const contract: {
     readonly "property": "border";
     readonly "token": "color/border/error";
     readonly "when": {
-      readonly "invalid": readonly ["true"];
+      readonly "isInvalid": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -146,7 +143,7 @@ declare const contract: {
     readonly "property": "border";
     readonly "token": "colors/border/disabled";
     readonly "when": {
-      readonly "selected": readonly ["false"];
+      readonly "isSelected": readonly ["false"];
       readonly "state": readonly ["disabled"];
     };
   }, {
@@ -154,7 +151,7 @@ declare const contract: {
     readonly "property": "border";
     readonly "token": "colors/state/disabled";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["disabled"];
     };
   }, {
@@ -195,17 +192,17 @@ declare const contract: {
     readonly "do": readonly [{
       readonly "text": "Label each option with a few words that are easy to tell apart.";
       readonly "example": readonly [{
-        readonly "selected": "true";
+        readonly "isSelected": true;
         readonly "children": "Standard delivery";
       }, {
-        readonly "selected": "false";
+        readonly "isSelected": false;
         readonly "children": "Express delivery";
       }];
     }];
     readonly "dont": readonly [{
       readonly "text": "Don’t use a single radio on its own; use a checkbox.";
       readonly "example": readonly [{
-        readonly "selected": "false";
+        readonly "isSelected": false;
         readonly "children": "I agree";
       }];
     }];

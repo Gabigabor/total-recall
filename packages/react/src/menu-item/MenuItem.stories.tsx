@@ -5,7 +5,7 @@ import contract from './MenuItem.contract.json';
 import { Menu } from '../menu/Menu.tsx';
 import { iconSlotArgs } from '../_stories/icon-slots.ts';
 
-const { size, variant, selected } = contract.props;
+const { size, variant, isSelected: selected } = contract.props;
 
 // "Show icon" + "Icon" (which icon) from the contract's iconSlots.
 const slots = iconSlotArgs(contract);
@@ -30,34 +30,29 @@ const meta = {
   },
   argTypes: {
     children: {
-      name: 'Label',
       control: 'text',
       description: 'The item’s text: a verb for actions, a noun for options. Prop: `children`.',
       table: { type: { summary: 'ReactNode' } },
     },
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\` (usually set on the Menu).`,
       table: { type: { summary: union(size.values) }, defaultValue: { summary: size.default } },
     },
     variant: {
-      name: variant.figma,
       control: 'radio',
       options: variant.values,
       description: `${variant.description} Prop: \`variant\`.`,
       table: { type: { summary: union(variant.values) }, defaultValue: { summary: variant.default } },
     },
     isSelected: {
-      name: selected.figma,
       control: 'boolean',
       description: `${selected.description} In code: the Menu’s \`selectionMode\` and \`selectedKeys\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     ...slots.argTypes,
     isDisabled: {
-      name: 'Disabled',
       control: 'boolean',
       description: 'Uses the shared 25% disabled colours and can’t be chosen. Prop: `isDisabled`.',
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
@@ -72,7 +67,7 @@ const meta = {
     tokenInspector: { selector: '[data-part="item"]' },
     contract,
     contractDocs: { selector: '[data-part="item"]', anatomy: { isSelected: true, ...slots.allOn } },
-    controls: { include: ['Label', size.figma, variant.figma, selected.figma, ...slots.include, 'Disabled'] },
+    controls: { include: ['children', 'size', 'variant', 'isSelected', ...slots.include, 'isDisabled'] },
   },
   // An item lives in a Menu: one item, selected through the Menu like in an app.
   render: (args) => {

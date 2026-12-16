@@ -3,9 +3,9 @@ import type { ComponentProps } from 'react';
 import { FormHelperText } from './FormHelperText.tsx';
 import contract from './FormHelperText.contract.json';
 
-const { invalid } = contract.props;
+const { isInvalid: invalid } = contract.props;
 
-type FormHelperTextStoryArgs = ComponentProps<typeof FormHelperText> & { invalid?: string };
+type FormHelperTextStoryArgs = ComponentProps<typeof FormHelperText>;
 
 const meta = {
   // Storybook needs a string literal here; pnpm contracts checks it equals contract.storybook.title.
@@ -15,19 +15,16 @@ const meta = {
   args: { children: 'At least 8 characters, with a number.', isInvalid: false, isDisabled: false },
   argTypes: {
     children: {
-      name: 'Text',
       control: 'text',
       description: 'The hint, or the validation message while invalid. Prop: `children`.',
       table: { type: { summary: 'ReactNode' } },
     },
     isInvalid: {
-      name: invalid.figma,
       control: 'boolean',
       description: `${invalid.description} Prop: \`isInvalid\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     isDisabled: {
-      name: 'Disabled',
       control: 'boolean',
       description: 'The disabled colour, when its field is disabled. Prop: `isDisabled`.',
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
@@ -42,9 +39,9 @@ const meta = {
     tokenInspector: { selector: '[data-part="container"]' },
     contract,
     contractDocs: { selector: '[data-part="container"]', anatomy: { children: 'Enter a valid email address.', isInvalid: true } },
-    controls: { include: ['Text', invalid.figma, 'Disabled'] },
+    controls: { include: ['children', 'isInvalid', 'isDisabled'] },
   },
-  render: ({ invalid: _invalid, ...args }) => <FormHelperText {...args} />,
+  render: (args) => <FormHelperText {...args} />,
 } satisfies Meta<FormHelperTextStoryArgs>;
 
 export default meta;

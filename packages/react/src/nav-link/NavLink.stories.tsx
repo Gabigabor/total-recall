@@ -5,7 +5,7 @@ import contract from './NavLink.contract.json';
 import { iconSlotArgs } from '../_stories/icon-slots.ts';
 import { StoryRouter } from '../_stories/story-router.tsx';
 
-const { size, appearance, current } = contract.props;
+const { size, appearance, isCurrent: current } = contract.props;
 
 // "Show icon" + "Icon" (which icon) from the contract's iconSlots.
 const slots = iconSlotArgs(contract);
@@ -29,30 +29,26 @@ const meta = {
     isDisabled: false,
   },
   argTypes: {
-    children: { name: 'Label', control: 'text', description: 'The label. Prop: `children`.', table: { type: { summary: 'ReactNode' } } },
+    children: { control: 'text', description: 'The label. Prop: `children`.', table: { type: { summary: 'ReactNode' } } },
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\`.`,
       table: { type: { summary: union(size.values) }, defaultValue: { summary: size.default } },
     },
     appearance: {
-      name: appearance.figma,
       control: 'radio',
       options: appearance.values,
       description: `${appearance.description} Prop: \`appearance\`.`,
       table: { type: { summary: union(appearance.values) }, defaultValue: { summary: appearance.default } },
     },
     isCurrent: {
-      name: current.figma,
       control: 'boolean',
       description: `${current.description} Prop: \`isCurrent\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     ...slots.argTypes,
     isDisabled: {
-      name: 'Disabled',
       control: 'boolean',
       description: 'Uses the shared disabled colours; the link can’t be followed. Prop: `isDisabled`.',
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
@@ -63,7 +59,7 @@ const meta = {
     tokenInspector: { selector: '[data-part="container"]' },
     contract,
     contractDocs: { selector: '[data-part="container"]', anatomy: { isCurrent: true, ...slots.allOn } },
-    controls: { include: ['Label', size.figma, appearance.figma, current.figma, ...slots.include, 'Disabled'] },
+    controls: { include: ['children', 'size', 'appearance', 'isCurrent', ...slots.include, 'isDisabled'] },
   },
   render: (args) => <NavLink {...(slots.apply(args) as NavLinkStoryArgs)} />,
   // Storybook's preview would load a pressed link's URL in the whole window; the router stops it.

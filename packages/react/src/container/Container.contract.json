@@ -15,7 +15,6 @@
         "bleed"
       ],
       "default": "contained",
-      "figma": "Width",
       "description": "Contained: the page margins and at most 80rem (1280px) wide, centred. Full: the page margins, no max width. Bleed: edge to edge, no margins and no max width."
     }
   },

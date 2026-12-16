@@ -11,9 +11,9 @@ declare const contract: {
       readonly "component": "FormLabel";
       readonly "props": {
         readonly "size": "{size}";
-        readonly "required": "{required}";
+        readonly "isRequired": "{isRequired}";
       };
-      readonly "toggle": "Show label";
+      readonly "toggle": "showLabel";
       readonly "content": {
         readonly "prop": "label";
         readonly "default": "none";
@@ -24,7 +24,7 @@ declare const contract: {
       readonly "component": "Checkbox";
       readonly "props": {
         readonly "size": "{size}";
-        readonly "invalid": "{invalid}";
+        readonly "isInvalid": "{isInvalid}";
       };
       readonly "count": 3;
       readonly "hide": readonly ["error-message"];
@@ -32,12 +32,12 @@ declare const contract: {
     readonly "description": {
       readonly "component": "FormHelperText";
       readonly "props": {
-        readonly "invalid": "false";
+        readonly "isInvalid": "false";
       };
       readonly "when": {
-        readonly "invalid": readonly ["false"];
+        readonly "isInvalid": readonly ["false"];
       };
-      readonly "toggle": "Show description";
+      readonly "toggle": "showDescription";
       readonly "content": {
         readonly "prop": "description";
         readonly "default": "none";
@@ -47,10 +47,10 @@ declare const contract: {
     readonly "error-message": {
       readonly "component": "FormHelperText";
       readonly "props": {
-        readonly "invalid": "true";
+        readonly "isInvalid": "true";
       };
       readonly "when": {
-        readonly "invalid": readonly ["true"];
+        readonly "isInvalid": readonly ["true"];
       };
       readonly "content": {
         readonly "prop": "errorMessage";
@@ -69,20 +69,18 @@ declare const contract: {
       readonly "direction": "{orientation}";
       readonly "align": "start";
       readonly "children": readonly ["item"];
-      readonly "slot": "Options";
+      readonly "slot": "children";
     };
   };
   readonly "props": {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "figma": "Size";
       readonly "description": "Size of the label, the checkboxes and the gaps: the checkboxes take it from the group.";
     };
     readonly "orientation": {
       readonly "values": readonly ["vertical", "horizontal"];
       readonly "default": "vertical";
-      readonly "figma": "Orientation";
       readonly "description": "Vertical (a list, the default) or Horizontal (a row, only for two or three short options).";
       readonly "args": {
         readonly "vertical": {
@@ -93,10 +91,9 @@ declare const contract: {
         };
       };
     };
-    readonly "invalid": {
+    readonly "isInvalid": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "figma": "Invalid";
       readonly "description": "Shows the error message, always with the error icon, instead of the helper text, and the error border on every option. The message is required: colour alone can’t show an error.";
       readonly "args": {
         readonly "false": {
@@ -107,10 +104,9 @@ declare const contract: {
         };
       };
     };
-    readonly "required": {
+    readonly "isRequired": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "figma": "Required";
       readonly "description": "At least one option must be checked: an asterisk after the group label, and a required check on submit.";
       readonly "args": {
         readonly "false": {
@@ -148,7 +144,6 @@ declare const contract: {
       readonly "example": readonly [{
         readonly "label": "Notifications";
         readonly "description": "Choose at least one.";
-        readonly "required": "true";
         readonly "isRequired": true;
         readonly "checked": "";
       }];

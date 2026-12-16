@@ -17,13 +17,11 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "figma": "Size",
       "description": "Size of every item: header height, padding and text styles."
     },
-    "multiple": {
+    "allowsMultipleExpanded": {
       "values": ["false", "true"],
       "default": "false",
-      "figma": "Multiple",
       "description": "Allow several items open at once; otherwise opening one closes the others.",
       "args": {
         "false": {
@@ -52,7 +50,7 @@
       {
         "text": "Use an accordion for long content that people scan by section, like FAQs or settings groups.",
         "example": [
-          {"multiple": "false"}
+          {"allowsMultipleExpanded": false}
         ]
       }
     ],

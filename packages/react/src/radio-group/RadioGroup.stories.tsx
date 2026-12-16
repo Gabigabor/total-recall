@@ -4,7 +4,7 @@ import { RadioGroup } from './RadioGroup.tsx';
 import contract from './RadioGroup.contract.json';
 import { Radio } from '../radio/Radio.tsx';
 
-const { size, orientation, invalid } = contract.props;
+const { size, orientation, isInvalid: invalid } = contract.props;
 
 type RadioGroupStoryArgs = ComponentProps<typeof RadioGroup>;
 
@@ -35,51 +35,43 @@ const meta = {
   },
   argTypes: {
     label: {
-      name: 'Label',
       control: 'text',
       description: 'Visible label above the options. Without one, give the group an aria-label. Prop: `label`.',
       table: { type: { summary: 'ReactNode' } },
     },
     description: {
-      name: 'Description',
       control: 'text',
       description: 'Helper text under the options; replaced by the error message while invalid. Prop: `description`.',
       table: { type: { summary: 'ReactNode' } },
     },
     errorMessage: {
-      name: 'Error message',
       control: 'text',
       description: 'Shown while the group is invalid: say how to fix it. Prop: `errorMessage`.',
       table: { type: { summary: 'ReactNode | (validation) => ReactNode' } },
     },
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\`.`,
       table: { type: { summary: union(size.values) }, defaultValue: { summary: size.default } },
     },
     orientation: {
-      name: orientation.figma,
       control: 'radio',
       options: orientation.values,
       description: `${orientation.description} Prop: \`orientation\`.`,
       table: { type: { summary: union(orientation.values) }, defaultValue: { summary: orientation.default } },
     },
     isInvalid: {
-      name: invalid.figma,
       control: 'boolean',
       description: `${invalid.description} Prop: \`isInvalid\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     isRequired: {
-      name: contract.props.required.figma,
       control: 'boolean',
-      description: `${contract.props.required.description} Prop: \`isRequired\`.`,
+      description: `${contract.props.isRequired.description} Prop: \`isRequired\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     isDisabled: {
-      name: 'Disabled',
       control: 'boolean',
       description: 'Disables every option. Prop: `isDisabled`.',
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
@@ -94,7 +86,7 @@ const meta = {
     tokenInspector: { selector: 'div[data-part="container"][role="radiogroup"]' },
     contract,
     contractDocs: { selector: 'div[data-part="container"][role="radiogroup"]', anatomy: {} },
-    controls: { include: ['Label', 'Description', 'Error message', size.figma, orientation.figma, invalid.figma, contract.props.required.figma, 'Disabled'] },
+    controls: { include: ['label', 'description', 'errorMessage', 'size', 'orientation', 'isInvalid', 'isRequired', 'isDisabled'] },
   },
   render: (args) => (
     <RadioGroup {...args} defaultValue="standard">

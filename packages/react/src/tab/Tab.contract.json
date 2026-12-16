@@ -8,8 +8,7 @@
   "iconSlots": {
     "icon": {
       "prop": "icon",
-      "figma": "Icon",
-      "toggle": "Show icon",
+      "toggle": "showIcon",
       "default": "settings",
       "description": "Icon before the label, by name from the Icons page. Use icons on every tab of a list or on none."
     }
@@ -18,19 +17,16 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "figma": "Size",
       "description": "Height: Small 2rem (32px), Medium 2.5rem (40px), Large 3rem (48px). Set on Tabs."
     },
     "appearance": {
       "values": ["underline", "contained"],
       "default": "underline",
-      "figma": "Appearance",
       "description": "How the selected tab is marked: Underline, a primary line along the tab; Contained, a tinted background. Set on Tabs."
     },
-    "selected": {
+    "isSelected": {
       "values": ["false", "true"],
       "default": "false",
-      "figma": "Selected",
       "description": "The tab whose panel is shown: default content colour and the indicator or selected background; the others use the subtle content colour.",
       "args": {
         "false": {
@@ -53,22 +49,22 @@
     {"part": "container", "property": "padding-x", "token": "size/{size}/padding-x"},
     {"part": "container", "property": "gap", "token": "size/{size}/gap"},
     {"part": "container", "property": "corner-radius", "token": "size/border-radius"},
-    {"part": "container", "property": "background", "token": "color/selected/background", "when": {"appearance": ["contained"], "selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "container", "property": "background", "token": "colors/state/disabled", "when": {"appearance": ["contained"], "selected": ["true"], "state": ["disabled"]}},
+    {"part": "container", "property": "background", "token": "color/selected/background", "when": {"appearance": ["contained"], "isSelected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "container", "property": "background", "token": "colors/state/disabled", "when": {"appearance": ["contained"], "isSelected": ["true"], "state": ["disabled"]}},
     {"part": "state-overlay", "property": "fill", "token": "colors/state/{state}", "when": {"state": ["hovered", "pressed", "focused"]}},
     {"part": "icon", "property": "size", "token": "size/{size}/icon-size"},
-    {"part": "icon", "property": "color", "token": "color/content/subtle", "when": {"selected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "icon", "property": "color", "token": "color/content/default", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "icon", "property": "color", "token": "color/content/subtle", "when": {"isSelected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "icon", "property": "color", "token": "color/content/default", "when": {"isSelected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
     {"part": "icon", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
-    {"part": "label", "property": "color", "token": "color/content/subtle", "when": {"selected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "label", "property": "color", "token": "color/content/default", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "label", "property": "color", "token": "color/content/subtle", "when": {"isSelected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "label", "property": "color", "token": "color/content/default", "when": {"isSelected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
     {"part": "label", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
     {"part": "label", "property": "textStyle", "token": "Label/Small", "when": {"size": ["small"]}},
     {"part": "label", "property": "textStyle", "token": "Label/Medium", "when": {"size": ["medium"]}},
     {"part": "label", "property": "textStyle", "token": "Label/Large", "when": {"size": ["large"]}},
-    {"part": "indicator", "property": "fill", "token": "color/selected/indicator", "when": {"appearance": ["underline"], "selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "indicator", "property": "fill", "token": "colors/surface/on-surface/disabled", "when": {"appearance": ["underline"], "selected": ["true"], "state": ["disabled"]}},
-    {"part": "indicator", "property": "thickness", "token": "size/indicator-thickness", "when": {"appearance": ["underline"], "selected": ["true"]}},
+    {"part": "indicator", "property": "fill", "token": "color/selected/indicator", "when": {"appearance": ["underline"], "isSelected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "indicator", "property": "fill", "token": "colors/surface/on-surface/disabled", "when": {"appearance": ["underline"], "isSelected": ["true"], "state": ["disabled"]}},
+    {"part": "indicator", "property": "thickness", "token": "size/indicator-thickness", "when": {"appearance": ["underline"], "isSelected": ["true"]}},
     {"part": "focus-ring", "property": "stroke", "token": "colors/focus-ring", "when": {"state": ["focused"]}},
     {"part": "focus-ring", "property": "stroke-width", "token": "sizes/focus-ring/width", "when": {"state": ["focused"]}},
     {"part": "focus-ring", "property": "offset", "token": "sizes/focus-ring/offset", "when": {"state": ["focused"]}}
@@ -87,7 +83,7 @@
       {
         "text": "Keep tab labels short, one or two words, and in the same form (all nouns).",
         "example": [
-          {"selected": "true", "children": "Overview", "showIcon": false}
+          {"isSelected": true, "children": "Overview", "showIcon": false}
         ]
       }
     ],
@@ -95,7 +91,7 @@
       {
         "text": "Don’t use tabs to run an action or change a value; use a button, or a toggle button group for a setting.",
         "example": [
-          {"selected": "false", "children": "Save"}
+          {"isSelected": false, "children": "Save"}
         ]
       },
       {

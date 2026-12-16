@@ -20,13 +20,11 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "figma": "Size";
       readonly "description": "Width: Small 20rem (320px), Medium 24rem (384px), Large 30rem (480px); never wider than the screen.";
     };
     readonly "side": {
       readonly "values": readonly ["end", "start"];
       readonly "default": "end";
-      readonly "figma": "Side";
       readonly "description": "End (right in left-to-right languages, the default) or Start.";
       readonly "args": {
         readonly "end": {
@@ -37,10 +35,9 @@ declare const contract: {
         };
       };
     };
-    readonly "modal": {
+    readonly "isModal": {
       readonly "values": readonly ["true", "false"];
       readonly "default": "true";
-      readonly "figma": "Modal";
       readonly "description": "Modal: a backdrop covers the page, which can’t be used until the sheet closes. Non-modal: the page stays usable.";
       readonly "args": {
         readonly "true": {
@@ -58,14 +55,14 @@ declare const contract: {
     readonly "property": "fill";
     readonly "token": "color/scrim";
     readonly "when": {
-      readonly "modal": readonly ["true"];
+      readonly "isModal": readonly ["true"];
     };
   }, {
     readonly "part": "scrim";
     readonly "property": "opacity";
     readonly "token": "opacity/scrim";
     readonly "when": {
-      readonly "modal": readonly ["true"];
+      readonly "isModal": readonly ["true"];
     };
   }, {
     readonly "part": "container";

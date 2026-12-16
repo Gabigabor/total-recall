@@ -9,13 +9,11 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "figma": "Size",
       "description": "Matches the control it names: Body/Small, Body/Medium or Body/Large."
     },
-    "required": {
+    "isRequired": {
       "values": ["false", "true"],
       "default": "false",
-      "figma": "Required",
       "description": "Adds an asterisk after the text, in the label’s colour, when the control must be filled in. The control itself is marked required for assistive technology; the asterisk is hidden from it.",
       "args": {
         "false": {
@@ -34,11 +32,11 @@
     {"part": "container", "property": "textStyle", "token": "Body/Small", "when": {"size": ["small"]}},
     {"part": "container", "property": "textStyle", "token": "Body/Medium", "when": {"size": ["medium"]}},
     {"part": "container", "property": "textStyle", "token": "Body/Large", "when": {"size": ["large"]}},
-    {"part": "required-indicator", "property": "color", "token": "color/content/default", "when": {"state": ["default"], "required": ["true"]}},
-    {"part": "required-indicator", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"], "required": ["true"]}},
-    {"part": "required-indicator", "property": "textStyle", "token": "Body/Small", "when": {"size": ["small"], "required": ["true"]}},
-    {"part": "required-indicator", "property": "textStyle", "token": "Body/Medium", "when": {"size": ["medium"], "required": ["true"]}},
-    {"part": "required-indicator", "property": "textStyle", "token": "Body/Large", "when": {"size": ["large"], "required": ["true"]}}
+    {"part": "required-indicator", "property": "color", "token": "color/content/default", "when": {"state": ["default"], "isRequired": ["true"]}},
+    {"part": "required-indicator", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"], "isRequired": ["true"]}},
+    {"part": "required-indicator", "property": "textStyle", "token": "Body/Small", "when": {"size": ["small"], "isRequired": ["true"]}},
+    {"part": "required-indicator", "property": "textStyle", "token": "Body/Medium", "when": {"size": ["medium"], "isRequired": ["true"]}},
+    {"part": "required-indicator", "property": "textStyle", "token": "Body/Large", "when": {"size": ["large"], "isRequired": ["true"]}}
   ],
   "a11y": {
     "role": "none",

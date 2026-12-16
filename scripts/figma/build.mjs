@@ -62,6 +62,12 @@ if (!FOUNDATION) (function visit(c, trail) {
 })(target, []);
 const build = process.argv.includes('--only') ? [target] : order;
 
+// The Figma variant properties one value of a contract prop gives: the prop's own name and value, or
+// the props a key stands for (a checkbox's checked: isSelected, isIndeterminate). Same names as in code.
+const figmaValues = (prop, def) => {
+  const names = [...new Set(Object.values(def.args ?? {}).flatMap((a) => Object.keys(a)))];
+  return Object.fromEntries(def.values.map((v) => [v, def.args ? Object.fromEntries(names.map((n) => [n, String(def.args[v]?.[n] ?? false)])) : { [prop]: v }]));
+};
 const setName = (c) => c.figma?.componentSet ?? c.name;
 const matches = (when, combo) => !when || Object.entries(when).every(([k, vals]) => vals.includes(combo[k]));
 const combosOf = (c) => {
@@ -197,9 +203,9 @@ files.push(emit('02-styles-icons.js', 'styles-icons.js', { styles, icons }));
 const nestedInfo = (c) => ({
   componentSet: setName(c),
   stateProperty: c.figma?.stateProperty ?? 'State',
-  props: Object.entries(c.props).map(([name, p]) => ({ name, figma: p.figma, values: p.values, default: p.default })),
+  props: Object.entries(c.props).map(([name, p]) => ({ name, figma: figmaValues(name, p), default: p.default })),
   states: c.states,
-  iconSlots: Object.fromEntries(Object.values(c.iconSlots ?? {}).map((s) => [s.prop, s.figma])),
+  iconSlots: Object.values(c.iconSlots ?? {}).map((s) => s.prop),
 });
 build.forEach((c, i) => {
   const data = {
@@ -209,7 +215,7 @@ build.forEach((c, i) => {
     stateProperty: c.figma?.stateProperty ?? 'State',
     lock: c.figma?.lockLightMode ?? null,
     category: COLL[c.category].name,
-    props: Object.fromEntries(Object.entries(c.props).map(([p, d]) => [p, { values: d.values, figma: d.figma }])),
+    props: Object.fromEntries(Object.entries(c.props).map(([p, d]) => [p, { values: d.values, figma: figmaValues(p, d) }])),
     states: c.states,
     stateTokenNames: c.stateTokenNames ?? {},
     anatomy: c.anatomy,

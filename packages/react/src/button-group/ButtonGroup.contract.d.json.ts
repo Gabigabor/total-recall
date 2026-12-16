@@ -20,13 +20,11 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "figma": "Size";
       readonly "description": "Size of every button in the group.";
     };
-    readonly "attached": {
+    readonly "isAttached": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "figma": "Attached";
       readonly "description": "Attached: the buttons touch and share their borders, with rounded corners only at the ends. Spaced: the group gap between them.";
       readonly "args": {
         readonly "false": {
@@ -40,7 +38,6 @@ declare const contract: {
     readonly "orientation": {
       readonly "values": readonly ["horizontal", "vertical"];
       readonly "default": "horizontal";
-      readonly "figma": "Orientation";
       readonly "description": "A row (the default) or a column.";
       readonly "args": {
         readonly "horizontal": {
@@ -54,7 +51,6 @@ declare const contract: {
     readonly "appearance": {
       readonly "values": readonly ["filled", "outlined", "text"];
       readonly "default": "outlined";
-      readonly "figma": "Appearance";
       readonly "description": "Appearance of every button in the group (a button can still set its own).";
       readonly "args": {
         readonly "filled": {
@@ -71,7 +67,6 @@ declare const contract: {
     readonly "variant": {
       readonly "values": readonly ["primary", "neutral"];
       readonly "default": "neutral";
-      readonly "figma": "Variant";
       readonly "description": "Variant of every button in the group: Neutral for most groups, Primary for the main actions.";
       readonly "args": {
         readonly "primary": {
@@ -89,14 +84,14 @@ declare const contract: {
     readonly "property": "gap";
     readonly "token": "size/{size}/group-gap";
     readonly "when": {
-      readonly "attached": readonly ["false"];
+      readonly "isAttached": readonly ["false"];
     };
   }, {
     readonly "part": "container";
     readonly "property": "overlap";
     readonly "token": "size/border-width";
     readonly "when": {
-      readonly "attached": readonly ["true"];
+      readonly "isAttached": readonly ["true"];
     };
   }];
   readonly "a11y": {
@@ -108,7 +103,7 @@ declare const contract: {
     readonly "do": readonly [{
       readonly "text": "Group buttons that act on the same thing, like Undo and Redo.";
       readonly "example": readonly [{
-        readonly "attached": "true";
+        readonly "isAttached": true;
       }];
     }];
     readonly "dont": readonly [{

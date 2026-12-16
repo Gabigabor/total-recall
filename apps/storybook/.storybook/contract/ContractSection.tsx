@@ -306,8 +306,7 @@ export function ContractSection() {
         {Object.entries(contract.props).map(([key, def]) => (
           <div key={key} style={card}>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, padding: '10px 14px', borderBottom: `1px solid ${line}` }}>
-              <b style={{ fontSize: 13 }}>{def.figma}</b>
-              <code style={{ fontSize: 12, color: quiet }}>{key}</code>
+              <b style={{ fontSize: 13 }}>{axisName(contract, key)}</b>
               {def.description && <span style={{ fontSize: 12, color: quiet }}>{def.description}</span>}
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: stacked(key) ? 'minmax(0, 1fr)' : `repeat(${def.values.length}, minmax(0, 1fr))` }}>

@@ -5,7 +5,7 @@ import contract from './SideSheet.contract.json';
 import { Button } from '../button/Button.tsx';
 import { TextField } from '../text-field/TextField.tsx';
 
-const { size, side, modal } = contract.props;
+const { size, side, isModal: modal } = contract.props;
 
 type SideSheetStoryArgs = SideSheetProps;
 
@@ -40,23 +40,20 @@ const meta = {
   tags: ['autodocs'],
   args: { title: 'Edit customer', size: size.default, side: 'end', isModal: false, children: content, footer },
   argTypes: {
-    title: { name: 'Title', control: 'text', description: 'The heading; it also names the dialog. Prop: `title`.', table: { type: { summary: 'ReactNode' } } },
+    title: { control: 'text', description: 'The heading; it also names the dialog. Prop: `title`.', table: { type: { summary: 'ReactNode' } } },
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\`.`,
       table: { type: { summary: union(size.values) }, defaultValue: { summary: size.default } },
     },
     side: {
-      name: side.figma,
       control: 'radio',
       options: side.values,
       description: `${side.description} Prop: \`side\`.`,
       table: { type: { summary: union(side.values) }, defaultValue: { summary: side.default } },
     },
     isModal: {
-      name: modal.figma,
       control: 'boolean',
       description: `${modal.description} Prop: \`isModal\` (default true). Here it previews the backdrop in the box; the Modal story opens the real overlay.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'true' } },
@@ -73,7 +70,7 @@ const meta = {
     tokenInspector: { selector: 'section[data-part="container"], [role="dialog"][data-part="container"]' },
     contract,
     contractDocs: { selector: '[role="dialog"][data-part="container"]', anatomy: {} },
-    controls: { include: ['Title', size.figma, side.figma, modal.figma] },
+    controls: { include: ['title', 'size', 'side', 'isModal'] },
   },
   // Shown open in a box, so it can be inspected in place. A real modal sheet would cover the whole
   // Docs page (and couldn't be closed there), so Modal is previewed: the sheet stays in the box

@@ -12,8 +12,7 @@ declare const contract: {
   readonly "iconSlots": {
     readonly "icon": {
       readonly "prop": "icon";
-      readonly "figma": "Icon";
-      readonly "toggle": "Show icon";
+      readonly "toggle": "showIcon";
       readonly "default": "filter";
       readonly "description": "Icon before the label, by name from the Icons page.";
     };
@@ -22,19 +21,16 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "figma": "Size";
       readonly "description": "Height: Small 1.25rem (20px), Medium 1.5rem (24px), Large 2rem (32px). Set on Tag Group.";
     };
     readonly "variant": {
       readonly "values": readonly ["neutral", "info", "success", "warning", "error"];
       readonly "default": "neutral";
-      readonly "figma": "Variant";
       readonly "description": "Colour role: Neutral for categories and values; Info, Success, Warning and Error when the tag shows a status (Approved, Overdue).";
     };
-    readonly "selected": {
+    readonly "isSelected": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "figma": "Selected";
       readonly "description": "A selected tag (with Tag Group selectionMode): the primary fill, whatever its variant.";
       readonly "args": {
         readonly "false": {
@@ -45,10 +41,9 @@ declare const contract: {
         };
       };
     };
-    readonly "removable": {
+    readonly "isRemovable": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "figma": "Removable";
       readonly "description": "Shows a remove button (when the Tag Group has onRemove).";
       readonly "args": {
         readonly "false": {
@@ -91,7 +86,7 @@ declare const contract: {
     readonly "property": "background";
     readonly "token": "color/{variant}/background";
     readonly "when": {
-      readonly "selected": readonly ["false"];
+      readonly "isSelected": readonly ["false"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -99,7 +94,7 @@ declare const contract: {
     readonly "property": "background";
     readonly "token": "color/selected/background";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -114,7 +109,7 @@ declare const contract: {
     readonly "property": "border";
     readonly "token": "color/{variant}/border";
     readonly "when": {
-      readonly "selected": readonly ["false"];
+      readonly "isSelected": readonly ["false"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -122,7 +117,7 @@ declare const contract: {
     readonly "property": "border";
     readonly "token": "color/selected/border";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -144,7 +139,7 @@ declare const contract: {
     readonly "property": "color";
     readonly "token": "color/{variant}/content";
     readonly "when": {
-      readonly "selected": readonly ["false"];
+      readonly "isSelected": readonly ["false"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -152,7 +147,7 @@ declare const contract: {
     readonly "property": "color";
     readonly "token": "color/selected/content";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -171,7 +166,7 @@ declare const contract: {
     readonly "property": "color";
     readonly "token": "color/{variant}/content";
     readonly "when": {
-      readonly "selected": readonly ["false"];
+      readonly "isSelected": readonly ["false"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -179,7 +174,7 @@ declare const contract: {
     readonly "property": "color";
     readonly "token": "color/selected/content";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -194,7 +189,7 @@ declare const contract: {
     readonly "property": "color";
     readonly "token": "color/{variant}/content";
     readonly "when": {
-      readonly "selected": readonly ["false"];
+      readonly "isSelected": readonly ["false"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -202,7 +197,7 @@ declare const contract: {
     readonly "property": "color";
     readonly "token": "color/selected/content";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {

@@ -52,10 +52,11 @@ nested set's `03` when it is up to date.
   contract's `figma.lockLightMode` (Total Recall: `variant: inverse`) and the `surface/inverse` backgrounds
   behind them get the Fixed mode explicitly, so they look the same in a Dark frame. Code does the same
   with `data-theme="light"`.
-- **One variant per prop combination × state**, named `Prop=Value, …, Disabled=False, State=Value` with the
-  contract's Figma names. `Disabled` is a boolean of its own, because it is a prop in code (`isDisabled`); `State`
-  holds only what people cause (hovered, pressed, focused), is always Default when Disabled, and is left out when
-  there is nothing else. A variant from before (`State=Disabled`) is renamed in place, so instances stay linked. Each anatomy part is a layer with the part's name: `container` is the variant itself
+- **One variant per prop combination × state**, with exactly the code's names and values: `size=medium, isInvalid=false,
+  isDisabled=false, State=Hovered`. `State` holds only what people cause (hovered, pressed, focused), is always
+  Default when `isDisabled` is true, and is left out when there is nothing else. Variants are matched by name, so
+  after a prop or value is renamed in code, rename the variants and properties in the file first (instances stay
+  linked); otherwise they are rebuilt and instances lose their link. Each anatomy part is a layer with the part's name: `container` is the variant itself
   (auto layout, hugging unless the contract binds a width or height); `state-overlay` is an absolute
   rectangle covering it; `focus-ring` is an absolute rectangle offset + width outside it; icon parts are
   instances of `Icon/<name>`; `label` is a text layer with its text style.
@@ -78,11 +79,11 @@ nested set's `03` when it is up to date.
   switch thumb in its track); any other part with tokens is a frame.
 - **A paint stores its variable's value** beside the binding (Figma doesn't always refresh it, and then
   draws the placeholder black): the last step of `03` writes it, and reports how many as `refreshed`.
-- **Properties**: `Label` (text), per nested part with a `toggle` a boolean (on by default; off on the instances of a parent that `hide`s it),
-  per `layout` part with a `slot` a slot property that offers the items' component (Figma names the layer after
-  the property, e.g. `Options`, not after the part; an untouched slot follows
-  the variant; once a designer edits it, its items keep their own Size, Invalid and State), and per icon slot a boolean (`toggle`, hidden by default) and an
-  instance swap (`figma`), as in the contract's `iconSlots`. Only the set's own layers get them; a
+- **Properties**: `children` (the component's own text), per nested part with a `toggle` a boolean (on by default; off on the instances of a parent that `hide`s it),
+  per `layout` part with a `slot` a slot property that offers the items' component (`children`; Figma names the layer after
+  the property, not after the part; an untouched slot follows
+  the variant; once a designer edits it, its items keep their own `size`, `isInvalid` and `isDisabled`), and per icon slot a boolean (`toggle`, hidden by default) and an
+  instance swap (`prop`), as in the contract's `iconSlots`. Only the set's own layers get them; a
   nested instance's layers belong to its own set.
 - **Layout**: columns are the states; rows nest the props in contract order, with larger gaps between
   outer groups. The set has a dashed purple stroke and a 12px radius.

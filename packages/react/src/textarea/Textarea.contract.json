@@ -19,25 +19,25 @@
       "component": "FormLabel",
       "props": {
         "size": "{size}",
-        "required": "{required}"
+        "isRequired": "{isRequired}"
       }
     },
     "description": {
       "component": "FormHelperText",
       "props": {
-        "invalid": "false"
+        "isInvalid": "false"
       },
       "when": {
-        "invalid": ["false"]
+        "isInvalid": ["false"]
       }
     },
     "error-message": {
       "component": "FormHelperText",
       "props": {
-        "invalid": "true"
+        "isInvalid": "true"
       },
       "when": {
-        "invalid": ["true"]
+        "isInvalid": ["true"]
       }
     }
   },
@@ -55,13 +55,11 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "figma": "Size",
       "description": "Padding and text size: Small 0.25rem (4px) × 0.5rem (8px) with Body/Small, Medium 0.5rem (8px) × 0.75rem (12px) with Body/Medium, Large 0.75rem (12px) × 1rem (16px) with Body/Large."
     },
-    "invalid": {
+    "isInvalid": {
       "values": ["false", "true"],
       "default": "false",
-      "figma": "Invalid",
       "description": "Shows the error border and the error message instead of the helper text.",
       "args": {
         "false": {
@@ -72,10 +70,9 @@
         }
       }
     },
-    "required": {
+    "isRequired": {
       "values": ["false", "true"],
       "default": "false",
-      "figma": "Required",
       "description": "It must be filled in: an asterisk after the label, and a required check on submit (the error message then says what is missing).",
       "args": {
         "false": {
@@ -99,8 +96,8 @@
     {"part": "field", "property": "corner-radius", "token": "size/border-radius"},
     {"part": "field", "property": "border-width", "token": "size/border-width"},
     {"part": "field", "property": "background", "token": "color/surface/default"},
-    {"part": "field", "property": "border", "token": "color/border/default", "when": {"invalid": ["false"], "state": ["default", "hovered", "focused"]}},
-    {"part": "field", "property": "border", "token": "color/border/error", "when": {"invalid": ["true"], "state": ["default", "hovered", "focused"]}},
+    {"part": "field", "property": "border", "token": "color/border/default", "when": {"isInvalid": ["false"], "state": ["default", "hovered", "focused"]}},
+    {"part": "field", "property": "border", "token": "color/border/error", "when": {"isInvalid": ["true"], "state": ["default", "hovered", "focused"]}},
     {"part": "field", "property": "border", "token": "colors/border/disabled", "when": {"state": ["disabled"]}},
     {"part": "value", "property": "color", "token": "color/content/default", "when": {"state": ["default", "hovered", "focused"]}},
     {"part": "value", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},

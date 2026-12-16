@@ -14,18 +14,18 @@ declare const contract: {
       readonly "component": "ControlLabel";
       readonly "props": {
         readonly "size": "{size}";
-        readonly "required": "{required}";
+        readonly "isRequired": "{isRequired}";
       };
     };
     readonly "error-message": {
       readonly "component": "FormHelperText";
       readonly "props": {
-        readonly "invalid": "true";
+        readonly "isInvalid": "true";
       };
       readonly "when": {
-        readonly "invalid": readonly ["true"];
+        readonly "isInvalid": readonly ["true"];
       };
-      readonly "toggle": "Show error message";
+      readonly "toggle": "showErrorMessage";
       readonly "content": {
         readonly "prop": "errorMessage";
         readonly "default": "required with `isInvalid`";
@@ -51,13 +51,11 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "figma": "Size";
       readonly "description": "Box: Small 1rem (16px), Medium 1.25rem (20px), Large 1.5rem (24px).";
     };
     readonly "checked": {
       readonly "values": readonly ["unchecked", "checked", "indeterminate"];
       readonly "default": "unchecked";
-      readonly "figma": "Checked";
       readonly "description": "Unchecked, Checked, or Indeterminate (part of a group is selected).";
       readonly "args": {
         readonly "unchecked": {
@@ -73,10 +71,9 @@ declare const contract: {
         };
       };
     };
-    readonly "invalid": {
+    readonly "isInvalid": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "figma": "Invalid";
       readonly "description": "Shows the error border, e.g. when a required box is left unchecked. Always with the error message under it and its icon, because colour alone can’t show an error; in a Checkbox Group the group shows the message.";
       readonly "args": {
         readonly "false": {
@@ -87,10 +84,9 @@ declare const contract: {
         };
       };
     };
-    readonly "required": {
+    readonly "isRequired": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "figma": "Required";
       readonly "description": "It must be checked to go on (e.g. accepting the terms): an asterisk after the label, and a native required check on submit.";
       readonly "args": {
         readonly "false": {
@@ -145,7 +141,7 @@ declare const contract: {
     readonly "token": "color/checked/background";
     readonly "when": {
       readonly "checked": readonly ["checked", "indeterminate"];
-      readonly "invalid": readonly ["false"];
+      readonly "isInvalid": readonly ["false"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -154,7 +150,7 @@ declare const contract: {
     readonly "token": "color/invalid/background";
     readonly "when": {
       readonly "checked": readonly ["checked", "indeterminate"];
-      readonly "invalid": readonly ["true"];
+      readonly "isInvalid": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -171,7 +167,7 @@ declare const contract: {
     readonly "token": "color/border/default";
     readonly "when": {
       readonly "checked": readonly ["unchecked"];
-      readonly "invalid": readonly ["false"];
+      readonly "isInvalid": readonly ["false"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -180,7 +176,7 @@ declare const contract: {
     readonly "token": "color/checked/background";
     readonly "when": {
       readonly "checked": readonly ["checked", "indeterminate"];
-      readonly "invalid": readonly ["false"];
+      readonly "isInvalid": readonly ["false"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -188,7 +184,7 @@ declare const contract: {
     readonly "property": "border";
     readonly "token": "color/border/error";
     readonly "when": {
-      readonly "invalid": readonly ["true"];
+      readonly "isInvalid": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -213,7 +209,7 @@ declare const contract: {
     readonly "token": "color/checked/content";
     readonly "when": {
       readonly "checked": readonly ["checked", "indeterminate"];
-      readonly "invalid": readonly ["false"];
+      readonly "isInvalid": readonly ["false"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -222,7 +218,7 @@ declare const contract: {
     readonly "token": "color/invalid/content";
     readonly "when": {
       readonly "checked": readonly ["checked", "indeterminate"];
-      readonly "invalid": readonly ["true"];
+      readonly "isInvalid": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -271,23 +267,22 @@ declare const contract: {
     readonly "do": readonly [{
       readonly "text": "Use a checkbox for an option that takes effect when the form is submitted.";
       readonly "example": readonly [{
-        readonly "checked": "checked";
+        readonly "isSelected": true;
         readonly "children": "Email me updates";
       }, {
-        readonly "checked": "unchecked";
+        readonly "isSelected": false;
         readonly "children": "Text me updates";
       }];
     }, {
       readonly "text": "Use indeterminate on a parent box when only some of its children are checked.";
       readonly "example": readonly [{
-        readonly "checked": "indeterminate";
+        readonly "isIndeterminate": true;
         readonly "children": "All notifications";
       }];
     }, {
       readonly "text": "Say how to fix an error in the message under the checkbox; the icon comes with it.";
       readonly "example": readonly [{
-        readonly "checked": "unchecked";
-        readonly "invalid": "true";
+        readonly "isSelected": false;
         readonly "isInvalid": true;
         readonly "errorMessage": "Accept the terms to continue.";
         readonly "children": "I accept the terms";
@@ -296,20 +291,19 @@ declare const contract: {
     readonly "dont": readonly [{
       readonly "text": "Don’t use a checkbox for a setting that applies at once; use a switch.";
       readonly "example": readonly [{
-        readonly "checked": "checked";
+        readonly "isSelected": true;
         readonly "children": "Dark mode";
       }];
     }, {
       readonly "text": "Don’t write a negative label: checking “Don’t send emails” is hard to read.";
       readonly "example": readonly [{
-        readonly "checked": "checked";
+        readonly "isSelected": true;
         readonly "children": "Don’t send me emails";
       }];
     }, {
       readonly "text": "Don’t show an error with a red outline alone: people who don’t see the red miss it.";
       readonly "example": readonly [{
-        readonly "checked": "unchecked";
-        readonly "invalid": "true";
+        readonly "isSelected": false;
         readonly "isInvalid": true;
         readonly "errorMessage": false;
         readonly "children": "I accept the terms";

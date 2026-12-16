@@ -17,7 +17,7 @@ declare const contract: {
   readonly "layout": {
     readonly "track": {
       readonly "justify": {
-        readonly "selected": {
+        readonly "isSelected": {
           readonly "false": "start";
           readonly "true": "end";
         };
@@ -29,13 +29,11 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "figma": "Size";
       readonly "description": "Track: Small 2rem × 1rem (32 × 16px), Medium 2.5rem × 1.25rem (40 × 20px), Large 3rem × 1.5rem (48 × 24px).";
     };
-    readonly "selected": {
+    readonly "isSelected": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "figma": "Selected";
       readonly "description": "Off or on.";
       readonly "args": {
         readonly "false": {
@@ -78,14 +76,14 @@ declare const contract: {
     readonly "property": "background";
     readonly "token": "color/surface/default";
     readonly "when": {
-      readonly "selected": readonly ["false"];
+      readonly "isSelected": readonly ["false"];
     };
   }, {
     readonly "part": "track";
     readonly "property": "background";
     readonly "token": "color/checked/background";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -93,7 +91,7 @@ declare const contract: {
     readonly "property": "background";
     readonly "token": "colors/state/disabled";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["disabled"];
     };
   }, {
@@ -101,7 +99,7 @@ declare const contract: {
     readonly "property": "border";
     readonly "token": "color/border/default";
     readonly "when": {
-      readonly "selected": readonly ["false"];
+      readonly "isSelected": readonly ["false"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -109,7 +107,7 @@ declare const contract: {
     readonly "property": "border";
     readonly "token": "color/checked/background";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -117,7 +115,7 @@ declare const contract: {
     readonly "property": "border";
     readonly "token": "colors/border/disabled";
     readonly "when": {
-      readonly "selected": readonly ["false"];
+      readonly "isSelected": readonly ["false"];
       readonly "state": readonly ["disabled"];
     };
   }, {
@@ -125,7 +123,7 @@ declare const contract: {
     readonly "property": "border";
     readonly "token": "colors/state/disabled";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["disabled"];
     };
   }, {
@@ -149,7 +147,7 @@ declare const contract: {
     readonly "property": "fill";
     readonly "token": "color/border/default";
     readonly "when": {
-      readonly "selected": readonly ["false"];
+      readonly "isSelected": readonly ["false"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -157,7 +155,7 @@ declare const contract: {
     readonly "property": "fill";
     readonly "token": "color/checked/content";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -205,28 +203,25 @@ declare const contract: {
     readonly "do": readonly [{
       readonly "text": "Use a switch for a setting that applies the moment it changes.";
       readonly "example": readonly [{
-        readonly "selected": "true";
         readonly "isSelected": true;
         readonly "children": "Dark mode";
       }];
     }, {
       readonly "text": "Name the setting in the label, not the action: “Notifications”, not “Turn on notifications”.";
       readonly "example": readonly [{
-        readonly "selected": "false";
+        readonly "isSelected": false;
         readonly "children": "Notifications";
       }];
     }];
     readonly "dont": readonly [{
       readonly "text": "Don’t use a switch inside a form that is saved with a button; use a checkbox.";
       readonly "example": readonly [{
-        readonly "selected": "true";
         readonly "isSelected": true;
         readonly "children": "I accept the terms";
       }];
     }, {
       readonly "text": "Don’t change the label to describe the current state (“On” / “Off”); the switch already shows it.";
       readonly "example": readonly [{
-        readonly "selected": "true";
         readonly "isSelected": true;
         readonly "children": "On";
       }];

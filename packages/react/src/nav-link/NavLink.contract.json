@@ -8,8 +8,7 @@
   "iconSlots": {
     "icon": {
       "prop": "icon",
-      "figma": "Icon",
-      "toggle": "Show icon",
+      "toggle": "showIcon",
       "default": "settings",
       "description": "Icon before the label, by name from the Icons page. Use icons on every link of a bar or on none."
     }
@@ -18,19 +17,16 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "figma": "Size",
       "description": "Height: Small 2rem (32px), Medium 2.5rem (40px), Large 3rem (48px). In a Navigation Bar the bar sets it."
     },
     "appearance": {
       "values": ["underline", "contained"],
       "default": "underline",
-      "figma": "Appearance",
       "description": "How the current link is marked: Underline, a primary line along the link; Contained, a tinted background. In a Navigation Bar the bar sets it."
     },
-    "current": {
+    "isCurrent": {
       "values": ["false", "true"],
       "default": "false",
-      "figma": "Current",
       "description": "The link to the page the user is on (aria-current=\"page\"): default content colour and the indicator or selected background; the others use the subtle content colour.",
       "args": {
         "false": {
@@ -53,22 +49,22 @@
     {"part": "container", "property": "padding-x", "token": "size/{size}/padding-x"},
     {"part": "container", "property": "gap", "token": "size/{size}/gap"},
     {"part": "container", "property": "corner-radius", "token": "size/border-radius"},
-    {"part": "container", "property": "background", "token": "color/selected/background", "when": {"appearance": ["contained"], "current": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "container", "property": "background", "token": "colors/state/disabled", "when": {"appearance": ["contained"], "current": ["true"], "state": ["disabled"]}},
+    {"part": "container", "property": "background", "token": "color/selected/background", "when": {"appearance": ["contained"], "isCurrent": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "container", "property": "background", "token": "colors/state/disabled", "when": {"appearance": ["contained"], "isCurrent": ["true"], "state": ["disabled"]}},
     {"part": "state-overlay", "property": "fill", "token": "colors/state/{state}", "when": {"state": ["hovered", "pressed", "focused"]}},
     {"part": "icon", "property": "size", "token": "size/{size}/icon-size"},
-    {"part": "icon", "property": "color", "token": "color/content/subtle", "when": {"current": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "icon", "property": "color", "token": "color/content/default", "when": {"current": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "icon", "property": "color", "token": "color/content/subtle", "when": {"isCurrent": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "icon", "property": "color", "token": "color/content/default", "when": {"isCurrent": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
     {"part": "icon", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
-    {"part": "label", "property": "color", "token": "color/content/subtle", "when": {"current": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "label", "property": "color", "token": "color/content/default", "when": {"current": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "label", "property": "color", "token": "color/content/subtle", "when": {"isCurrent": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "label", "property": "color", "token": "color/content/default", "when": {"isCurrent": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
     {"part": "label", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
     {"part": "label", "property": "textStyle", "token": "Label/Small", "when": {"size": ["small"]}},
     {"part": "label", "property": "textStyle", "token": "Label/Medium", "when": {"size": ["medium"]}},
     {"part": "label", "property": "textStyle", "token": "Label/Large", "when": {"size": ["large"]}},
-    {"part": "indicator", "property": "fill", "token": "color/selected/indicator", "when": {"appearance": ["underline"], "current": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "indicator", "property": "fill", "token": "colors/surface/on-surface/disabled", "when": {"appearance": ["underline"], "current": ["true"], "state": ["disabled"]}},
-    {"part": "indicator", "property": "thickness", "token": "size/indicator-thickness", "when": {"appearance": ["underline"], "current": ["true"]}},
+    {"part": "indicator", "property": "fill", "token": "color/selected/indicator", "when": {"appearance": ["underline"], "isCurrent": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "indicator", "property": "fill", "token": "colors/surface/on-surface/disabled", "when": {"appearance": ["underline"], "isCurrent": ["true"], "state": ["disabled"]}},
+    {"part": "indicator", "property": "thickness", "token": "size/indicator-thickness", "when": {"appearance": ["underline"], "isCurrent": ["true"]}},
     {"part": "focus-ring", "property": "stroke", "token": "colors/focus-ring", "when": {"state": ["focused"]}},
     {"part": "focus-ring", "property": "stroke-width", "token": "sizes/focus-ring/width", "when": {"state": ["focused"]}},
     {"part": "focus-ring", "property": "offset", "token": "sizes/focus-ring/offset", "when": {"state": ["focused"]}}
@@ -86,7 +82,7 @@
       {
         "text": "Use a nav link to go to another page; mark the link of the page the user is on as current.",
         "example": [
-          {"current": "true", "children": "Products", "showIcon": false}
+          {"isCurrent": true, "children": "Products", "showIcon": false}
         ]
       },
       {
@@ -97,7 +93,7 @@
       {
         "text": "Don’t use a nav link to run an action, like signing out or saving; use a button.",
         "example": [
-          {"current": "false", "children": "Save", "showIcon": false}
+          {"isCurrent": false, "children": "Save", "showIcon": false}
         ]
       },
       {

@@ -47,10 +47,17 @@ const setKey = lib.componentSets[figmaName] ?? fail(`library.json has no compone
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const human = (s) => cap(s.replace(/-/g, ' '));
-// Caption of a value: xsmall and xlarge read as words; the Figma variant value stays cap(value).
-const label = (v) => ({ xsmall: 'Extra small', xlarge: 'Extra large', true: 'On', false: 'Off' })[v] ?? cap(v);
 const props = c.props ?? {};
-const fp = (prop) => props[prop].figma ?? cap(prop);
+// Names and values are the code's own, in the library and in the captions. A key that stands for several
+// props (a checkbox's checked) gives those: isSelected, isIndeterminate.
+const propsOf = (prop) => (props[prop].args ? [...new Set(Object.values(props[prop].args).flatMap((a) => Object.keys(a)))] : [prop]);
+const valuesOf = (prop, v) => (props[prop].args ? Object.fromEntries(propsOf(prop).map((n) => [n, String(props[prop].args[v]?.[n] ?? false)])) : { [prop]: v });
+const fp = (prop) => propsOf(prop).join(', ');
+const label = (prop, v) => {
+  if (propsOf(prop).length === 1) return v;
+  const on = Object.entries(valuesOf(prop, v)).filter(([, x]) => x === 'true');
+  return (on.length ? on : [[propsOf(prop)[0], 'false']]).map(([n, x]) => `${n}: ${x}`).join(', ');
+};
 const states = c.states ?? ['default'];
 const slots = Object.entries(c.iconSlots ?? {});
 // An icon slot with a toggle can be switched off (optional); one without is always shown.
@@ -67,13 +74,13 @@ const isBoolean = (def) => def.values.every((v) => v === 'true' || v === 'false'
 for (const [, slot] of slots) if (!lib.icons[slot.default]) fail(`library.json has no key for icon "${slot.default}"`);
 
 // The showcase defaults: every prop at its default, medium size when there is one.
-const base = Object.fromEntries(Object.entries(props).map(([k, d]) => [fp(k), cap(k === 'size' && d.values.includes('medium') ? 'medium' : d.default)]));
-// As in the library: Disabled is a boolean of its own, State holds the other states.
-if (states.includes('disabled')) base.Disabled = 'False';
+const base = Object.assign({}, ...Object.entries(props).map(([k, d]) => valuesOf(k, k === 'size' && d.values.includes('medium') ? 'medium' : d.default)));
+// As in the library: isDisabled is a boolean of its own, State holds the other states.
+if (states.includes('disabled')) base.isDisabled = 'false';
 if (states.filter((s) => s !== 'disabled').length > 1) base.State = 'Default';
-const stateProps = (s) => (s === 'disabled' ? { Disabled: 'True' } : base.State ? { State: cap(s) } : {});
+const stateProps = (s) => (s === 'disabled' ? { isDisabled: 'true' } : base.State ? { State: cap(s) } : {});
 // A tile shows on the inverse surface when its instances are inverse.
-const bgFor = (variantProps) => (Object.values(variantProps).includes('Inverse') ? 'surfaceInverse' : 'surfaceMuted');
+const bgFor = (variantProps) => (Object.values(variantProps).includes('inverse') ? 'surfaceInverse' : 'surfaceMuted');
 const item = (over = {}, label = sample, icons = {}, message = null) => {
   const variant = { ...base, ...over };
   return { variant, label, icons, ...(message ? { message } : {}) };
@@ -91,11 +98,11 @@ const frames = [];
 
 // Anatomy: large, every icon slot on, numbered parts.
 const anatomyItem = item({
-  ...(props.size?.values.includes('large') ? { [fp('size')]: 'Large' } : {}),
+  ...(props.size?.values.includes('large') ? { size: 'large' } : {}),
   // A checkable component is shown checked, so its mark is there to point at.
-  ...(props.checked?.values.includes('checked') ? { [fp('checked')]: 'Checked' } : {}),
+  ...(props.checked?.values.includes('checked') ? valuesOf('checked', 'checked') : {}),
   // And one with its own error message is shown invalid, so the message is there too.
-  ...(messagePart && props.invalid ? { [fp('invalid')]: 'True' } : {}),
+  ...(messagePart && props.isInvalid ? { isInvalid: 'true' } : {}),
 }, sample, Object.fromEntries(optional.map(([part]) => [part, true])), messagePart && 'Error message');
 const layers = ['container', 'control', 'box', 'mark', 'label', 'error-message', ...slots.map(([part]) => part)];
 const parts = (c.anatomy ?? []).filter((p) => layers.includes(p)).map((p) => ({
@@ -106,7 +113,7 @@ frames.push({ name: `${name} / Anatomy`, kind: 'anatomy', width: WIDE, item: ana
 
 // One frame per variant prop: a tile per value.
 for (const [prop, def] of Object.entries(props)) {
-  frames.push({ name: `${name} / ${fp(prop)}`, kind: 'row', width: WIDE, tiles: def.values.map((v) => tile(label(v), [item({ [fp(prop)]: cap(v) }, isBoolean(def) ? sample : label(v), {}, prop === 'invalid' && v === 'true' ? errorMessage : null)])) });
+  frames.push({ name: `${name} / ${fp(prop)}`, kind: 'row', width: WIDE, tiles: def.values.map((v) => tile(label(prop, v), [item(valuesOf(prop, v), isBoolean(def) || def.args ? sample : cap(v), {}, prop === 'isInvalid' && v === 'true' ? errorMessage : null)])) });
 }
 
 // Content variants: label only, each optional icon, all of them.
@@ -125,8 +132,7 @@ if (states.length > 1) {
 // Rules with an example: one frame each, the example's buttons side by side.
 const toVariant = (ex) => {
   const over = {};
-  for (const [k, v] of Object.entries(ex)) if (props[k]) over[fp(k)] = cap(v);
-  if (ex.isDisabled) over.Disabled = 'True';
+  for (const [k, v] of Object.entries(ex)) if (k in base) over[k] = String(v);
   return item(over, ex.children ?? sample, {}, ex.errorMessage);
 };
 for (const [type, label] of [['do', 'Do'], ['dont', 'Don’t']]) {
@@ -144,7 +150,7 @@ const spec = {
   setKey,
   messageToggle: messagePart?.toggle ?? null,
   iconKeys: Object.fromEntries(slots.map(([, s]) => [s.default, lib.icons[s.default]])),
-  slots: Object.fromEntries(slots.map(([part, s]) => [part, { toggle: s.toggle ?? null, swap: s.figma ?? human(part), icon: s.default }])),
+  slots: Object.fromEntries(slots.map(([part, s]) => [part, { toggle: s.toggle ?? null, swap: s.prop, icon: s.default }])),
   textStyles: lib.textStyles,
   variables: lib.variables,
   frames,
@@ -171,7 +177,7 @@ await figma.loadFontAsync({ family: 'Inter', style: 'Regular' });
 
 const defs = set.componentPropertyDefinitions;
 const propKey = (prefix) => Object.keys(defs).find((k) => k.split('#')[0] === prefix);
-const labelKey = propKey('Label');
+const labelKey = propKey('children');
 // Bind a fill to a variable, with the resolved colour as the paint's own colour: some exports
 // (and node screenshots) show that colour instead of resolving the variable.
 const fill = (node, v) => {
@@ -206,11 +212,11 @@ const instance = (it) => {
   // A label that is its own component (Control Label) has the text property on the nested instance.
   if (!labelKey) {
     const nested = inst.findOne((n) => n.type === 'INSTANCE' && n.name === 'label');
-    const key = nested && Object.keys(nested.componentProperties).find((k) => k.split('#')[0] === 'Label');
+    const key = nested && Object.keys(nested.componentProperties).find((k) => k.split('#')[0] === 'children');
     if (key) nested.setProperties({ [key]: it.label });
   }
   const message = inst.findOne((n) => n.type === 'INSTANCE' && n.name === 'error-message');
-  if (message && it.message) message.setProperties({ [Object.keys(message.componentProperties).find((k) => k.split('#')[0] === 'Label')]: it.message });
+  if (message && it.message) message.setProperties({ [Object.keys(message.componentProperties).find((k) => k.split('#')[0] === 'children')]: it.message });
   else if (message && SPEC.messageToggle) inst.setProperties({ [propKey(SPEC.messageToggle)]: false });
   return inst;
 };

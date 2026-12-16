@@ -15,13 +15,11 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "figma": "Size";
       readonly "description": "Size of the label, the radioes and the gaps: the radioes take it from the group.";
     };
     readonly "orientation": {
       readonly "values": readonly ["vertical", "horizontal"];
       readonly "default": "vertical";
-      readonly "figma": "Orientation";
       readonly "description": "Vertical (a list, the default) or Horizontal (a row, only for two or three short options).";
       readonly "args": {
         readonly "vertical": {
@@ -32,10 +30,9 @@ declare const contract: {
         };
       };
     };
-    readonly "invalid": {
+    readonly "isInvalid": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "figma": "Invalid";
       readonly "description": "Shows the error message instead of the helper text, and the error border on every option.";
       readonly "args": {
         readonly "false": {
@@ -46,10 +43,9 @@ declare const contract: {
         };
       };
     };
-    readonly "required": {
+    readonly "isRequired": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "figma": "Required";
       readonly "description": "An option must be chosen: an asterisk after the group label, and a required check on submit.";
       readonly "args": {
         readonly "false": {

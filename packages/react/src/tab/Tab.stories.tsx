@@ -5,7 +5,7 @@ import contract from './Tab.contract.json';
 import { Tabs, TabList } from '../tabs/Tabs.tsx';
 import { iconSlotArgs } from '../_stories/icon-slots.ts';
 
-const { size, appearance, selected } = contract.props;
+const { size, appearance, isSelected: selected } = contract.props;
 
 // "Show icon" + "Icon" (which icon) from the contract's iconSlots.
 const slots = iconSlotArgs(contract);
@@ -34,30 +34,26 @@ const meta = {
     isDisabled: false,
   },
   argTypes: {
-    children: { name: 'Label', control: 'text', description: 'The label. Prop: `children`.', table: { type: { summary: 'ReactNode' } } },
+    children: { control: 'text', description: 'The label. Prop: `children`.', table: { type: { summary: 'ReactNode' } } },
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\` (on Tabs).`,
       table: { type: { summary: union(size.values) }, defaultValue: { summary: size.default } },
     },
     appearance: {
-      name: appearance.figma,
       control: 'radio',
       options: appearance.values,
       description: `${appearance.description} Prop: \`appearance\` (on Tabs).`,
       table: { type: { summary: union(appearance.values) }, defaultValue: { summary: appearance.default } },
     },
     isSelected: {
-      name: selected.figma,
       control: 'boolean',
       description: `${selected.description} Props: \`selectedKey\` / \`defaultSelectedKey\` on Tabs.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     ...slots.argTypes,
     isDisabled: {
-      name: 'Disabled',
       control: 'boolean',
       description: 'Uses the shared disabled colours; the tab can’t be selected. Prop: `isDisabled`.',
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
@@ -68,7 +64,7 @@ const meta = {
     tokenInspector: { selector: '[data-part="item"]' },
     contract,
     contractDocs: { selector: '[data-part="item"]', anatomy: { isSelected: true, ...slots.allOn } },
-    controls: { include: ['Label', size.figma, appearance.figma, selected.figma, ...slots.include, 'Disabled'] },
+    controls: { include: ['children', 'size', 'appearance', 'isSelected', ...slots.include, 'isDisabled'] },
   },
   // A Tab lives in a TabList inside Tabs. Selected selects it; otherwise a neighbour is selected.
   render: (args) => {

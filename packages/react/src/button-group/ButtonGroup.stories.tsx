@@ -5,7 +5,7 @@ import contract from './ButtonGroup.contract.json';
 import { Button } from '../button/Button.tsx';
 import { IconButton } from '../icon-button/IconButton.tsx';
 
-const { size, appearance, variant, attached, orientation } = contract.props;
+const { size, appearance, variant, isAttached: attached, orientation } = contract.props;
 
 type ButtonGroupStoryArgs = ComponentProps<typeof ButtonGroup>;
 
@@ -20,8 +20,7 @@ const buttons = (
   </>
 );
 
-const radio = (name: string, p: { figma: string; values: readonly string[]; default: string; description: string }) => ({
-  name: p.figma,
+const radio = (name: string, p: { values: readonly string[]; default: string; description: string }) => ({
   control: 'radio' as const,
   options: p.values,
   description: `${p.description} Prop: \`${name}\`.`,
@@ -46,7 +45,6 @@ const meta = {
     appearance: radio('appearance', appearance),
     variant: radio('variant', variant),
     isAttached: {
-      name: attached.figma,
       control: 'boolean',
       description: `${attached.description} Prop: \`isAttached\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
@@ -62,7 +60,7 @@ const meta = {
     tokenInspector: { selector: 'div[data-part="container"][role="group"]' },
     contract,
     contractDocs: { selector: 'div[data-part="container"][role="group"]', anatomy: {} },
-    controls: { include: [size.figma, appearance.figma, variant.figma, attached.figma, orientation.figma] },
+    controls: { include: ['size', 'appearance', 'variant', 'isAttached', 'orientation'] },
   },
   render: (args) => <ButtonGroup {...args}>{buttons}</ButtonGroup>,
 } satisfies Meta<ButtonGroupStoryArgs>;

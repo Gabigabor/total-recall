@@ -26,14 +26,16 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   zeroheight and Storybook show the status; a deprecated page also shows the reason, the
   replacement and the removal.
 - **Props** use Total Recall's names where they fit: `appearance` (filled, outlined, text), `variant`
-  (primary, neutral, destructive, inverse), `size` (small, medium, large). `figma` is the Figma
-  property name (Appearance, Variant, Size) and becomes the Storybook control name.
-  `description` is one sentence; write sizes as rem with px: `Small 1.5rem (24px)`.
+  (primary, neutral, destructive, inverse), `size` (small, medium, large). `description` is one sentence; write sizes as rem with px: `Small 1.5rem (24px)`.
 - **States**: `default` first **(checked)**, then hovered, pressed, focused, disabled. States come
   from React Aria, not from props, except disabled (`isDisabled`).
-  In Figma, disabled is a boolean property named **Disabled**, like its Storybook control, because it is a prop in
-  code (`isDisabled`); **State** holds the rest. Figma property names follow the prop without its `is`: `isInvalid` →
-  Invalid, `isRequired` → Required, `isDisabled` → Disabled.
+- **One name everywhere**: a property is called exactly what the code calls it, in the contract, in Storybook and in
+  Figma, and so are its values: `isInvalid`, `isDisabled`, `leadingIcon`, `size=medium` **(checked)**. A component's
+  own text is `children` in Figma too, and so is a slot that takes its items. Two exceptions, because the code has
+  no prop for them: Figma's `State` property (Default, Hovered, Pressed, Focused) and the `show…` booleans that show
+  an optional part, always show + the prop (`showLeadingIcon`, `showLabel`). Ask before making any other.
+  A contract key that stands for several props at once lists them in `args`, and Figma and Storybook show those:
+  a checkbox's `checked` is `isSelected` and `isIndeterminate`.
 - **Anatomy**: every layer the Figma component will have, including `state-overlay` and
   `focus-ring`. Each one is a real element marked `data-part="<name>"` in `<Name>.tsx`
   **(checked)**; the root is `container`.
@@ -77,7 +79,7 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   mark and ring; a field stacks label, field and helper text), describe it in `layout`, keyed by
   each part that holds others: `children` (in order), `direction` (`horizontal`, `vertical`,
   `stack`), `align`, `justify` (literal, `"{prop}"` or a map from one prop, like a switch track's
-  `justify` from `selected`) and `width` (`hug`, `fill`). `slot: "Options"` makes a part a Figma slot with that name: for a part that
+  `justify` from `selected`) and `width` (`hug`, `fill`). `slot: "children"` makes a part a Figma slot named after the prop: for a part that
   takes any number of the same component (a group’s checkboxes), so designers add, remove and reorder them;
   it starts with that component’s `count` instances. Parts no entry lists are children of
   `container`, in anatomy order, so a one-row component needs no `layout` **(checked: parts exist,
@@ -89,9 +91,8 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   (`{"mark": {"checked": {"checked": "check", "indeterminate": "remove", "unchecked": "check"}}}`)
   **(checked)**.
 - **Icon slots**: an icon the user can swap (an instance swap in Figma) is listed under
-  `iconSlots`, keyed by its part: `prop` (e.g. `leadingIcon`), `figma` (the instance-swap
-  property, e.g. **Leading icon**), `toggle` for optional slots (the boolean, e.g. **Show
-  leading icon**), `default` (an icon name) and `description`. The prop's type is `IconSlot`
+  `iconSlots`, keyed by its part: `prop` (e.g. `leadingIcon`, also the instance-swap
+  property in Figma), `toggle` for optional slots (the boolean, `showLeadingIcon`), `default` (an icon name) and `description`. The prop's type is `IconSlot`
   from `@total-recall/icons`: an icon name, or a React element as an escape hatch; render it with
   `renderIconSlot()`. The default must exist, the prop must be in `<Name>.tsx`, and a part is
   either fixed (`icons`) or swappable (`iconSlots`), not both **(checked)**. Swappable: icons
@@ -202,8 +203,9 @@ Lay the file out like `Button.stories.tsx`:
   - `tags: ['autodocs']`: the Docs page is the component's main page.
   - `args`: the contract defaults (`appearance.default` …), the label, and every optional part
     (icons) and `isDisabled` switched off.
-  - `argTypes` and `parameters.controls.include`, in this order: **Label**, the contract props
-    by their Figma names, the icon slots (**Show leading icon**, **Leading icon**, …), **Disabled**.
+  - `argTypes` and `parameters.controls.include`, in this order: the text (`children`, `label`…), the
+    contract props, the icon slots (`showLeadingIcon`, `leadingIcon`, …), `isDisabled`. Controls have no `name`:
+    Storybook shows the prop's own **(checked)**.
     Each description is the contract's description followed by ``Prop: `name`.``; each
     `table` gives the type union and the default.
   - `parameters.tokenInspector.selector`: the component root, e.g. `button[data-appearance]`, the

@@ -32,12 +32,14 @@ export interface Deprecation {
   removal: string;
 }
 
-/** One variant property, e.g. appearance: filled | outlined | text. */
+/**
+ * One variant property, e.g. appearance: filled | outlined | text. Its key is the component prop, and
+ * Figma and Storybook use that exact name and these values. Only a key that stands for several props
+ * at once (a checkbox's `checked`) differs: `args` then names them, and those are the properties.
+ */
 export interface VariantProp {
   values: readonly string[];
   default: string;
-  /** Figma component property name, e.g. "Appearance". */
-  figma: string;
   description?: string;
   /**
    * For props that are React Aria booleans in code: the component props each value stands for,
@@ -81,9 +83,7 @@ export interface ContractRule {
 export interface IconSlotSpec {
   /** The component prop that takes the icon, e.g. 'leadingIcon'. */
   prop: string;
-  /** Figma instance-swap property name; also the Storybook control name. */
-  figma: string;
-  /** Optional slots only: the Figma boolean (and Storybook control) that shows the icon. */
+  /** Optional slots only: the Figma boolean (and Storybook switch) that shows the icon: show + the prop, showLeadingIcon. */
   toggle?: string;
   /** The icon shown by default, a name from packages/icons/icons.json. */
   default: string;
@@ -108,7 +108,7 @@ export interface ComponentRef {
   count?: number;
   /** Shown only in these combinations (like a token binding's when), e.g. an error message only when invalid. */
   when?: Readonly<Record<string, readonly string[]>>;
-  /** The Figma property (a boolean, on by default) that hides the part: an optional one, or one a parent shows instead. */
+  /** The Figma boolean (on by default) that hides the part, an optional one or one a parent shows instead: show + the prop, showErrorMessage. */
   toggle?: string;
   /** Parts of the nested component switched off here, each by its own `toggle`, e.g. a checkbox's error message in a group. */
   hide?: readonly string[];
@@ -143,7 +143,8 @@ export interface LayoutNode {
   /** hug (default) or fill: fills its parent along the parent's main axis. */
   width?: 'hug' | 'fill';
   /**
-   * The Figma slot property of a part that takes any number of the same component (a group's options):
+   * The Figma slot property of a part that takes any number of the same component (a group's options),
+   * named after the prop that takes them, `children`:
    * designers add, remove and reorder them there. It starts with the component's `count` instances.
    */
   slot?: string;
@@ -196,7 +197,7 @@ export interface Contract {
   };
   figma: {
     componentSet: string;
-    /** The property for hovered, pressed, focused…. The disabled state is a boolean of its own, Disabled (isDisabled in code). */
+    /** The property for hovered, pressed, focused…. The disabled state is a boolean of its own, isDisabled, as in code. */
     stateProperty: string;
     /** Combinations that keep the Light Colors mode in both themes (Total Recall: inverse). */
     lockLightMode?: Readonly<Record<string, readonly string[]>>;
