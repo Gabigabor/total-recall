@@ -4,6 +4,14 @@ What changed in Total Recall, newest first. Each release lists what’s new for 
 
 Every change in the code is in the [repository’s pull requests](https://github.com/Gabigabor/total-recall/pulls?q=is%3Apr+is%3Amerged).
 
+## 16 December 2026: Checkbox Group, and one name everywhere
+
+A new component, and the same property names in every tool.
+
+- **[Checkbox Group](https://total-recall.zeroheight.com/styleguide/s/121484/p/406bd7):** several checkboxes under one title, with one helper text and one error message for all of them.
+- **One name everywhere:** properties and their values have the same names in Figma, in Storybook and in code, such as isDisabled and medium. Designs that use the library keep their settings; only the names change.
+- **[Checkbox](https://total-recall.zeroheight.com/styleguide/s/121484/p/2078c9):** shows its own error message, with an icon, so an error never depends on colour alone.
+
 ## 15 December 2026: Tokens, Icons, Layout and Checkbox
 
 Three new pages in the Style group, and a new component.
