@@ -20,7 +20,7 @@ Designers, product owners and stakeholders: what each component is for, when to 
 
 ## What’s here today
 
-- **Components:** [Button](https://total-recall.zeroheight.com/styleguide/s/121484/p/50619a), [Icon Button](https://total-recall.zeroheight.com/styleguide/s/121484/p/802298) and [Checkbox](https://total-recall.zeroheight.com/styleguide/s/121484/p/2078c9). More follow as their documentation is written and reviewed.
+- **Components:** [Button](https://total-recall.zeroheight.com/styleguide/s/121484/p/50619a), [Icon Button](https://total-recall.zeroheight.com/styleguide/s/121484/p/802298), [Checkbox](https://total-recall.zeroheight.com/styleguide/s/121484/p/2078c9) and [Checkbox Group](https://total-recall.zeroheight.com/styleguide/s/121484/p/406bd7). More follow as their documentation is written and reviewed.
 - Each page shows the component’s status. **Beta** means ready to use, while its options can still change.
 - [Storybook](https://gabigabor.github.io/total-recall/) shows every component live, in light and dark mode.
 

@@ -10,7 +10,8 @@
   "pages": {
     "Button": 9297874,
     "IconButton": 9297982,
-    "Checkbox": 9306022
+    "Checkbox": 9306022,
+    "CheckboxGroup": 9309182
   },
   "sitePages": {
     "introduction": 5901224,
