@@ -381,7 +381,12 @@
               },
               "toggle": {
                 "type": "string",
-                "description": "The Figma property (a boolean, on by default) that hides the part, for where a parent shows it instead, e.g. \"Show error message\" on a checkbox in a group."
+                "description": "The Figma property (a boolean, on by default) that hides the part: an optional one, or one a parent shows instead, e.g. \"Show error message\" on a checkbox in a group."
+              },
+              "hide": {
+                "type": "array",
+                "description": "Parts of the nested component switched off here, each by its own toggle, e.g. a checkbox's error-message in a group.",
+                "items": { "type": "string" }
               },
               "content": {
                 "type": "object",

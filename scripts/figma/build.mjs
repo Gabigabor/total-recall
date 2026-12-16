@@ -222,7 +222,7 @@ build.forEach((c, i) => {
     text: c.figma?.text ?? {},
     iconFor: c.figma?.icons ?? {},
     overlays: Object.entries(c.components ?? {}).filter(([, r]) => refOf(r).overlay).map(([part]) => part),
-    nested: Object.fromEntries(nestedRefs(c).map(([part, r]) => [part, { ...nestedInfo(contracts.get(r.component)), set: r.props ?? {}, corners: r.corners ?? null, count: r.count ?? 1, when: r.when ?? null, toggle: r.toggle ?? null }])),
+    nested: Object.fromEntries(nestedRefs(c).map(([part, r]) => [part, { ...nestedInfo(contracts.get(r.component)), set: r.props ?? {}, corners: r.corners ?? null, count: r.count ?? 1, when: r.when ?? null, toggle: r.toggle ?? null, hide: (r.hide ?? []).map((p) => contracts.get(r.component).components[p].toggle) }])),
   };
   files.push(emit(`03-component-${i + 1}-${c.name}.js`, 'component.js', data));
 });

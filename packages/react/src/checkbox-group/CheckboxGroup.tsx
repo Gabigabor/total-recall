@@ -8,9 +8,11 @@ import styles from './CheckboxGroup.module.css';
 
 export type CheckboxGroupSize = PropValue<typeof contract, 'size'>;
 
-/** The group's size, read by the Checkboxes inside it. */
-export const CheckboxGroupContext = createContext<{ size: CheckboxGroupSize } | null>(null);
+/** What a group gives the Checkboxes inside it: the size and the "item" part name. */
+export const CheckboxGroupContext = createContext<{ size: CheckboxGroupSize; itemProps?: { 'data-part': string } } | null>(null);
 export const useCheckboxGroupContext = () => useContext(CheckboxGroupContext);
+
+const ITEM_PART = { 'data-part': 'item' } as const;
 
 interface CheckboxGroupBaseProps extends Omit<AriaCheckboxGroupProps, 'className' | 'style' | 'children' | 'isInvalid'> {
   /** Size of the label, the Checkboxes and the gaps. */
@@ -55,7 +57,7 @@ export function CheckboxGroup({
       data-part="container"
     >
       {({ isInvalid, isDisabled }) => (
-        <CheckboxGroupContext.Provider value={{ size }}>
+        <CheckboxGroupContext.Provider value={{ size, itemProps: ITEM_PART }}>
           {label != null && label !== '' && (
             <FormLabel size={size} isDisabled={isDisabled} isRequired={rest.isRequired} data-part="label">
               {label}

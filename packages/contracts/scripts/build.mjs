@@ -32,7 +32,7 @@
 //      and direction / align / justify resolve to an allowed value for every combination;
 //      figma.text names anatomy parts; figma.icons picks one of the part's icons for every
 //      combination; a "components" count is a whole number of at least 1, and the prop its "content"
-//      names is in <Name>.tsx.
+//      names is in <Name>.tsx; every part it "hide"s has a "toggle" in the nested contract.
 //
 // It also writes <Name>.contract.d.json.ts: the contract's exact literal types, so that
 // `import contract from './Button.contract.json'` gives 'filled' | 'outlined' | 'text'
@@ -428,9 +428,11 @@ for (const c of out) {
     const where = `${c.source}: components.${part}`;
     if (!nested) { problems.push(`${where} names ${component}, which has no contract`); continue; }
     if (typeof ref === 'string') continue;
-    for (const k of Object.keys(ref)) if (!['component', 'props', 'corners', 'overlay', 'count', 'when', 'toggle', 'content'].includes(k)) problems.push(`${where}: unknown key "${k}"`);
+    for (const k of Object.keys(ref)) if (!['component', 'props', 'corners', 'overlay', 'count', 'when', 'toggle', 'content', 'hide'].includes(k)) problems.push(`${where}: unknown key "${k}"`);
     if (ref.toggle !== undefined && (typeof ref.toggle !== 'string' || !ref.toggle)) problems.push(`${where}.toggle needs a Figma property name`);
     if (ref.toggle && Object.values(c.props).some((d) => d.figma === ref.toggle)) problems.push(`${where}.toggle: Figma name "${ref.toggle}" is already used`);
+    if (ref.hide !== undefined && !Array.isArray(ref.hide)) problems.push(`${where}.hide must be a list of ${component} parts`);
+    else for (const p of ref.hide ?? []) if (!nested.components?.[p]?.toggle) problems.push(`${where}.hide: ${component}'s "${p}" has no toggle`);
     if (ref.content !== undefined) {
       for (const key of ['prop', 'default', 'description']) if (typeof ref.content[key] !== 'string' || !ref.content[key]) problems.push(`${where}.content needs "${key}"`);
       for (const key of Object.keys(ref.content)) if (!['prop', 'default', 'description'].includes(key)) problems.push(`${where}.content: unknown field "${key}"`);

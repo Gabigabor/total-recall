@@ -228,7 +228,8 @@ for (const row of rows) {
               const key = propKey(nset, figmaName);
               if (key) props[key] = iconComp(nestedValue(n.set[prop], combo)).id;
             }
-            if (Object.keys(props).length) inst.setProperties(props);
+            if (n.hide.length) for (const name of n.hide) { const key = propKey(nset, name); if (!key) throw new Error(`${n.componentSet} has no "${name}" property yet: run its 03 script first`); props[key] = false; }
+      if (Object.keys(props).length) inst.setProperties(props);
             // Joined to a neighbour: only the start (or end) corners stay rounded, as in code.
             const square = n.corners === 'start' ? ['topRightRadius', 'bottomRightRadius'] : n.corners === 'end' ? ['topLeftRadius', 'bottomLeftRadius'] : [];
             for (const r of square) { inst.setBoundVariable(r, null); inst[r] = 0; }

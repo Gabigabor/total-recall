@@ -6,18 +6,16 @@ import { Checkbox } from '../checkbox/Checkbox.tsx';
 
 const { size, orientation, invalid } = contract.props;
 
-type CheckboxGroupStoryArgs = ComponentProps<typeof CheckboxGroup>;
+const { label, description, 'error-message': message } = contract.components;
+
+/** Story args: the component props, plus the example options and the checked ones, as comma-separated names. */
+type CheckboxGroupStoryArgs = ComponentProps<typeof CheckboxGroup> & { options?: string; checked?: string };
 
 const union = (values: readonly string[]) => values.map((v) => `'${v}'`).join(' | ');
 
-/** The example options. */
-const options = (
-  <>
-    <Checkbox value="email">Email</Checkbox>
-    <Checkbox value="sms">Text message</Checkbox>
-    <Checkbox value="push">Push notification</Checkbox>
-  </>
-);
+const names = (list = '') => list.split(',').map((n) => n.trim()).filter(Boolean);
+const OPTIONS = 'Email, Text message, Push notification';
+const items = (list = OPTIONS) => names(list).map((n) => <Checkbox key={n} value={n}>{n}</Checkbox>);
 
 const meta = {
   // Storybook needs a string literal here; pnpm contracts checks it equals contract.storybook.title.
@@ -32,24 +30,26 @@ const meta = {
     orientation: orientation.default,
     isInvalid: false,
     isRequired: false, isDisabled: false,
+    options: OPTIONS,
+    checked: 'Email',
   },
   argTypes: {
     label: {
       name: 'Label',
       control: 'text',
-      description: 'Visible label above the options. Without one, give the group an aria-label. Prop: `label`.',
+      description: `${label.content.description} Prop: \`${label.content.prop}\`.`,
       table: { type: { summary: 'ReactNode' } },
     },
     description: {
       name: 'Description',
       control: 'text',
-      description: 'Helper text under the options; replaced by the error message while invalid. Prop: `description`.',
+      description: `${description.content.description} Prop: \`${description.content.prop}\`.`,
       table: { type: { summary: 'ReactNode' } },
     },
     errorMessage: {
       name: 'Error message',
       control: 'text',
-      description: 'Shown while the group is invalid: say how to fix it. Prop: `errorMessage`.',
+      description: `${message.content.description} Prop: \`${message.content.prop}\`.`,
       table: { type: { summary: 'ReactNode | (validation) => ReactNode' } },
     },
     size: {
@@ -96,9 +96,9 @@ const meta = {
     contractDocs: { selector: 'div[data-part="container"][role="group"]', anatomy: {} },
     controls: { include: ['Label', 'Description', 'Error message', size.figma, orientation.figma, invalid.figma, contract.props.required.figma, 'Disabled'] },
   },
-  render: (args) => (
-    <CheckboxGroup {...args} defaultValue={['email']}>
-      {options}
+  render: ({ options, checked, ...args }) => (
+    <CheckboxGroup {...args} defaultValue={names(checked)}>
+      {items(options)}
     </CheckboxGroup>
   ),
 } satisfies Meta<CheckboxGroupStoryArgs>;
@@ -116,14 +116,7 @@ export const Vertical: Story = {};
 export const Horizontal: Story = { args: { orientation: 'horizontal' } };
 
 /** The error message replaces the helper text, and every option shows the error colour. */
-export const Invalid: Story = {
-  args: { isInvalid: true },
-  render: (args) => (
-    <CheckboxGroup {...args} defaultValue={[]}>
-      {options}
-    </CheckboxGroup>
-  ),
-};
+export const Invalid: Story = { args: { isInvalid: true, checked: '' } };
 
 /** Every Size × Orientation, plus invalid and disabled, like the Figma component set. */
 export const AllVariants: Story = {
@@ -134,15 +127,15 @@ export const AllVariants: Story = {
       {size.values.map((s) => (
         <div key={s} style={{ display: 'flex', gap: 48, alignItems: 'flex-start', flexWrap: 'wrap' }}>
           {orientation.values.map((o) => (
-            <CheckboxGroup key={o} label="Notifications" description="Choose how we let you know about your orders." size={s} orientation={o} defaultValue={['email']}>
-              {options}
+            <CheckboxGroup key={o} label="Notifications" description="Choose how we let you know about your orders." size={s} orientation={o} defaultValue={['Email']}>
+              {items()}
             </CheckboxGroup>
           ))}
           <CheckboxGroup label="Notifications" errorMessage="Choose at least one way to be notified." size={s} isInvalid defaultValue={[]}>
-            {options}
+            {items()}
           </CheckboxGroup>
-          <CheckboxGroup label="Notifications" size={s} isDisabled defaultValue={['email']}>
-            {options}
+          <CheckboxGroup label="Notifications" size={s} isDisabled defaultValue={['Email']}>
+            {items()}
           </CheckboxGroup>
         </div>
       ))}

@@ -275,12 +275,14 @@ const propTable = [['Prop', 'Values', 'Default', 'Description']];
 if ((c.a11y?.requires ?? []).some((x) => x.startsWith('aria-label'))) {
   propTable.push(['<code>aria-label</code>', 'Text', 'required', `${md(c.a11y.requires.find((x) => x.startsWith('aria-label')).replace(/^aria-label:\s*/, ''))}.`.replace(/^./, (ch) => ch.toUpperCase())]);
 }
-// A part that shows a prop's text (an error message): its row follows the prop it depends on, else the last one.
+// A part that shows a prop's text (an error message): its row follows the prop it depends on; one that
+// is always there (a label) comes first.
 const contentRows = Object.values(c.components ?? {}).filter((r) => r.content).map((r) => ({
-  after: Object.keys(r.when ?? {}).at(-1) ?? Object.keys(c.props ?? {}).at(-1),
+  after: Object.keys(r.when ?? {}).at(-1) ?? null,
   row: [`<code>${esc(r.content.prop)}</code>`, 'Text', md(r.content.default), md(r.content.description)],
 }));
 const addContent = (prop) => propTable.push(...contentRows.filter((r) => r.after === prop).map((r) => r.row));
+addContent(null);
 for (const [prop, def] of Object.entries(c.props ?? {})) {
   if (def.args) {
     for (const key of codeProps(def)) {

@@ -5,11 +5,70 @@ declare const contract: {
   readonly "status": "beta";
   readonly "description": "A labelled set of checkboxes: the user picks any number of options. Holds Checkbox items, the Form Label and the Form Helper Text (hint or error message).";
   readonly "category": "inputs";
-  readonly "anatomy": readonly ["container", "label", "items", "description", "error-message"];
+  readonly "anatomy": readonly ["container", "label", "items", "item", "description", "error-message"];
   readonly "components": {
-    readonly "label": "FormLabel";
-    readonly "description": "FormHelperText";
-    readonly "error-message": "FormHelperText";
+    readonly "label": {
+      readonly "component": "FormLabel";
+      readonly "props": {
+        readonly "size": "{size}";
+        readonly "required": "{required}";
+      };
+      readonly "content": {
+        readonly "prop": "label";
+        readonly "default": "none";
+        readonly "description": "The group’s title, above the options. Without one, give the group an aria-label.";
+      };
+    };
+    readonly "item": {
+      readonly "component": "Checkbox";
+      readonly "props": {
+        readonly "size": "{size}";
+        readonly "invalid": "{invalid}";
+      };
+      readonly "count": 3;
+      readonly "hide": readonly ["error-message"];
+    };
+    readonly "description": {
+      readonly "component": "FormHelperText";
+      readonly "props": {
+        readonly "invalid": "false";
+      };
+      readonly "when": {
+        readonly "invalid": readonly ["false"];
+      };
+      readonly "toggle": "Show description";
+      readonly "content": {
+        readonly "prop": "description";
+        readonly "default": "none";
+        readonly "description": "Helper text under the options; the error message replaces it while the group is invalid.";
+      };
+    };
+    readonly "error-message": {
+      readonly "component": "FormHelperText";
+      readonly "props": {
+        readonly "invalid": "true";
+      };
+      readonly "when": {
+        readonly "invalid": readonly ["true"];
+      };
+      readonly "content": {
+        readonly "prop": "errorMessage";
+        readonly "default": "required with `isInvalid`";
+        readonly "description": "What is wrong and how to fix it, e.g. “Choose at least one way to be notified.” Shown once, under the options, with the error icon while the group is invalid. Without it, `isRequired` and `validate` show their own messages.";
+      };
+    };
+  };
+  readonly "layout": {
+    readonly "container": {
+      readonly "direction": "vertical";
+      readonly "align": "start";
+      readonly "children": readonly ["label", "items", "description", "error-message"];
+    };
+    readonly "items": {
+      readonly "direction": "{orientation}";
+      readonly "align": "start";
+      readonly "children": readonly ["item"];
+    };
   };
   readonly "props": {
     readonly "size": {
@@ -84,14 +143,27 @@ declare const contract: {
       }];
     }, {
       readonly "text": "Say in the helper text if at least one option is required.";
+      readonly "example": readonly [{
+        readonly "label": "Notifications";
+        readonly "description": "Choose at least one.";
+        readonly "required": "true";
+        readonly "checked": "";
+      }];
     }];
     readonly "dont": readonly [{
       readonly "text": "Don’t use it when only one option may be chosen; use a radio group.";
+      readonly "example": readonly [{
+        readonly "label": "Delivery";
+        readonly "description": "Choose one.";
+        readonly "options": "Standard, Express, Pick-up point";
+        readonly "checked": "Standard";
+      }];
     }, {
       readonly "text": "Don’t lay out more than three options horizontally.";
       readonly "example": readonly [{
         readonly "label": "Notifications";
         readonly "orientation": "horizontal";
+        readonly "options": "Email, Text message, Push notification, Phone call, Post";
       }];
     }];
   };
