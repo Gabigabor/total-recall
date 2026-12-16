@@ -10,17 +10,17 @@ declare const contract: {
     readonly "variant": {
       readonly "values": readonly ["neutral", "info", "success", "warning", "error"];
       readonly "default": "neutral";
-      readonly "description": "Colour role: Neutral for plain counts and labels; Info, Success, Warning and Error when the badge reports a status.";
+      readonly "description": "Colour role: neutral for plain counts and labels; info, success, warning and error when the badge reports a status.";
     };
     readonly "type": {
       readonly "values": readonly ["label", "count", "dot"];
       readonly "default": "label";
-      readonly "description": "Label: a word or two. Count: a number, shown as max+ above max (99+ by default). Dot: no text, give it an aria-label.";
+      readonly "description": "label: a word or two. count: a number, shown as max+ above max (99+ by default). dot: no text, give it an aria-label.";
     };
     readonly "size": {
       readonly "values": readonly ["small", "medium"];
       readonly "default": "medium";
-      readonly "description": "Height: Small 1rem (16px), Medium 1.25rem (20px). A dot is always 0.5rem (8px).";
+      readonly "description": "Height: small 1rem (16px), medium 1.25rem (20px). A dot is always 0.5rem (8px).";
     };
   };
   readonly "states": readonly ["default"];

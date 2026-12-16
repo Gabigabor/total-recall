@@ -14,7 +14,7 @@
         "horizontal"
       ],
       "default": "vertical",
-      "description": "Vertical: one item under the other. Horizontal: side by side (they wrap with wrap)."
+      "description": "vertical: one item under the other. horizontal: side by side (they wrap with wrap)."
     },
     "gap": {
       "values": [

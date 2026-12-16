@@ -3,7 +3,7 @@
 declare const contract: {
   readonly "name": "SideSheet";
   readonly "status": "beta";
-  readonly "description": "A panel that slides in from the side of the screen for a focused task or extra detail, without leaving the page: a title, a close button, the content and a footer for actions. Modal (with a backdrop, the page can’t be used) or not.";
+  readonly "description": "A panel that slides in from the side of the screen for a focused task or extra detail, without leaving the page: a title, a close button, the content and a footer for actions. With isModal a backdrop covers the page, which can’t be used until it closes.";
   readonly "category": "containers";
   readonly "anatomy": readonly ["scrim", "container", "header", "title", "close", "content", "footer"];
   readonly "components": {
@@ -20,12 +20,12 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "description": "Width: Small 20rem (320px), Medium 24rem (384px), Large 30rem (480px); never wider than the screen.";
+      readonly "description": "Width: small 20rem (320px), medium 24rem (384px), large 30rem (480px); never wider than the screen.";
     };
     readonly "side": {
       readonly "values": readonly ["end", "start"];
       readonly "default": "end";
-      readonly "description": "End (right in left-to-right languages, the default) or Start.";
+      readonly "description": "end (right in left-to-right languages, the default) or start.";
       readonly "args": {
         readonly "end": {
           readonly "side": "end";
@@ -38,7 +38,7 @@ declare const contract: {
     readonly "isModal": {
       readonly "values": readonly ["true", "false"];
       readonly "default": "true";
-      readonly "description": "Modal: a backdrop covers the page, which can’t be used until the sheet closes. Non-modal: the page stays usable.";
+      readonly "description": "true: a backdrop covers the page, which can’t be used until the sheet closes. false: the page stays usable.";
       readonly "args": {
         readonly "true": {
           readonly "isModal": true;

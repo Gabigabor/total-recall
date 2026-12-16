@@ -12,7 +12,7 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "description": "Header at least Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px) high; padding Small 0.75rem (12px), Medium 1rem (16px), Large 1.5rem (24px). Set on the Accordion."
+      "description": "Header at least small 1.5rem (24px), medium 2rem (32px), large 2.75rem (44px) high; padding small 0.75rem (12px), medium 1rem (16px), large 1.5rem (24px). Set on the Accordion."
     },
     "isExpanded": {
       "values": ["false", "true"],

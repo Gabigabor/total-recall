@@ -81,7 +81,7 @@ declare const contract: {
     readonly "orientation": {
       readonly "values": readonly ["vertical", "horizontal"];
       readonly "default": "vertical";
-      readonly "description": "Vertical (a list, the default) or Horizontal (a row, only for two or three short options).";
+      readonly "description": "vertical (a list, the default) or horizontal (a row, only for two or three short options).";
       readonly "args": {
         readonly "vertical": {
           readonly "orientation": "vertical";

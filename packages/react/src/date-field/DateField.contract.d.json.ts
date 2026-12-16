@@ -3,7 +3,7 @@
 declare const contract: {
   readonly "name": "DateField";
   readonly "status": "beta";
-  readonly "description": "A date typed in parts: day, month and year are separate segments, edited by typing or with the Up and Down arrow keys. The order, separators and placeholder follow the locale. With label, helper text, error message and Required, like a Text Field. Date Picker adds a calendar to it.";
+  readonly "description": "A date typed in parts: day, month and year are separate segments, edited by typing or with the Up and Down arrow keys. The order, separators and placeholder follow the locale. With label, helper text, error message and isRequired, like a Text Field. Date Picker adds a calendar to it.";
   readonly "category": "inputs";
   readonly "anatomy": readonly ["container", "label", "field", "segment", "description", "error-message", "state-overlay", "focus-ring"];
   readonly "components": {
@@ -47,7 +47,7 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "description": "Field height: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px).";
+      readonly "description": "Field height: small 1.5rem (24px), medium 2rem (32px), large 2.75rem (44px).";
     };
     readonly "isInvalid": {
       readonly "values": readonly ["false", "true"];

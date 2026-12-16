@@ -10,7 +10,7 @@ declare const contract: {
     readonly "direction": {
       readonly "values": readonly ["vertical", "horizontal"];
       readonly "default": "vertical";
-      readonly "description": "Vertical: one item under the other. Horizontal: side by side (they wrap with wrap).";
+      readonly "description": "vertical: one item under the other. horizontal: side by side (they wrap with wrap).";
     };
     readonly "gap": {
       readonly "values": readonly ["none", "2xs", "xs", "sm", "md", "lg", "xl"];

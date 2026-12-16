@@ -2,7 +2,7 @@
   "$schema": "../../../contracts/contract.schema.json",
   "name": "ToggleButtonGroup",
   "status": "beta",
-  "description": "A set of Toggle Buttons for one choice (single, like a segmented control) or several (multiple, like text formats). Attached by default.",
+  "description": "A set of Toggle Buttons for one choice (single, like a segmented control) or several (multiple, like text formats). The buttons touch by default (isAttached).",
   "category": "inputs",
   "anatomy": ["container", "item"],
   "components": {
@@ -22,7 +22,7 @@
     "isAttached": {
       "values": ["false", "true"],
       "default": "true",
-      "description": "Attached: the buttons touch and share their borders, with rounded corners only at the ends. Spaced: the group gap between them.",
+      "description": "true: the buttons touch and share their borders, with rounded corners only at the ends. false: the group gap between them.",
       "args": {
         "false": {
           "isAttached": false
@@ -48,7 +48,7 @@
     "selectionMode": {
       "values": ["single", "multiple"],
       "default": "single",
-      "description": "Single: one button is on at a time (a segmented choice). Multiple: any combination.",
+      "description": "single: one button is on at a time (a segmented choice). multiple: any combination.",
       "args": {
         "single": {
           "selectionMode": "single"

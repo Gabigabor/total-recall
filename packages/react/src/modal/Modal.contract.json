@@ -19,12 +19,12 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "description": "Width: Small 20rem (320px), Medium 24rem (384px), Large 30rem (480px); never wider than the screen."
+      "description": "Width: small 20rem (320px), medium 24rem (384px), large 30rem (480px); never wider than the screen."
     },
     "isDismissable": {
       "values": ["true", "false"],
       "default": "true",
-      "description": "Dismissable: the close button, Escape and a click on the backdrop close it. Not dismissable: no close button; only the footer actions close it, for a decision that needs an answer.",
+      "description": "true: the close button, Escape and a click on the backdrop close it. false: no close button; only the footer actions close it, for a decision that needs an answer.",
       "args": {
         "true": {
           "isDismissable": true

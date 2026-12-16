@@ -31,7 +31,7 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "description": "Day size: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px), with the matching text sizes.";
+      readonly "description": "Day size: small 1.5rem (24px), medium 2rem (32px), large 2.75rem (44px), with the matching text sizes.";
     };
   };
   readonly "states": readonly ["default", "hovered", "pressed", "focused", "selected", "today", "unavailable", "disabled"];

@@ -39,6 +39,8 @@ These decide what goes on a component page and how. Change this list first when 
    `scripts/figma/build.mjs --text-styles` from the token file); only its example and do's and
    don'ts are Docs frames (`scripts/figma-docs/typography.mjs`). Fix the source and regenerate. A layout tweak made in
    zeroheight (an embed's height, say) is copied into the generator, so the next run keeps it.
+   Table columns get their width from `scripts/zeroheight/table-widths.mjs`: the first column fits
+   its longest cell, and a name or value never breaks inside the word.
 
 **Audience and language**
 

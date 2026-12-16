@@ -18,12 +18,12 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "description": "Size of every Nav Link (height Small 2rem (32px), Medium 2.5rem (40px), Large 3rem (48px)) and the gap between them."
+      "description": "Size of every Nav Link (height small 2rem (32px), medium 2.5rem (40px), large 3rem (48px)) and the gap between them."
     },
     "appearance": {
       "values": ["underline", "contained"],
       "default": "underline",
-      "description": "How the current link is marked: Underline, a primary line under it; Contained, a tinted background."
+      "description": "How the current link is marked: underline, a primary line under it; contained, a tinted background."
     }
   },
   "states": ["default"],

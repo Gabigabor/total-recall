@@ -23,12 +23,12 @@
     "appearance": {
       "values": ["underline", "contained"],
       "default": "underline",
-      "description": "Underline: a divider along the tab list and a primary line on the selected tab. Contained: no divider; the selected tab gets a tinted background."
+      "description": "underline: a divider along the tab list and a primary line on the selected tab. contained: no divider; the selected tab gets a tinted background."
     },
     "orientation": {
       "values": ["horizontal", "vertical"],
       "default": "horizontal",
-      "description": "Horizontal: the tab list above the panel. Vertical: the tab list beside the panel, at its start."
+      "description": "horizontal: the tab list above the panel. vertical: the tab list beside the panel, at its start."
     }
   },
   "states": ["default", "focused"],

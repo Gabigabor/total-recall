@@ -26,7 +26,8 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   zeroheight and Storybook show the status; a deprecated page also shows the reason, the
   replacement and the removal.
 - **Props** use Total Recall's names where they fit: `appearance` (filled, outlined, text), `variant`
-  (primary, neutral, destructive, inverse), `size` (small, medium, large). `description` is one sentence; write sizes as rem with px: `Small 1.5rem (24px)`.
+  (primary, neutral, destructive, inverse), `size` (small, medium, large). `description` is one sentence; write values as in code and sizes as rem with px:
+  `small 1.5rem (24px)`.
 - **States**: `default` first **(checked)**, then hovered, pressed, focused, disabled. States come
   from React Aria, not from props, except disabled (`isDisabled`).
 - **One name everywhere**: a property is called exactly what the code calls it, in the contract, in Storybook and in

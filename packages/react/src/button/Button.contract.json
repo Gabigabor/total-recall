@@ -23,17 +23,17 @@
     "appearance": {
       "values": ["filled", "outlined", "text"],
       "default": "filled",
-      "description": "Emphasis: Filled (highest), Outlined (medium), Text (lowest)."
+      "description": "Emphasis: filled (highest), outlined (medium), text (lowest)."
     },
     "variant": {
       "values": ["primary", "neutral", "destructive", "inverse"],
       "default": "primary",
-      "description": "Primary for the main action, Neutral for secondary actions, Destructive for actions that delete or can’t be undone, Inverse only on dark backgrounds (surface/inverse)."
+      "description": "primary for the main action, neutral for secondary actions, destructive for actions that delete or can’t be undone, inverse only on dark backgrounds (surface/inverse)."
     },
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "description": "Height: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px)."
+      "description": "Height: small 1.5rem (24px), medium 2rem (32px), large 2.75rem (44px)."
     }
   },
   "states": ["default", "hovered", "pressed", "focused", "disabled"],
@@ -106,7 +106,7 @@
         ]
       },
       {
-        "text": "Use the Disabled option (isDisabled) when an action isn’t available yet.",
+        "text": "Use isDisabled when an action isn’t available yet.",
         "example": [
           {"appearance": "filled", "variant": "primary", "isDisabled": true, "children": "Save"},
           {"appearance": "outlined", "variant": "primary", "isDisabled": true, "children": "Cancel"}
@@ -135,7 +135,7 @@
         ]
       },
       {
-        "text": "Don’t make a button look faded by hand; the Disabled option already does it."
+        "text": "Don’t make a button look faded by hand; isDisabled already does it."
       }
     ]
   },

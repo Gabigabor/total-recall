@@ -32,7 +32,7 @@ declare const contract: {
     readonly "variant": {
       readonly "values": readonly ["neutral", "info", "success", "warning", "error"];
       readonly "default": "info";
-      readonly "description": "What kind of message it is, with a matching icon: Neutral and Info (information), Success (it worked), Warning (check before going on), Error (it didn’t work; say how to fix it).";
+      readonly "description": "What kind of message it is, with a matching icon: neutral and info (information), success (it worked), warning (check before going on), error (it didn’t work; say how to fix it).";
     };
     readonly "isDismissable": {
       readonly "values": readonly ["false", "true"];

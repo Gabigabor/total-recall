@@ -13,7 +13,7 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "description": "Row height and text size: Small 2rem (32px) with Body/Small, Medium 2.5rem (40px) with Body/Medium, Large 3rem (48px) with Body/Large.";
+      readonly "description": "Row height and text size: small 2rem (32px) with Body/Small, medium 2.5rem (40px) with Body/Medium, large 3rem (48px) with Body/Large.";
     };
     readonly "isStriped": {
       readonly "values": readonly ["false", "true"];

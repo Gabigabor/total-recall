@@ -17,17 +17,17 @@ declare const contract: {
     readonly "appearance": {
       readonly "values": readonly ["filled", "outlined", "text"];
       readonly "default": "filled";
-      readonly "description": "Emphasis: Filled (highest), Outlined (medium), Text (lowest).";
+      readonly "description": "Emphasis: filled (highest), outlined (medium), text (lowest).";
     };
     readonly "variant": {
       readonly "values": readonly ["primary", "neutral", "destructive", "inverse"];
       readonly "default": "primary";
-      readonly "description": "Primary for the main action, Neutral for secondary actions, Destructive for actions that delete or can’t be undone, Inverse only on dark backgrounds (surface/inverse).";
+      readonly "description": "primary for the main action, neutral for secondary actions, destructive for actions that delete or can’t be undone, inverse only on dark backgrounds (surface/inverse).";
     };
     readonly "size": {
       readonly "values": readonly ["xsmall", "small", "medium", "large"];
       readonly "default": "medium";
-      readonly "description": "Square: Extra small 1.25rem (20px), Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px). Extra small is for buttons inside small fields; a button inside a field is always one size smaller than the field.";
+      readonly "description": "Square: xsmall 1.25rem (20px), small 1.5rem (24px), medium 2rem (32px), large 2.75rem (44px). xsmall is for buttons inside small fields; a button inside a field is always one size smaller than the field.";
     };
   };
   readonly "states": readonly ["default", "hovered", "pressed", "focused", "disabled"];

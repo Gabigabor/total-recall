@@ -10,7 +10,7 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "description": "Padding inside the surface: Small 0.75rem (12px), Medium 1rem (16px), Large 1.5rem (24px).";
+      readonly "description": "Padding inside the surface: small 0.75rem (12px), medium 1rem (16px), large 1.5rem (24px).";
     };
   };
   readonly "states": readonly ["default"];

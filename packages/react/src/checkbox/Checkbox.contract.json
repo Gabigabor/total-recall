@@ -50,12 +50,12 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "description": "Box: Small 1rem (16px), Medium 1.25rem (20px), Large 1.5rem (24px)."
+      "description": "Box: small 1rem (16px), medium 1.25rem (20px), large 1.5rem (24px)."
     },
     "checked": {
       "values": ["unchecked", "checked", "indeterminate"],
       "default": "unchecked",
-      "description": "Unchecked, Checked, or Indeterminate (part of a group is selected).",
+      "description": "isSelected: the option is on. isIndeterminate: only some of the options under it are on, for a parent checkbox.",
       "args": {
         "unchecked": {
           "isSelected": false,

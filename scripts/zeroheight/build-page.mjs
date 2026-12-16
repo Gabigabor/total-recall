@@ -22,6 +22,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { parseDocs, items, bullets, paragraphs, blocks } from '../../packages/contracts/scripts/docs-md.mjs';
 import { STATUS } from './status.mjs';
+import { tableRows } from './table-widths.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '../..');
@@ -88,7 +89,7 @@ const p = (inner) => `<p>${inner}</p>`;
 const h = (level, text) => `<heading level="${level}">${esc(text)}</heading>`;
 const ul = (list) => `<ul>${list.map((i) => `<li>${i}</li>`).join('')}</ul>`;
 const cell = (content) => (/^<(ul|ol|p|table)\b/.test(content) ? content : p(content));
-const table = (rows) => `<table show-header="true" full-width="true">${rows.map((r) => `<tr>${r.map((x) => `<td>${cell(x)}</td>`).join('')}</tr>`).join('')}</table>`;
+const table = (rows) => `<table show-header="true" full-width="true">${tableRows(rows.map((r) => r.map(cell)))}</table>`;
 const freeForm = (lines) => blocks(lines).map((b) => (b.type === 'p' ? p(md(b.text)) : ul(b.items.map(md)))).join('');
 
 const storyTitle = c.storybook.title;
