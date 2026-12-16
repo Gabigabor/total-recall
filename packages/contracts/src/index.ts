@@ -142,6 +142,11 @@ export interface LayoutNode {
   justify?: PropDrivenValue;
   /** hug (default) or fill: fills its parent along the parent's main axis. */
   width?: 'hug' | 'fill';
+  /**
+   * The Figma slot property of a part that takes any number of the same component (a group's options):
+   * designers add, remove and reorder them there. It starts with the component's `count` instances.
+   */
+  slot?: string;
 }
 
 export interface Contract {

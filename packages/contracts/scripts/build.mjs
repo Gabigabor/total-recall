@@ -29,7 +29,7 @@
 //      the variant props, and <Name>.stories.tsx builds its controls with iconSlotArgs.
 //  12. "layout" names anatomy parts only; container is the root, every other part has at most
 //      one parent, there are no loops, a part that is another component has no entry of its own,
-//      and direction / align / justify resolve to an allowed value for every combination;
+//      a "slot" holds only other components, and direction / align / justify resolve to an allowed value for every combination;
 //      figma.text names anatomy parts; figma.icons picks one of the part's icons for every
 //      combination; a "components" count is a whole number of at least 1, and the prop its "content"
 //      names is in <Name>.tsx; every part it "hide"s has a "toggle" in the nested contract.
@@ -344,7 +344,7 @@ for (const file of files.sort()) {
   for (const [part, node] of Object.entries(contract.layout ?? {})) {
     if (!contract.anatomy.includes(part)) err(`layout.${part}: "${part}" is not an anatomy part`);
     if (nestedParts.has(part)) err(`layout.${part}: "${part}" is another component; its structure is in its own contract`);
-    for (const k of Object.keys(node)) if (!['children', 'direction', 'align', 'justify', 'width'].includes(k)) err(`layout.${part}: unknown key "${k}"`);
+    for (const k of Object.keys(node)) if (!['children', 'direction', 'align', 'justify', 'width', 'slot'].includes(k)) err(`layout.${part}: unknown key "${k}"`);
     if (!Array.isArray(node.children) || !node.children.length) { err(`layout.${part}.children: list the parts it holds`); continue; }
     for (const child of node.children) {
       // "text": where a container that is itself text (a label) puts its own text among its parts.
@@ -353,6 +353,12 @@ for (const file of files.sort()) {
       if (child === 'container') err(`layout.${part}.children: container is the root; it can't be inside another part`);
       if (parentOf.has(child)) err(`layout.${part}.children: "${child}" is already inside ${parentOf.get(child)}`);
       parentOf.set(child, part);
+    }
+    if (node.slot !== undefined) {
+      if (typeof node.slot !== 'string' || !node.slot) err(`layout.${part}.slot needs a Figma property name`);
+      if (part === 'container') err('layout.container.slot: a slot is a part inside the component');
+      if (!node.children.every((ch) => nestedParts.has(ch))) err(`layout.${part}.slot: its children must be other components (listed in "components")`);
+      if (Object.values(contract.props).some((d) => d.figma === node.slot)) err(`layout.${part}.slot: Figma name "${node.slot}" is already used`);
     }
     if (node.width !== undefined && !['hug', 'fill'].includes(node.width)) err(`layout.${part}.width: "${node.width}" is not hug or fill`);
     for (const [key, allowed] of Object.entries(LAYOUT_VALUES)) {

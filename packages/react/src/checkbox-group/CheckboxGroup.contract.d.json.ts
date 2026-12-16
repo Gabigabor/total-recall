@@ -3,7 +3,7 @@
 declare const contract: {
   readonly "name": "CheckboxGroup";
   readonly "status": "beta";
-  readonly "description": "A labelled set of checkboxes: the user picks any number of options. Holds Checkbox items, the Form Label and the Form Helper Text (hint or error message).";
+  readonly "description": "A set of checkboxes: the user picks any number of options. Holds Checkbox items, with an optional Form Label above and Form Helper Text (hint or error message) below.";
   readonly "category": "inputs";
   readonly "anatomy": readonly ["container", "label", "items", "item", "description", "error-message"];
   readonly "components": {
@@ -13,10 +13,11 @@ declare const contract: {
         readonly "size": "{size}";
         readonly "required": "{required}";
       };
+      readonly "toggle": "Show label";
       readonly "content": {
         readonly "prop": "label";
         readonly "default": "none";
-        readonly "description": "The group’s title, above the options. Without one, give the group an aria-label.";
+        readonly "description": "The group’s title, above the options. Optional: without one, give the group an aria-label.";
       };
     };
     readonly "item": {
@@ -68,6 +69,7 @@ declare const contract: {
       readonly "direction": "{orientation}";
       readonly "align": "start";
       readonly "children": readonly ["item"];
+      readonly "slot": "Options";
     };
   };
   readonly "props": {

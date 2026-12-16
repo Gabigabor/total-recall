@@ -416,7 +416,11 @@
           "direction": { "oneOf": [ { "type": "string" }, { "type": "object", "minProperties": 1, "maxProperties": 1, "additionalProperties": { "type": "object", "additionalProperties": { "type": "string" } } } ] },
           "align": { "oneOf": [ { "type": "string" }, { "type": "object", "minProperties": 1, "maxProperties": 1, "additionalProperties": { "type": "object", "additionalProperties": { "type": "string" } } } ] },
           "justify": { "oneOf": [ { "type": "string" }, { "type": "object", "minProperties": 1, "maxProperties": 1, "additionalProperties": { "type": "object", "additionalProperties": { "type": "string" } } } ] },
-          "width": { "enum": ["hug", "fill"] }
+          "width": { "enum": ["hug", "fill"] },
+          "slot": {
+            "type": "string",
+            "description": "The Figma slot property of a part that takes any number of the same component (a group's options), e.g. \"Options\". It starts with the component's count instances."
+          }
         }
       }
     },

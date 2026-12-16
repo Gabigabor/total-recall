@@ -168,7 +168,7 @@ for (const row of rows) {
     const absolutes = [];
     // Get (or make) the layer for `part` inside `holder`, reusing the variant's own layer of that name.
     const take = (holder, part, type, make, index) => {
-      let n = findOwn(c, part).find((x) => x.type === type && !kept.has(x));
+      let n = findOwn(c, part).find((x) => (x.type === type || (type === 'FRAME' && x.type === 'SLOT')) && !kept.has(x));
       if (!n) { n = make(); n.name = part; }
       holder.insertChild(Math.min(index, holder.children.length), n);
       kept.add(n);
@@ -228,12 +228,17 @@ for (const row of rows) {
               const key = propKey(nset, figmaName);
               if (key) props[key] = iconComp(nestedValue(n.set[prop], combo)).id;
             }
-            if (n.hide.length) for (const name of n.hide) { const key = propKey(nset, name); if (!key) throw new Error(`${n.componentSet} has no "${name}" property yet: run its 03 script first`); props[key] = false; }
-      if (Object.keys(props).length) inst.setProperties(props);
+            for (const name of n.hide) {
+              const key = propKey(nset, name);
+              if (!key) throw new Error(`${n.componentSet} has no "${name}" property yet: run its 03 script first`);
+              props[key] = false;
+            }
+            if (Object.keys(props).length) inst.setProperties(props);
             // Joined to a neighbour: only the start (or end) corners stay rounded, as in code.
             const square = n.corners === 'start' ? ['topRightRadius', 'bottomRightRadius'] : n.corners === 'end' ? ['topLeftRadius', 'bottomLeftRadius'] : [];
             for (const r of square) { inst.setBoundVariable(r, null); inst[r] = 0; }
-            inst.isExposedInstance = true;
+            // Figma can't expose an instance inside a slot: there it is edited in the slot itself.
+            if (!LAYOUT[h]?.slot) inst.isExposedInstance = true;
             if (align === 'stretch') inst.layoutSizingHorizontal = direction === 'vertical' ? 'FILL' : inst.layoutSizingHorizontal;
           }
           continue;
@@ -338,6 +343,19 @@ for (const [part, n] of Object.entries(C.nested)) {
   for (const { c } of comps) for (const inst of findOwn(c, part)) if (inst.type === 'INSTANCE') inst.componentPropertyReferences = { ...(inst.componentPropertyReferences ?? {}), visible: key };
 }
 
+// A part that takes any number of items (a group's options): a slot that offers the items' component,
+// shared by every variant. It starts with the instances built above.
+const slots = [];
+for (const [part, node] of Object.entries(LAYOUT)) {
+  if (!node.slot) continue;
+  const options = { preferredValues: [...new Set(node.children.map((ch) => nestedSets[ch]))].map((s) => ({ type: 'COMPONENT_SET', key: s.key })) };
+  let key = propKey(set, node.slot);
+  if (key) key = set.editComponentProperty(key, options);
+  else key = set.addComponentProperty(node.slot, 'SLOT', '', options);
+  for (const { c } of comps) for (const f of findOwn(c, part)) if (f.componentPropertyReferences?.slotContentId !== key) f.componentPropertyReferences = { slotContentId: key };
+  slots.push(node.slot);
+}
+
 // Layout: columns are states; rows nest the props in contract order, with larger gaps between outer groups.
 const PAD = 32, ROWGAP = 24, COLGAP = 40;
 const colW = Math.max(...comps.map((x) => x.c.width)) + COLGAP;
@@ -419,5 +437,5 @@ refresh(sec);
 
 return {
   page: page.id, section: sec.id, componentSet: set.id, variants: set.children.length, created, updated, removed,
-  properties: Object.keys(set.componentPropertyDefinitions), backgrounds, skipped: [...skipped], sampleWidths: [...sampleWidths], refreshed,
+  properties: Object.keys(set.componentPropertyDefinitions), backgrounds, skipped: [...skipped], sampleWidths: [...sampleWidths], refreshed, slots,
 };

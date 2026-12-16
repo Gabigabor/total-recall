@@ -74,7 +74,9 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   mark and ring; a field stacks label, field and helper text), describe it in `layout`, keyed by
   each part that holds others: `children` (in order), `direction` (`horizontal`, `vertical`,
   `stack`), `align`, `justify` (literal, `"{prop}"` or a map from one prop, like a switch track's
-  `justify` from `selected`) and `width` (`hug`, `fill`). Parts no entry lists are children of
+  `justify` from `selected`) and `width` (`hug`, `fill`). `slot: "Options"` makes a part a Figma slot with that name: for a part that
+  takes any number of the same component (a group’s checkboxes), so designers add, remove and reorder them;
+  it starts with that component’s `count` instances. Parts no entry lists are children of
   `container`, in anatomy order, so a one-row component needs no `layout` **(checked: parts exist,
   one parent each, no loops, values valid for every combination)**. The Figma generator builds the
   frames from it. In `container`'s entry, `"text"` places the container's own text when the

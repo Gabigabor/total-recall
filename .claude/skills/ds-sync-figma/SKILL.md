@@ -76,7 +76,9 @@ nested set's `03` when it is up to date.
   switch thumb in its track); any other part with tokens is a frame.
 - **A paint stores its variable's value** beside the binding (Figma doesn't always refresh it, and then
   draws the placeholder black): the last step of `03` writes it, and reports how many as `refreshed`.
-- **Properties**: `Label` (text), per nested part with a `toggle` a boolean (on by default; off on the instances of a parent that `hide`s it), and per icon slot a boolean (`toggle`, hidden by default) and an
+- **Properties**: `Label` (text), per nested part with a `toggle` a boolean (on by default; off on the instances of a parent that `hide`s it),
+  per `layout` part with a `slot` a slot property that offers the items' component (an untouched slot follows
+  the variant; once a designer edits it, its items keep their own Size, Invalid and State), and per icon slot a boolean (`toggle`, hidden by default) and an
   instance swap (`figma`), as in the contract's `iconSlots`. Only the set's own layers get them; a
   nested instance's layers belong to its own set.
 - **Layout**: columns are the states; rows nest the props in contract order, with larger gaps between
