@@ -168,7 +168,9 @@ for (const row of rows) {
     const absolutes = [];
     // Get (or make) the layer for `part` inside `holder`, reusing the variant's own layer of that name.
     const take = (holder, part, type, make, index) => {
-      let n = findOwn(c, part).find((x) => (x.type === type || (type === 'FRAME' && x.type === 'SLOT')) && !kept.has(x));
+      // Figma names a slot's layer after its property (Options), not after the part.
+      const own = [...findOwn(c, part), ...(LAYOUT[part]?.slot ? findOwn(c, LAYOUT[part].slot) : [])];
+      let n = own.find((x) => (x.type === type || (type === 'FRAME' && x.type === 'SLOT')) && !kept.has(x));
       if (!n) { n = make(); n.name = part; }
       holder.insertChild(Math.min(index, holder.children.length), n);
       kept.add(n);
