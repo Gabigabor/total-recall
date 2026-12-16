@@ -11,8 +11,7 @@
   "iconSlots": {
     "icon": {
       "prop": "icon",
-      "figma": "Icon",
-      "toggle": "Show icon",
+      "toggle": "showIcon",
       "default": "edit",
       "description": "Icon before the text, by name from the Icons page. Use icons for every item of a menu or for none."
     }
@@ -21,19 +20,16 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "figma": "Size",
       "description": "Height: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px). Inside a Menu it follows the Menu’s Size."
     },
     "variant": {
       "values": ["neutral", "destructive"],
       "default": "neutral",
-      "figma": "Variant",
       "description": "Neutral for most items, Destructive for actions that delete or can’t be undone."
     },
-    "selected": {
+    "isSelected": {
       "values": ["false", "true"],
       "default": "false",
-      "figma": "Selected",
       "description": "The chosen option: the selected background and a check mark. Set by the Menu’s selectedKeys.",
       "args": {
         "false": {
@@ -56,7 +52,7 @@
     {"part": "container", "property": "padding-x", "token": "size/{size}/padding-x"},
     {"part": "container", "property": "gap", "token": "size/{size}/gap"},
     {"part": "container", "property": "corner-radius", "token": "size/border-radius"},
-    {"part": "container", "property": "background", "token": "color/selected/background", "when": {"selected": ["true"]}},
+    {"part": "container", "property": "background", "token": "color/selected/background", "when": {"isSelected": ["true"]}},
     {"part": "state-overlay", "property": "fill", "token": "colors/state/{state}", "when": {"state": ["hovered", "focused", "pressed"]}},
     {"part": "icon", "property": "size", "token": "size/{size}/icon-size"},
     {"part": "icon", "property": "color", "token": "color/content/default", "when": {"variant": ["neutral"], "state": ["default", "hovered", "focused", "pressed"]}},
@@ -68,10 +64,10 @@
     {"part": "label", "property": "textStyle", "token": "Body/Small", "when": {"size": ["small"]}},
     {"part": "label", "property": "textStyle", "token": "Body/Medium", "when": {"size": ["medium"]}},
     {"part": "label", "property": "textStyle", "token": "Body/Large", "when": {"size": ["large"]}},
-    {"part": "check", "property": "size", "token": "size/{size}/icon-size", "when": {"selected": ["true"]}},
-    {"part": "check", "property": "color", "token": "color/content/default", "when": {"selected": ["true"], "variant": ["neutral"], "state": ["default", "hovered", "focused", "pressed"]}},
-    {"part": "check", "property": "color", "token": "color/destructive/text/label", "when": {"selected": ["true"], "variant": ["destructive"], "state": ["default", "hovered", "focused", "pressed"]}},
-    {"part": "check", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"selected": ["true"], "state": ["disabled"]}}
+    {"part": "check", "property": "size", "token": "size/{size}/icon-size", "when": {"isSelected": ["true"]}},
+    {"part": "check", "property": "color", "token": "color/content/default", "when": {"isSelected": ["true"], "variant": ["neutral"], "state": ["default", "hovered", "focused", "pressed"]}},
+    {"part": "check", "property": "color", "token": "color/destructive/text/label", "when": {"isSelected": ["true"], "variant": ["destructive"], "state": ["default", "hovered", "focused", "pressed"]}},
+    {"part": "check", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"isSelected": ["true"], "state": ["disabled"]}}
   ],
   "a11y": {
     "role": "menuitem (actions), menuitemradio / menuitemcheckbox (selection) or option (MenuOption)",

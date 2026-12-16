@@ -69,8 +69,8 @@ fits. Missing ones go through the `ds-add-token` skill. Show the plan and wait f
    `docs/storybook-conventions.md`:
    - meta with `tags: ['autodocs']`, so the Docs page (live example, Show code, property
      table) is the component's main page;
-   - controls named after the Figma property names in the contract (`contract.props.x.figma`),
-     plus Label, icon switches and Disabled, listed in `parameters.controls.include`;
+   - controls on the real props, without a `name` of their own (one name everywhere), plus the icon
+     switches, listed in `parameters.controls.include`;
      descriptions from the contract, ending with ``Prop: `name`.``;
    - `parameters.tokenInspector.selector` set to the component's root, for the Tokens tab;
    - `parameters.contract` (the imported contract JSON) and `parameters.contractDocs`

@@ -3,7 +3,7 @@ import { Modal, ModalPanel, ModalTrigger, type ModalProps } from './Modal.tsx';
 import contract from './Modal.contract.json';
 import { Button } from '../button/Button.tsx';
 
-const { size, dismissable } = contract.props;
+const { size, isDismissable: dismissable } = contract.props;
 
 type ModalStoryArgs = ModalProps;
 
@@ -25,16 +25,14 @@ const meta = {
   tags: ['autodocs'],
   args: { title: 'Delete project?', size: size.default, isDismissable: true, children: content, footer },
   argTypes: {
-    title: { name: 'Title', control: 'text', description: 'The heading; it also names the dialog. Prop: `title`.', table: { type: { summary: 'ReactNode' } } },
+    title: { control: 'text', description: 'The heading; it also names the dialog. Prop: `title`.', table: { type: { summary: 'ReactNode' } } },
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\`.`,
       table: { type: { summary: union(size.values) }, defaultValue: { summary: size.default } },
     },
     isDismissable: {
-      name: dismissable.figma,
       control: 'boolean',
       description: `${dismissable.description} Prop: \`isDismissable\` (default true).`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'true' } },
@@ -51,7 +49,7 @@ const meta = {
     tokenInspector: { selector: '[role="dialog"][data-part="container"], [role="alertdialog"][data-part="container"]' },
     contract,
     contractDocs: { selector: '[data-part="container"]', anatomy: {}, stackVariants: true },
-    controls: { include: ['Title', size.figma, dismissable.figma] },
+    controls: { include: ['title', 'size', 'isDismissable'] },
   },
   // Shown in place, without the overlay, so it can be inspected on the page.
   render: (args) => <ModalPanel {...args} />,

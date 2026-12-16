@@ -72,8 +72,6 @@ const displayName = (contractName) => {
 // ---- helpers ----------------------------------------------------------------------------------
 const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-// A prop value as people read it: xsmall and xlarge as words, true and false as On and Off.
-const valueLabel = (v) => ({ xsmall: 'Extra small', xlarge: 'Extra large', true: 'On', false: 'Off' })[v] ?? cap(v);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // Inline Markdown: `code`, **bold**, [text](url).
 const md = (s) =>
@@ -117,6 +115,17 @@ const design = (frame) => {
   return `<design-uploads preview-percent="11"><design version-id="${d.version_id}"/></design-uploads>`;
 };
 const ruleItem = (frame) => designs[`${name} / ${frame}`]?.item_id;
+
+// Names and values are the code's own, as in Figma and Storybook. A key that stands for several props
+// (a checkbox's checked) shows those: isSelected, isIndeterminate.
+const propsOf = (def, prop) => (def.args ? [...new Set(Object.values(def.args).flatMap((a) => Object.keys(a)))] : [prop]);
+const fp = (prop) => propsOf(c.props[prop], prop).join(', ');
+const valueLabel = (prop, v) => {
+  const names = propsOf(c.props[prop], prop);
+  if (names.length === 1) return v;
+  const on = Object.entries(c.props[prop].args[v]).filter(([, x]) => x === true);
+  return (on.length ? on : [[names[0], false]]).map(([n, x]) => `${n}: ${x}`).join(', ');
+};
 
 // ---- tokens: expand the contract's bindings over its props and states --------------------------
 const SHARED_ROOTS = ['colors', 'sizes', 'opacity', 'typography'];
@@ -162,14 +171,13 @@ const colourProp = Object.keys(c.props ?? {})
   .map((k) => [k, groups.colour.filter((b) => b.token.includes(`{${k}}`)).length])
   .filter(([, n]) => n > 0)
   .sort((a, b) => b[1] - a[1])[0]?.[0];
-const conditions = (b) => Object.entries(b.when ?? {}).filter(([k]) => k !== 'state').map(([k, v]) => `${cap(k)}: ${v.join(', ')}`).join('; ') || 'Always';
+const conditions = (b) => Object.entries(b.when ?? {}).filter(([k]) => k !== 'state').map(([k, v]) => `${fp(k)}: ${v.join(', ')}`).join('; ') || 'Always';
 
 // ---- Usage (non-technical) --------------------------------------------------------------------
 // One line per contract status: STATUS, from status.mjs.
 if (!STATUS[c.status]) fail(`no status line for "${c.status}"`);
 const storyChoice = Object.fromEntries(items(sec('Stories')?.body ?? []).map((i) => [i.key, i.text]));
 const exampleId = storyChoice.example ?? storyIds.find((s) => s.id !== 'playground')?.id;
-const fp = (prop) => c.props[prop].figma ?? cap(prop);
 
 const usage = [];
 const dep = c.status === 'deprecated' && c.deprecation;
@@ -188,23 +196,21 @@ if (anatomy.length) {
   usage.push(table([['Part', 'What it is'], ...anatomy.map((a) => [`<strong>${esc(cap(a.key.replace(/-/g, ' ')))}</strong>`, md(a.text)])]));
 }
 
-usage.push(h(2, 'Properties'), p(Object.values(c.props).some((d) => d.args)
-  ? 'The same names are used in Figma and in Storybook. The Code tab lists the names used in code.'
-  : 'The same names are used in Figma, in Storybook and in code.'));
+usage.push(h(2, 'Properties'), p('The names and values are the same in Figma, in Storybook and in code.'));
 for (const sub of sec('Properties').subs) {
   const def = c.props[sub.title];
   usage.push(h(3, fp(sub.title)));
-  usage.push(p(`${md(paragraphs(sub.body).join(' '))} ${esc(valueLabel(def.default))} is the default.`));
+  usage.push(p(`${md(paragraphs(sub.body).join(' '))} <code>${esc(valueLabel(sub.title, def.default))}</code> is the default.`));
   usage.push(design(fp(sub.title)));
   const byValue = Object.fromEntries(items(sub.body).map((i) => [i.key, i.text]));
-  usage.push(table([['Option', 'When to use it'], ...def.values.map((v) => [`<strong>${esc(valueLabel(v))}</strong>`, md(byValue[v])])]));
+  usage.push(table([['Option', 'When to use it'], ...def.values.map((v) => [`<code>${esc(valueLabel(sub.title, v))}</code>`, md(byValue[v])])]));
 }
 
 const icons = items(sec('Icons')?.body ?? []);
 if (icons.length) {
   // The Content frame shows the optional icons; a component whose only icon is always shown has none.
   usage.push(h(2, 'Icons'), Object.values(c.iconSlots ?? {}).some((s) => s.toggle) ? design('Content') : '');
-  usage.push(table([['Icon', 'When to use it'], ...icons.map((i) => [`<strong>${esc(c.iconSlots[i.key]?.figma ?? cap(i.key))}</strong>`, md(i.text)])]));
+  usage.push(table([['Icon', 'When to use it'], ...icons.map((i) => [`<code>${esc(c.iconSlots[i.key]?.prop ?? i.key)}</code>`, md(i.text)])]));
 }
 
 if (states.length > 1) {
@@ -288,7 +294,7 @@ for (const [prop, def] of Object.entries(c.props ?? {})) {
     for (const key of codeProps(def)) {
       const values = [...new Set(Object.values(def.args).map((a) => a[key]).filter((v) => v !== undefined))];
       const list = values.every((v) => typeof v === 'boolean') ? [true, false] : values;
-      propTable.push([`<code>${esc(key)}</code>`, list.map((v) => `<code>${esc(v)}</code>`).join(', '), `<code>${esc(def.args[def.default]?.[key] ?? false)}</code>`, `${md(def.description ?? '')} ${esc(fp(prop))} in Figma.`.trim()]);
+      propTable.push([`<code>${esc(key)}</code>`, list.map((v) => `<code>${esc(v)}</code>`).join(', '), `<code>${esc(def.args[def.default]?.[key] ?? false)}</code>`, md(def.description ?? '')]);
     }
     addContent(prop);
     continue;

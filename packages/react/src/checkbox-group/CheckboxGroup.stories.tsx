@@ -4,7 +4,7 @@ import { CheckboxGroup } from './CheckboxGroup.tsx';
 import contract from './CheckboxGroup.contract.json';
 import { Checkbox } from '../checkbox/Checkbox.tsx';
 
-const { size, orientation, invalid } = contract.props;
+const { size, orientation, isInvalid: invalid } = contract.props;
 
 const { label, description, 'error-message': message } = contract.components;
 
@@ -35,51 +35,43 @@ const meta = {
   },
   argTypes: {
     label: {
-      name: 'Label',
       control: 'text',
       description: `${label.content.description} Prop: \`${label.content.prop}\`.`,
       table: { type: { summary: 'ReactNode' } },
     },
     description: {
-      name: 'Description',
       control: 'text',
       description: `${description.content.description} Prop: \`${description.content.prop}\`.`,
       table: { type: { summary: 'ReactNode' } },
     },
     errorMessage: {
-      name: 'Error message',
       control: 'text',
       description: `${message.content.description} Prop: \`${message.content.prop}\`.`,
       table: { type: { summary: 'ReactNode | (validation) => ReactNode' } },
     },
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\`.`,
       table: { type: { summary: union(size.values) }, defaultValue: { summary: size.default } },
     },
     orientation: {
-      name: orientation.figma,
       control: 'radio',
       options: orientation.values,
       description: `${orientation.description} Prop: \`orientation\`.`,
       table: { type: { summary: union(orientation.values) }, defaultValue: { summary: orientation.default } },
     },
     isInvalid: {
-      name: invalid.figma,
       control: 'boolean',
       description: `${invalid.description} Prop: \`isInvalid\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     isRequired: {
-      name: contract.props.required.figma,
       control: 'boolean',
-      description: `${contract.props.required.description} Prop: \`isRequired\`.`,
+      description: `${contract.props.isRequired.description} Prop: \`isRequired\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     isDisabled: {
-      name: 'Disabled',
       control: 'boolean',
       description: 'Disables every option. Prop: `isDisabled`.',
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
@@ -94,7 +86,7 @@ const meta = {
     tokenInspector: { selector: 'div[data-part="container"][role="group"]' },
     contract,
     contractDocs: { selector: 'div[data-part="container"][role="group"]', anatomy: {} },
-    controls: { include: ['Label', 'Description', 'Error message', size.figma, orientation.figma, invalid.figma, contract.props.required.figma, 'Disabled'] },
+    controls: { include: ['label', 'description', 'errorMessage', 'size', 'orientation', 'isInvalid', 'isRequired', 'isDisabled'] },
   },
   render: ({ options, checked, ...args }) => (
     <CheckboxGroup {...args} defaultValue={names(checked)}>

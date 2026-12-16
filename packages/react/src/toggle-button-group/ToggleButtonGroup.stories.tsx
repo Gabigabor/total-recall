@@ -4,7 +4,7 @@ import { ToggleButtonGroup } from './ToggleButtonGroup.tsx';
 import contract from './ToggleButtonGroup.contract.json';
 import { ToggleButton } from '../toggle-button/ToggleButton.tsx';
 
-const { size, attached, orientation, selection } = contract.props;
+const { size, isAttached: attached, orientation, selectionMode: selection } = contract.props;
 
 type ToggleButtonGroupStoryArgs = ComponentProps<typeof ToggleButtonGroup>;
 
@@ -34,34 +34,29 @@ const meta = {
   },
   argTypes: {
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\`.`,
       table: { type: { summary: union(size.values) }, defaultValue: { summary: size.default } },
     },
     isAttached: {
-      name: attached.figma,
       control: 'boolean',
       description: `${attached.description} Prop: \`isAttached\` (default true).`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'true' } },
     },
     orientation: {
-      name: orientation.figma,
       control: 'radio',
       options: orientation.values,
       description: `${orientation.description} Prop: \`orientation\`.`,
       table: { type: { summary: union(orientation.values) }, defaultValue: { summary: orientation.default } },
     },
     selectionMode: {
-      name: selection.figma,
       control: 'radio',
       options: selection.values,
       description: `${selection.description} Prop: \`selectionMode\`, with \`selectedKeys\` / \`defaultSelectedKeys\`.`,
       table: { type: { summary: union(selection.values) }, defaultValue: { summary: selection.default } },
     },
     isDisabled: {
-      name: 'Disabled',
       control: 'boolean',
       description: 'Disables every button. Prop: `isDisabled`.',
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
@@ -76,7 +71,7 @@ const meta = {
     tokenInspector: { selector: 'div[data-part="container"]' },
     contract,
     contractDocs: { selector: 'div[data-part="container"]', anatomy: {} },
-    controls: { include: [size.figma, attached.figma, orientation.figma, selection.figma, 'Disabled'] },
+    controls: { include: ['size', 'isAttached', 'orientation', 'selectionMode', 'isDisabled'] },
   },
   render: (args) => (
     <ToggleButtonGroup key={args.selectionMode} {...args} defaultSelectedKeys={['list']}>

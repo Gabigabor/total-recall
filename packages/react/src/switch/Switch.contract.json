@@ -16,7 +16,7 @@
   "layout": {
     "track": {
       "justify": {
-        "selected": {
+        "isSelected": {
           "false": "start",
           "true": "end"
         }
@@ -28,13 +28,11 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "figma": "Size",
       "description": "Track: Small 2rem × 1rem (32 × 16px), Medium 2.5rem × 1.25rem (40 × 20px), Large 3rem × 1.5rem (48 × 24px)."
     },
-    "selected": {
+    "isSelected": {
       "values": ["false", "true"],
       "default": "false",
-      "figma": "Selected",
       "description": "Off or on.",
       "args": {
         "false": {
@@ -58,19 +56,19 @@
     {"part": "track", "property": "height", "token": "size/{size}/indicator-size"},
     {"part": "track", "property": "corner-radius", "token": "size/border-radius-full"},
     {"part": "track", "property": "border-width", "token": "size/border-width"},
-    {"part": "track", "property": "background", "token": "color/surface/default", "when": {"selected": ["false"]}},
-    {"part": "track", "property": "background", "token": "color/checked/background", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "track", "property": "background", "token": "colors/state/disabled", "when": {"selected": ["true"], "state": ["disabled"]}},
-    {"part": "track", "property": "border", "token": "color/border/default", "when": {"selected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "track", "property": "border", "token": "color/checked/background", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "track", "property": "border", "token": "colors/border/disabled", "when": {"selected": ["false"], "state": ["disabled"]}},
-    {"part": "track", "property": "border", "token": "colors/state/disabled", "when": {"selected": ["true"], "state": ["disabled"]}},
+    {"part": "track", "property": "background", "token": "color/surface/default", "when": {"isSelected": ["false"]}},
+    {"part": "track", "property": "background", "token": "color/checked/background", "when": {"isSelected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "track", "property": "background", "token": "colors/state/disabled", "when": {"isSelected": ["true"], "state": ["disabled"]}},
+    {"part": "track", "property": "border", "token": "color/border/default", "when": {"isSelected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "track", "property": "border", "token": "color/checked/background", "when": {"isSelected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "track", "property": "border", "token": "colors/border/disabled", "when": {"isSelected": ["false"], "state": ["disabled"]}},
+    {"part": "track", "property": "border", "token": "colors/state/disabled", "when": {"isSelected": ["true"], "state": ["disabled"]}},
     {"part": "thumb", "property": "width", "token": "size/{size}/knob-size"},
     {"part": "thumb", "property": "height", "token": "size/{size}/knob-size"},
     {"part": "thumb", "property": "corner-radius", "token": "size/border-radius-full"},
     {"part": "thumb", "property": "inset", "token": "size/indicator-inset"},
-    {"part": "thumb", "property": "fill", "token": "color/border/default", "when": {"selected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "thumb", "property": "fill", "token": "color/checked/content", "when": {"selected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "thumb", "property": "fill", "token": "color/border/default", "when": {"isSelected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "thumb", "property": "fill", "token": "color/checked/content", "when": {"isSelected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
     {"part": "thumb", "property": "fill", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
     {"part": "state-overlay", "property": "fill", "token": "colors/state/{state}", "when": {"state": ["hovered", "pressed", "focused"]}},
     {"part": "focus-ring", "property": "stroke", "token": "colors/focus-ring", "when": {"state": ["focused"]}},
@@ -87,13 +85,13 @@
       {
         "text": "Use a switch for a setting that applies the moment it changes.",
         "example": [
-          {"selected": "true", "isSelected": true, "children": "Dark mode"}
+          {"isSelected": true, "children": "Dark mode"}
         ]
       },
       {
         "text": "Name the setting in the label, not the action: “Notifications”, not “Turn on notifications”.",
         "example": [
-          {"selected": "false", "children": "Notifications"}
+          {"isSelected": false, "children": "Notifications"}
         ]
       }
     ],
@@ -101,13 +99,13 @@
       {
         "text": "Don’t use a switch inside a form that is saved with a button; use a checkbox.",
         "example": [
-          {"selected": "true", "isSelected": true, "children": "I accept the terms"}
+          {"isSelected": true, "children": "I accept the terms"}
         ]
       },
       {
         "text": "Don’t change the label to describe the current state (“On” / “Off”); the switch already shows it.",
         "example": [
-          {"selected": "true", "isSelected": true, "children": "On"}
+          {"isSelected": true, "children": "On"}
         ]
       }
     ]

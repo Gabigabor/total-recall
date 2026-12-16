@@ -9,8 +9,7 @@ declare const contract: {
   readonly "iconSlots": {
     readonly "icon": {
       readonly "prop": "icon";
-      readonly "figma": "Icon";
-      readonly "toggle": "Show icon";
+      readonly "toggle": "showIcon";
       readonly "default": "edit";
       readonly "description": "Icon before the label, by name from the Icons page. Without a label the button shows only the icon and needs an aria-label.";
     };
@@ -19,13 +18,11 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "figma": "Size";
       readonly "description": "Height: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px). In a Toggle Button Group it follows the group.";
     };
-    readonly "selected": {
+    readonly "isSelected": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "figma": "Selected";
       readonly "description": "On: the selected background, border and label.";
       readonly "args": {
         readonly "false": {
@@ -68,7 +65,7 @@ declare const contract: {
     readonly "property": "background";
     readonly "token": "color/selected/background";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -76,7 +73,7 @@ declare const contract: {
     readonly "property": "background";
     readonly "token": "colors/state/disabled";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["disabled"];
     };
   }, {
@@ -84,7 +81,7 @@ declare const contract: {
     readonly "property": "border";
     readonly "token": "color/neutral/outlined/border";
     readonly "when": {
-      readonly "selected": readonly ["false"];
+      readonly "isSelected": readonly ["false"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -92,7 +89,7 @@ declare const contract: {
     readonly "property": "border";
     readonly "token": "color/selected/border";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -118,7 +115,7 @@ declare const contract: {
     readonly "property": "color";
     readonly "token": "color/neutral/outlined/label";
     readonly "when": {
-      readonly "selected": readonly ["false"];
+      readonly "isSelected": readonly ["false"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -126,7 +123,7 @@ declare const contract: {
     readonly "property": "color";
     readonly "token": "color/selected/label";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -141,7 +138,7 @@ declare const contract: {
     readonly "property": "color";
     readonly "token": "color/neutral/outlined/label";
     readonly "when": {
-      readonly "selected": readonly ["false"];
+      readonly "isSelected": readonly ["false"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -149,7 +146,7 @@ declare const contract: {
     readonly "property": "color";
     readonly "token": "color/selected/label";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
     };
   }, {
@@ -211,14 +208,14 @@ declare const contract: {
     readonly "do": readonly [{
       readonly "text": "Use a toggle button for a state that stays on, like a text format or a view mode.";
       readonly "example": readonly [{
-        readonly "selected": "true";
+        readonly "isSelected": true;
         readonly "children": "Bold";
         readonly "showIcon": false;
       }];
     }, {
       readonly "text": "Give an icon-only toggle an aria-label that names the state it turns on.";
       readonly "example": readonly [{
-        readonly "selected": "false";
+        readonly "isSelected": false;
         readonly "children": "";
         readonly "showIcon": true;
         readonly "icon": "filter";
@@ -228,7 +225,7 @@ declare const contract: {
     readonly "dont": readonly [{
       readonly "text": "Don’t use a toggle button to run an action once (Save, Delete); use a button.";
       readonly "example": readonly [{
-        readonly "selected": "true";
+        readonly "isSelected": true;
         readonly "children": "Save";
       }];
     }, {

@@ -12,13 +12,11 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "figma": "Size",
       "description": "Header at least Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px) high; padding Small 0.75rem (12px), Medium 1rem (16px), Large 1.5rem (24px). Set on the Accordion."
     },
-    "expanded": {
+    "isExpanded": {
       "values": ["false", "true"],
       "default": "false",
-      "figma": "Expanded",
       "description": "Open: the panel shows and the chevron points up.",
       "args": {
         "false": {
@@ -55,12 +53,12 @@
     {"part": "focus-ring", "property": "stroke", "token": "colors/focus-ring", "when": {"state": ["focused"]}},
     {"part": "focus-ring", "property": "stroke-width", "token": "sizes/focus-ring/width", "when": {"state": ["focused"]}},
     {"part": "focus-ring", "property": "offset", "token": "sizes/focus-ring/offset", "when": {"state": ["focused"]}},
-    {"part": "panel", "property": "padding-x", "token": "size/{size}/padding", "when": {"expanded": ["true"]}},
-    {"part": "panel", "property": "padding-bottom", "token": "size/{size}/padding", "when": {"expanded": ["true"]}},
-    {"part": "panel", "property": "color", "token": "color/content/default", "when": {"expanded": ["true"]}},
-    {"part": "panel", "property": "textStyle", "token": "Body/Small", "when": {"size": ["small"], "expanded": ["true"]}},
-    {"part": "panel", "property": "textStyle", "token": "Body/Medium", "when": {"size": ["medium"], "expanded": ["true"]}},
-    {"part": "panel", "property": "textStyle", "token": "Body/Large", "when": {"size": ["large"], "expanded": ["true"]}}
+    {"part": "panel", "property": "padding-x", "token": "size/{size}/padding", "when": {"isExpanded": ["true"]}},
+    {"part": "panel", "property": "padding-bottom", "token": "size/{size}/padding", "when": {"isExpanded": ["true"]}},
+    {"part": "panel", "property": "color", "token": "color/content/default", "when": {"isExpanded": ["true"]}},
+    {"part": "panel", "property": "textStyle", "token": "Body/Small", "when": {"size": ["small"], "isExpanded": ["true"]}},
+    {"part": "panel", "property": "textStyle", "token": "Body/Medium", "when": {"size": ["medium"], "isExpanded": ["true"]}},
+    {"part": "panel", "property": "textStyle", "token": "Body/Large", "when": {"size": ["large"], "isExpanded": ["true"]}}
   ],
   "a11y": {
     "role": "heading containing a button (aria-expanded, aria-controls) and a region panel",
@@ -72,7 +70,7 @@
       {
         "text": "Write titles that say what is inside, so people can find the right section without opening them all.",
         "example": [
-          {"title": "Can I change my plan later?", "expanded": "true"}
+          {"title": "Can I change my plan later?", "isExpanded": true}
         ]
       }
     ],
@@ -80,7 +78,7 @@
       {
         "text": "Don’t put actions people need often in a closed item.",
         "example": [
-          {"title": "Actions", "expanded": "false"}
+          {"title": "Actions", "isExpanded": false}
         ]
       }
     ]

@@ -12,8 +12,7 @@ declare const contract: {
   readonly "iconSlots": {
     readonly "icon": {
       readonly "prop": "icon";
-      readonly "figma": "Icon";
-      readonly "toggle": "Show icon";
+      readonly "toggle": "showIcon";
       readonly "default": "edit";
       readonly "description": "Icon before the text, by name from the Icons page. Use icons for every item of a menu or for none.";
     };
@@ -22,19 +21,16 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "figma": "Size";
       readonly "description": "Height: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px). Inside a Menu it follows the Menu’s Size.";
     };
     readonly "variant": {
       readonly "values": readonly ["neutral", "destructive"];
       readonly "default": "neutral";
-      readonly "figma": "Variant";
       readonly "description": "Neutral for most items, Destructive for actions that delete or can’t be undone.";
     };
-    readonly "selected": {
+    readonly "isSelected": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "figma": "Selected";
       readonly "description": "The chosen option: the selected background and a check mark. Set by the Menu’s selectedKeys.";
       readonly "args": {
         readonly "false": {
@@ -73,7 +69,7 @@ declare const contract: {
     readonly "property": "background";
     readonly "token": "color/selected/background";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
     };
   }, {
     readonly "part": "state-overlay";
@@ -158,14 +154,14 @@ declare const contract: {
     readonly "property": "size";
     readonly "token": "size/{size}/icon-size";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
     };
   }, {
     readonly "part": "check";
     readonly "property": "color";
     readonly "token": "color/content/default";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "variant": readonly ["neutral"];
       readonly "state": readonly ["default", "hovered", "focused", "pressed"];
     };
@@ -174,7 +170,7 @@ declare const contract: {
     readonly "property": "color";
     readonly "token": "color/destructive/text/label";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "variant": readonly ["destructive"];
       readonly "state": readonly ["default", "hovered", "focused", "pressed"];
     };
@@ -183,7 +179,7 @@ declare const contract: {
     readonly "property": "color";
     readonly "token": "colors/surface/on-surface/disabled";
     readonly "when": {
-      readonly "selected": readonly ["true"];
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["disabled"];
     };
   }];

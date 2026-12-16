@@ -29,11 +29,10 @@ const meta = {
     size: size.default,
   },
   argTypes: {
-    title: { name: 'Title', control: 'text', description: 'The card’s heading. Prop: `title`.', table: { type: { summary: 'ReactNode' } } },
-    description: { name: 'Description', control: 'text', description: 'A short line under the title. Prop: `description`.', table: { type: { summary: 'ReactNode' } } },
-    children: { name: 'Content', control: 'text', description: 'The content. Prop: `children`.', table: { type: { summary: 'ReactNode' } } },
+    title: { control: 'text', description: 'The card’s heading. Prop: `title`.', table: { type: { summary: 'ReactNode' } } },
+    description: { control: 'text', description: 'A short line under the title. Prop: `description`.', table: { type: { summary: 'ReactNode' } } },
+    children: { control: 'text', description: 'The content. Prop: `children`.', table: { type: { summary: 'ReactNode' } } },
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\`.`,
@@ -46,7 +45,7 @@ const meta = {
     tokenInspector: { selector: 'div[data-part="container"]' },
     contract,
     contractDocs: { selector: 'div[data-part="container"]', anatomy: { footer: actions } },
-    controls: { include: ['Title', 'Description', 'Content', size.figma] },
+    controls: { include: ['title', 'description', 'children', 'size'] },
   },
   render: (args) => (
     <div style={{ maxWidth: 360 }}>

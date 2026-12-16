@@ -4,7 +4,7 @@ import { Radio } from './Radio.tsx';
 import contract from './Radio.contract.json';
 import { RadioGroup } from '../radio-group/RadioGroup.tsx';
 
-const { size, selected, invalid } = contract.props;
+const { size, isSelected: selected, isInvalid: invalid } = contract.props;
 
 /** Story-only: Selected, Invalid and Disabled are set on the group in code. */
 type RadioStoryArgs = ComponentProps<typeof Radio> & { isSelected?: boolean; isInvalid?: boolean };
@@ -19,32 +19,27 @@ const meta = {
   args: { value: 'radio', children: 'Standard delivery', size: size.default, isSelected: false, isInvalid: false, isDisabled: false },
   argTypes: {
     children: {
-      name: 'Label',
       control: 'text',
       description: 'The label, next to the circle. Prop: `children`.',
       table: { type: { summary: 'ReactNode' } },
     },
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\` (on the Radio Group).`,
       table: { type: { summary: union(size.values) }, defaultValue: { summary: size.default } },
     },
     isSelected: {
-      name: selected.figma,
       control: 'boolean',
       description: `${selected.description} In code: the group’s \`value\` equals the radio’s \`value\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     isInvalid: {
-      name: invalid.figma,
       control: 'boolean',
       description: `${invalid.description} Prop: \`isInvalid\` (on the Radio Group).`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     isDisabled: {
-      name: 'Disabled',
       control: 'boolean',
       description: 'Uses the shared 25% disabled colours and can’t be chosen. Prop: `isDisabled` (on the Radio or the group).',
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
@@ -59,7 +54,7 @@ const meta = {
     tokenInspector: { selector: 'label[data-part="container"]' },
     contract,
     contractDocs: { selector: 'label[data-part="container"]', anatomy: { isSelected: true } },
-    controls: { include: ['Label', size.figma, selected.figma, invalid.figma, 'Disabled'] },
+    controls: { include: ['children', 'size', 'isSelected', 'isInvalid', 'isDisabled'] },
   },
   // A radio lives in a group; Selected starts it chosen (clicking still works).
   render: ({ isSelected, isInvalid, size: s, ...args }) => (

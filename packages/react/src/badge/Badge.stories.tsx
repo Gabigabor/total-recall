@@ -13,24 +13,21 @@ const meta = {
   tags: ['autodocs'],
   args: { children: 'New', count: 3, variant: variant.default, type: type.default, size: size.default, 'aria-label': 'Unread messages' },
   argTypes: {
-    children: { name: 'Label', control: 'text', description: 'The text of a label badge. Prop: `children`.', table: { type: { summary: 'ReactNode' } } },
-    count: { name: 'Count', control: { type: 'number', min: 0 }, description: 'The number of a count badge; above `max` (99) it shows as 99+. Prop: `count`.', table: { type: { summary: 'number' } } },
+    children: { control: 'text', description: 'The text of a label badge. Prop: `children`.', table: { type: { summary: 'ReactNode' } } },
+    count: { control: { type: 'number', min: 0 }, description: 'The number of a count badge; above `max` (99) it shows as 99+. Prop: `count`.', table: { type: { summary: 'number' } } },
     variant: {
-      name: variant.figma,
       control: 'radio',
       options: variant.values,
       description: `${variant.description} Prop: \`variant\`.`,
       table: { type: { summary: union(variant.values) }, defaultValue: { summary: variant.default } },
     },
     type: {
-      name: type.figma,
       control: 'radio',
       options: type.values,
       description: `${type.description} Prop: \`type\`.`,
       table: { type: { summary: union(type.values) }, defaultValue: { summary: type.default } },
     },
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\`.`,
@@ -47,7 +44,7 @@ const meta = {
     tokenInspector: { selector: '[data-part="container"]' },
     contract,
     contractDocs: { selector: '[data-part="container"]', anatomy: {} },
-    controls: { include: ['Label', 'Count', variant.figma, type.figma, size.figma] },
+    controls: { include: ['children', 'count', 'variant', 'type', 'size'] },
   },
 } satisfies Meta<typeof Badge>;
 

@@ -18,19 +18,16 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "figma": "Size",
       "description": "Size of every tab and the gap between the tab list and the panel."
     },
     "appearance": {
       "values": ["underline", "contained"],
       "default": "underline",
-      "figma": "Appearance",
       "description": "Underline: a divider along the tab list and a primary line on the selected tab. Contained: no divider; the selected tab gets a tinted background."
     },
     "orientation": {
       "values": ["horizontal", "vertical"],
       "default": "horizontal",
-      "figma": "Orientation",
       "description": "Horizontal: the tab list above the panel. Vertical: the tab list beside the panel, at its start."
     }
   },

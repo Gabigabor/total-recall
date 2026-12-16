@@ -38,7 +38,6 @@ declare const contract: {
     readonly "appearance": {
       readonly "values": readonly ["filled", "outlined"];
       readonly "default": "filled";
-      readonly "figma": "Appearance";
       readonly "description": "Filled for the main action of a view (the two halves are divided by a thin gap), Outlined for secondary ones (they share one border).";
       readonly "args": {
         readonly "filled": {
@@ -52,7 +51,6 @@ declare const contract: {
     readonly "variant": {
       readonly "values": readonly ["primary", "neutral"];
       readonly "default": "primary";
-      readonly "figma": "Variant";
       readonly "description": "Primary for the main action, Neutral for secondary ones.";
       readonly "args": {
         readonly "primary": {
@@ -66,7 +64,6 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "figma": "Size";
       readonly "description": "Height of both halves: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px).";
     };
   };

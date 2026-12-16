@@ -19,13 +19,11 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "figma": "Size",
       "description": "Width: Small 20rem (320px), Medium 24rem (384px), Large 30rem (480px); never wider than the screen."
     },
-    "dismissable": {
+    "isDismissable": {
       "values": ["true", "false"],
       "default": "true",
-      "figma": "Dismissable",
       "description": "Dismissable: the close button, Escape and a click on the backdrop close it. Not dismissable: no close button; only the footer actions close it, for a decision that needs an answer.",
       "args": {
         "true": {

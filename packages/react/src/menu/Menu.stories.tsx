@@ -36,7 +36,6 @@ const meta = {
   args: { size: size.default, 'aria-label': 'Actions' },
   argTypes: {
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\`.`,
@@ -52,7 +51,7 @@ const meta = {
     tokenInspector: { selector: '[role="menu"][data-part="container"]' },
     contract,
     contractDocs: { selector: '[role="menu"][data-part="container"]', anatomy: {} },
-    controls: { include: [size.figma] },
+    controls: { include: ['size'] },
   },
   // Shown in place so it can be inspected; WithTrigger shows it as an overlay.
   render: (args) => (

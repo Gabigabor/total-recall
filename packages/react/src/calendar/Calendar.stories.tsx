@@ -19,14 +19,12 @@ const meta = {
   args: { 'aria-label': 'Delivery date', size: size.default, defaultValue: parseDate('2026-12-08'), isDisabled: false },
   argTypes: {
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\`.`,
       table: { type: { summary: union(size.values) }, defaultValue: { summary: size.default } },
     },
     isDisabled: {
-      name: 'Disabled',
       control: 'boolean',
       description: 'Every day uses the shared disabled colour and can’t be picked. Prop: `isDisabled`.',
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
@@ -46,7 +44,7 @@ const meta = {
     tokenInspector: { selector: '[data-part="container"]' },
     contract,
     contractDocs: { selector: '[data-part="container"]', anatomy: {} },
-    controls: { include: [size.figma, 'Disabled'] },
+    controls: { include: ['size', 'isDisabled'] },
   },
 } satisfies Meta<StoryArgs>;
 

@@ -41,27 +41,23 @@ const meta = {
   },
   argTypes: {
     'aria-label': {
-      name: 'Label',
       control: 'text',
       description: 'The action in words, read by screen readers. Required: the button shows no text. Prop: `aria-label`.',
       table: { type: { summary: 'string' } },
     },
     appearance: {
-      name: appearance.figma,
       control: 'radio',
       options: appearance.values,
       description: `${appearance.description} Prop: \`appearance\`.`,
       table: { type: { summary: union(appearance.values) }, defaultValue: { summary: appearance.default } },
     },
     variant: {
-      name: variant.figma,
       control: 'radio',
       options: variant.values,
       description: `${variant.description} Prop: \`variant\`.`,
       table: { type: { summary: union(variant.values) }, defaultValue: { summary: variant.default } },
     },
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\`.`,
@@ -69,7 +65,6 @@ const meta = {
     },
     ...slots.argTypes,
     isDisabled: {
-      name: 'Disabled',
       control: 'boolean',
       description: 'Uses the shared 25% disabled colours and ignores presses. Prop: `isDisabled`.',
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
@@ -84,7 +79,7 @@ const meta = {
     tokenInspector: { selector: 'button[data-appearance]' },
     contract,
     contractDocs: { selector: 'button[data-appearance]', anatomy: {} },
-    controls: { include: ['Label', appearance.figma, variant.figma, size.figma, ...slots.include, 'Disabled'] },
+    controls: { include: ['aria-label', 'appearance', 'variant', 'size', ...slots.include, 'isDisabled'] },
   },
   render: ({ icon, ...args }) => <IconButton {...args} icon={icon ?? defaultIcon} />,
 } satisfies Meta<IconButtonStoryArgs>;

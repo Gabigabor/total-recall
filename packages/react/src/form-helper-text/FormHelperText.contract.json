@@ -11,10 +11,9 @@
     }
   },
   "props": {
-    "invalid": {
+    "isInvalid": {
       "values": ["false", "true"],
       "default": "false",
-      "figma": "Invalid",
       "description": "Hint text, or the error message of a failed validation, always with the error icon before it.",
       "args": {
         "false": {
@@ -28,14 +27,14 @@
   },
   "states": ["default", "disabled"],
   "tokens": [
-    {"part": "container", "property": "color", "token": "color/content/subtle", "when": {"invalid": ["false"], "state": ["default"]}},
-    {"part": "container", "property": "color", "token": "color/content/error", "when": {"invalid": ["true"], "state": ["default"]}},
+    {"part": "container", "property": "color", "token": "color/content/subtle", "when": {"isInvalid": ["false"], "state": ["default"]}},
+    {"part": "container", "property": "color", "token": "color/content/error", "when": {"isInvalid": ["true"], "state": ["default"]}},
     {"part": "container", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
     {"part": "container", "property": "textStyle", "token": "Body/Small"},
-    {"part": "container", "property": "gap", "token": "size/small/gap", "when": {"invalid": ["true"]}},
-    {"part": "icon", "property": "size", "token": "size/small/icon-size", "when": {"invalid": ["true"]}},
-    {"part": "icon", "property": "color", "token": "color/content/error", "when": {"invalid": ["true"], "state": ["default"]}},
-    {"part": "icon", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"invalid": ["true"], "state": ["disabled"]}}
+    {"part": "container", "property": "gap", "token": "size/small/gap", "when": {"isInvalid": ["true"]}},
+    {"part": "icon", "property": "size", "token": "size/small/icon-size", "when": {"isInvalid": ["true"]}},
+    {"part": "icon", "property": "color", "token": "color/content/error", "when": {"isInvalid": ["true"], "state": ["default"]}},
+    {"part": "icon", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"isInvalid": ["true"], "state": ["disabled"]}}
   ],
   "a11y": {
     "role": "text, linked to the control with aria-describedby (inside a field)",
@@ -53,7 +52,7 @@
       {
         "text": "In an error, say how to fix the value.",
         "example": [
-          {"invalid": "true", "isInvalid": true, "children": "Add the part after @, e.g. name@example.com."}
+          {"isInvalid": true, "children": "Add the part after @, e.g. name@example.com."}
         ]
       }
     ],
@@ -61,7 +60,7 @@
       {
         "text": "Don’t write an error that only says something is wrong.",
         "example": [
-          {"invalid": "true", "isInvalid": true, "children": "Invalid input."}
+          {"isInvalid": true, "children": "Invalid input."}
         ]
       },
       {

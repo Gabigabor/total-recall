@@ -37,7 +37,6 @@
     "appearance": {
       "values": ["filled", "outlined"],
       "default": "filled",
-      "figma": "Appearance",
       "description": "Filled for the main action of a view (the two halves are divided by a thin gap), Outlined for secondary ones (they share one border).",
       "args": {
         "filled": {
@@ -51,7 +50,6 @@
     "variant": {
       "values": ["primary", "neutral"],
       "default": "primary",
-      "figma": "Variant",
       "description": "Primary for the main action, Neutral for secondary ones.",
       "args": {
         "primary": {
@@ -65,7 +63,6 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "figma": "Size",
       "description": "Height of both halves: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px)."
     }
   },

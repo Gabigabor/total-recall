@@ -37,14 +37,14 @@ Whether the option is on.
 - checked: The option is on. Start here only for a choice most people want, and never for consent, such as a newsletter or the terms.
 - indeterminate: Some, but not all, of the options under this one are checked. Only for a parent checkbox, such as “All notifications”.
 
-### invalid
+### isInvalid
 
 Shows that the choice needs fixing. The red box is only a part of it: a message with an icon always appears under the checkbox.
 
 - false: Nothing is wrong.
 - true: The form was checked and this box is the problem, such as a required one left empty. Write a message that says what to do.
 
-### required
+### isRequired
 
 Whether the box has to be checked to go on.
 
@@ -79,7 +79,7 @@ When a list has a “select all” checkbox above it, show what is selected belo
 Colour alone can’t show an error: not everyone sees the red, and it doesn’t say what to do. This is a basic accessibility rule (WCAG success criterion 1.4.1, Use of Color).
 
 - An invalid checkbox always shows an icon and a message under it, and screen readers read the message out.
-- In a Checkbox Group the group shows the message, once for all its options. In Figma, switch off Show error message on the checkboxes inside a group.
+- In a Checkbox Group the group shows the message, once for all its options. In Figma, switch off `showErrorMessage` on the checkboxes inside a group.
 - Write what to do, not only that something is wrong: “Accept the terms to continue”, not “Error”.
 
 ## Behavior

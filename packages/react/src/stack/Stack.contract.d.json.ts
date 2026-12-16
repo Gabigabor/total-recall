@@ -10,13 +10,11 @@ declare const contract: {
     readonly "direction": {
       readonly "values": readonly ["vertical", "horizontal"];
       readonly "default": "vertical";
-      readonly "figma": "Direction";
       readonly "description": "Vertical: one item under the other. Horizontal: side by side (they wrap with wrap).";
     };
     readonly "gap": {
       readonly "values": readonly ["none", "2xs", "xs", "sm", "md", "lg", "xl"];
       readonly "default": "md";
-      readonly "figma": "Gap";
       readonly "description": "The space between items, from the spacing scale: none 0, 2xs 4, xs 8, sm 12, md 16, lg 24, xl 32px.";
     };
   };

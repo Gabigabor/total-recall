@@ -21,7 +21,6 @@
         "xl"
       ],
       "default": "gutter",
-      "figma": "Gap",
       "description": "Gutter: the layout grid’s gutter of each breakpoint (16 / 24px). Or a fixed gap from the spacing scale, the same at every size."
     }
   },

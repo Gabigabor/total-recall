@@ -5,7 +5,7 @@ import contract from './Tag.contract.json';
 import { TagGroup } from '../tag-group/TagGroup.tsx';
 import { iconSlotArgs } from '../_stories/icon-slots.ts';
 
-const { size, variant, selected, removable } = contract.props;
+const { size, variant, isSelected: selected, isRemovable: removable } = contract.props;
 
 const slots = iconSlotArgs(contract);
 
@@ -34,36 +34,31 @@ const meta = {
     isDisabled: false,
   },
   argTypes: {
-    children: { name: 'Label', control: 'text', description: 'The text. Prop: `children`.', table: { type: { summary: 'ReactNode' } } },
+    children: { control: 'text', description: 'The text. Prop: `children`.', table: { type: { summary: 'ReactNode' } } },
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\` (on Tag Group).`,
       table: { type: { summary: union(size.values) }, defaultValue: { summary: size.default } },
     },
     variant: {
-      name: variant.figma,
       control: 'radio',
       options: variant.values,
       description: `${variant.description} Prop: \`variant\`.`,
       table: { type: { summary: union(variant.values) }, defaultValue: { summary: variant.default } },
     },
     isSelected: {
-      name: selected.figma,
       control: 'boolean',
       description: `${selected.description} Props: \`selectionMode\` and \`selectedKeys\` on Tag Group.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     isRemovable: {
-      name: removable.figma,
       control: 'boolean',
       description: `${removable.description} Prop: \`onRemove\` on Tag Group.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     ...slots.argTypes,
     isDisabled: {
-      name: 'Disabled',
       control: 'boolean',
       description: 'Uses the shared disabled colours; it can’t be selected or removed. Prop: `isDisabled`.',
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
@@ -74,7 +69,7 @@ const meta = {
     tokenInspector: { selector: '[data-part="item"]' },
     contract,
     contractDocs: { selector: '[data-part="item"]', anatomy: { isRemovable: true, ...slots.allOn } },
-    controls: { include: ['Label', size.figma, variant.figma, selected.figma, removable.figma, ...slots.include, 'Disabled'] },
+    controls: { include: ['children', 'size', 'variant', 'isSelected', 'isRemovable', ...slots.include, 'isDisabled'] },
   },
   // A Tag lives in a Tag Group: Selected makes the group selectable and selects it; Removable
   // gives the group an onRemove.

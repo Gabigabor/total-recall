@@ -10,7 +10,6 @@ declare const contract: {
     readonly "width": {
       readonly "values": readonly ["contained", "full", "bleed"];
       readonly "default": "contained";
-      readonly "figma": "Width";
       readonly "description": "Contained: the page margins and at most 80rem (1280px) wide, centred. Full: the page margins, no max width. Bleed: edge to edge, no margins and no max width.";
     };
   };

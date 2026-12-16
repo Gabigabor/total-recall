@@ -3,9 +3,9 @@ import type { ComponentProps } from 'react';
 import { Textarea } from './Textarea.tsx';
 import contract from './Textarea.contract.json';
 
-const { size, invalid } = contract.props;
+const { size, isInvalid: invalid } = contract.props;
 
-type TextareaStoryArgs = ComponentProps<typeof Textarea> & { invalid?: string };
+type TextareaStoryArgs = ComponentProps<typeof Textarea>;
 
 const union = (values: readonly string[]) => values.map((v) => `'${v}'`).join(' | ');
 
@@ -26,56 +26,47 @@ const meta = {
   },
   argTypes: {
     label: {
-      name: 'Label',
       control: 'text',
       description: 'Visible label above the field. Without one, give the field an aria-label. Prop: `label`.',
       table: { type: { summary: 'ReactNode' } },
     },
     placeholder: {
-      name: 'Placeholder',
       control: 'text',
       description: 'Example value shown while the field is empty; never a replacement for the label. Prop: `placeholder`.',
       table: { type: { summary: 'string' } },
     },
     description: {
-      name: 'Description',
       control: 'text',
       description: 'Helper text under the field; the error message replaces it while invalid. Prop: `description`.',
       table: { type: { summary: 'ReactNode' } },
     },
     errorMessage: {
-      name: 'Error message',
       control: 'text',
       description: 'Shown while the field is invalid: say how to fix the value. Prop: `errorMessage`.',
       table: { type: { summary: 'ReactNode' } },
     },
     rows: {
-      name: 'Rows',
       control: { type: 'number', min: 1, max: 12 },
       description: 'Visible lines before it scrolls; the user can drag it taller. Prop: `rows`.',
       table: { type: { summary: 'number' }, defaultValue: { summary: '3' } },
     },
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\`.`,
       table: { type: { summary: union(size.values) }, defaultValue: { summary: size.default } },
     },
     isInvalid: {
-      name: invalid.figma,
       control: 'boolean',
       description: `${invalid.description} Prop: \`isInvalid\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     isRequired: {
-      name: contract.props.required.figma,
       control: 'boolean',
-      description: `${contract.props.required.description} Prop: \`isRequired\`.`,
+      description: `${contract.props.isRequired.description} Prop: \`isRequired\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     isDisabled: {
-      name: 'Disabled',
       control: 'boolean',
       description: 'Uses the shared 25% disabled colours and can’t be edited. Prop: `isDisabled`.',
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
@@ -90,9 +81,9 @@ const meta = {
     tokenInspector: { selector: 'div[data-part="container"]' },
     contract,
     contractDocs: { selector: 'div[data-part="container"]', anatomy: { defaultValue: 'The parcel arrived open.' } },
-    controls: { include: ['Label', 'Placeholder', 'Description', 'Error message', 'Rows', size.figma, invalid.figma, contract.props.required.figma, 'Disabled'] },
+    controls: { include: ['label', 'placeholder', 'description', 'errorMessage', 'rows', 'size', 'isInvalid', 'isRequired', 'isDisabled'] },
   },
-  render: ({ invalid: _invalid, ...args }) => <Textarea {...args} />,
+  render: (args) => <Textarea {...args} />,
 } satisfies Meta<TextareaStoryArgs>;
 
 export default meta;

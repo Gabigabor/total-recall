@@ -82,7 +82,7 @@ node scripts/figma-docs/build.mjs <Name>
 
 `get-designs` with `libraryUid: "4UiSw2aCPvoKNVofcXczzX"` and `search: "<Name>"`. Write
 `scripts/zeroheight/out/<Name>.designs.json` (git-ignored) from the top-level frames
-(`<Name> / Anatomy`, `/ Appearance`…, `/ Do 1`…):
+(`<Name> / Anatomy`, `/ appearance`…, `/ Do 1`…):
 
 ```json
 { "<Name> / Anatomy": { "node_id": "11:796", "version_id": 1000243776, "item_id": 653996052 } }

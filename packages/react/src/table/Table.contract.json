@@ -25,13 +25,11 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "figma": "Size",
       "description": "Row height and text size: Small 2rem (32px) with Body/Small, Medium 2.5rem (40px) with Body/Medium, Large 3rem (48px) with Body/Large."
     },
-    "striped": {
+    "isStriped": {
       "values": ["false", "true"],
       "default": "false",
-      "figma": "Striped",
       "description": "Off: rows are separated by lines. On: every second row is tinted too, for wide tables that are hard to follow across.",
       "args": {
         "false": {
@@ -65,8 +63,8 @@
     {"part": "sort-icon", "property": "color", "token": "color/content/subtle"},
     {"part": "resizer", "property": "width", "token": "size/handle-width"},
     {"part": "resizer", "property": "line", "token": "color/border/default"},
-    {"part": "row", "property": "background", "token": "color/surface/default", "when": {"striped": ["false"]}},
-    {"part": "row", "property": "background", "token": "color/surface/striped", "when": {"striped": ["true"]}},
+    {"part": "row", "property": "background", "token": "color/surface/default", "when": {"isStriped": ["false"]}},
+    {"part": "row", "property": "background", "token": "color/surface/striped", "when": {"isStriped": ["true"]}},
     {"part": "row", "property": "highlight", "token": "color/highlight/background", "when": {"state": ["selected"]}},
     {"part": "row", "property": "overlay", "token": "colors/state/{state}", "when": {"state": ["hovered", "focused"]}},
     {"part": "row", "property": "border", "token": "color/border/default"},

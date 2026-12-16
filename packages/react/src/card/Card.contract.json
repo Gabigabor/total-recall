@@ -9,7 +9,6 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "figma": "Size",
       "description": "Padding and gaps: Small 0.75rem (12px), Medium 1rem (16px), Large 1.5rem (24px) padding; the title and text styles follow."
     }
   },

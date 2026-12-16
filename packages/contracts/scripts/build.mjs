@@ -33,6 +33,9 @@
 //      figma.text names anatomy parts; figma.icons picks one of the part's icons for every
 //      combination; a "components" count is a whole number of at least 1, and the prop its "content"
 //      names is in <Name>.tsx; every part it "hide"s has a "toggle" in the nested contract.
+//  13. one name everywhere: a prop's key is the code prop's name, and Figma and Storybook use it as it
+//      is. The only names without a prop are State (hovered, pressed, focused) and the show… booleans
+//      (show + the prop, e.g. showLeadingIcon). Storybook controls have no name of their own.
 //
 // It also writes <Name>.contract.d.json.ts: the contract's exact literal types, so that
 // `import contract from './Button.contract.json'` gives 'filled' | 'outlined' | 'text'
@@ -69,6 +72,10 @@ const walk = (node, trail) => {
   }
 };
 walk(doc, []);
+
+// The property names Figma and Storybook use: each prop's own name, or the props its args stand for.
+const codeNames = (props) => Object.entries(props).flatMap(([prop, def]) => (def.args ? [...new Set(Object.values(def.args).flatMap((a) => Object.keys(a)))] : [prop]));
+const showName = (prop) => `show${prop.charAt(0).toUpperCase()}${prop.slice(1)}`;
 
 // ---- find contracts -------------------------------------------------------------------------
 const files = [];
@@ -213,7 +220,10 @@ for (const file of files.sort()) {
   if (contract.states[0] !== 'default') err(`states must start with "default"`);
   for (const [prop, def] of Object.entries(contract.props)) {
     if (!def.values.includes(def.default)) err(`props.${prop}.default "${def.default}" is not one of its values`);
-    if (!def.figma) err(`props.${prop} has no Figma property name`);
+    // 13. one name everywhere: the key is the code prop, unless it stands for several (args lists them)
+    if ('figma' in def) err(`props.${prop}.figma: Figma uses the prop's own name; remove it`);
+    const named = [...new Set(Object.values(def.args ?? {}).flatMap((a) => Object.keys(a)))];
+    if (named.length === 1 && named[0] !== prop) err(`props.${prop}: name it after the code prop, "${named[0]}"`);
     for (const value of Object.keys(def.args ?? {})) {
       if (!def.values.includes(value)) err(`props.${prop}.args has "${value}", which is not one of its values`);
     }
@@ -292,7 +302,7 @@ for (const file of files.sort()) {
       (rule.example ?? []).forEach((props, j) => {
         for (const [prop, value] of Object.entries(props)) {
           const def = contract.props[prop];
-          if (def && !def.values.includes(value)) err(`rules.${kind}[${i}].example[${j}].${prop} is "${value}", not one of ${def.values.join(', ')}`);
+          if (def && !def.values.includes(String(value))) err(`rules.${kind}[${i}].example[${j}].${prop} is "${value}", not one of ${def.values.join(', ')}`);
         }
       });
     });
@@ -314,15 +324,16 @@ for (const file of files.sort()) {
     }
   }
   // 11. swappable icon slots
-  const figmaNames = new Set(Object.values(contract.props).map((p) => p.figma));
+  const figmaNames = new Set(codeNames(contract.props));
   for (const [part, slot] of Object.entries(contract.iconSlots ?? {})) {
     if (!contract.anatomy.includes(part)) err(`iconSlots.${part}: "${part}" is not an anatomy part`);
-    for (const key of ['prop', 'figma', 'default', 'description']) if (typeof slot[key] !== 'string' || !slot[key]) err(`iconSlots.${part} needs "${key}"`);
-    for (const key of Object.keys(slot)) if (!['prop', 'figma', 'toggle', 'default', 'description'].includes(key)) err(`iconSlots.${part}: unknown field "${key}"`);
+    for (const key of ['prop', 'default', 'description']) if (typeof slot[key] !== 'string' || !slot[key]) err(`iconSlots.${part} needs "${key}"`);
+    for (const key of Object.keys(slot)) if (!['prop', 'toggle', 'default', 'description'].includes(key)) err(`iconSlots.${part}: unknown field "${key}"`);
     if (contract.icons?.[part]) err(`iconSlots.${part}: "${part}" is also under "icons"; a part is either fixed or swappable`);
     if (!ICONS.has(slot.default)) err(`iconSlots.${part}.default: "${slot.default}" is not in packages/icons/icons.json`);
     if (tsxSource !== undefined && !new RegExp(`\\b${slot.prop}\\b`).test(tsxSource)) err(`iconSlots.${part}.prop: ${name}.tsx has no prop "${slot.prop}"`);
-    for (const n of [slot.figma, slot.toggle].filter(Boolean)) {
+    if (slot.toggle && slot.prop && slot.toggle !== showName(slot.prop)) err(`iconSlots.${part}.toggle: "${slot.toggle}" must be "${showName(slot.prop)}"`);
+    for (const n of [slot.prop, slot.toggle].filter(Boolean)) {
       if (figmaNames.has(n)) err(`iconSlots.${part}: Figma name "${n}" is already used`);
       figmaNames.add(n);
     }
@@ -355,10 +366,10 @@ for (const file of files.sort()) {
       parentOf.set(child, part);
     }
     if (node.slot !== undefined) {
-      if (typeof node.slot !== 'string' || !node.slot) err(`layout.${part}.slot needs a Figma property name`);
+      if (tsxSource !== undefined && !new RegExp(`\\b${node.slot}\\b`).test(tsxSource)) err(`layout.${part}.slot: ${name}.tsx has no prop "${node.slot}"`);
       if (part === 'container') err('layout.container.slot: a slot is a part inside the component');
       if (!node.children.every((ch) => nestedParts.has(ch))) err(`layout.${part}.slot: its children must be other components (listed in "components")`);
-      if (Object.values(contract.props).some((d) => d.figma === node.slot)) err(`layout.${part}.slot: Figma name "${node.slot}" is already used`);
+      if (codeNames(contract.props).includes(node.slot)) err(`layout.${part}.slot: "${node.slot}" is already a property`);
     }
     if (node.width !== undefined && !['hug', 'fill'].includes(node.width)) err(`layout.${part}.width: "${node.width}" is not hug or fill`);
     for (const [key, allowed] of Object.entries(LAYOUT_VALUES)) {
@@ -380,6 +391,9 @@ for (const file of files.sort()) {
       seen.add(p);
     }
   }
+  // isDisabled comes from the disabled state, in Figma too; State is the only property without a prop.
+  if (contract.states.includes('disabled') && 'isDisabled' in contract.props) err('props.isDisabled: the disabled state already makes that property');
+  if (contract.figma?.stateProperty !== 'State') err('figma.stateProperty must be "State"');
   for (const part of Object.keys(contract.figma?.text ?? {})) if (!contract.anatomy.includes(part)) err(`figma.text.${part}: "${part}" is not an anatomy part`);
   for (const [part, ref] of Object.entries(contract.components ?? {})) {
     if (typeof ref !== 'object' || !ref.when) continue;
@@ -412,6 +426,8 @@ for (const file of files.sort()) {
       if (!new RegExp(`export const ${story}\\b`).test(src)) err(`${name}.stories.tsx has no "${story}" story`);
     }
     // Storybook only accepts a string literal title, so it can't be read from the contract.
+    const argTypes = src.match(/\n  argTypes: \{\n([\s\S]*?)\n  \},/)?.[1] ?? '';
+    for (const m of argTypes.matchAll(/^    (['\w-]+): \{\s*name:/gm)) err(`${name}.stories.tsx: the control "${m[1]}" has its own name; controls use the prop's name`);
     const title = src.match(/\btitle:\s*(['"])(.+?)\1/)?.[2];
     if (title !== contract.storybook.title) err(`${name}.stories.tsx title is ${title ? `"${title}"` : 'not a string literal'}; the contract says "${contract.storybook.title}"`);
   }
@@ -435,8 +451,7 @@ for (const c of out) {
     if (!nested) { problems.push(`${where} names ${component}, which has no contract`); continue; }
     if (typeof ref === 'string') continue;
     for (const k of Object.keys(ref)) if (!['component', 'props', 'corners', 'overlay', 'count', 'when', 'toggle', 'content', 'hide'].includes(k)) problems.push(`${where}: unknown key "${k}"`);
-    if (ref.toggle !== undefined && (typeof ref.toggle !== 'string' || !ref.toggle)) problems.push(`${where}.toggle needs a Figma property name`);
-    if (ref.toggle && Object.values(c.props).some((d) => d.figma === ref.toggle)) problems.push(`${where}.toggle: Figma name "${ref.toggle}" is already used`);
+    if (ref.toggle !== undefined && ref.toggle !== showName(ref.content?.prop ?? '')) problems.push(`${where}.toggle: "${ref.toggle}" must be show + the prop in "content" (${showName(ref.content?.prop ?? 'prop')})`);
     if (ref.hide !== undefined && !Array.isArray(ref.hide)) problems.push(`${where}.hide must be a list of ${component} parts`);
     else for (const p of ref.hide ?? []) if (!nested.components?.[p]?.toggle) problems.push(`${where}.hide: ${component}'s "${p}" has no toggle`);
     if (ref.content !== undefined) {

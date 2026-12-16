@@ -21,8 +21,7 @@ const menu = (
   </>
 );
 
-const radio = (name: string, p: { figma: string; values: readonly string[]; default: string; description: string }) => ({
-  name: p.figma,
+const radio = (name: string, p: { values: readonly string[]; default: string; description: string }) => ({
   control: 'radio' as const,
   options: p.values,
   description: `${p.description} Prop: \`${name}\`.`,
@@ -45,7 +44,6 @@ const meta = {
   },
   argTypes: {
     children: {
-      name: 'Label',
       control: 'text',
       description: 'The main action’s label. Prop: `children`.',
       table: { type: { summary: 'ReactNode' } },
@@ -54,7 +52,6 @@ const meta = {
     variant: radio('variant', variant),
     size: radio('size', size),
     isDisabled: {
-      name: 'Disabled',
       control: 'boolean',
       description: 'Disables both halves. Prop: `isDisabled`.',
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
@@ -70,7 +67,7 @@ const meta = {
     tokenInspector: { selector: 'div[data-part="container"][role="group"]' },
     contract,
     contractDocs: { selector: 'div[data-part="container"][role="group"]', anatomy: {} },
-    controls: { include: ['Label', appearance.figma, variant.figma, size.figma, 'Disabled'] },
+    controls: { include: ['children', 'appearance', 'variant', 'size', 'isDisabled'] },
   },
   render: (args) => (
     <div style={{ minHeight: 200 }}>

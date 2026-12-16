@@ -13,18 +13,18 @@
       "component": "ControlLabel",
       "props": {
         "size": "{size}",
-        "required": "{required}"
+        "isRequired": "{isRequired}"
       }
     },
     "error-message": {
       "component": "FormHelperText",
       "props": {
-        "invalid": "true"
+        "isInvalid": "true"
       },
       "when": {
-        "invalid": ["true"]
+        "isInvalid": ["true"]
       },
-      "toggle": "Show error message",
+      "toggle": "showErrorMessage",
       "content": {
         "prop": "errorMessage",
         "default": "required with `isInvalid`",
@@ -50,13 +50,11 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "figma": "Size",
       "description": "Box: Small 1rem (16px), Medium 1.25rem (20px), Large 1.5rem (24px)."
     },
     "checked": {
       "values": ["unchecked", "checked", "indeterminate"],
       "default": "unchecked",
-      "figma": "Checked",
       "description": "Unchecked, Checked, or Indeterminate (part of a group is selected).",
       "args": {
         "unchecked": {
@@ -72,10 +70,9 @@
         }
       }
     },
-    "invalid": {
+    "isInvalid": {
       "values": ["false", "true"],
       "default": "false",
-      "figma": "Invalid",
       "description": "Shows the error border, e.g. when a required box is left unchecked. Always with the error message under it and its icon, because colour alone can’t show an error; in a Checkbox Group the group shows the message.",
       "args": {
         "false": {
@@ -86,10 +83,9 @@
         }
       }
     },
-    "required": {
+    "isRequired": {
       "values": ["false", "true"],
       "default": "false",
-      "figma": "Required",
       "description": "It must be checked to go on (e.g. accepting the terms): an asterisk after the label, and a native required check on submit.",
       "args": {
         "false": {
@@ -115,16 +111,16 @@
     {"part": "box", "property": "corner-radius", "token": "size/border-radius"},
     {"part": "box", "property": "border-width", "token": "size/border-width"},
     {"part": "box", "property": "background", "token": "color/surface/default", "when": {"checked": ["unchecked"]}},
-    {"part": "box", "property": "background", "token": "color/checked/background", "when": {"checked": ["checked", "indeterminate"], "invalid": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "box", "property": "background", "token": "color/invalid/background", "when": {"checked": ["checked", "indeterminate"], "invalid": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "box", "property": "background", "token": "color/checked/background", "when": {"checked": ["checked", "indeterminate"], "isInvalid": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "box", "property": "background", "token": "color/invalid/background", "when": {"checked": ["checked", "indeterminate"], "isInvalid": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
     {"part": "box", "property": "background", "token": "colors/state/disabled", "when": {"checked": ["checked", "indeterminate"], "state": ["disabled"]}},
-    {"part": "box", "property": "border", "token": "color/border/default", "when": {"checked": ["unchecked"], "invalid": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "box", "property": "border", "token": "color/checked/background", "when": {"checked": ["checked", "indeterminate"], "invalid": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "box", "property": "border", "token": "color/border/error", "when": {"invalid": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "box", "property": "border", "token": "color/border/default", "when": {"checked": ["unchecked"], "isInvalid": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "box", "property": "border", "token": "color/checked/background", "when": {"checked": ["checked", "indeterminate"], "isInvalid": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "box", "property": "border", "token": "color/border/error", "when": {"isInvalid": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
     {"part": "box", "property": "border", "token": "colors/border/disabled", "when": {"checked": ["unchecked"], "state": ["disabled"]}},
     {"part": "box", "property": "border", "token": "colors/state/disabled", "when": {"checked": ["checked", "indeterminate"], "state": ["disabled"]}},
-    {"part": "mark", "property": "color", "token": "color/checked/content", "when": {"checked": ["checked", "indeterminate"], "invalid": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "mark", "property": "color", "token": "color/invalid/content", "when": {"checked": ["checked", "indeterminate"], "invalid": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "mark", "property": "color", "token": "color/checked/content", "when": {"checked": ["checked", "indeterminate"], "isInvalid": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "mark", "property": "color", "token": "color/invalid/content", "when": {"checked": ["checked", "indeterminate"], "isInvalid": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
     {"part": "mark", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"checked": ["checked", "indeterminate"], "state": ["disabled"]}},
     {"part": "state-overlay", "property": "fill", "token": "colors/state/{state}", "when": {"state": ["hovered", "pressed", "focused"]}},
     {"part": "focus-ring", "property": "stroke", "token": "colors/focus-ring", "when": {"state": ["focused"]}},
@@ -141,20 +137,20 @@
       {
         "text": "Use a checkbox for an option that takes effect when the form is submitted.",
         "example": [
-          {"checked": "checked", "children": "Email me updates"},
-          {"checked": "unchecked", "children": "Text me updates"}
+          {"isSelected": true, "children": "Email me updates"},
+          {"isSelected": false, "children": "Text me updates"}
         ]
       },
       {
         "text": "Use indeterminate on a parent box when only some of its children are checked.",
         "example": [
-          {"checked": "indeterminate", "children": "All notifications"}
+          {"isIndeterminate": true, "children": "All notifications"}
         ]
       },
       {
         "text": "Say how to fix an error in the message under the checkbox; the icon comes with it.",
         "example": [
-          {"checked": "unchecked", "invalid": "true", "isInvalid": true, "errorMessage": "Accept the terms to continue.", "children": "I accept the terms"}
+          {"isSelected": false, "isInvalid": true, "errorMessage": "Accept the terms to continue.", "children": "I accept the terms"}
         ]
       }
     ],
@@ -162,19 +158,19 @@
       {
         "text": "Don’t use a checkbox for a setting that applies at once; use a switch.",
         "example": [
-          {"checked": "checked", "children": "Dark mode"}
+          {"isSelected": true, "children": "Dark mode"}
         ]
       },
       {
         "text": "Don’t write a negative label: checking “Don’t send emails” is hard to read.",
         "example": [
-          {"checked": "checked", "children": "Don’t send me emails"}
+          {"isSelected": true, "children": "Don’t send me emails"}
         ]
       },
       {
         "text": "Don’t show an error with a red outline alone: people who don’t see the red miss it.",
         "example": [
-          {"checked": "unchecked", "invalid": "true", "isInvalid": true, "errorMessage": false, "children": "I accept the terms"}
+          {"isSelected": false, "isInvalid": true, "errorMessage": false, "children": "I accept the terms"}
         ]
       }
     ]

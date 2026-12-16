@@ -23,18 +23,16 @@ export type ContractParameters = { contract?: Contract; contractDocs?: ContractD
 
 export const hasContract = (p?: ContractParameters) => !!p?.contract;
 
-/** "Appearance" for a prop, "State" for state. */
+/** The prop's own name, as in code and Figma ("isInvalid"); the props a key stands for (a checkbox's checked); "State" for state. */
 export const axisName = (c: Contract, key: string) =>
-  key === 'state' ? c.figma.stateProperty : (c.props[key]?.figma ?? key);
+  key === 'state' ? c.figma.stateProperty : [...new Set(Object.values(c.props[key]?.args ?? { _: { [key]: '' } }).flatMap((a) => Object.keys(a)))].join(', ');
 
 const values = (c: Contract, key: string): readonly string[] =>
   key === 'state' ? c.states : (c.props[key]?.values ?? []);
 
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-
 /**
  * A binding's `when` in plain words:
- *   { appearance: ['outlined'], state: [default, hovered, pressed, focused] } -> "Outlined · not disabled"
+ *   { appearance: ['outlined'], state: [default, hovered, pressed, focused] } -> "outlined · not disabled"
  */
 export function whenText(c: Contract, when?: Readonly<Record<string, readonly string[]>>) {
   if (!when) return 'always';
@@ -42,8 +40,12 @@ export function whenText(c: Contract, when?: Readonly<Record<string, readonly st
   for (const [key, allowed] of Object.entries(when)) {
     const all = values(c, key);
     if (allowed.length >= all.length) continue;
+    if (all.every((v) => v === 'true' || v === 'false')) {
+      parts.push(allowed[0] === 'true' ? key : `not ${key}`);
+      continue;
+    }
     const excluded = all.filter((v) => !allowed.includes(v));
-    parts.push(excluded.length < allowed.length ? `not ${excluded.join(' / ')}` : allowed.map(cap).join(' / '));
+    parts.push(excluded.length < allowed.length ? `not ${excluded.join(' / ')}` : allowed.join(' / '));
   }
   return parts.length ? parts.join(' · ') : 'always';
 }
@@ -62,14 +64,8 @@ export const docsHref = (title: string) => `/?path=/docs/${title.toLowerCase().r
 export const combinationCount = (c: Contract) =>
   Object.values(c.props).reduce((n, p) => n * p.values.length, 1) * c.states.length;
 
-/**
- * Story args for one value of a contract prop: the contract key itself (stories may use it,
- * e.g. checked: 'indeterminate') plus the component props it stands for (isIndeterminate: true).
- */
-export const argsFor = (c: Contract, key: string, value: string): Record<string, unknown> => ({
-  [key]: value,
-  ...(c.props[key]?.args?.[value] ?? {}),
-});
+/** The component props for one value of a contract prop: appearance: 'text', isInvalid: true, or the props the key stands for (checked → isSelected, isIndeterminate). */
+export const argsFor = (c: Contract, key: string, value: string): Record<string, unknown> => ({ ...(c.props[key]?.args?.[value] ?? { [key]: value }) });
 
 /** Which value of a contract prop the given component props stand for. */
 export function valueFromArgs(c: Contract, key: string, args: Record<string, unknown>) {

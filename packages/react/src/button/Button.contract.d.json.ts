@@ -9,15 +9,13 @@ declare const contract: {
   readonly "iconSlots": {
     readonly "leading-icon": {
       readonly "prop": "leadingIcon";
-      readonly "figma": "Leading icon";
-      readonly "toggle": "Show leading icon";
+      readonly "toggle": "showLeadingIcon";
       readonly "default": "add";
       readonly "description": "Icon before the label, by name from the Icons page. Use it to make the action easier to recognise, e.g. add or download.";
     };
     readonly "trailing-icon": {
       readonly "prop": "trailingIcon";
-      readonly "figma": "Trailing icon";
-      readonly "toggle": "Show trailing icon";
+      readonly "toggle": "showTrailingIcon";
       readonly "default": "chevron-down";
       readonly "description": "Icon after the label, by name from the Icons page. Use it for what happens next, e.g. chevron-down for a menu or external-link.";
     };
@@ -26,19 +24,16 @@ declare const contract: {
     readonly "appearance": {
       readonly "values": readonly ["filled", "outlined", "text"];
       readonly "default": "filled";
-      readonly "figma": "Appearance";
       readonly "description": "Emphasis: Filled (highest), Outlined (medium), Text (lowest).";
     };
     readonly "variant": {
       readonly "values": readonly ["primary", "neutral", "destructive", "inverse"];
       readonly "default": "primary";
-      readonly "figma": "Variant";
       readonly "description": "Primary for the main action, Neutral for secondary actions, Destructive for actions that delete or can’t be undone, Inverse only on dark backgrounds (surface/inverse).";
     };
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "figma": "Size";
       readonly "description": "Height: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px).";
     };
   };

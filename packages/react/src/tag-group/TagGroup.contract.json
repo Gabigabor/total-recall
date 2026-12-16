@@ -24,7 +24,6 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "figma": "Size",
       "description": "Size of every tag and the gap between them."
     }
   },

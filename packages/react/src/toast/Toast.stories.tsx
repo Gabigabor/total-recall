@@ -22,16 +22,15 @@ const meta = {
   tags: ['autodocs'],
   args: { variant: variant.default, title: examples.neutral, description: '', action: { label: 'Undo' } },
   argTypes: {
-    title: { name: 'Title', control: 'text', description: 'What happened, in a few words. Field: `title`.', table: { type: { summary: 'ReactNode' } } },
-    description: { name: 'Description', control: 'text', description: 'Optional detail. Field: `description`.', table: { type: { summary: 'ReactNode' } } },
+    title: { control: 'text', description: 'What happened, in a few words. Field: `title`.', table: { type: { summary: 'ReactNode' } } },
+    description: { control: 'text', description: 'Optional detail. Field: `description`.', table: { type: { summary: 'ReactNode' } } },
     variant: {
-      name: variant.figma,
       control: 'radio',
       options: variant.values,
       description: `${variant.description} Field: \`variant\`.`,
       table: { type: { summary: union(variant.values) }, defaultValue: { summary: variant.default } },
     },
-    action: { name: 'Action', control: 'object', description: 'One action, `{ label, onAction }`; the toast then stays until closed. Field: `action`.', table: { type: { summary: '{ label: string; onAction?: () => void }' } } },
+    action: { control: 'object', description: 'One action, `{ label, onAction }`; the toast then stays until closed. Field: `action`.', table: { type: { summary: '{ label: string; onAction?: () => void }' } } },
   },
   parameters: {
     docs: {
@@ -42,7 +41,7 @@ const meta = {
     tokenInspector: { selector: 'div[data-part="container"]' },
     contract,
     contractDocs: { selector: 'div[data-part="container"]', anatomy: { description: 'It moved to Archive.' } },
-    controls: { include: ['Title', 'Description', variant.figma, 'Action'] },
+    controls: { include: ['title', 'description', 'variant', 'action'] },
   },
   render: ({ description, ...args }: ToastPanelProps) => <ToastPanel {...args} description={description || undefined} />,
 } satisfies Meta<typeof ToastPanel>;

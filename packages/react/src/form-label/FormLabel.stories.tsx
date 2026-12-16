@@ -14,26 +14,22 @@ const meta = {
   args: { children: 'Email address', size: size.default, isRequired: false, isDisabled: false },
   argTypes: {
     children: {
-      name: 'Label',
       control: 'text',
       description: 'What to enter, in one or two words. Prop: `children`.',
       table: { type: { summary: 'ReactNode' } },
     },
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\`.`,
       table: { type: { summary: union(size.values) }, defaultValue: { summary: size.default } },
     },
     isRequired: {
-      name: contract.props.required.figma,
       control: 'boolean',
-      description: `${contract.props.required.description} Prop: \`isRequired\`.`,
+      description: `${contract.props.isRequired.description} Prop: \`isRequired\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     isDisabled: {
-      name: 'Disabled',
       control: 'boolean',
       description: 'The disabled colour, when the field it labels is disabled. Prop: `isDisabled`.',
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
@@ -48,7 +44,7 @@ const meta = {
     tokenInspector: { selector: '[data-part="container"]' },
     contract,
     contractDocs: { selector: '[data-part="container"]', anatomy: { children: 'Label', isRequired: true } },
-    controls: { include: ['Label', size.figma, contract.props.required.figma, 'Disabled'] },
+    controls: { include: ['children', 'size', 'isRequired', 'isDisabled'] },
   },
 } satisfies Meta<typeof FormLabel>;
 

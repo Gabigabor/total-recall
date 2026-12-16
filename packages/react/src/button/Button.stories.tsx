@@ -47,27 +47,23 @@ const meta = {
   // property names from the contract, so Storybook, code and Figma use the same words.
   argTypes: {
     children: {
-      name: 'Label',
       control: 'text',
       description: 'Button text. Every button needs a label. Prop: `children`.',
       table: { type: { summary: 'ReactNode' } },
     },
     appearance: {
-      name: appearance.figma,
       control: 'radio',
       options: appearance.values,
       description: `${appearance.description} Prop: \`appearance\`.`,
       table: { type: { summary: union(appearance.values) }, defaultValue: { summary: appearance.default } },
     },
     variant: {
-      name: variant.figma,
       control: 'radio',
       options: variant.values,
       description: `${variant.description} Prop: \`variant\`.`,
       table: { type: { summary: union(variant.values) }, defaultValue: { summary: variant.default } },
     },
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\`.`,
@@ -75,7 +71,6 @@ const meta = {
     },
     ...slots.argTypes,
     isDisabled: {
-      name: 'Disabled',
       control: 'boolean',
       description: 'Uses the shared 25% disabled colours and ignores presses. Prop: `isDisabled`.',
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
@@ -96,7 +91,7 @@ const meta = {
       anatomy: { children: 'Button', ...slots.allOn },
     },
     controls: {
-      include: ['Label', appearance.figma, variant.figma, size.figma, ...slots.include, 'Disabled'],
+      include: ['children', 'appearance', 'variant', 'size', ...slots.include, 'isDisabled'],
     },
   },
   render: (args) => <Button {...slots.apply(args)} />,

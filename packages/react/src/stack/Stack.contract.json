@@ -14,7 +14,6 @@
         "horizontal"
       ],
       "default": "vertical",
-      "figma": "Direction",
       "description": "Vertical: one item under the other. Horizontal: side by side (they wrap with wrap)."
     },
     "gap": {
@@ -28,7 +27,6 @@
         "xl"
       ],
       "default": "md",
-      "figma": "Gap",
       "description": "The space between items, from the spacing scale: none 0, 2xs 4, xs 8, sm 12, md 16, lg 24, xl 32px."
     }
   },

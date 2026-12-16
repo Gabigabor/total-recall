@@ -9,7 +9,6 @@ declare const contract: {
   readonly "iconSlots": {
     readonly "icon": {
       readonly "prop": "icon";
-      readonly "figma": "Icon";
       readonly "default": "add";
       readonly "description": "The only content, by name from the Icons page. Pick an icon that says the action; the aria-label says it in words.";
     };
@@ -18,19 +17,16 @@ declare const contract: {
     readonly "appearance": {
       readonly "values": readonly ["filled", "outlined", "text"];
       readonly "default": "filled";
-      readonly "figma": "Appearance";
       readonly "description": "Emphasis: Filled (highest), Outlined (medium), Text (lowest).";
     };
     readonly "variant": {
       readonly "values": readonly ["primary", "neutral", "destructive", "inverse"];
       readonly "default": "primary";
-      readonly "figma": "Variant";
       readonly "description": "Primary for the main action, Neutral for secondary actions, Destructive for actions that delete or can’t be undone, Inverse only on dark backgrounds (surface/inverse).";
     };
     readonly "size": {
       readonly "values": readonly ["xsmall", "small", "medium", "large"];
       readonly "default": "medium";
-      readonly "figma": "Size";
       readonly "description": "Square: Extra small 1.25rem (20px), Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px). Extra small is for buttons inside small fields; a button inside a field is always one size smaller than the field.";
     };
   };

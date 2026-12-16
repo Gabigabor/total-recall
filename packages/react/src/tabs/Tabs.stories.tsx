@@ -43,28 +43,24 @@ const meta = {
   },
   argTypes: {
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\`.`,
       table: { type: { summary: union(size.values) }, defaultValue: { summary: size.default } },
     },
     appearance: {
-      name: appearance.figma,
       control: 'radio',
       options: appearance.values,
       description: `${appearance.description} Prop: \`appearance\`.`,
       table: { type: { summary: union(appearance.values) }, defaultValue: { summary: appearance.default } },
     },
     orientation: {
-      name: orientation.figma,
       control: 'radio',
       options: orientation.values,
       description: `${orientation.description} Prop: \`orientation\`.`,
       table: { type: { summary: union(orientation.values) }, defaultValue: { summary: orientation.default } },
     },
     isDisabled: {
-      name: 'Disabled',
       control: 'boolean',
       description: 'Disables every tab. Prop: `isDisabled` (or `disabledKeys`, or `isDisabled` on one Tab).',
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
@@ -79,7 +75,7 @@ const meta = {
     tokenInspector: { selector: 'div[data-part="container"]' },
     contract,
     contractDocs: { selector: 'div[data-part="container"]', anatomy: {} },
-    controls: { include: [size.figma, appearance.figma, orientation.figma, 'Disabled'] },
+    controls: { include: ['size', 'appearance', 'orientation', 'isDisabled'] },
   },
   render: (args) => <Tabs {...args} defaultSelectedKey="profile">{settings()}</Tabs>,
 } satisfies Meta<TabsStoryArgs>;

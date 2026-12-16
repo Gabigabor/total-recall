@@ -32,13 +32,11 @@ declare const contract: {
     readonly "variant": {
       readonly "values": readonly ["neutral", "info", "success", "warning", "error"];
       readonly "default": "info";
-      readonly "figma": "Variant";
       readonly "description": "What kind of message it is, with a matching icon: Neutral and Info (information), Success (it worked), Warning (check before going on), Error (it didn’t work; say how to fix it).";
     };
-    readonly "dismissable": {
+    readonly "isDismissable": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "figma": "Dismissable";
       readonly "description": "Shows a close button that hides the alert (onDismiss).";
       readonly "args": {
         readonly "false": {

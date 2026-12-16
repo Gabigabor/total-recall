@@ -11,25 +11,25 @@ declare const contract: {
       readonly "component": "FormLabel";
       readonly "props": {
         readonly "size": "{size}";
-        readonly "required": "{required}";
+        readonly "isRequired": "{isRequired}";
       };
     };
     readonly "description": {
       readonly "component": "FormHelperText";
       readonly "props": {
-        readonly "invalid": "false";
+        readonly "isInvalid": "false";
       };
       readonly "when": {
-        readonly "invalid": readonly ["false"];
+        readonly "isInvalid": readonly ["false"];
       };
     };
     readonly "error-message": {
       readonly "component": "FormHelperText";
       readonly "props": {
-        readonly "invalid": "true";
+        readonly "isInvalid": "true";
       };
       readonly "when": {
-        readonly "invalid": readonly ["true"];
+        readonly "isInvalid": readonly ["true"];
       };
     };
     readonly "popover": {
@@ -74,13 +74,11 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "figma": "Size";
       readonly "description": "Field height: Small 1.5rem (24px), Medium 2rem (32px), Large 2.75rem (44px).";
     };
-    readonly "invalid": {
+    readonly "isInvalid": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "figma": "Invalid";
       readonly "description": "Shows the error border and the error message instead of the helper text.";
       readonly "args": {
         readonly "false": {
@@ -91,10 +89,9 @@ declare const contract: {
         };
       };
     };
-    readonly "required": {
+    readonly "isRequired": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "figma": "Required";
       readonly "description": "It must be filled in: an asterisk after the label, and a required check on submit (the error message then says what is missing).";
       readonly "args": {
         readonly "false": {
@@ -140,7 +137,7 @@ declare const contract: {
     readonly "property": "border";
     readonly "token": "color/border/default";
     readonly "when": {
-      readonly "invalid": readonly ["false"];
+      readonly "isInvalid": readonly ["false"];
       readonly "state": readonly ["default", "hovered", "focused"];
     };
   }, {
@@ -148,7 +145,7 @@ declare const contract: {
     readonly "property": "border";
     readonly "token": "color/border/error";
     readonly "when": {
-      readonly "invalid": readonly ["true"];
+      readonly "isInvalid": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "focused"];
     };
   }, {

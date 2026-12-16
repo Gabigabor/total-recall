@@ -28,7 +28,6 @@ const meta = {
   args: { size: size.default },
   argTypes: {
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\`.`,
@@ -44,7 +43,7 @@ const meta = {
     tokenInspector: { selector: '[data-part="container"]' },
     contract,
     contractDocs: { selector: '[data-part="container"]', anatomy: {} },
-    controls: { include: [size.figma] },
+    controls: { include: ['size'] },
   },
   render: (args: PopoverPanelProps) => <PopoverPanel {...args}>{content}</PopoverPanel>,
 } satisfies Meta<typeof PopoverPanel>;
@@ -69,32 +68,28 @@ export const Open: StoryObj<OpenArgs> = {
   args: { placement: 'bottom start', offset: 4, crossOffset: 0, shouldFlip: true },
   argTypes: {
     placement: {
-      name: 'Placement',
       control: 'select',
       options: POPOVER_PLACEMENTS,
       description: 'Where it opens relative to its trigger: the side, then the alignment along it (centred when left out). start and end follow the reading direction. Prop: `placement` (default `bottom`).',
       table: { type: { summary: 'PopoverPlacement' }, defaultValue: { summary: 'bottom' } },
     },
     offset: {
-      name: 'Offset',
       control: { type: 'number', min: 0, max: 48, step: 2 },
       description: 'Gap between the trigger and the popover, in px. Prop: `offset` (default 4).',
       table: { type: { summary: 'number' }, defaultValue: { summary: '4' } },
     },
     crossOffset: {
-      name: 'Cross offset',
       control: { type: 'number', min: -48, max: 48, step: 2 },
       description: 'Shift along the trigger’s edge, in px. Prop: `crossOffset` (default 0).',
       table: { type: { summary: 'number' }, defaultValue: { summary: '0' } },
     },
     shouldFlip: {
-      name: 'Flip',
       control: 'boolean',
       description: 'Opens on the other side when there isn’t room on this one. Prop: `shouldFlip` (default true).',
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'true' } },
     },
   },
-  parameters: { tokenInspector: { disable: true }, controls: { include: [size.figma, 'Placement', 'Offset', 'Cross offset', 'Flip'] } },
+  parameters: { tokenInspector: { disable: true }, controls: { include: ['size', 'placement', 'offset', 'crossOffset', 'shouldFlip'] } },
   render: ({ size: s, placement, offset, crossOffset, shouldFlip }) => (
     // Room around the trigger, so every placement has space to open.
     <div style={{ display: 'grid', placeItems: 'center', minHeight: 360 }}>

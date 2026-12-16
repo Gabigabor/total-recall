@@ -4,7 +4,7 @@ import { Accordion } from './Accordion.tsx';
 import contract from './Accordion.contract.json';
 import { AccordionItem } from '../accordion-item/AccordionItem.tsx';
 
-const { size, multiple } = contract.props;
+const { size, allowsMultipleExpanded: multiple } = contract.props;
 
 type AccordionStoryArgs = ComponentProps<typeof Accordion>;
 
@@ -36,20 +36,17 @@ const meta = {
   args: { size: size.default, allowsMultipleExpanded: false, isDisabled: false },
   argTypes: {
     size: {
-      name: size.figma,
       control: 'radio',
       options: size.values,
       description: `${size.description} Prop: \`size\`.`,
       table: { type: { summary: union(size.values) }, defaultValue: { summary: size.default } },
     },
     allowsMultipleExpanded: {
-      name: multiple.figma,
       control: 'boolean',
       description: `${multiple.description} Prop: \`allowsMultipleExpanded\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     isDisabled: {
-      name: 'Disabled',
       control: 'boolean',
       description: 'Disables every item. Prop: `isDisabled`.',
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
@@ -60,7 +57,7 @@ const meta = {
     tokenInspector: { selector: 'div[data-part="container"]' },
     contract,
     contractDocs: { selector: 'div[data-part="container"]', anatomy: {} },
-    controls: { include: [size.figma, multiple.figma, 'Disabled'] },
+    controls: { include: ['size', 'allowsMultipleExpanded', 'isDisabled'] },
   },
   render: (args) => (
     <div style={{ maxWidth: 520 }}>

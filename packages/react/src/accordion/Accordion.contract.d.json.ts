@@ -18,13 +18,11 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "figma": "Size";
       readonly "description": "Size of every item: header height, padding and text styles.";
     };
-    readonly "multiple": {
+    readonly "allowsMultipleExpanded": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "figma": "Multiple";
       readonly "description": "Allow several items open at once; otherwise opening one closes the others.";
       readonly "args": {
         readonly "false": {
@@ -63,7 +61,7 @@ declare const contract: {
     readonly "do": readonly [{
       readonly "text": "Use an accordion for long content that people scan by section, like FAQs or settings groups.";
       readonly "example": readonly [{
-        readonly "multiple": "false";
+        readonly "allowsMultipleExpanded": false;
       }];
     }];
     readonly "dont": readonly [{
