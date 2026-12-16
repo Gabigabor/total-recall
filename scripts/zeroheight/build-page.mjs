@@ -298,7 +298,7 @@ const contentRows = Object.values(c.components ?? {}).filter((r) => r.content).m
 }));
 const addContent = (prop) => propTable.push(...contentRows.filter((r) => r.after === prop).map((r) => r.row));
 addContent(null);
-if (slotNode) propTable.push([`<code>${esc(slotNode.slot)}</code>`, `<code>${esc(slotItem)}</code> elements`, 'required', 'The options: any number of them, in order. A slot in Figma.']);
+if (slotNode) propTable.push([`<code>${esc(slotNode.slot)}</code>`, `<code>${esc(slotItem)}</code> elements`, 'required', 'The options: any number of them, in order.']);
 for (const [prop, def] of Object.entries(c.props ?? {})) {
   if (def.args) {
     for (const key of codeProps(def)) {

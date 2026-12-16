@@ -72,12 +72,6 @@ Whether at least one option has to be checked to go on.
 - The group shows one message for all its options, with an icon, and screen readers read it out.
 - Write what to do: “Choose at least one way to be notified”, not “Error”.
 
-### In Figma
-
-- The options are in a slot, `children`. Add, remove or reorder checkboxes there.
-- Until you change the slot, its checkboxes follow the group’s `size`, `isInvalid` and `isDisabled`. After that, set these on the checkboxes too, so the design matches the code, where they always follow the group.
-- A checkbox you add shows its own error message when it is invalid. Switch off `showErrorMessage` on it: the group already shows one.
-
 ## Behavior
 
 ### Horizontal options
