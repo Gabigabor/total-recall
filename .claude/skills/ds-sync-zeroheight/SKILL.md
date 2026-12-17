@@ -149,6 +149,7 @@ node scripts/zeroheight/build-site-page.mjs <slug>
   tiles, where to start, the components' status and the latest release. The OVERVIEW group has no page of its own.
   The mark behind the title is the cover image, set by hand (`docs/processes.md`, Done by hand). Its own shortcut tiles
   (`<zh-cover-tiles>`) stay empty: they always sit above the content, so the tiles are a `{tiles}` block.
+  No tile for a single component: the tiles show groups, and the status table links every component.
 - The Release notes page is `docs/zeroheight/release-notes.md`, one `## <date>: <title>` per release,
   newest first; the Cover page shows the newest through `{latest-release}`. zeroheight's own Releases
   aren't on this plan. After a release is added, rebuild and sync both pages.
