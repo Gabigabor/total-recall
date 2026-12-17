@@ -154,7 +154,7 @@
       {
         "text": "Don’t lay out more than three options horizontally.",
         "example": [
-          {"label": "Delivery", "orientation": "horizontal", "options": "Standard delivery, Express delivery, Pick up in store, Parcel locker, Evening delivery"}
+          {"label": "Delivery", "orientation": "horizontal", "options": "Standard, Express, Pick-up point, Parcel locker, Evening"}
         ]
       }
     ]

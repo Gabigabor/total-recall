@@ -160,7 +160,7 @@ declare const contract: {
       readonly "example": readonly [{
         readonly "label": "Delivery";
         readonly "orientation": "horizontal";
-        readonly "options": "Standard delivery, Express delivery, Pick up in store, Parcel locker, Evening delivery";
+        readonly "options": "Standard, Express, Pick-up point, Parcel locker, Evening";
       }];
     }];
   };

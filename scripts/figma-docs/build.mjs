@@ -301,9 +301,12 @@ for (const spec of SPEC.frames) {
         const slot = inst.width > room && inst.children.find((n) => n.type === 'SLOT' && n.layoutMode === 'HORIZONTAL');
         if (!slot) continue;
         slot.layoutWrap = 'WRAP';
-        slot.layoutSizingHorizontal = 'FIXED';
-        slot.resize(room, slot.height);
+        // The instance takes the width and the slot fills it: a slot's own resize falls back to the library's width.
+        inst.layoutSizingHorizontal = 'FIXED';
+        inst.resize(room, inst.height);
+        slot.layoutSizingHorizontal = 'FILL';
         slot.layoutSizingVertical = 'HUG';
+        inst.layoutSizingVertical = 'HUG';
         slot.counterAxisSpacing = slot.itemSpacing;
       }
     }

@@ -13,7 +13,7 @@ type RadioGroupStoryArgs = ComponentProps<typeof RadioGroup> & { options?: strin
 
 const union = (values: readonly string[]) => values.map((v) => `'${v}'`).join(' | ');
 
-const OPTIONS = 'Standard delivery, Express delivery, Pick up in store';
+const OPTIONS = 'Standard, Express, Pick-up point';
 const items = (list = OPTIONS) => list.split(',').map((n) => n.trim()).filter(Boolean).map((n) => <Radio key={n} value={n}>{n}</Radio>);
 
 const meta = {
@@ -30,7 +30,7 @@ const meta = {
     isInvalid: false,
     isRequired: false, isDisabled: false,
     options: OPTIONS,
-    selected: 'Standard delivery',
+    selected: 'Standard',
   },
   argTypes: {
     label: {
@@ -118,14 +118,14 @@ export const AllVariants: Story = {
       {size.values.map((s) => (
         <div key={s} style={{ display: 'flex', gap: 48, alignItems: 'flex-start', flexWrap: 'wrap' }}>
           {orientation.values.map((o) => (
-            <RadioGroup key={o} label="Delivery" description="Express arrives the next working day." size={s} orientation={o} defaultValue="Standard delivery">
+            <RadioGroup key={o} label="Delivery" description="Express arrives the next working day." size={s} orientation={o} defaultValue="Standard">
               {items()}
             </RadioGroup>
           ))}
           <RadioGroup label="Delivery" errorMessage="Choose a delivery option." size={s} isInvalid defaultValue={null}>
             {items()}
           </RadioGroup>
-          <RadioGroup label="Delivery" size={s} isDisabled defaultValue="Standard delivery">
+          <RadioGroup label="Delivery" size={s} isDisabled defaultValue="Standard">
             {items()}
           </RadioGroup>
         </div>
