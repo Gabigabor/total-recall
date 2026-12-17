@@ -108,6 +108,32 @@
         }
       }
     },
+    "valueProps": {
+      "type": "array",
+      "description": "Props that take the component's own value, e.g. a Radio's value or the option a Radio Group starts with (defaultValue). They have no fixed list of values, so they are not variants and have no Figma property; the docs page lists them.",
+      "items": {
+        "type": "object",
+        "required": [
+          "prop",
+          "default",
+          "description"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "prop": {
+            "type": "string",
+            "description": "The component prop, e.g. defaultValue."
+          },
+          "default": {
+            "type": "string",
+            "description": "What applies when it is left out, in words: none, required."
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
     "states": {
       "type": "array",
       "minItems": 1,

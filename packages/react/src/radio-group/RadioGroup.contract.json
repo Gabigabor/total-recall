@@ -116,6 +116,13 @@
       }
     }
   },
+  "valueProps": [
+    {
+      "prop": "defaultValue",
+      "default": "none",
+      "description": "The option that is chosen at the start: its `value`. Without it, no option is. Leave it out for a payment method or consent, so people decide for themselves. To control the choice in code, use `value` and `onChange` instead."
+    }
+  ],
   "states": ["default", "disabled"],
   "tokens": [
     {"part": "container", "property": "gap", "token": "size/stack-gap"},
@@ -140,7 +147,7 @@
       {
         "text": "Preselect the most common option when there is a safe default.",
         "example": [
-          {"label": "Receipt", "description": "You can change this later.", "options": "By email, On paper", "selected": "By email"}
+          {"label": "Receipt", "description": "You can change this later.", "options": "By email, On paper", "defaultValue": "By email"}
         ]
       }
     ],
@@ -148,13 +155,19 @@
       {
         "text": "Don’t use radios for options that can be combined; use a checkbox group.",
         "example": [
-          {"label": "Notifications", "description": "Choose how we let you know about your orders.", "options": "Email, Text message, Push notification", "selected": "Email"}
+          {"label": "Notifications", "description": "Choose how we let you know about your orders.", "options": "Email, Text message, Push notification", "defaultValue": "Email"}
         ]
       },
       {
         "text": "Don’t lay out more than three options horizontally.",
         "example": [
-          {"label": "Delivery", "orientation": "horizontal", "options": "Standard delivery, Express delivery, Pick up in store, Parcel locker, Evening delivery"}
+          {"label": "Delivery", "orientation": "horizontal", "options": "Standard, Express, Pick-up point, Parcel locker, Evening"}
+        ]
+      },
+      {
+        "text": "Don’t choose a payment method or consent for people: they have to decide it themselves.",
+        "example": [
+          {"label": "Payment method", "description": "You can change it until the order ships.", "options": "Card, Bank transfer, Cash on delivery", "defaultValue": "Card"}
         ]
       }
     ]

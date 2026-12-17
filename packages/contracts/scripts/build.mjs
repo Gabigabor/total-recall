@@ -36,6 +36,7 @@
 //  13. one name everywhere: a prop's key is the code prop's name, and Figma and Storybook use it as it
 //      is. The only names without a prop are State (hovered, pressed, focused) and the show… booleans
 //      (show + the prop, e.g. showLeadingIcon). Storybook controls have no name of their own.
+//  14. every prop in "valueProps" (a Radio's value) is not a variant prop, and <Name>.tsx declares it.
 //
 // It also writes <Name>.contract.d.json.ts: the contract's exact literal types, so that
 // `import contract from './Button.contract.json'` gives 'filled' | 'outlined' | 'text'
@@ -306,6 +307,13 @@ for (const file of files.sort()) {
         }
       });
     });
+  }
+
+  // 14. props that take the component's value
+  for (const [i, v] of (contract.valueProps ?? []).entries()) {
+    for (const key of ['prop', 'default', 'description']) if (typeof v[key] !== 'string' || !v[key]) err(`valueProps[${i}] needs "${key}"`);
+    if (codeNames(contract.props).includes(v.prop)) err(`valueProps[${i}]: "${v.prop}" is already under "props"`);
+    if (tsxSource !== undefined && !new RegExp(`\\b${v.prop}\\??:`).test(tsxSource)) err(`valueProps[${i}]: ${name}.tsx doesn't declare a prop "${v.prop}"`);
   }
 
   // 9. nested components (checked against the full list after the loop)

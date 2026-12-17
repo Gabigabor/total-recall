@@ -53,6 +53,11 @@ declare const contract: {
       };
     };
   };
+  readonly "valueProps": readonly [{
+    readonly "prop": "value";
+    readonly "default": "required";
+    readonly "description": "What the form sends when this option is chosen. Every option in a group has its own.";
+  }];
   readonly "states": readonly ["default", "hovered", "pressed", "focused", "disabled"];
   readonly "stateTokenNames": {
     readonly "hovered": "hover";

@@ -117,6 +117,11 @@ declare const contract: {
       };
     };
   };
+  readonly "valueProps": readonly [{
+    readonly "prop": "defaultValue";
+    readonly "default": "none";
+    readonly "description": "The option that is chosen at the start: its `value`. Without it, no option is. Leave it out for a payment method or consent, so people decide for themselves. To control the choice in code, use `value` and `onChange` instead.";
+  }];
   readonly "states": readonly ["default", "disabled"];
   readonly "tokens": readonly [{
     readonly "part": "container";
@@ -144,7 +149,7 @@ declare const contract: {
         readonly "label": "Receipt";
         readonly "description": "You can change this later.";
         readonly "options": "By email, On paper";
-        readonly "selected": "By email";
+        readonly "defaultValue": "By email";
       }];
     }];
     readonly "dont": readonly [{
@@ -153,14 +158,22 @@ declare const contract: {
         readonly "label": "Notifications";
         readonly "description": "Choose how we let you know about your orders.";
         readonly "options": "Email, Text message, Push notification";
-        readonly "selected": "Email";
+        readonly "defaultValue": "Email";
       }];
     }, {
       readonly "text": "Don’t lay out more than three options horizontally.";
       readonly "example": readonly [{
         readonly "label": "Delivery";
         readonly "orientation": "horizontal";
-        readonly "options": "Standard delivery, Express delivery, Pick up in store, Parcel locker, Evening delivery";
+        readonly "options": "Standard, Express, Pick-up point, Parcel locker, Evening";
+      }];
+    }, {
+      readonly "text": "Don’t choose a payment method or consent for people: they have to decide it themselves.";
+      readonly "example": readonly [{
+        readonly "label": "Payment method";
+        readonly "description": "You can change it until the order ships.";
+        readonly "options": "Card, Bank transfer, Cash on delivery";
+        readonly "defaultValue": "Card";
       }];
     }];
   };

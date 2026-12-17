@@ -52,6 +52,13 @@
       }
     }
   },
+  "valueProps": [
+    {
+      "prop": "value",
+      "default": "required",
+      "description": "What the form sends when this option is chosen. Every option in a group has its own."
+    }
+  ],
   "states": ["default", "hovered", "pressed", "focused", "disabled"],
   "stateTokenNames": {
     "hovered": "hover",

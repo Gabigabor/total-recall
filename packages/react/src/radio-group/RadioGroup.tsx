@@ -17,6 +17,8 @@ const ITEM_PART = { 'data-part': 'item' } as const;
 interface RadioGroupBaseProps extends Omit<AriaRadioGroupProps, 'className' | 'style' | 'children' | 'isInvalid'> {
   /** Size of the label, the Radios and the gaps. */
   size?: RadioGroupSize;
+  /** The option chosen at the start: its value. Without it, no option is. Leave it out for a payment method or consent. */
+  defaultValue?: string | null;
   /** Visible label above the options. Without one, give the group an aria-label. */
   label?: ReactNode;
   /** Helper text under the options; replaced by the error message while the group is invalid. */

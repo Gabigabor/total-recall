@@ -93,6 +93,10 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   "*"}`, `"container"` for a container that is itself text); `figma.icons` picks which of a part's `icons` Figma shows when it depends on the props
   (`{"mark": {"checked": {"checked": "check", "indeterminate": "remove", "unchecked": "check"}}}`)
   **(checked)**.
+- **Value props**: a prop that takes the component's own value (a Radio's `value`, the option a Radio Group starts with:
+  `defaultValue`) has no fixed list of values, so it isn't a variant and has no Figma property. List it under `valueProps`:
+  `prop`, `default` (what applies without it, in words) and `description`; `<Name>.tsx` declares it **(checked)**. The
+  zeroheight props table lists it, and the story's control takes its description from it.
 - **Icon slots**: an icon the user can swap (an instance swap in Figma) is listed under
   `iconSlots`, keyed by its part: `prop` (e.g. `leadingIcon`, also the instance-swap
   property in Figma), `toggle` for optional slots (the boolean, `showLeadingIcon`), `default` (an icon name) and `description`. The prop's type is `IconSlot`

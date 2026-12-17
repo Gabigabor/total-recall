@@ -124,6 +124,15 @@ export interface ContentSpec {
   description: string;
 }
 
+/** A prop that takes the component's own value (an option's name), so it isn't a variant and has no Figma property. */
+export interface ValuePropSpec {
+  /** The component prop, e.g. 'defaultValue'. */
+  prop: string;
+  /** What applies when it is left out, in words: 'none', 'required'. */
+  default: string;
+  description: string;
+}
+
 /**
  * A value that can follow the props: a literal ('vertical'), a prop's value ('{orientation}'),
  * or a map from one prop's values ({ orientation: { horizontal: 'horizontal', vertical: 'vertical' } }).
@@ -181,6 +190,8 @@ export interface Contract {
    */
   layout?: Readonly<Record<string, LayoutNode>>;
   props: Readonly<Record<string, VariantProp>>;
+  /** Props that take the component's value: a Radio's `value`, the option a Radio Group starts with. */
+  valueProps?: readonly ValuePropSpec[];
   /** Interaction states. 'default' first. In Figma they become the State property. */
   states: readonly string[];
   /** How state names appear inside token names, e.g. { hovered: 'hover' }. */
