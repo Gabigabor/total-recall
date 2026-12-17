@@ -14,7 +14,8 @@
     "CheckboxGroup": 9309182,
     "Radio": 9310546,
     "RadioGroup": 9310547,
-    "Switch": 9314515
+    "Switch": 9314515,
+    "TextField": 9314995
   },
   "sitePages": {
     "introduction": 5901224,

@@ -321,6 +321,11 @@ for (const spec of SPEC.frames) {
       if (t.caption) tileFrame.appendChild(text(t.caption, 'caption', t.bg === 'surfaceInverse' ? 'textInverse' : 'textSubtle'));
       frame.appendChild(tileFrame);
       tileFrame.layoutSizingHorizontal = 'FILL';
+    }
+    // Only now, with every tile in place, is their width final.
+    for (const [i, tileFrame] of [...frame.children].entries()) {
+      const t = spec.tiles[i];
+      const row = tileFrame.children.find((n) => n.name === 'Items');
       // Options that don't fit in a row continue in the next one, as in code.
       const room = tileFrame.width - tileFrame.paddingLeft - tileFrame.paddingRight;
       for (const inst of row.children) {
