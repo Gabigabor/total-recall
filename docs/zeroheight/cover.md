@@ -28,6 +28,8 @@ The [Introduction](https://total-recall.zeroheight.com/styleguide/s/121484/p/973
 - [Icon Button](https://total-recall.zeroheight.com/styleguide/s/121484/p/802298)
 - [Checkbox](https://total-recall.zeroheight.com/styleguide/s/121484/p/2078c9)
 - [Checkbox Group](https://total-recall.zeroheight.com/styleguide/s/121484/p/406bd7)
+- [Radio](https://total-recall.zeroheight.com/styleguide/s/121484/p/753c94)
+- [Radio Group](https://total-recall.zeroheight.com/styleguide/s/121484/p/33d7a3)
 
 ## Latest release
 

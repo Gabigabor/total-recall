@@ -11,7 +11,9 @@
     "Button": 9297874,
     "IconButton": 9297982,
     "Checkbox": 9306022,
-    "CheckboxGroup": 9309182
+    "CheckboxGroup": 9309182,
+    "Radio": 9310546,
+    "RadioGroup": 9310547
   },
   "sitePages": {
     "introduction": 5901224,

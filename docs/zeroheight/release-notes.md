@@ -4,6 +4,14 @@ What changed in Total Recall, newest first. Each release lists what’s new for 
 
 Every change in the code is in the [repository’s pull requests](https://github.com/Gabigabor/total-recall/pulls?q=is%3Apr+is%3Amerged).
 
+## 17 December 2026: Radio and Radio Group
+
+Two new components, for picking exactly one option.
+
+- **[Radio Group](https://total-recall.zeroheight.com/styleguide/s/121484/p/33d7a3):** a few options under one title, with one helper text and one error message for all of them.
+- **[Radio](https://total-recall.zeroheight.com/styleguide/s/121484/p/753c94):** one option of the group: when to use it instead of a checkbox or a switch, and how to write its label.
+- **The option chosen at the start:** a group starts with none, unless you set one. Never choose a payment method or consent for people.
+
 ## 16 December 2026: Checkbox Group, and one name everywhere
 
 A new component, and the same property names in every tool.
