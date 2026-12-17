@@ -308,6 +308,13 @@ for (const file of files.sort()) {
     });
   }
 
+  // 13. props that take the component's value
+  for (const [i, v] of (contract.valueProps ?? []).entries()) {
+    for (const key of ['prop', 'default', 'description']) if (typeof v[key] !== 'string' || !v[key]) err(`valueProps[${i}] needs "${key}"`);
+    if (codeNames(contract.props).includes(v.prop)) err(`valueProps[${i}]: "${v.prop}" is already under "props"`);
+    if (tsxSource !== undefined && !new RegExp(`\\b${v.prop}\\??:`).test(tsxSource)) err(`valueProps[${i}]: ${name}.tsx doesn't declare a prop "${v.prop}"`);
+  }
+
   // 9. nested components (checked against the full list after the loop)
   for (const [part, ref] of Object.entries(contract.components ?? {})) {
     const component = typeof ref === 'string' ? ref : ref.component;

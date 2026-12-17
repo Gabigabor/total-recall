@@ -5,7 +5,7 @@ A radio group puts a few options under one title, so people can see them all and
 ## What it does
 
 - Shows a list of options under a title. People can choose only one of them.
-- Can start with an option already chosen, or with none.
+- Starts with no option chosen, or with any one of them if you set it.
 - Can show a short helper text under the options.
 - Can show an error: one message with an icon appears under the options in place of the helper text, and every circle turns red.
 - Can be required: an asterisk follows the title, and the form can’t be sent until an option is chosen.
@@ -65,8 +65,10 @@ Whether an option has to be chosen to go on.
 
 ### A chosen option at the start
 
-- Start with the most common option chosen when it’s safe and suits most people.
-- Start with none when the choice matters, such as a payment method or consent, so people decide for themselves. Make the group required if they have to answer.
+No option is chosen at the start, unless `defaultValue` names one. Any option can be the one, not only the first.
+
+- **Choose one** when it’s safe and suits most people, such as the most common delivery method.
+- **Never choose one** for a payment method or for consent: people have to decide that themselves. Make the group required, so the form can’t be sent without an answer.
 - A choice can be changed but not cleared. If it’s fine not to answer, add an option such as “No preference”.
 
 ### Title and helper text

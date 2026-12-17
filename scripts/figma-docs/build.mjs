@@ -69,7 +69,7 @@ const storyArg = (prop) => storiesSrc.match(new RegExp(`\\n    ${prop}:\\s*'([^'
 const sample = storiesSrc.match(/children:\s*'([^']*)'/)?.[1] || 'Button';
 // A component that holds others in a slot (a Checkbox Group): its texts and options come from the stories'
 // args, or from a rule's example (label, description, errorMessage, options and checked, comma-separated,
-// or selected: the one option a radio group starts with).
+// or defaultValue: the one option a radio group starts with).
 const slotPart = Object.entries(c.layout ?? {}).find(([, n]) => n.slot)?.[0] ?? null;
 const contentParts = Object.entries(c.components ?? {}).filter(([, r]) => r.content).map(([part, r]) => [part, r.content.prop]);
 const names = (list) => (list ?? '').split(',').map((n) => n.trim()).filter(Boolean);
@@ -77,7 +77,7 @@ const storyOptions = storiesSrc.match(/const OPTIONS = '([^']*)'/)?.[1];
 const groupContent = (ex = {}) => (slotPart ? {
   texts: Object.fromEntries(contentParts.map(([part, prop]) => [part, ex[prop] ?? storyArg(prop)])),
   options: names(ex.options ?? storyOptions),
-  checked: names(ex.checked ?? ex.selected ?? storyArg('checked') ?? storyArg('selected')),
+  checked: names(ex.checked ?? ex.defaultValue ?? storyArg('checked') ?? storyArg('defaultValue')),
 } : {});
 const shortSample = sample.length > 8 ? 'Label' : sample;
 // An error is never colour alone: an invalid example shows its error message (an example's errorMessage)

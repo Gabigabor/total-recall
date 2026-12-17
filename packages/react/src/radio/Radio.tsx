@@ -11,6 +11,8 @@ export type RadioSize = PropValue<typeof contract, 'size'>;
 export interface RadioProps extends Omit<AriaRadioProps, 'className' | 'style' | 'children'> {
   /** Inside a Radio Group it follows the group’s size; set it only for a different one. */
   size?: RadioSize;
+  /** What the form sends when this option is chosen; every option in a group has its own. */
+  value: string;
   /** The label. Without one, give the radio an aria-label. */
   children?: ReactNode;
   className?: string;

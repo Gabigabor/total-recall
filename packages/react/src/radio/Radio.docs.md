@@ -30,7 +30,7 @@ How big the circle and its label are. Set it on the Radio Group, so every option
 Whether this is the chosen option. The Radio Group decides it: only one of its radios is chosen at a time.
 
 - false: Another option is chosen, or none is yet.
-- true: This is the chosen option. Start here only when the choice is safe and suits most people.
+- true: This is the chosen option. Start here only when the choice is safe and suits most people, and never for a payment method or for consent.
 
 ### isInvalid
 
