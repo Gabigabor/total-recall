@@ -4,6 +4,13 @@ What changed in Total Recall, newest first. Each release lists what’s new for 
 
 Every change in the code is in the [repository’s pull requests](https://github.com/Gabigabor/total-recall/pulls?q=is%3Apr+is%3Amerged).
 
+## 17 December 2026: Switch
+
+A new component, for settings that change at once.
+
+- **[Switch](https://total-recall.zeroheight.com/styleguide/s/121484/p/233ecd):** one setting people turn on or off, such as dark mode: when to use it instead of a checkbox or a radio, and how to write its label.
+- **No errors and no required switch:** on and off are both valid. For something people must accept to go on, use a checkbox.
+
 ## 17 December 2026: Radio and Radio Group
 
 Two new components, for picking exactly one option.
