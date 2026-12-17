@@ -34,7 +34,7 @@ const meta = {
     },
     isSelected: {
       control: 'boolean',
-      description: `${selected.description} Props: \`isSelected\` / \`defaultSelected\`.`,
+      description: `${selected.description} Prop: \`isSelected\`; use \`defaultSelected\` to only set how it starts.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     isDisabled: {
@@ -54,7 +54,7 @@ const meta = {
     contractDocs: { selector: 'label[data-part="container"]', anatomy: { isSelected: true, children: 'Label' } },
     controls: { include: ['children', 'size', 'isSelected', 'isDisabled'] },
   },
-  // Selected starts the switch in that state; clicking still toggles it. Changing the control remounts it.
+  // isSelected starts the switch in that state; clicking still toggles it. Changing the control remounts it.
   render: ({ isSelected = false, ...args }) => (
     <Switch key={String(isSelected)} {...args} defaultSelected={isSelected} />
   ),
@@ -66,13 +66,13 @@ type Story = StoryObj<typeof meta>;
 /** Shown at the top of the Docs page; hidden from the sidebar, because the Docs page replaces it. */
 export const Playground: Story = { tags: ['!dev'] };
 
-/** The setting is off. */
-export const Off: Story = { args: { isSelected: false } };
+/** The default: the setting is off. */
+export const Unselected: Story = {};
 
 /** The setting is on. */
-export const On: Story = { args: { isSelected: true } };
+export const Selected: Story = { args: { isSelected: true } };
 
-/** Every Size × Selected, plus disabled, like the Figma component set. */
+/** Every size × isSelected, plus disabled, like the Figma component set. */
 export const AllVariants: Story = {
   tags: ['!autodocs'],
   parameters: { tokenInspector: { disable: true } },
@@ -81,7 +81,7 @@ export const AllVariants: Story = {
       {size.values.map((s) => (
         <div key={s} style={{ display: 'flex', gap: 24, alignItems: 'center' }}>
           {selected.values.map((v) => (
-            <Switch key={v} size={s} isSelected={v === 'true'}>{v === 'true' ? 'On' : 'Off'}</Switch>
+            <Switch key={v} size={s} isSelected={v === 'true'}>{v === 'true' ? 'Selected' : 'Unselected'}</Switch>
           ))}
           {selected.values.map((v) => (
             <Switch key={`d-${v}`} size={s} isSelected={v === 'true'} isDisabled>Disabled</Switch>

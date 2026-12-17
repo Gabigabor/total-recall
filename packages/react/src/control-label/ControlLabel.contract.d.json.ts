@@ -3,7 +3,7 @@
 declare const contract: {
   readonly "name": "ControlLabel";
   readonly "status": "beta";
-  readonly "description": "The text next to a selection control, which names the option or setting. A building block: Checkbox and Switch use it, and so can Radio and any new control.";
+  readonly "description": "The text next to a selection control, which names the option or setting. A building block: Checkbox, Radio and Switch use it, and so can any new control.";
   readonly "category": "inputs";
   readonly "anatomy": readonly ["container", "required-indicator"];
   readonly "props": {

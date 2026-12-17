@@ -16,9 +16,10 @@ export interface SwitchProps extends Omit<AriaSwitchProps, 'className' | 'style'
 
 // Selected is React Aria's isSelected / defaultSelected; React Aria reflects it as data-selected.
 // The label is the ControlLabel building block.
+// A parent can pass data-part with its own anatomy name.
 export function Switch({ size = contract.props.size.default, children, className, ...rest }: SwitchProps) {
   return (
-    <AriaSwitch {...rest} className={[styles.switch, className].filter(Boolean).join(' ')} data-size={size} data-part="container">
+    <AriaSwitch data-part="container" {...rest} className={[styles.switch, className].filter(Boolean).join(' ')} data-size={size}>
       {({ isDisabled }) => (
         <>
           <span className={styles.track} data-part="track" aria-hidden="true">

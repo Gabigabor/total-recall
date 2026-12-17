@@ -34,7 +34,7 @@ declare const contract: {
     readonly "isSelected": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "description": "Off or on.";
+      readonly "description": "The setting is on: the thumb moves to the end of the track, and the track takes the selection colour.";
       readonly "args": {
         readonly "false": {
           readonly "isSelected": false;
@@ -196,7 +196,7 @@ declare const contract: {
   }];
   readonly "a11y": {
     readonly "role": "switch";
-    readonly "requires": readonly ["A visible label that names the setting, or aria-label"];
+    readonly "requires": readonly ["A visible label that names the setting, or aria-label when the switch stands alone"];
     readonly "keyboard": readonly ["Space"];
   };
   readonly "rules": {
