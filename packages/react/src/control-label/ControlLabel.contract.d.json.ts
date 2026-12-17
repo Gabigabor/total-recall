@@ -141,7 +141,7 @@ declare const contract: {
     readonly "stateProperty": "State";
     readonly "text": {
       readonly "container": "Label";
-      readonly "required-indicator": "*";
+      readonly "required-indicator": " *";
     };
   };
   readonly "storybook": {

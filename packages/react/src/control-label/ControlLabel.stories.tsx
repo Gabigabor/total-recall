@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ControlLabel } from './ControlLabel.tsx';
 import contract from './ControlLabel.contract.json';
 
-const { size } = contract.props;
+const { size, isRequired: required } = contract.props;
 
 const union = (values: readonly string[]) => values.map((v) => `'${v}'`).join(' | ');
 
@@ -26,7 +26,7 @@ const meta = {
     },
     isRequired: {
       control: 'boolean',
-      description: `${contract.props.isRequired.description} Prop: \`isRequired\`.`,
+      description: `${required.description} Prop: \`isRequired\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     isDisabled: {
@@ -63,20 +63,22 @@ export const Medium: Story = { args: { size: 'medium' } };
 /** For large controls. */
 export const Large: Story = { args: { size: 'large' } };
 
-/** Every Size, enabled and disabled, like the Figma component set. */
+/** Every size × isRequired, enabled and disabled, like the Figma component set. */
 export const AllVariants: Story = {
   tags: ['!autodocs'],
   parameters: { tokenInspector: { disable: true } },
   render: () => (
     <div style={{ display: 'grid', gap: 12 }}>
-      {size.values.map((s) => (
-        <div key={s} style={{ display: 'flex', gap: 32, alignItems: 'baseline' }}>
-          <ControlLabel size={s}>Remember me</ControlLabel>
-          <ControlLabel size={s} isDisabled>
-            Remember me
-          </ControlLabel>
-        </div>
-      ))}
+      {size.values.map((s) =>
+        required.values.map((r) => (
+          <div key={`${s}-${r}`} style={{ display: 'flex', gap: 32, alignItems: 'baseline' }}>
+            <ControlLabel size={s} isRequired={r === 'true'}>Remember me</ControlLabel>
+            <ControlLabel size={s} isRequired={r === 'true'} isDisabled>
+              Remember me
+            </ControlLabel>
+          </div>
+        )),
+      )}
     </div>
   ),
 };
