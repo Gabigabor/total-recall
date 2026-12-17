@@ -99,8 +99,8 @@ const item = (over = {}, label = sample, icons = {}, message = null) => {
   const variant = { ...base, ...over };
   return { variant, label, icons, ...(message ? { message } : {}), ...groupContent(variant.isInvalid === 'true' ? { checked: '' } : {}) };
 };
-// Checkable components (a box or circle with a label) stack like a list; buttons sit side by side.
-const stacked = (c.anatomy ?? []).some((p) => ['box', 'circle'].includes(p)) || !!slotPart;
+// Checkable components (a box, circle or track with a label) stack like a list; buttons sit side by side.
+const stacked = (c.anatomy ?? []).some((p) => ['box', 'circle', 'track'].includes(p)) || !!slotPart;
 const tile = (caption, items) => ({ caption, bg: bgFor(Object.assign({}, ...items.map((i) => i.variant))), items, stacked });
 
 // Frame widths: zeroheight's content column (848 px) for the property, content, states and anatomy
@@ -115,11 +115,11 @@ const anatomyItem = item({
   ...(props.size?.values.includes('large') ? { size: 'large' } : {}),
   // A checkable component is shown checked, so its mark is there to point at.
   ...(props.checked?.values.includes('checked') ? valuesOf('checked', 'checked') : {}),
-  ...(props.isSelected && c.anatomy.includes('circle') ? { isSelected: 'true' } : {}),
+  ...(props.isSelected && c.anatomy.some((p) => ['circle', 'track'].includes(p)) ? { isSelected: 'true' } : {}),
   // And one with its own error message is shown invalid, so the message is there too.
   ...(messagePart && !slotPart && props.isInvalid ? { isInvalid: 'true' } : {}),
 }, sample, Object.fromEntries(optional.map(([part]) => [part, true])), messagePart && 'Error message');
-const layers = ['container', 'control', 'box', 'circle', 'mark', 'label', 'items', 'item', 'description', 'error-message', ...slots.map(([part]) => part)];
+const layers = ['container', 'control', 'box', 'circle', 'track', 'mark', 'thumb', 'label', 'items', 'item', 'description', 'error-message', ...slots.map(([part]) => part)];
 const parts = (c.anatomy ?? []).filter((p) => layers.includes(p)).map((p) => ({
   layer: c.layout?.[p]?.slot ?? p, // Figma names a slot's layer after its property
   label: `${human(p)}${optional.some(([s]) => s === p) ? ' (optional)' : ''}`,

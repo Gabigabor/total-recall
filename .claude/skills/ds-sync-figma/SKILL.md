@@ -75,8 +75,8 @@ nested set's `03` when it is up to date.
   where `"text"` sits in container's layout children); a fixed icon the contract doesn't style in a
   combination isn't drawn; an icon
   part is an `Icon/<name>` instance (which icon from `figma.icons` when it depends on the props),
-  filling its holder when it has no size of its own; a part's `inset` is its holder's padding (a
-  switch thumb in its track); any other part with tokens is a frame.
+  filling its holder when it has no size of its own; a part's `inset` is its holder's padding, from
+  the holder's outer edge (a switch thumb in its track); any other part with tokens is a frame.
 - **A paint stores its variable's value** beside the binding (Figma doesn't always refresh it, and then
   draws the placeholder black): the last step of `03` writes it, and reports how many as `refreshed`.
 - **Properties**: `children` (the component's own text), per nested part with a `toggle` a boolean (on by default; off on the instances of a parent that `hide`s it),

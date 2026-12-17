@@ -296,7 +296,11 @@ for (const row of rows) {
         const { inset, ...own } = b;
         applyFrame(f, own, part);
         // Inset (a switch's thumb inside its track): the holder's padding on every side.
-        if (inset) for (const k of ['paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom']) holder.setBoundVariable(k, need(inset));
+        // It counts from the holder's outer edge, as in code, so the border takes no room of its own.
+        if (inset) {
+          holder.strokesIncludedInLayout = false;
+          for (const k of ['paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom']) holder.setBoundVariable(k, need(inset));
+        }
       }
     };
     await build(c, 'container');
