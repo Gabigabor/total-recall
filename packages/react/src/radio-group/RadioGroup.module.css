@@ -1,7 +1,7 @@
 /*
  * RadioGroup. Every value comes from a token listed in RadioGroup.contract.json; the contract check fails
  * if this file uses a token the contract doesn't list, or misses one it does.
- * The Radioes draw themselves; the group only lays them out. Props arrive as data-size and
+ * The Radios draw themselves; the group only lays them out. Props arrive as data-size and
  * data-orientation.
  */
 

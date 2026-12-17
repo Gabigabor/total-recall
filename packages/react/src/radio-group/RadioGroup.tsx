@@ -1,33 +1,41 @@
 import { createContext, useContext, type ReactNode } from 'react';
-import { RadioGroup as AriaRadioGroup, type RadioGroupProps as AriaRadioGroupProps, type ValidationResult } from 'react-aria-components';
+import { RadioGroup as AriaRadioGroup, type RadioGroupProps as AriaRadioGroupProps } from 'react-aria-components';
 import type { PropValue } from '@total-recall/contracts';
 import contract from './RadioGroup.contract.json';
 import { FormLabel } from '../form-label/FormLabel.tsx';
-import { FormHelperText, FormValidationMessage } from '../form-helper-text/FormHelperText.tsx';
+import { FormHelperText, FormValidationMessage, type ErrorMessage } from '../form-helper-text/FormHelperText.tsx';
 import styles from './RadioGroup.module.css';
 
 export type RadioGroupSize = PropValue<typeof contract, 'size'>;
 
-/** The group's size, read by the Radioes inside it. */
-export const RadioGroupContext = createContext<{ size: RadioGroupSize } | null>(null);
+/** What a group gives the Radios inside it: the size and the "item" part name. */
+export const RadioGroupContext = createContext<{ size: RadioGroupSize; itemProps: { 'data-part': string } } | null>(null);
 export const useRadioGroupContext = () => useContext(RadioGroupContext);
 
-export interface RadioGroupProps extends Omit<AriaRadioGroupProps, 'className' | 'style' | 'children'> {
-  /** Size of the label, the Radioes and the gaps. */
+const ITEM_PART = { 'data-part': 'item' } as const;
+
+interface RadioGroupBaseProps extends Omit<AriaRadioGroupProps, 'className' | 'style' | 'children' | 'isInvalid'> {
+  /** Size of the label, the Radios and the gaps. */
   size?: RadioGroupSize;
   /** Visible label above the options. Without one, give the group an aria-label. */
   label?: ReactNode;
   /** Helper text under the options; replaced by the error message while the group is invalid. */
   description?: ReactNode;
-  /** Shown under the options while the group is invalid: say how to fix it. */
-  errorMessage?: ReactNode | ((validation: ValidationResult) => ReactNode);
   /** The Radio items. */
   children?: ReactNode;
   className?: string;
 }
 
-// Orientation, Invalid and Disabled are React Aria props; React Aria reflects them as
-// data-orientation, data-invalid and data-disabled, and passes Invalid and Disabled to every
+/**
+ * The error is never shown by colour alone (WCAG 1.4.1): a group that sets isInvalid must have an
+ * errorMessage, shown under the options with the error icon. Say how to fix it. Without isInvalid
+ * it is optional: isRequired and validate bring their own messages.
+ */
+export type RadioGroupProps = RadioGroupBaseProps &
+  ({ isInvalid?: false; errorMessage?: ErrorMessage } | { isInvalid: boolean; errorMessage: ErrorMessage });
+
+// orientation, isInvalid and isDisabled are React Aria props; React Aria reflects them as
+// data-orientation, data-invalid and data-disabled, and passes isInvalid and isDisabled to every
 // Radio. Label, hint and validation message are the FormLabel and FormHelperText building blocks.
 export function RadioGroup({
   size = contract.props.size.default,
@@ -48,7 +56,7 @@ export function RadioGroup({
       data-part="container"
     >
       {({ isInvalid, isDisabled }) => (
-        <RadioGroupContext.Provider value={{ size }}>
+        <RadioGroupContext.Provider value={{ size, itemProps: ITEM_PART }}>
           {label != null && label !== '' && (
             <FormLabel size={size} isDisabled={isDisabled} isRequired={rest.isRequired} data-part="label">
               {label}

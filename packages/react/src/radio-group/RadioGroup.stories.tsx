@@ -6,18 +6,15 @@ import { Radio } from '../radio/Radio.tsx';
 
 const { size, orientation, isInvalid: invalid } = contract.props;
 
-type RadioGroupStoryArgs = ComponentProps<typeof RadioGroup>;
+const { label, description, 'error-message': message } = contract.components;
+
+/** Story args: the component props, plus the example options (comma-separated names) and the chosen one. */
+type RadioGroupStoryArgs = ComponentProps<typeof RadioGroup> & { options?: string; selected?: string };
 
 const union = (values: readonly string[]) => values.map((v) => `'${v}'`).join(' | ');
 
-/** The example options. */
-const options = (
-  <>
-    <Radio value="standard">Standard delivery</Radio>
-    <Radio value="express">Express delivery</Radio>
-    <Radio value="pickup">Pick up in store</Radio>
-  </>
-);
+const OPTIONS = 'Standard delivery, Express delivery, Pick up in store';
+const items = (list = OPTIONS) => list.split(',').map((n) => n.trim()).filter(Boolean).map((n) => <Radio key={n} value={n}>{n}</Radio>);
 
 const meta = {
   // Storybook needs a string literal here; pnpm contracts checks it equals contract.storybook.title.
@@ -32,21 +29,23 @@ const meta = {
     orientation: orientation.default,
     isInvalid: false,
     isRequired: false, isDisabled: false,
+    options: OPTIONS,
+    selected: 'Standard delivery',
   },
   argTypes: {
     label: {
       control: 'text',
-      description: 'Visible label above the options. Without one, give the group an aria-label. Prop: `label`.',
+      description: `${label.content.description} Prop: \`${label.content.prop}\`.`,
       table: { type: { summary: 'ReactNode' } },
     },
     description: {
       control: 'text',
-      description: 'Helper text under the options; replaced by the error message while invalid. Prop: `description`.',
+      description: `${description.content.description} Prop: \`${description.content.prop}\`.`,
       table: { type: { summary: 'ReactNode' } },
     },
     errorMessage: {
       control: 'text',
-      description: 'Shown while the group is invalid: say how to fix it. Prop: `errorMessage`.',
+      description: `${message.content.description} Prop: \`${message.content.prop}\`.`,
       table: { type: { summary: 'ReactNode | (validation) => ReactNode' } },
     },
     size: {
@@ -88,9 +87,9 @@ const meta = {
     contractDocs: { selector: 'div[data-part="container"][role="radiogroup"]', anatomy: {} },
     controls: { include: ['label', 'description', 'errorMessage', 'size', 'orientation', 'isInvalid', 'isRequired', 'isDisabled'] },
   },
-  render: (args) => (
-    <RadioGroup {...args} defaultValue="standard">
-      {options}
+  render: ({ options, selected, ...args }) => (
+    <RadioGroup {...args} defaultValue={selected || null}>
+      {items(options)}
     </RadioGroup>
   ),
 } satisfies Meta<RadioGroupStoryArgs>;
@@ -108,16 +107,9 @@ export const Vertical: Story = {};
 export const Horizontal: Story = { args: { orientation: 'horizontal' } };
 
 /** The error message replaces the helper text, and every option shows the error colour. */
-export const Invalid: Story = {
-  args: { isInvalid: true },
-  render: (args) => (
-    <RadioGroup {...args} defaultValue={null}>
-      {options}
-    </RadioGroup>
-  ),
-};
+export const Invalid: Story = { args: { isInvalid: true, selected: '' } };
 
-/** Every Size × Orientation, plus invalid and disabled, like the Figma component set. */
+/** Every size × orientation, plus invalid and disabled, like the Figma component set. */
 export const AllVariants: Story = {
   tags: ['!autodocs'],
   parameters: { tokenInspector: { disable: true } },
@@ -126,15 +118,15 @@ export const AllVariants: Story = {
       {size.values.map((s) => (
         <div key={s} style={{ display: 'flex', gap: 48, alignItems: 'flex-start', flexWrap: 'wrap' }}>
           {orientation.values.map((o) => (
-            <RadioGroup key={o} label="Delivery" description="Express arrives the next working day." size={s} orientation={o} defaultValue="standard">
-              {options}
+            <RadioGroup key={o} label="Delivery" description="Express arrives the next working day." size={s} orientation={o} defaultValue="Standard delivery">
+              {items()}
             </RadioGroup>
           ))}
           <RadioGroup label="Delivery" errorMessage="Choose a delivery option." size={s} isInvalid defaultValue={null}>
-            {options}
+            {items()}
           </RadioGroup>
-          <RadioGroup label="Delivery" size={s} isDisabled defaultValue="standard">
-            {options}
+          <RadioGroup label="Delivery" size={s} isDisabled defaultValue="Standard delivery">
+            {items()}
           </RadioGroup>
         </div>
       ))}
