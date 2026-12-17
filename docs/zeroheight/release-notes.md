@@ -4,6 +4,13 @@ What changed in Total Recall, newest first. Each release lists what’s new for 
 
 Every change in the code is in the [repository’s pull requests](https://github.com/Gabigabor/total-recall/pulls?q=is%3Apr+is%3Amerged).
 
+## 17 December 2026: Text Field
+
+A new component, for one short line of text.
+
+- **[Text Field](https://total-recall.zeroheight.com/styleguide/s/121484/p/24ed79):** for a name, an email address or a search term: when to use it, and how to write its label, helper text and error message.
+- **A steady width:** helper text and error messages wrap under the field, however long they are.
+
 ## 17 December 2026: Switch
 
 A new component, for settings that change at once.
