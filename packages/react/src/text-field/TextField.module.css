@@ -18,6 +18,12 @@
   gap: var(--tr-input-stack-gap);
 }
 
+/* The text under the field takes the field's width and wraps: however long, it never widens the field. */
+.textField > [data-part='description'],
+.textField > [data-part='error-message'] {
+  contain: inline-size;
+}
+
 .field {
   position: relative;
   box-sizing: border-box;

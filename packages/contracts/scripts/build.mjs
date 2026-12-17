@@ -30,7 +30,7 @@
 //  12. "layout" names anatomy parts only; container is the root, every other part has at most
 //      one parent, there are no loops, a part that is another component has no entry of its own,
 //      a "slot" holds only other components, and direction / align / justify resolve to an allowed value for every combination;
-//      figma.text names anatomy parts; figma.icons picks one of the part's icons for every
+//      figma.text names anatomy parts; figma.textProps names value props and their part's tokens; figma.icons picks one of the part's icons for every
 //      combination; a "components" count is a whole number of at least 1, and the prop its "content"
 //      names is in <Name>.tsx; every part it "hide"s has a "toggle" in the nested contract.
 //  13. one name everywhere: a prop's key is the code prop's name, and Figma and Storybook use it as it
@@ -402,6 +402,12 @@ for (const file of files.sort()) {
   // isDisabled comes from the disabled state, in Figma too; State is the only property without a prop.
   if (contract.states.includes('disabled') && 'isDisabled' in contract.props) err('props.isDisabled: the disabled state already makes that property');
   if (contract.figma?.stateProperty !== 'State') err('figma.stateProperty must be "State"');
+  for (const [prop, t] of Object.entries(contract.figma?.textProps ?? {})) {
+    if (!(contract.valueProps ?? []).some((v) => v.prop === prop)) err(`figma.textProps.${prop}: "${prop}" is not under "valueProps"`);
+    if (!contract.tokens.some((b) => b.part === t.part && b.property === t.color)) err(`figma.textProps.${prop}: no token gives "${t.part}" a "${t.color}"`);
+    if (!contract.tokens.some((b) => b.part === t.part && b.property === 'textStyle')) err(`figma.textProps.${prop}: "${t.part}" has no text style`);
+    if (typeof t.text !== 'string' || !t.text || typeof t.shown !== 'boolean') err(`figma.textProps.${prop} needs "text" and "shown"`);
+  }
   for (const part of Object.keys(contract.figma?.text ?? {})) if (!contract.anatomy.includes(part)) err(`figma.text.${part}: "${part}" is not an anatomy part`);
   for (const [part, ref] of Object.entries(contract.components ?? {})) {
     if (typeof ref !== 'object' || !ref.when) continue;

@@ -80,7 +80,8 @@ nested set's `03` when it is up to date.
   the holder's outer edge (a switch thumb in its track); any other part with tokens is a frame.
 - **A paint stores its variable's value** beside the binding (Figma doesn't always refresh it, and then
   draws the placeholder black): the last step of `03` writes it, and reports how many as `refreshed`.
-- **Properties**: `children` (the component's own text; its default follows the contract's sample text), per nested part with a `toggle` a boolean (on by default; off on the instances of a parent that `hide`s it),
+- **Properties**: `children` (the component's own text; its default follows the contract's sample text), per `figma.textProps` entry a text property and a `show…` boolean (a field's `value` and `placeholder`),
+  per nested part with a `toggle` a boolean (on by default; off on the instances of a parent that `hide`s it),
   per `layout` part with a `slot` a slot property that offers the items' component (`children`; Figma names the layer after
   the property, not after the part; an untouched slot follows
   the variant; once a designer edits it, its items keep their own `size`, `isInvalid` and `isDisabled`), and per icon slot a boolean (`toggle`, hidden by default) and an

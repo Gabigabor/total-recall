@@ -124,13 +124,27 @@ export interface ContentSpec {
   description: string;
 }
 
-/** A prop that takes the component's own value (an option's name), so it isn't a variant and has no Figma property. */
+/**
+ * A prop that takes the component's own value (an option's name, the text in a field), so it isn't a variant. It
+ * has a Figma property only when figma.textProps draws it.
+ */
 export interface ValuePropSpec {
   /** The component prop, e.g. 'defaultValue'. */
   prop: string;
   /** What applies when it is left out, in words: 'none', 'required'. */
   default: string;
   description: string;
+}
+
+export interface TextPropSpec {
+  /** The anatomy part that shows the text. */
+  part: string;
+  /** The part's token property with this text's colour, e.g. 'placeholder-color'. */
+  color: string;
+  /** Sample text. */
+  text: string;
+  /** Whether a new instance shows it. */
+  shown: boolean;
 }
 
 /**
@@ -214,6 +228,11 @@ export interface Contract {
     lockLightMode?: Readonly<Record<string, readonly string[]>>;
     /** Sample text Figma shows in a text part, e.g. { title: 'Title' }; "container" for a container that is itself text. Default: the component's name. */
     text?: Readonly<Record<string, string>>;
+    /**
+     * Value props Figma draws as text, keyed by the prop: a field's value and placeholder share one part in code.
+     * Each gets its own text layer, a text property named after the prop, and a show… boolean.
+     */
+    textProps?: Readonly<Record<string, TextPropSpec>>;
     /** Which of a part's icons Figma shows, when it depends on the props: { mark: { checked: { checked: 'check', indeterminate: 'remove' } } }. Default: the first. */
     icons?: Readonly<Record<string, PropDrivenValue>>;
   };

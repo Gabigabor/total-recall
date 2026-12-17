@@ -285,6 +285,18 @@ for (const row of rows) {
         if (TEXT_PARTS.has(part)) {
           // Drawn only where the contract styles it (a required indicator only when required).
           if (!b.textStyle && !b.color) continue;
+          // A part that shows the text of several props (a field's value or placeholder): a layer for each.
+          const own = Object.entries(C.textProps).filter(([, p]) => p.part === part);
+          if (own.length) {
+            for (const [prop, p] of own) {
+              const t = take(holder, prop, 'TEXT', () => figma.createText(), i++);
+              if (b.textStyle) await t.setTextStyleIdAsync(textStyles[b.textStyle].id);
+              if (!t.characters) t.characters = p.text;
+              t.fills = b[p.color] ? [paint(b[p.color])] : [];
+            }
+            for (const p of Object.keys(b)) if (p !== 'textStyle' && !own.some(([, o]) => o.color === p)) skipped.add(part + '.' + p);
+            continue;
+          }
           const t = take(holder, part, 'TEXT', () => figma.createText(), i++);
           if (b.textStyle) await t.setTextStyleIdAsync(textStyles[b.textStyle].id);
           if (!t.characters || (C.text && C.text[part] && t.characters !== C.text[part] && part !== 'label')) t.characters = sampleText(part);
@@ -341,6 +353,13 @@ if (comps.some(({ c }) => findOwn(c, 'label').some((n) => n.type === 'TEXT'))) {
   refs.label = ensureProp('children', 'TEXT', sample);
   // A set built earlier follows the contract's sample text too; an instance with its own text keeps it.
   if (set.componentPropertyDefinitions[refs.label].defaultValue !== sample) refs.label = set.editComponentProperty(refs.label, { defaultValue: sample });
+}
+// The text of a value prop (a field's value, its placeholder): a text property and a boolean that shows it.
+for (const [prop, p] of Object.entries(C.textProps)) {
+  let text = ensureProp(prop, 'TEXT', p.text);
+  if (set.componentPropertyDefinitions[text].defaultValue !== p.text) text = set.editComponentProperty(text, { defaultValue: p.text });
+  const show = ensureProp('show' + cap(prop), 'BOOLEAN', p.shown);
+  for (const { c } of comps) for (const t of findOwn(c, prop)) if (t.type === 'TEXT') t.componentPropertyReferences = { characters: text, visible: show };
 }
 for (const [part, slot] of Object.entries(C.iconSlots)) {
   refs[part] = {
