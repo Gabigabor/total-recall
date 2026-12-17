@@ -68,7 +68,8 @@ const storiesSrc = fs.existsSync(storiesPath) ? fs.readFileSync(storiesPath, 'ut
 const storyArg = (prop) => storiesSrc.match(new RegExp(`\\n    ${prop}:\\s*'([^']*)'`))?.[1] ?? null;
 const sample = storiesSrc.match(/children:\s*'([^']*)'/)?.[1] || 'Button';
 // A component that holds others in a slot (a Checkbox Group): its texts and options come from the stories'
-// args, or from a rule's example (label, description, errorMessage, options and checked, comma-separated).
+// args, or from a rule's example (label, description, errorMessage, options and checked, comma-separated,
+// or selected: the one option a radio group starts with).
 const slotPart = Object.entries(c.layout ?? {}).find(([, n]) => n.slot)?.[0] ?? null;
 const contentParts = Object.entries(c.components ?? {}).filter(([, r]) => r.content).map(([part, r]) => [part, r.content.prop]);
 const names = (list) => (list ?? '').split(',').map((n) => n.trim()).filter(Boolean);
@@ -76,7 +77,7 @@ const storyOptions = storiesSrc.match(/const OPTIONS = '([^']*)'/)?.[1];
 const groupContent = (ex = {}) => (slotPart ? {
   texts: Object.fromEntries(contentParts.map(([part, prop]) => [part, ex[prop] ?? storyArg(prop)])),
   options: names(ex.options ?? storyOptions),
-  checked: names(ex.checked ?? storyArg('checked')),
+  checked: names(ex.checked ?? ex.selected ?? storyArg('checked') ?? storyArg('selected')),
 } : {});
 const shortSample = sample.length > 8 ? 'Label' : sample;
 // An error is never colour alone: an invalid example shows its error message (an example's errorMessage)
@@ -98,8 +99,8 @@ const item = (over = {}, label = sample, icons = {}, message = null) => {
   const variant = { ...base, ...over };
   return { variant, label, icons, ...(message ? { message } : {}), ...groupContent(variant.isInvalid === 'true' ? { checked: '' } : {}) };
 };
-// Checkable components (a box with a label) stack like a list; buttons sit side by side.
-const stacked = (c.anatomy ?? []).includes('box') || !!slotPart;
+// Checkable components (a box or circle with a label) stack like a list; buttons sit side by side.
+const stacked = (c.anatomy ?? []).some((p) => ['box', 'circle'].includes(p)) || !!slotPart;
 const tile = (caption, items) => ({ caption, bg: bgFor(Object.assign({}, ...items.map((i) => i.variant))), items, stacked });
 
 // Frame widths: zeroheight's content column (848 px) for the property, content, states and anatomy
@@ -114,10 +115,11 @@ const anatomyItem = item({
   ...(props.size?.values.includes('large') ? { size: 'large' } : {}),
   // A checkable component is shown checked, so its mark is there to point at.
   ...(props.checked?.values.includes('checked') ? valuesOf('checked', 'checked') : {}),
+  ...(props.isSelected && c.anatomy.includes('circle') ? { isSelected: 'true' } : {}),
   // And one with its own error message is shown invalid, so the message is there too.
   ...(messagePart && !slotPart && props.isInvalid ? { isInvalid: 'true' } : {}),
 }, sample, Object.fromEntries(optional.map(([part]) => [part, true])), messagePart && 'Error message');
-const layers = ['container', 'control', 'box', 'mark', 'label', 'items', 'item', 'description', 'error-message', ...slots.map(([part]) => part)];
+const layers = ['container', 'control', 'box', 'circle', 'mark', 'label', 'items', 'item', 'description', 'error-message', ...slots.map(([part]) => part)];
 const parts = (c.anatomy ?? []).filter((p) => layers.includes(p)).map((p) => ({
   layer: c.layout?.[p]?.slot ?? p, // Figma names a slot's layer after its property
   label: `${human(p)}${optional.some(([s]) => s === p) ? ' (optional)' : ''}`,

@@ -264,11 +264,14 @@ if (storyIds.some((s) => s.id === 'playground')) {
 const label = storiesSrc.match(/children:\s*'([^']*)'/)?.[1];
 const ariaLabel = storiesSrc.match(/'aria-label':\s*'([^']*)'/)?.[1];
 const slot = Object.values(c.iconSlots ?? {}).find((s) => s.default);
+// An option of a group (a Radio) needs a value: its stories give one in the component's args.
+const optionValue = storiesSrc.match(/\n  args: \{[^}]*?\bvalue:\s*'([^']*)'/)?.[1];
 // A contract prop with "args" is set in code through other props (Checked: isSelected, isIndeterminate):
 // its code props are the args' keys, and one that is false by default isn't in the snippet.
 const codeProps = (def) => [...new Set(Object.values(def.args).flatMap((a) => Object.keys(a)))];
 const defaultArgs = (def) => Object.entries(def.args[def.default] ?? {}).filter(([, v]) => v !== false);
 const attrs = [
+  ...(optionValue && label ? [`value="${kebab(label).replace(/ /g, '-')}"`] : []),
   ...(label === undefined && ariaLabel !== undefined ? [`aria-label="${ariaLabel}"`] : []),
   ...Object.entries(c.props ?? {}).flatMap(([prop, def]) => (def.args
     ? defaultArgs(def).map(([k, v]) => (v === true ? k : typeof v === 'string' ? `${k}="${v}"` : `${k}={${JSON.stringify(v)}}`))
@@ -299,6 +302,7 @@ const contentRows = Object.values(c.components ?? {}).filter((r) => r.content).m
 }));
 const addContent = (prop) => propTable.push(...contentRows.filter((r) => r.after === prop).map((r) => r.row));
 addContent(null);
+if (optionValue) propTable.push(['<code>value</code>', 'Text', 'required', 'What the form sends when this option is chosen. Every option in a group has its own.']);
 if (slotNode) propTable.push([`<code>${esc(slotNode.slot)}</code>`, `<code>${esc(slotItem)}</code> elements`, 'required', 'The options: any number of them, in order.']);
 for (const [prop, def] of Object.entries(c.props ?? {})) {
   if (def.args) {
