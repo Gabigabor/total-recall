@@ -66,7 +66,7 @@ const optional = slots.filter(([, s]) => s.toggle);
 const storiesPath = contractPath.replace('.contract.json', '.stories.tsx');
 const storiesSrc = fs.existsSync(storiesPath) ? fs.readFileSync(storiesPath, 'utf8') : '';
 const storyArg = (prop) => storiesSrc.match(new RegExp(`\\n    ${prop}:\\s*'([^']*)'`))?.[1] ?? null;
-const sample = storiesSrc.match(/children:\s*'([^']*)'/)?.[1] || 'Button';
+const sample = storiesSrc.match(/children:\s*'([^']*)'/)?.[1] || storyArg('label') || 'Button';
 // A component that holds others in a slot (a Checkbox Group): its texts and options come from the stories'
 // args, or from a rule's example (label, description, errorMessage, options and checked, comma-separated,
 // or defaultValue: the one option a radio group starts with).
@@ -84,6 +84,18 @@ const shortSample = sample.length > 8 ? 'Label' : sample;
 // in the component's own error-message part. An example without one (a Don't) hides the part.
 const errorMessage = (c.rules?.do ?? []).flatMap((r) => r.example ?? []).find((e) => e.errorMessage)?.errorMessage ?? storyArg('errorMessage');
 const messagePart = c.components?.['error-message'];
+// A field people type in: its texts come from the stories' args or a rule's example. It shows a value when the example has
+// one (an invalid field: the value of the rule that fixes it), otherwise the placeholder.
+const isField = !!c.figma?.textProps;
+const invalidValue = (c.rules?.do ?? []).flatMap((r) => r.example ?? []).find((e) => e.isInvalid && e.defaultValue)?.defaultValue;
+const fieldContent = (ex = {}, invalid = false) => (isField ? {
+  field: {
+    label: ex.label ?? sample,
+    description: ex.description ?? storyArg('description'),
+    value: ex.defaultValue ?? (invalid ? invalidValue : null) ?? null,
+    placeholder: ex.placeholder ?? storyArg('placeholder'),
+  },
+} : {});
 const isBoolean = (def) => def.values.every((v) => v === 'true' || v === 'false');
 for (const [, slot] of slots) if (!lib.icons[slot.default]) fail(`library.json has no key for icon "${slot.default}"`);
 
@@ -97,7 +109,7 @@ const stateProps = (s) => (s === 'disabled' ? { isDisabled: 'true' } : base.Stat
 const bgFor = (variantProps) => (Object.values(variantProps).includes('inverse') ? 'surfaceInverse' : 'surfaceMuted');
 const item = (over = {}, label = sample, icons = {}, message = null) => {
   const variant = { ...base, ...over };
-  return { variant, label, icons, ...(message ? { message } : {}), ...groupContent(variant.isInvalid === 'true' ? { checked: '' } : {}) };
+  return { variant, label, icons, ...(message ? { message } : {}), ...groupContent(variant.isInvalid === 'true' ? { checked: '' } : {}), ...fieldContent({}, variant.isInvalid === 'true') };
 };
 // Checkable components (a box, circle or track with a label) stack like a list; buttons sit side by side.
 const stacked = (c.anatomy ?? []).some((p) => ['box', 'circle', 'track'].includes(p)) || !!slotPart;
@@ -117,9 +129,11 @@ const anatomyItem = item({
   ...(props.checked?.values.includes('checked') ? valuesOf('checked', 'checked') : {}),
   ...(props.isSelected && c.anatomy.some((p) => ['circle', 'track'].includes(p)) ? { isSelected: 'true' } : {}),
   // And one with its own error message is shown invalid, so the message is there too.
-  ...(messagePart && !slotPart && props.isInvalid ? { isInvalid: 'true' } : {}),
+  ...(messagePart && !slotPart && !isField && props.isInvalid ? { isInvalid: 'true' } : {}),
 }, sample, Object.fromEntries(optional.map(([part]) => [part, true])), messagePart && 'Error message');
-const layers = ['container', 'control', 'box', 'circle', 'track', 'mark', 'thumb', 'label', 'items', 'item', 'description', 'error-message', ...slots.map(([part]) => part)];
+// A field is shown filled in, with its helper text.
+if (isField) anatomyItem.field.value = anatomyItem.field.placeholder;
+const layers = ['container', 'control', 'field', 'value', 'box', 'circle', 'track', 'mark', 'thumb', 'label', 'items', 'item', 'description', 'error-message', ...slots.map(([part]) => part)];
 const parts = (c.anatomy ?? []).filter((p) => layers.includes(p)).map((p) => ({
   layer: c.layout?.[p]?.slot ?? p, // Figma names a slot's layer after its property
   label: `${human(p)}${optional.some(([s]) => s === p) ? ' (optional)' : ''}`,
@@ -128,7 +142,7 @@ frames.push({ name: `${name} / Anatomy`, kind: 'anatomy', width: WIDE, item: ana
 
 // One frame per variant prop: a tile per value.
 for (const [prop, def] of Object.entries(props)) {
-  frames.push({ name: `${name} / ${fp(prop)}`, kind: 'row', width: WIDE, tiles: def.values.map((v) => tile(label(prop, v), [item(valuesOf(prop, v), isBoolean(def) || def.args ? sample : cap(v), {}, prop === 'isInvalid' && v === 'true' ? errorMessage : null)])) });
+  frames.push({ name: `${name} / ${fp(prop)}`, kind: 'row', width: WIDE, tiles: def.values.map((v) => tile(label(prop, v), [item(valuesOf(prop, v), isBoolean(def) || def.args || isField ? sample : cap(v), {}, prop === 'isInvalid' && v === 'true' ? errorMessage : null)])) });
 }
 
 // Content variants: label only, each optional icon, all of them.
@@ -148,7 +162,7 @@ if (states.length > 1) {
 const toVariant = (ex) => {
   const over = {};
   for (const [k, v] of Object.entries(ex)) if (k in base) over[k] = String(v);
-  return { ...item(over, ex.children ?? sample, {}, ex.errorMessage), ...groupContent(ex) };
+  return { ...item(over, ex.children ?? sample, {}, ex.errorMessage), ...groupContent(ex), ...fieldContent(ex, over.isInvalid === 'true') };
 };
 for (const [type, label] of [['do', 'Do'], ['dont', 'Don’t']]) {
   (c.rules?.[type] ?? []).forEach((r, i) => {
@@ -231,6 +245,18 @@ const instance = (it) => {
     const key = nested && Object.keys(nested.componentProperties).find((k) => k.split('#')[0] === 'children');
     if (key) nested.setProperties({ [key]: it.label });
   }
+  if (it.field) {
+    const { label, description, value, placeholder } = it.field;
+    inst.setProperties({
+      [propKey('showLabel')]: !!label, [propKey('showDescription')]: !!description,
+      [propKey('showValue')]: !!value, [propKey('showPlaceholder')]: !value,
+      ...(value ? { [propKey('value')]: value } : { [propKey('placeholder')]: placeholder }),
+    });
+    for (const [part, str] of [['label', label], ['description', description]]) {
+      const n = str && inst.children.find((x) => x.type === 'INSTANCE' && x.name === part);
+      if (n) n.setProperties({ [Object.keys(n.componentProperties).find((k) => k.split('#')[0] === 'children')]: str });
+    }
+  }
   if (it.options) {
     const own = (n, name) => n.children.find((x) => x.name === name && x.type === 'INSTANCE');
     const setText = (n, value) => n.setProperties({ [Object.keys(n.componentProperties).find((k) => k.split('#')[0] === 'children')]: value });
@@ -298,6 +324,8 @@ for (const spec of SPEC.frames) {
       // Options that don't fit in a row continue in the next one, as in code.
       const room = tileFrame.width - tileFrame.paddingLeft - tileFrame.paddingRight;
       for (const inst of row.children) {
+        // A field wider than its tile takes the tile's width, and the text under it wraps.
+        if (t.items[0].field && inst.width > room) { inst.resize(room, inst.height); inst.layoutSizingVertical = 'HUG'; }
         const slot = inst.width > room && inst.children.find((n) => n.type === 'SLOT' && n.layoutMode === 'HORIZONTAL');
         if (!slot) continue;
         slot.layoutWrap = 'WRAP';
@@ -362,7 +390,8 @@ for (const spec of SPEC.frames) {
     const shown = spec.parts.filter((p) => { const t = targetOf(p.layer); return t && t.visible; });
     shown.forEach((p, i) => {
       const target = targetOf(p.layer);
-      const box = target.absoluteBoundingBox;
+      // A label as wide as its field is marked over its text.
+      const box = ((p.layer === 'label' && target.type === 'INSTANCE' && target.children.find((n) => n.type === 'TEXT')) || target).absoluteBoundingBox;
       const ib = inst.absoluteBoundingBox;
       const cx = inst.x + (box.x - ib.x) + (p.layer === 'container' ? (nestedParts ? box.width / 2 : 6) : box.width / 2);
       const above = p.layer !== 'container';
@@ -392,7 +421,8 @@ for (const spec of SPEC.frames) {
         line.x = Math.round(from); line.y = Math.round(cy);
       } else if (holds(p.layer) || left(p.layer)) {
         const cy = inst.y + (box.y - ib.y) + box.height / 2;
-        line.resize(14, 1);
+        // Text inside a field: the line reaches the text.
+        line.resize(target.type === 'TEXT' ? Math.round(box.x - ib.x) + 16 : 14, 1);
         marker.x = inst.x - 40; marker.y = Math.round(cy - 10);
         line.x = inst.x - 20; line.y = Math.round(cy);
       } else if (above) { marker.y = inst.y - 40; line.y = inst.y - 20; }
