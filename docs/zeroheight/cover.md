@@ -30,6 +30,7 @@ The [Introduction](https://total-recall.zeroheight.com/styleguide/s/121484/p/973
 - [Checkbox Group](https://total-recall.zeroheight.com/styleguide/s/121484/p/406bd7)
 - [Radio](https://total-recall.zeroheight.com/styleguide/s/121484/p/753c94)
 - [Radio Group](https://total-recall.zeroheight.com/styleguide/s/121484/p/33d7a3)
+- [Switch](https://total-recall.zeroheight.com/styleguide/s/121484/p/233ecd)
 
 ## Latest release
 
