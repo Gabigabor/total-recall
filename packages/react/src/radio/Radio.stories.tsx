@@ -58,7 +58,7 @@ const meta = {
   },
   // A radio lives in a group, which names it "item"; isSelected starts it chosen (clicking still works).
   render: ({ isSelected, isInvalid, size: s, ...args }) => (
-    <RadioGroup key={String(isSelected)} aria-label="Example" size={s} defaultValue={isSelected ? 'radio' : null} {...(isInvalid && { isInvalid, errorMessage: 'Choose a delivery option.' })}>
+    <RadioGroup key={String(isSelected)} aria-label="Example" size={s} defaultValue={isSelected ? 'radio' : null} isInvalid={isInvalid ?? false} errorMessage="Choose a delivery option.">
       <Radio {...args} />
     </RadioGroup>
   ),
