@@ -33,7 +33,7 @@
     "isSelected": {
       "values": ["false", "true"],
       "default": "false",
-      "description": "Off or on.",
+      "description": "The setting is on: the thumb moves to the end of the track, and the track takes the selection colour.",
       "args": {
         "false": {
           "isSelected": false
@@ -77,7 +77,7 @@
   ],
   "a11y": {
     "role": "switch",
-    "requires": ["A visible label that names the setting, or aria-label"],
+    "requires": ["A visible label that names the setting, or aria-label when the switch stands alone"],
     "keyboard": ["Space"]
   },
   "rules": {

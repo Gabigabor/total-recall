@@ -2,7 +2,7 @@
   "$schema": "../../../contracts/contract.schema.json",
   "name": "ControlLabel",
   "status": "beta",
-  "description": "The text next to a selection control, which names the option or setting. A building block: Checkbox and Switch use it, and so can Radio and any new control.",
+  "description": "The text next to a selection control, which names the option or setting. A building block: Checkbox, Radio and Switch use it, and so can any new control.",
   "category": "inputs",
   "anatomy": ["container", "required-indicator"],
   "props": {
