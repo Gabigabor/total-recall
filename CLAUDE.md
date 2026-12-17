@@ -125,8 +125,9 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
 - **One name everywhere.** A property has exactly its code name in Storybook and in Figma, letter for letter,
   and so do its values: `isDisabled`, `leadingIcon`, `size=medium`, never "Disabled", "Leading icon" or "Medium"
   (`pnpm contracts` checks it). The only exceptions, decided with the user: Figma's `State` (Default, Hovered,
-  Pressed, Focused: not props in code) and the `show…` booleans that show an optional part (`showLeadingIcon`:
-  show + the prop). **Any other exception: ask the user first, every time.**
+  Pressed, Focused: not props in code), the `show…` booleans that show an optional part (`showLeadingIcon`:
+  show + the prop), and a Radio's `isSelected` and `isInvalid` (React Aria's names; the Radio
+  Group sets them). **Any other exception: ask the user first, every time.**
 - Never rename or delete a token, icon name, prop or variant without asking: both are breaking changes.
 - As little manual work as possible: building and maintaining the system should need people only
   to decide and review. Prefer generating and checking over hand edits in Figma or zeroheight;

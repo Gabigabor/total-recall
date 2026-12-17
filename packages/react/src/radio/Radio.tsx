@@ -16,14 +16,15 @@ export interface RadioProps extends Omit<AriaRadioProps, 'className' | 'style' |
   className?: string;
 }
 
-// Selected comes from the Radio Group's value; Invalid and Disabled from the group too. React
-// Aria reflects them as data-selected, data-invalid and data-disabled. The label is the
-// ControlLabel building block.
-export function Radio({ size, children, className, ...rest }: RadioProps) {
+// isSelected comes from the Radio Group's value; isInvalid and isDisabled from the group too (one
+// radio can also be disabled on its own). React Aria reflects them as data-selected, data-invalid
+// and data-disabled. The label is the ControlLabel building block. The group shows the error
+// message, once for all its options, and names the radio "item".
+export function Radio({ size: sizeProp, children, className, ...rest }: RadioProps) {
   const group = useRadioGroupContext();
-  const resolved = size ?? group?.size ?? contract.props.size.default;
+  const size = sizeProp ?? group?.size ?? contract.props.size.default;
   return (
-    <AriaRadio {...rest} className={[styles.radio, className].filter(Boolean).join(' ')} data-size={resolved} data-part="container">
+    <AriaRadio data-part="container" {...group?.itemProps} {...rest} className={[styles.radio, className].filter(Boolean).join(' ')} data-size={size}>
       {({ isDisabled }) => (
         <>
           <span className={styles.circle} data-part="circle" aria-hidden="true">
@@ -31,7 +32,7 @@ export function Radio({ size, children, className, ...rest }: RadioProps) {
             <span className={styles.focusRing} data-part="focus-ring" />
           </span>
           {children != null && (
-            <ControlLabel size={resolved} isDisabled={isDisabled} data-part="label">
+            <ControlLabel size={size} isDisabled={isDisabled} data-part="label">
               {children}
             </ControlLabel>
           )}

@@ -3,7 +3,7 @@
  * if this file uses a token the contract doesn't list, or misses one it does.
  *
  * Selected: the circle's border becomes the heavy ring in the selection colour, and what is left
- * of its background is the dot (8 / 12 / 16px for Small / Medium / Large).
+ * of its background is the dot (8 / 12 / 16px for small / medium / large).
  * Props arrive as data-size. React Aria adds data-selected, data-invalid, data-hovered,
  * data-pressed, data-focus-visible and data-disabled.
  */

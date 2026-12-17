@@ -2,24 +2,84 @@
   "$schema": "../../../contracts/contract.schema.json",
   "name": "RadioGroup",
   "status": "beta",
-  "description": "A labelled set of radios: the user picks exactly one option. Holds Radio items, the Form Label and the Form Helper Text (hint or error message).",
+  "description": "A set of radios: the user picks exactly one option. Holds Radio items, with an optional Form Label above and Form Helper Text (hint or error message) below.",
   "category": "inputs",
-  "anatomy": ["container", "label", "items", "description", "error-message"],
+  "anatomy": ["container", "label", "items", "item", "description", "error-message"],
   "components": {
-    "label": "FormLabel",
-    "description": "FormHelperText",
-    "error-message": "FormHelperText"
+    "label": {
+      "component": "FormLabel",
+      "props": {
+        "size": "{size}",
+        "isRequired": "{isRequired}"
+      },
+      "toggle": "showLabel",
+      "content": {
+        "prop": "label",
+        "default": "none",
+        "description": "The group’s title, above the options. Optional: without one, give the group an aria-label."
+      }
+    },
+    "item": {
+      "component": "Radio",
+      "props": {
+        "size": "{size}",
+        "isInvalid": "{isInvalid}"
+      },
+      "count": 2
+    },
+    "description": {
+      "component": "FormHelperText",
+      "props": {
+        "isInvalid": "false"
+      },
+      "when": {
+        "isInvalid": ["false"]
+      },
+      "toggle": "showDescription",
+      "content": {
+        "prop": "description",
+        "default": "none",
+        "description": "Helper text under the options; the error message replaces it while the group is invalid."
+      }
+    },
+    "error-message": {
+      "component": "FormHelperText",
+      "props": {
+        "isInvalid": "true"
+      },
+      "when": {
+        "isInvalid": ["true"]
+      },
+      "content": {
+        "prop": "errorMessage",
+        "default": "required with `isInvalid`",
+        "description": "What is wrong and how to fix it, e.g. “Choose a delivery option.” Shown once, under the options, with the error icon while the group is invalid. Without it, `isRequired` and `validate` show their own messages."
+      }
+    }
+  },
+  "layout": {
+    "container": {
+      "direction": "vertical",
+      "align": "start",
+      "children": ["label", "items", "description", "error-message"]
+    },
+    "items": {
+      "direction": "{orientation}",
+      "align": "start",
+      "children": ["item"],
+      "slot": "children"
+    }
   },
   "props": {
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "description": "Size of the label, the radioes and the gaps: the radioes take it from the group."
+      "description": "Size of the label, the radios and the gaps: the radios take it from the group."
     },
     "orientation": {
       "values": ["vertical", "horizontal"],
       "default": "vertical",
-      "description": "Vertical (a list, the default) or Horizontal (a row, only for two or three short options).",
+      "description": "vertical (a list, the default) or horizontal (a row, only for two or three short options).",
       "args": {
         "vertical": {
           "orientation": "vertical"
@@ -32,7 +92,7 @@
     "isInvalid": {
       "values": ["false", "true"],
       "default": "false",
-      "description": "Shows the error message instead of the helper text, and the error border on every option.",
+      "description": "Shows the error message, always with the error icon, instead of the helper text, and the error border on every option. The message is required: colour alone can’t show an error.",
       "args": {
         "false": {
           "isInvalid": false
@@ -63,7 +123,10 @@
   ],
   "a11y": {
     "role": "radiogroup",
-    "requires": ["A visible label (the group’s label), or aria-label"],
+    "requires": [
+      "A visible label (the group’s label), or aria-label",
+      "An error message that says how to fix it, whenever it is invalid"
+    ],
     "keyboard": ["Tab moves into the group, to the selected radio", "Arrow keys move and select"]
   },
   "rules": {
@@ -75,17 +138,23 @@
         ]
       },
       {
-        "text": "Preselect the most common option when there is a safe default."
+        "text": "Preselect the most common option when there is a safe default.",
+        "example": [
+          {"label": "Receipt", "description": "You can change this later.", "options": "By email, On paper", "selected": "By email"}
+        ]
       }
     ],
     "dont": [
       {
-        "text": "Don’t use radios for options that can be combined; use a checkbox group."
+        "text": "Don’t use radios for options that can be combined; use a checkbox group.",
+        "example": [
+          {"label": "Notifications", "description": "Choose how we let you know about your orders.", "options": "Email, Text message, Push notification", "selected": "Email"}
+        ]
       },
       {
         "text": "Don’t lay out more than three options horizontally.",
         "example": [
-          {"label": "Delivery", "orientation": "horizontal"}
+          {"label": "Delivery", "orientation": "horizontal", "options": "Standard delivery, Express delivery, Pick up in store, Parcel locker, Evening delivery"}
         ]
       }
     ]

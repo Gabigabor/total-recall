@@ -3,7 +3,7 @@
 declare const contract: {
   readonly "name": "Radio";
   readonly "status": "beta";
-  readonly "description": "One option in a Radio Group. Selected shows a heavy ring around a dot. Hovered, Pressed and Focused come from React Aria; Size and Invalid come from the group.";
+  readonly "description": "One option in a Radio Group: a heavy ring around a dot shows the chosen one. Hovered, Pressed and Focused come from React Aria; size and isInvalid come from the group, and so does isSelected, from its value.";
   readonly "category": "inputs";
   readonly "anatomy": readonly ["container", "circle", "label", "state-overlay", "focus-ring"];
   readonly "components": {
@@ -24,12 +24,12 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "description": "Circle: Small 1rem (16px), Medium 1.25rem (20px), Large 1.5rem (24px). Set on the Radio Group.";
+      readonly "description": "Circle: small 1rem (16px), medium 1.25rem (20px), large 1.5rem (24px). Set on the Radio Group.";
     };
     readonly "isSelected": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "description": "The chosen option: a heavy ring in the selection colour around the dot. Set by the group’s value.";
+      readonly "description": "The chosen option: a heavy ring in the selection colour around the dot. Not set on the radio itself: it is the one whose value is the group’s value.";
       readonly "args": {
         readonly "false": {
           readonly "isSelected": false;
@@ -42,7 +42,7 @@ declare const contract: {
     readonly "isInvalid": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "description": "Shows the error colour on the ring; set on the Radio Group.";
+      readonly "description": "Shows the error colour on the ring. Set on the Radio Group, which shows the error message under the options with its icon, because colour alone can’t show an error.";
       readonly "args": {
         readonly "false": {
           readonly "isInvalid": false;
