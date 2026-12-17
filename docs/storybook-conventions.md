@@ -90,7 +90,7 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   frames from it. In `container`'s entry, `"text"` places the container's own text when the
   container is itself text (a helper text's icon goes before it: `["icon", "text"]`).
 - **Figma extras**: `figma.text` gives the sample text of a text part (`{"required-indicator":
-  "*"}`, `"container"` for a container that is itself text); `figma.icons` picks which of a part's `icons` Figma shows when it depends on the props
+  " *"}`, with the no-break space the code puts before it; `"container"` for a container that is itself text); `figma.icons` picks which of a part's `icons` Figma shows when it depends on the props
   (`{"mark": {"checked": {"checked": "check", "indeterminate": "remove", "unchecked": "check"}}}`)
   **(checked)**.
 - **Value props**: a prop that takes the component's own value (a Radio's `value`, the option a Radio Group starts with:

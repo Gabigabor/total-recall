@@ -77,7 +77,7 @@
     "stateProperty": "State",
     "text": {
       "container": "Label",
-      "required-indicator": "*"
+      "required-indicator": " *"
     }
   },
   "storybook": {

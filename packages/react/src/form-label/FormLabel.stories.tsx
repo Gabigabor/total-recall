@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FormLabel } from './FormLabel.tsx';
 import contract from './FormLabel.contract.json';
 
-const { size } = contract.props;
+const { size, isRequired: required } = contract.props;
 
 const union = (values: readonly string[]) => values.map((v) => `'${v}'`).join(' | ');
 
@@ -26,7 +26,7 @@ const meta = {
     },
     isRequired: {
       control: 'boolean',
-      description: `${contract.props.isRequired.description} Prop: \`isRequired\`.`,
+      description: `${required.description} Prop: \`isRequired\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     isDisabled: {
@@ -63,20 +63,22 @@ export const Medium: Story = { args: { size: 'medium' } };
 /** For large fields. */
 export const Large: Story = { args: { size: 'large' } };
 
-/** Every Size, enabled and disabled, like the Figma component set. */
+/** Every size × isRequired, enabled and disabled, like the Figma component set. */
 export const AllVariants: Story = {
   tags: ['!autodocs'],
   parameters: { tokenInspector: { disable: true } },
   render: () => (
     <div style={{ display: 'grid', gap: 12 }}>
-      {size.values.map((s) => (
-        <div key={s} style={{ display: 'flex', gap: 32, alignItems: 'baseline' }}>
-          <FormLabel size={s}>Email address</FormLabel>
-          <FormLabel size={s} isDisabled>
-            Email address
-          </FormLabel>
-        </div>
-      ))}
+      {size.values.map((s) =>
+        required.values.map((r) => (
+          <div key={`${s}-${r}`} style={{ display: 'flex', gap: 32, alignItems: 'baseline' }}>
+            <FormLabel size={s} isRequired={r === 'true'}>Email address</FormLabel>
+            <FormLabel size={s} isRequired={r === 'true'} isDisabled>
+              Email address
+            </FormLabel>
+          </div>
+        )),
+      )}
     </div>
   ),
 };

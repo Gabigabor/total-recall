@@ -333,7 +333,12 @@ set.description = C.description + ' Generated from the contract by scripts/figma
 // Component properties: the label text, and each icon slot (show toggle + instance swap).
 const ensureProp = (name, type, value) => propKey(set, name) ?? set.addComponentProperty(name, type, value);
 const refs = {};
-if (comps.some(({ c }) => findOwn(c, 'label').some((n) => n.type === 'TEXT'))) refs.label = ensureProp('children', 'TEXT', (C.text && C.text.container) ?? C.label);
+if (comps.some(({ c }) => findOwn(c, 'label').some((n) => n.type === 'TEXT'))) {
+  const sample = (C.text && C.text.container) ?? C.label;
+  refs.label = ensureProp('children', 'TEXT', sample);
+  // A set built earlier follows the contract's sample text too; an instance with its own text keeps it.
+  if (set.componentPropertyDefinitions[refs.label].defaultValue !== sample) refs.label = set.editComponentProperty(refs.label, { defaultValue: sample });
+}
 for (const [part, slot] of Object.entries(C.iconSlots)) {
   refs[part] = {
     show: slot.toggle ? ensureProp(slot.toggle, 'BOOLEAN', false) : null,
