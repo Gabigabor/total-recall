@@ -330,6 +330,21 @@
           "description": "Sample text Figma shows in a text part, e.g. { \"title\": \"Title\" }. Default: the component's name.",
           "additionalProperties": { "type": "string" }
         },
+        "textProps": {
+          "type": "object",
+          "description": "Value props Figma draws as text, keyed by the prop (value, placeholder): each gets a text layer in its part, a text property named after the prop and a show… boolean.",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["part", "color", "text", "shown"],
+            "properties": {
+              "part": { "type": "string" },
+              "color": { "type": "string", "description": "The part's token property with this text's colour, e.g. placeholder-color." },
+              "text": { "type": "string" },
+              "shown": { "type": "boolean", "description": "Whether a new instance shows it." }
+            }
+          }
+        },
         "icons": {
           "type": "object",
           "description": "Which of a part's icons (see icons) Figma shows when it depends on the props: a literal, \"{prop}\" or a map from one prop. Default: the first.",

@@ -94,9 +94,12 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   (`{"mark": {"checked": {"checked": "check", "indeterminate": "remove", "unchecked": "check"}}}`)
   **(checked)**.
 - **Value props**: a prop that takes the component's own value (a Radio's `value`, the option a Radio Group starts with:
-  `defaultValue`) has no fixed list of values, so it isn't a variant and has no Figma property. List it under `valueProps`:
+  `defaultValue`) has no fixed list of values, so it isn't a variant. List it under `valueProps`:
   `prop`, `default` (what applies without it, in words) and `description`; `<Name>.tsx` declares it **(checked)**. The
-  zeroheight props table lists it, and the story's control takes its description from it.
+  zeroheight props table lists it, and the story's control takes its description from it. It has a Figma property only when
+  `figma.textProps` draws it: a field's `value` and `placeholder`, which share one part in code, are two text layers in Figma,
+  each with a text property named after the prop and a `show…` boolean (`{"placeholder": {"part": "value", "color":
+  "placeholder-color", "text": "Placeholder", "shown": false}}`) **(checked)**.
 - **Icon slots**: an icon the user can swap (an instance swap in Figma) is listed under
   `iconSlots`, keyed by its part: `prop` (e.g. `leadingIcon`, also the instance-swap
   property in Figma), `toggle` for optional slots (the boolean, `showLeadingIcon`), `default` (an icon name) and `description`. The prop's type is `IconSlot`

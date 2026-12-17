@@ -3,7 +3,9 @@ import type { ComponentProps } from 'react';
 import { TextField } from './TextField.tsx';
 import contract from './TextField.contract.json';
 
-const { size, isInvalid: invalid } = contract.props;
+const { size, isInvalid: invalid, isRequired: required } = contract.props;
+const { label, description, 'error-message': message } = contract.components;
+const placeholder = contract.valueProps[0];
 
 type TextFieldStoryArgs = ComponentProps<typeof TextField>;
 
@@ -26,23 +28,23 @@ const meta = {
   argTypes: {
     label: {
       control: 'text',
-      description: 'Visible label above the field. Without one, give the field an aria-label. Prop: `label`.',
+      description: `${label.content.description} Prop: \`${label.content.prop}\`.`,
       table: { type: { summary: 'ReactNode' } },
     },
     placeholder: {
       control: 'text',
-      description: 'Example value shown while the field is empty; never a replacement for the label. Prop: `placeholder`.',
+      description: `${placeholder.description} Prop: \`${placeholder.prop}\`.`,
       table: { type: { summary: 'string' } },
     },
     description: {
       control: 'text',
-      description: 'Helper text under the field; the error message replaces it while invalid. Prop: `description`.',
+      description: `${description.content.description} Prop: \`${description.content.prop}\`.`,
       table: { type: { summary: 'ReactNode' } },
     },
     errorMessage: {
       control: 'text',
-      description: 'Shown while the field is invalid: say how to fix the value. Prop: `errorMessage`.',
-      table: { type: { summary: 'ReactNode' } },
+      description: `${message.content.description} Prop: \`${message.content.prop}\`.`,
+      table: { type: { summary: 'ReactNode | (validation) => ReactNode' } },
     },
     size: {
       control: 'radio',
@@ -57,7 +59,7 @@ const meta = {
     },
     isRequired: {
       control: 'boolean',
-      description: `${contract.props.isRequired.description} Prop: \`isRequired\`.`,
+      description: `${required.description} Prop: \`isRequired\`.`,
       table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
     isDisabled: {
@@ -89,22 +91,24 @@ export const Playground: Story = { tags: ['!dev'] };
 /** Empty, with a label, placeholder and helper text. */
 export const Default: Story = {};
 
-/** Invalid: the error border, and the error message instead of the helper text. */
+/** The error message replaces the helper text, always with its icon. */
 export const Invalid: Story = { args: { isInvalid: true, defaultValue: 'name@' } };
 
-/** Every Size × Invalid, plus disabled, like the Figma component set. */
+/** Every size × isRequired, valid and invalid, plus disabled, like the Figma component set. */
 export const AllVariants: Story = {
   tags: ['!autodocs'],
   parameters: { tokenInspector: { disable: true } },
   render: () => (
     <div style={{ display: 'grid', gap: 24 }}>
-      {size.values.map((s) => (
-        <div key={s} style={{ display: 'flex', gap: 24, alignItems: 'flex-start' }}>
-          <TextField size={s} label="Email" placeholder="name@example.com" description="Helper text" />
-          <TextField size={s} label="Email" defaultValue="name@" isInvalid errorMessage="Add the part after @." />
-          <TextField size={s} label="Email" placeholder="name@example.com" description="Helper text" isDisabled />
-        </div>
-      ))}
+      {size.values.map((s) =>
+        required.values.map((r) => (
+          <div key={`${s}-${r}`} style={{ display: 'flex', gap: 24, alignItems: 'flex-start' }}>
+            <TextField size={s} isRequired={r === 'true'} label="Email" placeholder="name@example.com" description="Helper text" />
+            <TextField size={s} isRequired={r === 'true'} label="Email" defaultValue="name@" isInvalid errorMessage="Add the part after @." />
+            <TextField size={s} isRequired={r === 'true'} label="Email" placeholder="name@example.com" description="Helper text" isDisabled />
+          </div>
+        )),
+      )}
     </div>
   ),
 };
