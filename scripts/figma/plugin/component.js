@@ -251,6 +251,9 @@ for (const row of rows) {
             // Figma can't expose an instance inside a slot: there it is edited in the slot itself.
             if (!LAYOUT[h]?.slot) inst.isExposedInstance = true;
             if (align === 'stretch') inst.layoutSizingHorizontal = direction === 'vertical' ? 'FILL' : inst.layoutSizingHorizontal;
+            // A text that fills the width (a field's helper text) wraps onto more lines, as in code.
+            const own = n.wraps && align === 'stretch' && direction === 'vertical' && inst.children.find((x) => x.type === 'TEXT');
+            if (own) { own.layoutSizingHorizontal = 'FILL'; own.textAutoResize = 'HEIGHT'; }
           }
           continue;
         }

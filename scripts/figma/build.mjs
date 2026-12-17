@@ -206,6 +206,8 @@ const nestedInfo = (c) => ({
   props: Object.entries(c.props).map(([name, p]) => ({ name, figma: figmaValues(name, p), default: p.default })),
   states: c.states,
   iconSlots: Object.values(c.iconSlots ?? {}).map((s) => s.prop),
+  // Its own text is its last part (a helper text), so it can take the width that is left and wrap.
+  wraps: c.layout?.container?.children?.at(-1) === 'text',
 });
 build.forEach((c, i) => {
   const data = {

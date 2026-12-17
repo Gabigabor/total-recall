@@ -68,7 +68,8 @@ nested set's `03` when it is up to date.
   parts no entry lists sit in the variant in anatomy order. `stack` centres its children; the
   `state-overlay` and `focus-ring` cover, or sit outside, the part that holds them (a checkbox's
   box), not the whole variant. A vertical variant whose parts stretch and has no width token gets a
-  sample width of 240px (reported as `sampleWidths`).
+  sample width of 240px (reported as `sampleWidths`). A helper text
+  in it fills that width and wraps onto more lines.
 - **Parts**: a part with a text style is a text layer (sample text from `figma.text`, else the
   component's name), drawn only in the combinations that style it (a required indicator only when
   required); a container that is itself text (a label) gets a text layer named `label` (first, or
