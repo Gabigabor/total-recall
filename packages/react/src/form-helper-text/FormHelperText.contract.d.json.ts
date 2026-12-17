@@ -8,6 +8,7 @@ declare const contract: {
   readonly "anatomy": readonly ["container", "icon"];
   readonly "layout": {
     readonly "container": {
+      readonly "align": "start";
       readonly "children": readonly ["icon", "text"];
     };
   };
@@ -15,7 +16,7 @@ declare const contract: {
     readonly "isInvalid": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "description": "Hint text, or the error message of a failed validation, always with the error icon before it.";
+      readonly "description": "Shows the error message instead of the hint: in the error colour, always with the error icon before it.";
       readonly "args": {
         readonly "false": {
           readonly "isInvalid": false;

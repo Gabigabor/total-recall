@@ -38,7 +38,7 @@ const meta = {
     },
     tokenInspector: { selector: '[data-part="container"]' },
     contract,
-    contractDocs: { selector: '[data-part="container"]', anatomy: { children: 'Enter a valid email address.', isInvalid: true } },
+    contractDocs: { selector: '[data-part="container"]', anatomy: { children: 'Add the part after @, e.g. name@example.com.', isInvalid: true } },
     controls: { include: ['children', 'isInvalid', 'isDisabled'] },
   },
   render: (args) => <FormHelperText {...args} />,
@@ -53,8 +53,8 @@ export const Playground: Story = { tags: ['!dev'] };
 /** A hint: what helps before typing. */
 export const Hint: Story = { args: { isInvalid: false } };
 
-/** A validation message: says how to fix the value. */
-export const ErrorMessage: Story = { name: 'Error', args: { isInvalid: true, children: 'Add the part after @, e.g. name@example.com.' } };
+/** An error message, with its icon: says how to fix the value. */
+export const Invalid: Story = { args: { isInvalid: true, children: 'Add the part after @, e.g. name@example.com.' } };
 
 /** Hint and error, enabled and disabled, like the Figma component set. */
 export const AllVariants: Story = {
