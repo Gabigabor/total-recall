@@ -61,11 +61,12 @@
   opacity: 1;
 }
 
-/* Resize handle: the browser draws the grip; this empty marker only shows the anatomy where it is. */
+/* Resize handle: the browser draws the grip in the text area's bottom-right corner, inside the padding;
+   this empty marker sits on that corner only to show the anatomy where it is. */
 .resizeHandle {
   position: absolute;
-  right: 0;
-  bottom: 0;
+  right: var(--_padding-x);
+  bottom: var(--_padding-y);
   pointer-events: none;
 }
 
