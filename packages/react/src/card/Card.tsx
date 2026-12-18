@@ -7,7 +7,7 @@ import styles from './Card.module.css';
 export type CardSize = PropValue<typeof contract, 'size'>;
 
 export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'className' | 'style' | 'title' | 'children'> {
-  /** Padding, gaps and the text styles: Small, Medium or Large. */
+  /** Padding, gaps and the text styles: small, medium or large. */
   size?: CardSize;
   /** The card’s heading. */
   title?: ReactNode;
@@ -15,7 +15,7 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'classNa
   headingLevel?: 2 | 3 | 4 | 5 | 6;
   /** A short line under the title (date, status…). */
   description?: ReactNode;
-  /** Actions at the bottom, e.g. one or two Buttons. */
+  /** Actions at the bottom: one or two Buttons in the card’s size. */
   footer?: ReactNode;
   /** The content. */
   children?: ReactNode;
@@ -43,7 +43,7 @@ export function Card({
   return (
     <div {...rest} className={[styles.card, className].filter(Boolean).join(' ')} data-size={size} data-part="container">
       {(title != null || description != null) && (
-        <div className={styles.header}>
+        <div className={styles.header} data-part="header">
           {title != null && (
             <Heading className={[styles.title, TEXT[size].title].join(' ')} data-part="title">
               {title}

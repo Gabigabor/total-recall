@@ -2,9 +2,88 @@
   "$schema": "../../../contracts/contract.schema.json",
   "name": "Card",
   "status": "beta",
-  "description": "A container that groups related content and actions about one subject on the page: an optional title and description, the content, and a footer for actions.",
+  "description": "A container that groups related content and actions about one subject on the page: an optional title and description, the content, and a footer for actions. It fills the width of its parent.",
   "category": "containers",
-  "anatomy": ["container", "title", "description", "content", "footer"],
+  "anatomy": ["container", "header", "title", "description", "content", "footer", "action"],
+  "components": {
+    "action": {
+      "component": "Button",
+      "props": {
+        "size": "{size}"
+      },
+      "count": 2,
+      "each": [
+        {
+          "appearance": "filled",
+          "variant": "primary",
+          "children": "Open report"
+        },
+        {
+          "appearance": "text",
+          "variant": "neutral",
+          "children": "Share"
+        }
+      ]
+    }
+  },
+  "parts": {
+    "title": {
+      "toggle": "showTitle",
+      "content": {
+        "prop": "title",
+        "default": "none",
+        "description": "The card’s heading: what the card is about, in a few words."
+      }
+    },
+    "description": {
+      "toggle": "showDescription",
+      "content": {
+        "prop": "description",
+        "default": "none",
+        "description": "A short line under the title, such as a date or a status."
+      }
+    },
+    "content": {
+      "content": {
+        "prop": "children",
+        "default": "none",
+        "description": "The content: text, a list, a picture or other components."
+      }
+    },
+    "footer": {
+      "toggle": "showFooter",
+      "content": {
+        "prop": "footer",
+        "default": "none",
+        "description": "Actions at the bottom: one or two Buttons in the card’s size. They wrap onto a new row when the card is narrow."
+      }
+    }
+  },
+  "layout": {
+    "container": {
+      "direction": "vertical",
+      "align": "stretch",
+      "children": ["header", "content", "footer"]
+    },
+    "header": {
+      "direction": "vertical",
+      "align": "stretch",
+      "children": ["title", "description"]
+    },
+    "content": {
+      "direction": "vertical",
+      "align": "stretch",
+      "slot": "children",
+      "children": ["text"]
+    },
+    "footer": {
+      "direction": "horizontal",
+      "align": "center",
+      "wrap": true,
+      "slot": "footer",
+      "children": ["action"]
+    }
+  },
   "props": {
     "size": {
       "values": ["small", "medium", "large"],
@@ -12,6 +91,13 @@
       "description": "Padding and gaps: small 0.75rem (12px), medium 1rem (16px), large 1.5rem (24px) padding; the title and text styles follow."
     }
   },
+  "valueProps": [
+    {
+      "prop": "headingLevel",
+      "default": "3",
+      "description": "The heading level of the title (2 to 6), to fit the page outline. It doesn’t change how the title looks."
+    }
+  ],
   "states": ["default"],
   "tokens": [
     {"part": "container", "property": "background", "token": "color/surface/default"},
@@ -37,8 +123,8 @@
   "a11y": {
     "role": "none (an article or region only when the content needs a landmark)",
     "requires": [
-      "The title is a heading (h3 by default; set headingLevel to fit the page outline)",
-      "Interactive content inside is focusable on its own; the card itself is not a button"
+      "The title is a heading (h3 by default); set headingLevel to fit the page outline",
+      "Interactive content inside is focusable on its own; the card itself is not a button or a link"
     ],
     "keyboard": []
   },
@@ -65,7 +151,12 @@
   },
   "figma": {
     "componentSet": "Card",
-    "stateProperty": "State"
+    "stateProperty": "State",
+    "text": {
+      "title": "Monthly report",
+      "description": "Updated 2 hours ago",
+      "content": "Revenue grew 12% compared to last month."
+    }
   },
   "storybook": {
     "title": "Containers/Card"

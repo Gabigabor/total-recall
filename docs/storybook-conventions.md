@@ -80,6 +80,20 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   checkbox’s error message in a group); the parent’s `hide: ["error-message"]` switches it off on its instances **(checked)**. `content` names the
   component prop whose text the part shows (`errorMessage`), what applies without it and its description:
   the zeroheight props table lists it, and the story’s control takes its description from it.
+  `each` gives the instances of a `count` their own props in turn, over `props`, one entry per instance (a card's
+  sample actions: a filled primary and a text neutral Button, each with its `children`) **(checked: as many entries as
+  `count`, every value checked like `props`)**.
+- **Plain optional parts**: a part that isn't another component but shows a prop's content (a card's title,
+  description, footer and content) is listed under `parts`, keyed by the part, with the same `toggle` and `content` as a
+  building block: `{"title": {"toggle": "showTitle", "content": {"prop": "title", "default": "none", "description":
+  "…"}}}`. `toggle` is show + the content's prop and only for a part code leaves out when its prop is missing; `content`
+  is required **(checked: an anatomy part, not under `components`, the prop declared in `<Name>.tsx`)**. In Figma a text
+  part gets a text property named after the prop and the `show…` boolean (on by default); a part that is a slot (`layout`
+  → `slot`) gets only the boolean, its slot is the prop. The zeroheight props table lists the prop, and the story's
+  control takes its description from it.
+- **Content you don't own**: a part that only holds what the user passes in (a card's actions, the Buttons in its footer)
+  can't be marked in code. When such a part is a building block inside a slot and nothing else, it is sample content for
+  Figma and the Docs images, and needs no `data-part` **(checked)**.
 - **Structure**: when parts sit inside other parts or stack (a checkbox's box holds its overlay,
   mark and ring; a field stacks label, field and helper text), describe it in `layout`, keyed by
   each part that holds others: `children` (in order), `direction` (`horizontal`, `vertical`,
@@ -89,7 +103,10 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   it starts with that component’s `count` instances. On `container` (a menu, whose items code puts straight into its
   root, with no element around them) the slot is a Figma-only frame that fills the variant; its children are sample
   content, so plain parts and a part listed twice are allowed there (a heading, items, a separator, more items), as
-  long as it holds at least one other component. `grow` names the child that takes the room left along the main axis
+  long as it holds at least one other component. A slot on another part may instead hold only `"text"`, the part's own
+  text as sample content (a card's content: anything can go in, a line of body text shows where): the part's
+  `textStyle` and `color` style that text layer. `wrap: true` lets a horizontal part's children wrap onto more
+  rows, as `flex-wrap: wrap` does in code (a card's footer), with the same gap between rows. `grow` names the child that takes the room left along the main axis
   (a menu item's label, so the check mark and the submenu arrow sit at the end; the variant then gets a sample width of
   240px). Parts no entry lists are children of
   `container`, in anatomy order, so a one-row component needs no `layout` **(checked: parts exist,

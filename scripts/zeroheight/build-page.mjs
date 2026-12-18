@@ -284,7 +284,8 @@ const attrs = [
 ];
 // A component that holds others in a slot (a Checkbox Group) is shown with its title and the stories' options,
 // a field with its label.
-const slotEntry = Object.entries(c.layout ?? {}).find(([, n]) => n.slot);
+// A plain part's slot (a card's content and footer, under "parts") is a row of the props table instead.
+const slotEntry = Object.entries(c.layout ?? {}).find(([p, n]) => n.slot && !c.parts?.[p]);
 const slotNode = slotEntry?.[1];
 // A slot on container (a Menu) holds its items straight in the component; they take an id, as React Aria's collections do.
 const slotOnContainer = slotEntry?.[0] === 'container';
@@ -292,6 +293,10 @@ const slotItem = slotNode && c.components[slotNode.children.find((ch) => c.compo
 const slotOptions = slotNode ? (storiesSrc.match(/const OPTIONS = '([^']*)'/)?.[1] ?? '').split(',').map((x) => x.trim()).filter(Boolean) : [];
 const groupLabel = ((slotNode && !slotOnContainer) || isField) && storiesSrc.match(/\n    label:\s*'([^']*)'/)?.[1];
 if (groupLabel) attrs.unshift(`label="${groupLabel}"`);
+// A plain text part (a card's title and description) is shown with the stories' text, before the options.
+const partText = Object.entries(c.parts ?? {}).filter(([part, sp]) => !c.layout?.[part]?.slot && sp.content.prop !== 'children')
+  .map(([, sp]) => [sp.content.prop, storiesSrc.match(new RegExp(`\\n    ${sp.content.prop}:\\s*'([^']*)'`))?.[1]]).filter(([, v]) => v);
+attrs.unshift(...partText.map(([k, v]) => `${k}="${v}"`));
 // A list that opens over the page (a select's options) is shown with the stories' first three options, as <NameOption id="…">.
 const listItem = !slotNode && c.components?.option?.overlay && new RegExp(`export function ${name}Option\\b`).test(fs.readFileSync(path.join(dir, `${name}.tsx`), 'utf8')) ? `${name}Option` : null;
 const listOptions = listItem ? (storiesSrc.match(/const OPTIONS = '([^']*)'/)?.[1] ?? '').split(',').map((x) => x.trim()).filter(Boolean).slice(0, 3) : [];
@@ -314,6 +319,10 @@ const contentRows = Object.values(c.components ?? {}).filter((r) => r.content).m
 }));
 const addContent = (prop) => propTable.push(...contentRows.filter((r) => r.after === prop).map((r) => r.row));
 addContent(null);
+// A plain part that shows a prop (a card's title; its content and footer are slots, so they take anything).
+for (const [part, spec] of Object.entries(c.parts ?? {})) {
+  propTable.push([`<code>${esc(spec.content.prop)}</code>`, c.layout?.[part]?.slot ? 'Any content' : 'Text', md(spec.content.default), md(spec.content.description)]);
+}
 // A value prop takes text (a field's value), or a number when its default is one (a textarea's rows).
 for (const v of valueProps) propTable.push([`<code>${esc(v.prop)}</code>`, /^\d+$/.test(v.default) ? 'Number' : 'Text', md(v.default), md(v.description)]);
 if (slotNode) propTable.push([`<code>${esc(slotNode.slot)}</code>`, `<code>${esc(slotItem)}</code> elements`, 'required', slotOnContainer ? 'The items: any number of them, in order.' : 'The options: any number of them, in order.']);

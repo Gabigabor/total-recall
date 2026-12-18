@@ -378,6 +378,32 @@
         }
       }
     },
+    "parts": {
+      "type": "object",
+      "description": "Plain parts (not other components) that show a prop's content: a card's title, description, footer and content. In Figma a text part gets a text property named after the prop and the toggle boolean; a slot part only the boolean.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["content"],
+        "properties": {
+          "toggle": {
+            "type": "string",
+            "description": "The Figma boolean (on by default) that hides the part, show + the content's prop, for a part code leaves out without its prop: \"showTitle\"."
+          },
+          "content": {
+            "type": "object",
+            "description": "The component prop whose content the part shows; the docs page lists it in the props table.",
+            "additionalProperties": false,
+            "required": ["prop", "default", "description"],
+            "properties": {
+              "prop": { "type": "string", "description": "The component prop, e.g. \"title\"." },
+              "default": { "type": "string", "description": "What applies when it is left out, in words: \"none\" or \"required\"." },
+              "description": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
     "components": {
       "type": "object",
       "description": "Parts that are other components (building blocks), e.g. { \"label\": \"FormLabel\" }, or { \"close\": { \"component\": \"IconButton\", \"props\": { \"appearance\": \"text\" } } } to say which variant. Their tokens live in that component's contract; in Figma they are nested instances. Pass data-part=\"<part>\" to the nested component.",
@@ -424,6 +450,12 @@
                 "minimum": 1,
                 "description": "How many instances Figma draws (menu items, tabs, a group's items). Default 1."
               },
+              "each": {
+                "type": "array",
+                "minItems": 1,
+                "description": "The props of each instance in turn, over props: one entry per instance of count (a card's sample actions: a filled primary and a text neutral Button). Values as in props.",
+                "items": { "type": "object", "additionalProperties": { "type": "string" } }
+              },
               "when": {
                 "type": "object",
                 "description": "Shown only in these combinations (like a token binding's when), e.g. an error message only when invalid.",
@@ -467,9 +499,10 @@
           "align": { "oneOf": [ { "type": "string" }, { "type": "object", "minProperties": 1, "maxProperties": 1, "additionalProperties": { "type": "object", "additionalProperties": { "type": "string" } } } ] },
           "justify": { "oneOf": [ { "type": "string" }, { "type": "object", "minProperties": 1, "maxProperties": 1, "additionalProperties": { "type": "object", "additionalProperties": { "type": "string" } } } ] },
           "width": { "enum": ["hug", "fill"] },
+          "wrap": { "type": "boolean", "description": "A horizontal part's children wrap onto more rows, as flex-wrap: wrap in code (a card's footer)." },
           "slot": {
             "type": "string",
-            "description": "The Figma slot property of a part that takes any number of the same component (a group's options), named after the prop that takes them: \"children\". It starts with the component's count instances. On container it is a Figma-only frame that fills the variant (a menu); plain and repeated parts in its children are sample content."
+            "description": "The Figma slot property of a part that takes any number of the same component (a group's options), named after the prop that takes them: \"children\". It starts with the component's count instances. On container it is a Figma-only frame that fills the variant (a menu); plain and repeated parts in its children are sample content. A slot on another part may hold only \"text\": the part's own text as sample content (a card's content)."
           },
           "grow": {
             "type": "string",

@@ -95,11 +95,13 @@ for (const v of existing.values()) for (const t of v.findAll((n) => n.type === '
 const ICON_PARTS = new Set([...Object.keys(C.iconSlots), ...Object.keys(C.icons)]);
 const SKIP = new Set(C.overlays);
 const LAYOUT = C.layout ?? {};
+// A slot that holds only its part's own text (a card's content): sample text where anything can go.
+const TEXT_SLOT = (h) => h !== 'container' && !!LAYOUT[h]?.slot && LAYOUT[h].children.length === 1 && LAYOUT[h].children[0] === 'text';
 const holderOf = {};
 for (const [h, node] of Object.entries(LAYOUT)) for (const ch of node.children) holderOf[ch] = h;
 // The parts a holder lays out, in order. Parts no entry lists belong to container.
 const childrenOf = (h) => {
-  const listed = (LAYOUT[h]?.children ?? []).filter((p) => !SKIP.has(p) && (p !== 'text' || h === 'container'));
+  const listed = (LAYOUT[h]?.children ?? []).filter((p) => !SKIP.has(p) && (p !== 'text' || h === 'container' || TEXT_SLOT(h)));
   if (h !== 'container') return listed;
   const rest = C.anatomy.filter((p) => p !== 'container' && !SKIP.has(p) && !holderOf[p] && !listed.includes(p));
   return [...listed, ...rest];
@@ -149,7 +151,7 @@ function applyFrame(f, b, part) {
     else if (prop === 'background' || prop === 'fill') f.fills = [paint(t)];
     else if (prop === 'border') { f.strokes = [paint(t)]; f.strokeAlign = 'INSIDE'; }
     else if (prop === 'border-width') f.setBoundVariable('strokeWeight', need(t));
-    else if (prop === 'textStyle' || prop === 'color') { if (part !== 'container') skipped.add(part + '.' + prop); }
+    else if (prop === 'textStyle' || prop === 'color') { if (part !== 'container' && !TEXT_SLOT(part)) skipped.add(part + '.' + prop); }
     else skipped.add(part + '.' + prop);
   }
 }
@@ -219,6 +221,16 @@ for (const row of rows) {
       const parts = childrenOf(h);
       if (ownText && !parts.includes('text')) parts.unshift('text');
       for (const part of parts) {
+        if (part === 'text' && TEXT_SLOT(h)) {
+          // The part's own text, as sample content of its slot (a card's content): its text style and colour.
+          const bh = B[h] ?? {};
+          const t = take(holder, 'text', 'TEXT', () => figma.createText(), i++);
+          if (bh.textStyle) await t.setTextStyleIdAsync(textStyles[bh.textStyle].id);
+          if (!t.characters) t.characters = sampleText(h);
+          t.fills = bh.color ? [paint(bh.color)] : [];
+          t.layoutSizingHorizontal = 'FILL'; t.textAutoResize = 'HEIGHT';
+          continue;
+        }
         if (part === 'text') {
           if (!ownText) continue;
           const t = take(holder, 'label', 'TEXT', () => figma.createText(), i++);
@@ -252,17 +264,25 @@ for (const row of rows) {
           const variant = nset.children.find((x) => x.name === vname);
           if (!variant) throw new Error(`${part}: ${n.componentSet} has no variant ${vname}: run its 03 script first`);
           for (let k = 0; k < (n.count ?? 1); k++) {
+            // `each` gives this instance its own props over the part's (a card's filled and text actions).
+            const mine = n.each?.[k] ?? {};
+            const ivalues = { ...values, ...Object.fromEntries(Object.entries(mine).filter(([p]) => n.props.some((q) => q.name === p)).map(([p, v]) => [p, nestedValue(v, combo)])) };
+            const ivname = [...n.props.flatMap((p) => pairs(p.figma[ivalues[p.name]])), ...stateProps(n.states, n.stateProperty, nstate)].join(', ');
+            const ivariant = nset.children.find((x) => x.name === ivname);
+            if (!ivariant) throw new Error(`${part}: ${n.componentSet} has no variant ${ivname}: run its 03 script first`);
             let inst = findOwn(c, part).find((x) => x.type === 'INSTANCE' && x.mainComponent?.parent === nset && !kept.has(x));
-            if (!inst) { inst = variant.createInstance(); inst.name = part; }
-            else if (inst.mainComponent !== variant) inst.swapComponent(variant);
+            if (!inst) { inst = ivariant.createInstance(); inst.name = part; }
+            else if (inst.mainComponent !== ivariant) inst.swapComponent(ivariant);
             holder.insertChild(Math.min(i++, holder.children.length), inst);
             kept.add(inst);
             const props = {};
-            if (n.set.children !== undefined) { const key = propKey(nset, 'children'); if (key) props[key] = nestedValue(n.set.children, combo); }
+            const children = mine.children ?? n.set.children;
+            if (children !== undefined) { const key = propKey(nset, 'children'); if (key) props[key] = nestedValue(children, combo); }
             for (const prop of n.iconSlots) {
-              if (n.set[prop] === undefined) continue;
+              const icon = mine[prop] ?? n.set[prop];
+              if (icon === undefined) continue;
               const key = propKey(nset, prop);
-              if (key) props[key] = iconComp(nestedValue(n.set[prop], combo)).id;
+              if (key) props[key] = iconComp(nestedValue(icon, combo)).id;
             }
             for (const name of n.hide) {
               const key = propKey(nset, name);
@@ -286,6 +306,11 @@ for (const row of rows) {
           const f = take(holder, part, 'FRAME', () => figma.createFrame(), i++);
           applyLayout(f, part, combo);
           applyFrame(f, b, part);
+          // Children wrap onto more rows (flex-wrap in code), the same gap between rows.
+          if (LAYOUT[part].wrap) {
+            f.layoutWrap = 'WRAP';
+            if (b.gap) f.setBoundVariable('counterAxisSpacing', need(b.gap));
+          }
           await build(f, part);
           if (LAYOUT[part].width === 'fill') f.layoutSizingHorizontal = 'FILL';
           else if (align === 'stretch' && direction === 'vertical') f.layoutSizingHorizontal = 'FILL';
@@ -472,6 +497,24 @@ for (const [part, node] of Object.entries(LAYOUT)) {
   const layer = part === 'container' ? node.slot : part;
   for (const { c } of comps) for (const f of findOwn(c, layer)) if (f.componentPropertyReferences?.slotContentId !== key) f.componentPropertyReferences = { slotContentId: key };
   slots.push(node.slot);
+}
+
+// Plain parts that show a prop (a card's title, its footer): a text part gets a text property named after the
+// prop; the toggle is a boolean, on by default. A slot part (a card's footer) is its slot, so it gets only the boolean.
+for (const [part, p] of Object.entries(C.parts)) {
+  const slotName = LAYOUT[part]?.slot;
+  let text = null;
+  if (!slotName && TEXT_PARTS.has(part)) {
+    const sample = sampleText(part);
+    text = ensureProp(p.content.prop, 'TEXT', sample);
+    if (set.componentPropertyDefinitions[text].defaultValue !== sample) text = set.editComponentProperty(text, { defaultValue: sample });
+  }
+  const show = p.toggle ? ensureProp(p.toggle, 'BOOLEAN', true) : null;
+  if (!text && !show) continue;
+  for (const { c } of comps) for (const n of findOwn(c, slotName ?? part)) {
+    if (text && n.type !== 'TEXT') continue;
+    n.componentPropertyReferences = { ...(n.componentPropertyReferences ?? {}), ...(text ? { characters: text } : {}), ...(show ? { visible: show } : {}) };
+  }
 }
 
 // Layout: columns are states; rows nest the props in contract order, with larger gaps between outer groups.
