@@ -12,8 +12,13 @@
 
 .menu {
   box-sizing: border-box;
-  /* In a popover, at least as wide as the trigger (React Aria sets --trigger-width). */
+  /*
+   * As wide as its longest item, at least as wide as the trigger (React Aria sets --trigger-width in
+   * a popover), at most the size's panel width: longer item text is cut with an ellipsis. In place it
+   * fills its parent up to that width, and never gets wider than the parent.
+   */
   min-width: var(--trigger-width);
+  max-width: var(--_max-width);
   max-height: inherit;
   overflow: auto;
   padding: var(--tr-container-overlay-padding);
@@ -44,6 +49,15 @@
 }
 
 /* ---- Size ----------------------------------------------------------------------------- */
+.menu[data-size='small'] {
+  --_max-width: var(--tr-container-small-panel-width);
+}
+.menu[data-size='medium'] {
+  --_max-width: var(--tr-container-medium-panel-width);
+}
+.menu[data-size='large'] {
+  --_max-width: var(--tr-container-large-panel-width);
+}
 .header[data-size='small'] {
   --_height: var(--tr-container-small-row-height);
   --_padding-x: var(--tr-container-small-inset);

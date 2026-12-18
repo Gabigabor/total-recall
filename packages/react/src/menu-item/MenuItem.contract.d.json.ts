@@ -3,11 +3,12 @@
 declare const contract: {
   readonly "name": "MenuItem";
   readonly "status": "beta";
-  readonly "description": "One row in a Menu: an action to run (MenuItem) or an option to choose (MenuOption). It can show an icon before the text and a check mark when selected; destructive items are red. Hovered, Focused and Pressed come from React Aria.";
+  readonly "description": "One row in a Menu: an action to run (MenuItem) or an option to choose (MenuOption). It can show an icon before the text, a check mark when selected and a chevron when it opens a submenu; destructive items are red. Hovered, Focused and Pressed come from React Aria.";
   readonly "category": "inputs";
-  readonly "anatomy": readonly ["container", "state-overlay", "icon", "label", "check"];
+  readonly "anatomy": readonly ["container", "state-overlay", "icon", "label", "check", "submenu-icon"];
   readonly "icons": {
     readonly "check": readonly ["check"];
+    readonly "submenu-icon": readonly ["chevron-right"];
   };
   readonly "iconSlots": {
     readonly "icon": {
@@ -38,6 +39,19 @@ declare const contract: {
         };
         readonly "true": {
           readonly "isSelected": true;
+        };
+      };
+    };
+    readonly "hasSubmenu": {
+      readonly "values": readonly ["false", "true"];
+      readonly "default": "false";
+      readonly "description": "The item opens a submenu: a chevron after the text. Set by the SubmenuTrigger around the item.";
+      readonly "args": {
+        readonly "false": {
+          readonly "hasSubmenu": false;
+        };
+        readonly "true": {
+          readonly "hasSubmenu": true;
         };
       };
     };
@@ -182,11 +196,44 @@ declare const contract: {
       readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["disabled"];
     };
+  }, {
+    readonly "part": "submenu-icon";
+    readonly "property": "size";
+    readonly "token": "size/{size}/icon-size";
+    readonly "when": {
+      readonly "hasSubmenu": readonly ["true"];
+    };
+  }, {
+    readonly "part": "submenu-icon";
+    readonly "property": "color";
+    readonly "token": "color/content/default";
+    readonly "when": {
+      readonly "hasSubmenu": readonly ["true"];
+      readonly "variant": readonly ["neutral"];
+      readonly "state": readonly ["default", "hovered", "focused", "pressed"];
+    };
+  }, {
+    readonly "part": "submenu-icon";
+    readonly "property": "color";
+    readonly "token": "color/destructive/text/label";
+    readonly "when": {
+      readonly "hasSubmenu": readonly ["true"];
+      readonly "variant": readonly ["destructive"];
+      readonly "state": readonly ["default", "hovered", "focused", "pressed"];
+    };
+  }, {
+    readonly "part": "submenu-icon";
+    readonly "property": "color";
+    readonly "token": "colors/surface/on-surface/disabled";
+    readonly "when": {
+      readonly "hasSubmenu": readonly ["true"];
+      readonly "state": readonly ["disabled"];
+    };
   }];
   readonly "a11y": {
     readonly "role": "menuitem (actions), menuitemradio / menuitemcheckbox (selection) or option (MenuOption)";
     readonly "requires": readonly ["Text in every item, even with an icon (or textValue for custom content)"];
-    readonly "keyboard": readonly ["Enter / Space", "Arrow keys move between items"];
+    readonly "keyboard": readonly ["Enter / Space", "Arrow keys move between items", "Arrow Right opens a submenu, Arrow Left closes it"];
   };
   readonly "rules": {
     readonly "do": readonly [{
