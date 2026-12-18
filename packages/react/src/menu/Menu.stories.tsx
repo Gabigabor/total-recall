@@ -7,6 +7,11 @@ import { Button } from '../button/Button.tsx';
 
 const { size } = contract.props;
 
+/** The options of the Selection story; the zeroheight Code tab shows them as the Menu's items. */
+const OPTIONS = 'Name, Date modified, Size';
+const options = OPTIONS.split(', ');
+const kebab = (s: string) => s.toLowerCase().replace(/ /g, '-');
+
 const union = (values: readonly string[]) => values.map((v) => `'${v}'`).join(' | ');
 
 type MenuStoryArgs = Omit<ComponentProps<typeof Menu<object>>, 'children'>;
@@ -94,11 +99,13 @@ export const WithTrigger: Story = {
 export const Selection: Story = {
   render: (args) => (
     <div style={{ width: 240 }}>
-      <Menu {...args} aria-label="Sort by" selectionMode="single" defaultSelectedKeys={['date']}>
+      <Menu {...args} aria-label="Sort by" selectionMode="single" defaultSelectedKeys={['date-modified']}>
         <MenuSection title="Sort by">
-          <MenuItem id="name">Name</MenuItem>
-          <MenuItem id="date">Date modified</MenuItem>
-          <MenuItem id="size">Size</MenuItem>
+          {options.map((o) => (
+            <MenuItem key={o} id={kebab(o)}>
+              {o}
+            </MenuItem>
+          ))}
         </MenuSection>
       </Menu>
     </div>
