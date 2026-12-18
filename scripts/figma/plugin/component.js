@@ -304,7 +304,9 @@ for (const row of rows) {
               if (!t.characters) t.characters = p.text;
               t.fills = b[p.color] ? [paint(b[p.color])] : [];
               // A multi-line field (a textarea): the text fills the part, wraps, and is at least `lines` tall.
-              if (align === 'stretch' && direction === 'vertical') { t.layoutSizingHorizontal = 'FILL'; t.textAutoResize = 'HEIGHT'; }
+              if (align === 'stretch' && direction === 'vertical') { t.layoutSizingHorizontal = 'FILL'; t.textAutoResize = 'HEIGHT'; t.maxLines = null; t.textTruncation = 'DISABLED'; }
+              // A one-line field (a text field's or a select's value) takes the room the field leaves it and is cut off with "…", as in code.
+              else if (direction === 'horizontal') { t.layoutSizingHorizontal = 'FILL'; t.textAutoResize = 'HEIGHT'; t.maxLines = 1; t.textTruncation = 'ENDING'; }
               t.minHeight = p.lines && b.textStyle ? p.lines * lineHeightOf(textStyles[b.textStyle]) : null;
             }
             for (const p of Object.keys(b)) if (p !== 'textStyle' && !own.some(([, o]) => o.color === p)) skipped.add(part + '.' + p);
