@@ -346,6 +346,11 @@
             }
           }
         },
+        "codeOnly": {
+          "type": "array",
+          "description": "What exists only in code, around the component, and isn't drawn in Figma: an anatomy part (a modal's scrim) or one binding, part.property (container.margin).",
+          "items": { "type": "string" }
+        },
         "native": {
           "type": "object",
           "description": "Parts the browser draws itself, unstyled (a textarea's resize grip), keyed by anatomy part. No tokens; code marks where it appears with an empty aria-hidden span, Figma draws a fixed vector of this shape.",

@@ -43,6 +43,8 @@
   color: var(--tr-container-content-default);
   outline: none;
   overflow: hidden;
+  /* A long word (a URL, a name) breaks instead of spilling out of the dialog. */
+  overflow-wrap: anywhere;
 }
 
 .header {

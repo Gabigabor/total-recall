@@ -4,6 +4,8 @@ import contract from './Modal.contract.json';
 import { Button } from '../button/Button.tsx';
 
 const { size, isDismissable: dismissable } = contract.props;
+const { title, content: contentPart, footer: footerPart } = contract.parts;
+const [role, closeLabel] = contract.valueProps;
 
 type ModalStoryArgs = ModalProps;
 
@@ -11,10 +13,12 @@ const union = (values: readonly string[]) => values.map((v) => `'${v}'`).join(' 
 
 const content = <p>The project and its 24 files will be deleted for everyone. You can’t undo this.</p>;
 
-const footer = (close: () => void) => (
+// The sample actions, as the contract's `components.action.each` gives them to Figma. The anatomy marks
+// them as the action part; a Modal can't mark the Buttons it is given.
+const footer = (close: () => void, part?: 'action') => (
   <>
-    <Button appearance="outlined" variant="neutral" onPress={close}>Cancel</Button>
-    <Button appearance="filled" variant="destructive" onPress={close}>Delete</Button>
+    <Button appearance="outlined" variant="neutral" onPress={close} data-part={part}>Cancel</Button>
+    <Button appearance="filled" variant="destructive" onPress={close} data-part={part}>Delete</Button>
   </>
 );
 
@@ -23,9 +27,23 @@ const meta = {
   title: 'Containers/Modal',
   component: Modal,
   tags: ['autodocs'],
-  args: { title: 'Delete project?', size: size.default, isDismissable: true, children: content, footer },
+  args: { title: 'Delete project?', size: size.default, isDismissable: true, role: 'dialog', closeLabel: 'Close', children: content, footer },
   argTypes: {
-    title: { control: 'text', description: 'The heading; it also names the dialog. Prop: `title`.', table: { type: { summary: 'ReactNode' } } },
+    title: {
+      control: 'text',
+      description: `${title.content.description} Prop: \`${title.content.prop}\`.`,
+      table: { type: { summary: 'ReactNode' } },
+    },
+    children: {
+      control: false,
+      description: `${contentPart.content.description} Prop: \`${contentPart.content.prop}\`.`,
+      table: { type: { summary: 'ReactNode' } },
+    },
+    footer: {
+      control: false,
+      description: `${footerPart.content.description} Prop: \`${footerPart.content.prop}\`.`,
+      table: { type: { summary: 'ReactNode | ((close: () => void) => ReactNode)' } },
+    },
     size: {
       control: 'radio',
       options: size.values,
@@ -34,11 +52,20 @@ const meta = {
     },
     isDismissable: {
       control: 'boolean',
-      description: `${dismissable.description} Prop: \`isDismissable\` (default true).`,
-      table: { type: { summary: 'boolean' }, defaultValue: { summary: 'true' } },
+      description: `${dismissable.description} Prop: \`isDismissable\`.`,
+      table: { type: { summary: 'boolean' }, defaultValue: { summary: dismissable.default } },
     },
-    children: { table: { disable: true } },
-    footer: { table: { disable: true } },
+    role: {
+      control: 'radio',
+      options: ['dialog', 'alertdialog'],
+      description: `${role.description} Prop: \`${role.prop}\`.`,
+      table: { type: { summary: "'dialog' | 'alertdialog'" }, defaultValue: { summary: role.default } },
+    },
+    closeLabel: {
+      control: 'text',
+      description: `${closeLabel.description} Prop: \`${closeLabel.prop}\`.`,
+      table: { type: { summary: 'string' }, defaultValue: { summary: closeLabel.default } },
+    },
   },
   parameters: {
     docs: {
@@ -48,8 +75,8 @@ const meta = {
     },
     tokenInspector: { selector: '[role="dialog"][data-part="container"], [role="alertdialog"][data-part="container"]' },
     contract,
-    contractDocs: { selector: '[data-part="container"]', anatomy: {}, stackVariants: true },
-    controls: { include: ['title', 'size', 'isDismissable'] },
+    contractDocs: { selector: '[data-part="container"]', anatomy: { footer: (close: () => void) => footer(close, 'action') }, stackVariants: true },
+    controls: { include: ['title', 'children', 'footer', 'size', 'isDismissable', 'role', 'closeLabel'] },
   },
   // Shown in place, without the overlay, so it can be inspected on the page.
   render: (args) => <ModalPanel {...args} />,

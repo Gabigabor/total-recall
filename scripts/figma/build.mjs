@@ -82,10 +82,16 @@ const combosOf = (c) => {
 const fillFor = (c) => (tpl, combo) =>
   tpl.replace(/\{(\w+)\}/g, (_, k) => (k === 'state' ? c.stateTokenNames?.[combo.state] ?? combo.state : combo[k]));
 // Token path in a contract → [collection key, ...path]
+// The category collection first, as the contract check does: a Containers token can be named opacity/scrim.
 const tokenPathFor = (c) => (t) => {
-  const [head, ...rest] = t.split('/');
-  return SEMANTIC.has(head) ? [head, ...rest] : [c.category, ...t.split('/')];
+  const segs = t.split('/');
+  const inCategory = [c.category, ...segs];
+  const has = (p) => { let n = tokens; for (const k of p) { if (!n || typeof n !== 'object' || !(k in n)) return false; n = n[k]; } return true; };
+  return SEMANTIC.has(segs[0]) && !has(inCategory) ? segs : inCategory;
 };
+// figma.codeOnly: parts and bindings that exist only in code, around the component (a modal's scrim, its margin).
+const codeOnlyOf = (c) => new Set(c.figma?.codeOnly ?? []);
+const drawnTokens = (c) => { const off = codeOnlyOf(c); return c.tokens.filter((b) => !off.has(b.part) && !off.has(`${b.part}.${b.property}`)); };
 
 const usedTokens = new Set(FOUNDATION ? ['colors.surface.default', 'colors.surface.on-surface.default'] : ['colors.surface.inverse', 'colors.surface.default']);
 const usedTextStyles = new Set(ALL_TEXT_STYLES ? meta.textStyles.map((s) => s.name) : []);
@@ -96,7 +102,7 @@ for (const c of build) {
   const combos = combosOf(c);
   variantCount += combos.length;
   for (const combo of combos)
-    for (const b of c.tokens)
+    for (const b of drawnTokens(c))
       if (matches(b.when, combo)) {
         const t = fill(b.token, combo);
         if (b.property === 'textStyle') usedTextStyles.add(t);
@@ -222,10 +228,10 @@ build.forEach((c, i) => {
     props: Object.fromEntries(Object.entries(c.props).map(([p, d]) => [p, { values: d.values, figma: figmaValues(p, d) }])),
     states: c.states,
     stateTokenNames: c.stateTokenNames ?? {},
-    anatomy: c.anatomy,
+    anatomy: c.anatomy.filter((p) => !codeOnlyOf(c).has(p)),
     iconSlots: c.iconSlots ?? {},
     icons: c.icons ?? {},
-    tokens: c.tokens,
+    tokens: drawnTokens(c),
     // Only the numbers a component reads: semantic and category variables (num() never reads a primitive).
     numbers: Object.fromEntries(Object.entries(numbers).filter(([k]) => !k.startsWith('Primitives/'))),
     label: setName(c),
