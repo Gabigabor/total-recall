@@ -16,6 +16,15 @@
   display: inline-flex;
   flex-direction: column;
   gap: var(--tr-input-stack-gap);
+  /* Never wider than its parent: in a narrow space the field gets narrower and the text scrolls. */
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* The text under the field takes the field's width and wraps: however long, it never widens the field. */
+.autocomplete > [data-part='description'],
+.autocomplete > [data-part='error-message'] {
+  contain: inline-size;
 }
 
 .field {

@@ -23,6 +23,12 @@
       "props": {
         "size": "{size}",
         "isRequired": "{isRequired}"
+      },
+      "toggle": "showLabel",
+      "content": {
+        "prop": "label",
+        "default": "none",
+        "description": "What to pick, above the field. Without one, give the autocomplete an aria-label."
       }
     },
     "description": {
@@ -32,6 +38,12 @@
       },
       "when": {
         "isInvalid": ["false"]
+      },
+      "toggle": "showDescription",
+      "content": {
+        "prop": "description",
+        "default": "none",
+        "description": "Helper text under the field; the error message replaces it while the field is invalid."
       }
     },
     "error-message": {
@@ -41,6 +53,11 @@
       },
       "when": {
         "isInvalid": ["true"]
+      },
+      "content": {
+        "prop": "errorMessage",
+        "default": "required with `isInvalid`",
+        "description": "What to pick, e.g. “Pick the country you live in from the list.” Shown under the field with the error icon while it is invalid. Without it, `isRequired` and `validate` show their own messages."
       }
     },
     "menu": {
@@ -93,7 +110,7 @@
     "isInvalid": {
       "values": ["false", "true"],
       "default": "false",
-      "description": "Shows the error border and the error message instead of the helper text.",
+      "description": "Shows the error border, e.g. when the text matches no option but one is needed. Always with the error message in place of the helper text and its icon, because colour alone can’t show an error.",
       "args": {
         "false": {
           "isInvalid": false
@@ -117,6 +134,18 @@
       }
     }
   },
+  "valueProps": [
+    {
+      "prop": "placeholder",
+      "default": "none",
+      "description": "Shown while the field is empty: say what to pick and that typing narrows the list. Never a replacement for the label."
+    },
+    {
+      "prop": "value",
+      "default": "none",
+      "description": "The chosen option’s `id`; the field shows its text. Use `defaultValue` to only set how it starts."
+    }
+  ],
   "states": ["default", "hovered", "focused", "disabled"],
   "stateTokenNames": {
     "hovered": "hover",
@@ -147,12 +176,16 @@
   ],
   "a11y": {
     "role": "combobox with a listbox of options",
-    "requires": ["A visible label", "Options with short, distinct text"],
+    "requires": [
+      "A visible label, or aria-label when something next to the field already names it; a placeholder is not a label",
+      "An error message that says what to pick, whenever it is invalid; it always comes with the error icon (WCAG 1.4.1, Use of Color)",
+      "Options with short, distinct text"
+    ],
     "keyboard": [
       "Typing filters the options",
       "Down / Up: open the list and move through it",
       "Enter: pick the option",
-      "Escape: close the list, then clear the text"
+      "Escape: close the list and put back the chosen option’s text (empty when none is chosen)"
     ]
   },
   "rules": {
@@ -164,12 +197,18 @@
         ]
       },
       {
-        "text": "Say in the placeholder or helper text that typing narrows the list."
+        "text": "Say in the placeholder or helper text that typing narrows the list.",
+        "example": [
+          {"label": "Country", "placeholder": "Start typing a country", "description": "Type a few letters to narrow the list."}
+        ]
       }
     ],
     "dont": [
       {
-        "text": "Don’t use it for free text that doesn’t come from a list; use a text field."
+        "text": "Don’t use it for free text that doesn’t come from a list; use a text field.",
+        "example": [
+          {"label": "Comment", "placeholder": "Write anything"}
+        ]
       },
       {
         "text": "Don’t write an error that only says something is wrong; say what to pick.",
@@ -182,8 +221,19 @@
   "figma": {
     "componentSet": "Autocomplete",
     "stateProperty": "State",
-    "text": {
-      "value": "Value"
+    "textProps": {
+      "value": {
+        "part": "value",
+        "color": "color",
+        "text": "Value",
+        "shown": true
+      },
+      "placeholder": {
+        "part": "value",
+        "color": "placeholder-color",
+        "text": "Placeholder",
+        "shown": false
+      }
     }
   },
   "storybook": {
