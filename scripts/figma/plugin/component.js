@@ -320,7 +320,7 @@ for (const row of rows) {
         }
         if (C.native[part]) {
           // A part the browser draws (a textarea's resize grip): a fixed vector that only shows it exists.
-          // It binds no variable, as in code it takes no token; the audit skips it.
+          // It binds no variable, as in code it takes no token; the audit skips it by its name (04 gets figma.native).
           const n = C.native[part];
           if (!matches(n.when, combo)) continue;
           const v = take(holder, part, 'VECTOR', () => figma.createVector(), i++);
@@ -330,7 +330,6 @@ for (const row of rows) {
           v.fills = [];
           v.strokes = [{ type: 'SOLID', color: GRIP.color }];
           v.strokeWeight = 1; v.strokeCap = 'ROUND';
-          v.setPluginData('native', n.shape);
           natives.push({ v, holder });
           continue;
         }

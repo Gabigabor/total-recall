@@ -245,7 +245,7 @@ if (ALL_TEXT_STYLES)
     ink: 'surface/on-surface/default',
     styles: meta.textStyles.map((s) => ({ name: s.name, sample: SAMPLE[s.name.split('/')[0]] ?? 'The quick brown fox' })),
   }));
-if (build.length) files.push(emit('04-audit.js', 'audit.js', { componentSets: build.map(setName) }));
+if (build.length) files.push(emit('04-audit.js', 'audit.js', { componentSets: build.map(setName), native: Object.fromEntries(build.map((c) => [setName(c), Object.keys(c.figma?.native ?? {})])) }));
 
 console.log(`${target.name}: ${build.map((c) => c.name).join(' → ') || 'no components'}; ${variantCount} variants, ${vars.length} variables, ${styles.length} text styles, ${icons.length} icons.`);
 for (const f of files) console.log(`  ${path.relative(repo, path.join(outDir, f))}`);
