@@ -193,13 +193,13 @@
       {
         "text": "Use it for long lists people know the answer to, like countries or cities; for a few options, use a select or radios.",
         "example": [
-          {"label": "Country", "placeholder": "Start typing a country"}
+          {"label": "Country", "placeholder": "Type a country"}
         ]
       },
       {
         "text": "Say in the placeholder or helper text that typing narrows the list.",
         "example": [
-          {"label": "Country", "placeholder": "Start typing a country", "description": "Type a few letters to narrow the list."}
+          {"label": "Country", "placeholder": "Type a country", "description": "Type a few letters to narrow the list."}
         ]
       }
     ],
@@ -207,7 +207,7 @@
       {
         "text": "Don’t use it for free text that doesn’t come from a list; use a text field.",
         "example": [
-          {"label": "Comment", "placeholder": "Write anything"}
+          {"label": "Comment", "placeholder": "Write anything", "description": ""}
         ]
       },
       {

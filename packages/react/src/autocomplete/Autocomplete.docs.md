@@ -66,7 +66,7 @@ Whether an option has to be picked to go on.
 ### Label, placeholder and helper text
 
 - **Label:** what to pick. Always show it, unless something next to the field already names it.
-- **Placeholder:** what to pick and that typing helps, such as “Start typing a country”. Never the only place for something people need: it’s gone once they type.
+- **Placeholder:** what to pick and that typing helps, such as “Type a country”. Never the only place for something people need: it’s gone once they type.
 - **Helper text:** what helps before picking: why you ask, or what the pick changes.
 
 ### Options
@@ -104,7 +104,7 @@ People reach the field with the Tab key. Typing opens the list and narrows it; t
 
 ### Placeholder
 
-- Say what to pick and that typing helps: “Start typing a country”, not “Search…”.
+- Say what to pick and that typing helps: “Type a country”, not “Search…”.
 
 ### Options
 
