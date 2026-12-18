@@ -4,6 +4,13 @@ What changed in Total Recall, newest first. Each release lists what’s new for 
 
 Every change in the code is in the [repository’s pull requests](https://github.com/Gabigabor/total-recall/pulls?q=is%3Apr+is%3Amerged).
 
+## 18 December 2026: Card
+
+A new component, for the content and actions about one subject.
+
+- **[Card](https://total-recall.zeroheight.com/styleguide/s/121484/p/135944):** for one subject that people scan and act on, such as a report, a project or an order: an optional title and description, the content, and up to two actions. When to use it, how to keep a set of cards alike, and how to write its title and description.
+- **Fits its space:** a card fills the width it’s given, a long word breaks onto the next line instead of spilling out, and the actions wrap onto a new row when the card is narrow.
+
 ## 18 December 2026: Menu and Menu Item
 
 Two new components, for a short list of actions that opens from a button, and a new Containers group.

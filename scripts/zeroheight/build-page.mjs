@@ -372,7 +372,9 @@ if (groups.otherShared.length) tokens.push(h(2, 'Shared'), tokenTable(pathsOf(gr
 // ---- Accessibility ----------------------------------------------------------------------------
 const a11y = c.a11y ?? {};
 const accItems = [];
-if (a11y.role) accItems.push(`Role: <code>${esc(a11y.role)}</code>. Built on React Aria, so it works with a keyboard, touch and screen readers.`);
+// Only a component built on React Aria says so (a card is a plain element).
+const onReactAria = /from 'react-aria(-components)?'/.test(fs.readFileSync(path.join(dir, `${name}.tsx`), 'utf8'));
+if (a11y.role) accItems.push(`Role: <code>${esc(a11y.role)}</code>.${onReactAria ? ' Built on React Aria, so it works with a keyboard, touch and screen readers.' : ''}`);
 for (const r of a11y.requires ?? []) accItems.push(`Needs ${md(r.charAt(0).toLowerCase() + r.slice(1))}.`);
 if (a11y.keyboard?.length) accItems.push(`Keyboard: ${a11y.keyboard.map((k) => `<code>${esc(k)}</code>`).join(', ')}.`);
 for (const n of a11y.notes ?? []) accItems.push(md(n));

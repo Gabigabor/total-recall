@@ -148,9 +148,11 @@ const anatomyItem = item({
 const anatomyValue = storiesSrc.match(/contractDocs:[^\n]*anatomy:\s*\{[^}\n]*defaultValue:\s*'([^']*)'/)?.[1];
 if (isField) anatomyItem.field.value = anatomyValue ?? anatomyItem.field.placeholder;
 const layers = ['container', 'control', 'field', 'value', 'box', 'circle', 'track', 'mark', 'thumb', 'label', 'items', 'item', 'section-header', 'separator', 'description', 'error-message', ...slots.map(([part]) => part), ...Object.keys(c.icons ?? {}), ...Object.keys(c.figma?.native ?? {})];
+// A component with plain parts (a card) shows them and its building blocks; a holder that only groups them (a card's header) isn't marked.
+if (c.parts) layers.push(...Object.keys(c.parts), ...Object.keys(c.components ?? {}));
 const parts = (c.anatomy ?? []).filter((p) => layers.includes(p)).map((p) => ({
   layer: (p !== 'container' && c.layout?.[p]?.slot) || p, // Figma names a slot's layer after its property; container is the variant itself
-  label: `${human(p)}${optional.some(([s]) => s === p) ? ' (optional)' : ''}`,
+  label: `${human(p)}${optional.some(([s]) => s === p) || c.parts?.[p]?.toggle ? ' (optional)' : ''}`,
   // A part the browser draws (a textarea's resize grip) sits in a corner: its marker goes beside it, on the right.
   ...(c.figma?.native?.[p] ? { native: true } : {}),
 }));
@@ -196,6 +198,8 @@ const spec = {
   page: name,
   setKey,
   messageToggle: messagePart?.toggle ?? null,
+  // Texts stacked in a part of their own (a card's title and description) are marked from the left, one under the other.
+  ...(c.parts ? { textsLeft: true } : {}),
   itemHide: slotPart ? Object.values(c.components).flatMap((r) => r.hide ?? []).map((p) => `show${p.split('-').map(cap).join('')}`) : [],
   iconKeys: Object.fromEntries([...slots.map(([, s]) => s.default), ...exampleIcons].map((n) => [n, lib.icons[n]])),
   // A component as wide as the room it's given (a menu, a menu item whose label fills the row) fills its tile.
@@ -423,6 +427,7 @@ for (const spec of SPEC.frames) {
     const left = (layer) => {
       if (paths[layer]?.length > 1 && paths[layer][0] > 0 && main.layoutMode === 'VERTICAL') return true;
       const t = targetOf(layer);
+      if (SPEC.textsLeft && t && t.type === 'TEXT' && t.parent !== inst && t.parent?.layoutMode === 'VERTICAL') return true;
       return !!t && t.parent?.type === 'SLOT' && t.parent.layoutMode === 'VERTICAL';
     };
     // On the right, so it doesn't cover a marker on the left or on top: a part that holds another

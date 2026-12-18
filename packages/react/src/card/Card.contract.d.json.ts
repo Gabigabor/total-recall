@@ -201,7 +201,7 @@ declare const contract: {
   }];
   readonly "a11y": {
     readonly "role": "none (an article or region only when the content needs a landmark)";
-    readonly "requires": readonly ["The title is a heading (h3 by default); set headingLevel to fit the page outline", "Interactive content inside is focusable on its own; the card itself is not a button or a link"];
+    readonly "requires": readonly ["A heading as the title (h3 by default): set headingLevel to fit the page outline", "Interactive content that is focusable on its own: the card itself is not a button or a link"];
     readonly "keyboard": readonly [];
   };
   readonly "rules": {
