@@ -139,7 +139,7 @@ export const Width: Story = {
   tags: ['!autodocs'],
   parameters: { tokenInspector: { disable: true } },
   render: (args) => (
-    <div style={{ display: 'grid', gap: 24 }}>
+    <div style={{ display: 'grid', gap: 24, justifyItems: 'start' }}>
       <Select {...args} defaultValue="Austria">
         {options}
       </Select>
