@@ -49,7 +49,7 @@
     "role": "menu (actions) or listbox (options)",
     "requires": [
       "A trigger with a visible label or aria-label; the menu takes its name from it",
-      "Every item has text, even when it shows an icon"
+      "Text in every item, even when it shows an icon"
     ],
     "keyboard": [
       "Arrow Up / Arrow Down",

@@ -27,12 +27,14 @@ The [Introduction](https://total-recall.zeroheight.com/styleguide/s/121484/p/973
 - [Autocomplete](https://total-recall.zeroheight.com/styleguide/s/121484/p/375732)
 - [Checkbox](https://total-recall.zeroheight.com/styleguide/s/121484/p/2078c9)
 - [Checkbox Group](https://total-recall.zeroheight.com/styleguide/s/121484/p/406bd7)
+- [Menu Item](https://total-recall.zeroheight.com/styleguide/s/121484/p/267fef)
 - [Radio](https://total-recall.zeroheight.com/styleguide/s/121484/p/753c94)
 - [Radio Group](https://total-recall.zeroheight.com/styleguide/s/121484/p/33d7a3)
 - [Select](https://total-recall.zeroheight.com/styleguide/s/121484/p/483615)
 - [Switch](https://total-recall.zeroheight.com/styleguide/s/121484/p/233ecd)
 - [Text Field](https://total-recall.zeroheight.com/styleguide/s/121484/p/24ed79)
 - [Textarea](https://total-recall.zeroheight.com/styleguide/s/121484/p/08c6ec)
+- [Menu](https://total-recall.zeroheight.com/styleguide/s/121484/p/8576f2)
 
 ## Latest release
 
