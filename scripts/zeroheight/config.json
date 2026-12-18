@@ -17,7 +17,8 @@
     "Switch": 9314515,
     "TextField": 9314995,
     "Textarea": 9315992,
-    "Select": 9316603
+    "Select": 9316603,
+    "Autocomplete": 9316644
   },
   "sitePages": {
     "introduction": 5901224,
