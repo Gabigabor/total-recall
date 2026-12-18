@@ -145,6 +145,19 @@ export interface TextPropSpec {
   text: string;
   /** Whether a new instance shows it. */
   shown: boolean;
+  /** A multi-line field's lines (a textarea's rows default): the text fills its part's width, wraps and is at least this tall. */
+  lines?: number;
+}
+
+/**
+ * A part the browser draws itself, unstyled (a textarea's resize grip). It has no tokens; code marks
+ * where it appears with an empty aria-hidden span, Figma draws a fixed vector of this shape to show it exists.
+ */
+export interface NativePartSpec {
+  /** resize-grip: two diagonal lines in the bottom-right corner of the part that holds it. */
+  shape: 'resize-grip';
+  /** Drawn only in these combinations (a disabled textarea can't be resized). */
+  when?: Readonly<Record<string, readonly string[]>>;
 }
 
 /**
@@ -233,6 +246,8 @@ export interface Contract {
      * Each gets its own text layer, a text property named after the prop, and a show… boolean.
      */
     textProps?: Readonly<Record<string, TextPropSpec>>;
+    /** Parts the browser draws (a textarea's resize grip), keyed by anatomy part: a fixed vector, no tokens. */
+    native?: Readonly<Record<string, NativePartSpec>>;
     /** Which of a part's icons Figma shows, when it depends on the props: { mark: { checked: { checked: 'check', indeterminate: 'remove' } } }. Default: the first. */
     icons?: Readonly<Record<string, PropDrivenValue>>;
   };

@@ -18,6 +18,12 @@
   gap: var(--tr-input-stack-gap);
 }
 
+/* The text under the field takes the field's width and wraps: however long, it never widens the field. */
+.textarea > [data-part='description'],
+.textarea > [data-part='error-message'] {
+  contain: inline-size;
+}
+
 .field {
   position: relative;
   box-sizing: border-box;
@@ -53,6 +59,14 @@
 .value::placeholder {
   color: var(--_placeholder);
   opacity: 1;
+}
+
+/* Resize handle: the browser draws the grip; this empty marker only shows the anatomy where it is. */
+.resizeHandle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
 }
 
 /* Focus ring: its own layer outside the field, shown while the field has focus. */
@@ -102,4 +116,7 @@
 }
 .textarea[data-disabled] .value {
   resize: none;
+}
+.textarea[data-disabled] .resizeHandle {
+  display: none;
 }

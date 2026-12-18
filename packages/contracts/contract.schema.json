@@ -341,7 +341,21 @@
               "part": { "type": "string" },
               "color": { "type": "string", "description": "The part's token property with this text's colour, e.g. placeholder-color." },
               "text": { "type": "string" },
-              "shown": { "type": "boolean", "description": "Whether a new instance shows it." }
+              "shown": { "type": "boolean", "description": "Whether a new instance shows it." },
+              "lines": { "type": "integer", "minimum": 1, "description": "A multi-line field's lines (a textarea's rows default): the text fills its part's width, wraps and is at least this tall." }
+            }
+          }
+        },
+        "native": {
+          "type": "object",
+          "description": "Parts the browser draws itself, unstyled (a textarea's resize grip), keyed by anatomy part. No tokens; code marks where it appears with an empty aria-hidden span, Figma draws a fixed vector of this shape.",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["shape"],
+            "properties": {
+              "shape": { "enum": ["resize-grip"], "description": "resize-grip: two diagonal lines in the bottom-right corner of the part that holds it." },
+              "when": { "type": "object", "description": "Drawn only in these combinations.", "additionalProperties": { "type": "array", "items": { "type": "string" } } }
             }
           }
         },
