@@ -181,8 +181,10 @@ const outDir = path.join(repo, 'scripts/figma/out', target.name);
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
 const tpl = (f) => fs.readFileSync(path.join(repo, 'scripts/figma/plugin', f), 'utf8');
+// The scripts are sent whole to use_figma, and every character counts: no comment lines, indentation or blank lines.
+const compact = (code) => code.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('//')).join('\n');
 const emit = (file, template, data) => {
-  const code = tpl(template).replace('__DATA__', () => JSON.stringify(data));
+  const code = compact(tpl(template)).replace('__DATA__', () => JSON.stringify(data));
   if (code.length > 49000) throw new Error(`${file} is ${code.length} characters; use_figma takes at most 50000`);
   fs.writeFileSync(path.join(outDir, file), code);
   return file;
@@ -224,7 +226,8 @@ build.forEach((c, i) => {
     iconSlots: c.iconSlots ?? {},
     icons: c.icons ?? {},
     tokens: c.tokens,
-    numbers,
+    // Only the numbers a component reads: semantic and category variables (num() never reads a primitive).
+    numbers: Object.fromEntries(Object.entries(numbers).filter(([k]) => !k.startsWith('Primitives/'))),
     label: setName(c),
     layout: c.layout ?? {},
     text: c.figma?.text ?? {},

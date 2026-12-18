@@ -64,6 +64,7 @@ A page with no commit in its callout predates this skill: treat it as changed.
 
 ```sh
 node scripts/figma-docs/build.mjs <Name>
+node scripts/figma-docs/build.mjs <Name> --only Anatomy,States   # after a fix: only the frames that changed
 ```
 
 1. `create_session` on the Docs file, then pass the whole of `scripts/figma-docs/out/<Name>.js` as the
