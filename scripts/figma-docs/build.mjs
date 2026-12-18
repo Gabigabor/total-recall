@@ -158,9 +158,12 @@ const parts = (c.anatomy ?? []).filter((p) => layers.includes(p)).map((p) => ({
 }));
 frames.push({ name: `${name} / Anatomy`, kind: 'anatomy', width: WIDE, item: anatomyItem, parts });
 
+// A large component whose variants don't fit side by side (a modal: contractDocs.stackVariants in its stories)
+// shows its property tiles one under the other, each instance at its real width, as Storybook does.
+const stackVariants = /contractDocs:[^\n]*stackVariants:\s*true/.test(storiesSrc);
 // One frame per variant prop: a tile per value.
 for (const [prop, def] of Object.entries(props)) {
-  frames.push({ name: `${name} / ${fp(prop)}`, kind: 'row', width: WIDE, tiles: def.values.map((v) => tile(label(prop, v), [item(valuesOf(prop, v), isBoolean(def) || def.args || isField ? sample : cap(v), {}, prop === 'isInvalid' && v === 'true' ? errorMessage : null)])) });
+  frames.push({ name: `${name} / ${fp(prop)}`, kind: 'row', column: stackVariants, width: WIDE, tiles: def.values.map((v) => tile(label(prop, v), [item(valuesOf(prop, v), isBoolean(def) || def.args || isField ? sample : cap(v), {}, prop === 'isInvalid' && v === 'true' ? errorMessage : null)])) });
 }
 
 // Content variants: label only, each optional icon, all of them.
@@ -324,11 +327,11 @@ for (const spec of SPEC.frames) {
   if (frame) { for (const ch of [...frame.children]) ch.remove(); }
   else { const y0 = bottom(); frame = figma.createAutoLayout('HORIZONTAL'); page.appendChild(frame); frame.x = 0; frame.y = y0; }
   frame.name = spec.name;
-  frame.layoutMode = spec.kind === 'anatomy' ? 'VERTICAL' : 'HORIZONTAL';
+  frame.layoutMode = spec.kind === 'anatomy' || spec.column ? 'VERTICAL' : 'HORIZONTAL';
   frame.primaryAxisSizingMode = 'AUTO';
   frame.counterAxisSizingMode = 'AUTO';
   frame.resize(spec.width, Math.max(frame.height, 10));
-  if (spec.kind === 'anatomy') { frame.counterAxisSizingMode = 'FIXED'; frame.primaryAxisSizingMode = 'AUTO'; }
+  if (spec.kind === 'anatomy' || spec.column) { frame.counterAxisSizingMode = 'FIXED'; frame.primaryAxisSizingMode = 'AUTO'; }
   else { frame.primaryAxisSizingMode = 'FIXED'; frame.counterAxisSizingMode = 'AUTO'; }
   frame.counterAxisAlignItems = 'MIN';
   fill(frame, 'surface');
@@ -488,11 +491,15 @@ for (const spec of SPEC.frames) {
         line.x = Math.round(from); line.y = Math.round(cy);
       } else if (holds(p.layer) || left(p.layer)) {
         const cy = inst.y + (box.y - ib.y) + box.height / 2;
-        // Text inside a field: the line reaches the text.
-        line.resize(target.type === 'TEXT' ? Math.round(box.x - ib.x) + 16 : 14, 1);
+        // Text inside a field: the line reaches the text; so does a part set in from the edge (a modal's actions at the end of its footer).
+        line.resize(target.type === 'TEXT' ? Math.round(box.x - ib.x) + 16 : box.x - ib.x > 8 ? Math.round(box.x - ib.x) + 20 : 14, 1);
         marker.x = inst.x - 40; marker.y = Math.round(cy - 10);
         line.x = inst.x - 20; line.y = Math.round(cy);
-      } else if (above) { marker.y = inst.y - 40; line.y = inst.y - 20; }
+      } else if (above) {
+        marker.y = inst.y - 40; line.y = inst.y - 20;
+        // A part set in from the top (a modal's title, inside its header's padding): the line reaches it.
+        if (box.y - ib.y > 8) line.resize(1, Math.round(box.y - ib.y) + 18);
+      }
       else { marker.y = inst.y + inst.height + 20; line.y = inst.y + inst.height + 6; }
       const row = autoLayout('HORIZONTAL', 'gapSmall');
       row.name = 'Part ' + (i + 1);
