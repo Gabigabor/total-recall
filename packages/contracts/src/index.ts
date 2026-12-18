@@ -106,6 +106,8 @@ export interface ComponentRef {
   overlay?: boolean;
   /** How many instances Figma draws (menu items, tabs, a group's items). Default 1. */
   count?: number;
+  /** The props of each instance in turn, over `props`: one entry per instance of `count` (a card's sample actions). */
+  each?: readonly Readonly<Record<string, string>>[];
   /** Shown only in these combinations (like a token binding's when), e.g. an error message only when invalid. */
   when?: Readonly<Record<string, readonly string[]>>;
   /** The Figma boolean (on by default) that hides the part, an optional one or one a parent shows instead: show + the prop, showErrorMessage. */
@@ -114,6 +116,16 @@ export interface ComponentRef {
   hide?: readonly string[];
   /** The component prop whose text the part shows, listed in the props table of the docs page. */
   content?: ContentSpec;
+}
+
+/**
+ * A plain part (not another component) that shows a prop's content: a card's title, description, footer, content.
+ * In Figma a text part gets a text property named after the prop and the toggle; a slot part only the toggle.
+ */
+export interface PartSpec {
+  /** The Figma boolean (on by default) that hides it, show + the content's prop, for a part code leaves out without its prop. */
+  toggle?: string;
+  content: ContentSpec;
 }
 
 export interface ContentSpec {
@@ -178,12 +190,15 @@ export interface LayoutNode {
   justify?: PropDrivenValue;
   /** hug (default) or fill: fills its parent along the parent's main axis. */
   width?: 'hug' | 'fill';
+  /** A horizontal part's children wrap onto more rows, as flex-wrap: wrap in code (a card's footer). */
+  wrap?: boolean;
   /**
    * The Figma slot property of a part that takes any number of the same component (a group's options),
    * named after the prop that takes them, `children`:
    * designers add, remove and reorder them there. It starts with the component's `count` instances.
    * On `container` it is a Figma-only frame that fills the variant (a menu, whose items code puts straight
    * into its root); plain parts and repeated parts in its children are sample content (a heading, a separator).
+   * A slot on another part may hold only "text", the part's own text as sample content (a card's content).
    */
   slot?: string;
   /** One of `children` that takes the room left along the main axis (a menu item's label, so its marks sit at the end). */
@@ -205,6 +220,8 @@ export interface Contract {
    * says which variant the part is (see ComponentRef).
    */
   components?: Readonly<Record<string, string | ComponentRef>>;
+  /** Plain parts that show a prop's content (a card's title), keyed by anatomy part: their toggle and content. */
+  parts?: Readonly<Record<string, PartSpec>>;
   /**
    * Icons a part always draws, by semantic name from packages/icons/icons.json, e.g.
    * { icon: ['chevron-down'] }. Slots the user fills (a Button's leading icon) are not listed.

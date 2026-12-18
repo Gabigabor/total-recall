@@ -34,7 +34,12 @@
 //      figma.text names anatomy parts; figma.textProps names value props and their part's tokens (lines: a whole number);
 //      figma.native names token-less anatomy parts marked by an aria-hidden span; figma.icons picks one of the part's icons for every
 //      combination; a "components" count is a whole number of at least 1, and the prop its "content"
-//      names is in <Name>.tsx; every part it "hide"s has a "toggle" in the nested contract.
+//      names is in <Name>.tsx; every part it "hide"s has a "toggle" in the nested contract; its "each"
+//      has one entry per instance; a slot on a part other than container may hold only "text" instead
+//      (the part's own text, which then needs a text style); "wrap" only on a horizontal part.
+//  15. every part under "parts" is a plain anatomy part (not under "components"), its content prop is in
+//      <Name>.tsx, and its "toggle" is show + that prop. A building block that only sits in a slot (a card's
+//      actions, the user's Buttons) is sample content and needs no data-part.
 //  13. one name everywhere: a prop's key is the code prop's name, and Figma and Storybook use it as it
 //      is. The only names without a prop are State (hovered, pressed, focused) and the show… booleans
 //      (show + the prop, e.g. showLeadingIcon). Storybook controls have no name of their own.
@@ -293,7 +298,12 @@ for (const file of files.sort()) {
   else {
     const tsx = fs.readFileSync(tsxFile, 'utf8');
     tsxSource = tsx;
+    // A building block that only sits in a slot is the user's own content (a card's actions): sample content, unmarked.
+    const sampleOnly = (part) => !!contract.components?.[part]
+      && Object.values(contract.layout ?? {}).some((n) => n.slot !== undefined && n.children.includes(part))
+      && !Object.values(contract.layout ?? {}).some((n) => n.slot === undefined && n.children.includes(part));
     for (const part of contract.anatomy) {
+      if (sampleOnly(part)) continue;
       // data-part="x" on an element, or 'data-part': 'x' in props handed to a nested component
       // (a Menu marks the items inside it as "item").
       if (!tsx.includes(`data-part="${part}"`) && !tsx.includes(`'data-part': '${part}'`)) err(`anatomy part "${part}" is not marked with data-part="${part}" in ${name}.tsx`);
@@ -316,6 +326,19 @@ for (const file of files.sort()) {
     for (const key of ['prop', 'default', 'description']) if (typeof v[key] !== 'string' || !v[key]) err(`valueProps[${i}] needs "${key}"`);
     if (codeNames(contract.props).includes(v.prop)) err(`valueProps[${i}]: "${v.prop}" is already under "props"`);
     if (tsxSource !== undefined && !new RegExp(`\\b${v.prop}\\??:`).test(tsxSource)) err(`valueProps[${i}]: ${name}.tsx doesn't declare a prop "${v.prop}"`);
+  }
+
+  // 15. plain parts that show a prop's content (a card's title): their toggle and content
+  for (const [part, spec] of Object.entries(contract.parts ?? {})) {
+    if (!contract.anatomy.includes(part)) err(`parts.${part}: "${part}" is not an anatomy part`);
+    if (contract.components?.[part]) err(`parts.${part}: "${part}" is another component; give its toggle and content under "components"`);
+    for (const k of Object.keys(spec)) if (!['toggle', 'content'].includes(k)) err(`parts.${part}: unknown key "${k}"`);
+    const ct = spec.content ?? {};
+    for (const key of ['prop', 'default', 'description']) if (typeof ct[key] !== 'string' || !ct[key]) err(`parts.${part}.content needs "${key}"`);
+    for (const key of Object.keys(ct)) if (!['prop', 'default', 'description'].includes(key)) err(`parts.${part}.content: unknown field "${key}"`);
+    if (ct.prop && tsxSource !== undefined && !new RegExp(`\\b${ct.prop}\\??:`).test(tsxSource)) err(`parts.${part}.content.prop: ${name}.tsx doesn't declare a prop "${ct.prop}"`);
+    if (ct.prop && codeNames(contract.props).includes(ct.prop)) err(`parts.${part}.content.prop: "${ct.prop}" is already under "props"`);
+    if (spec.toggle !== undefined && spec.toggle !== showName(ct.prop ?? '')) err(`parts.${part}.toggle: "${spec.toggle}" must be show + the prop in "content" (${showName(ct.prop ?? 'prop')})`);
   }
 
   // 9. nested components (checked against the full list after the loop)
@@ -365,11 +388,15 @@ for (const file of files.sort()) {
   for (const [part, node] of Object.entries(contract.layout ?? {})) {
     if (!contract.anatomy.includes(part)) err(`layout.${part}: "${part}" is not an anatomy part`);
     if (nestedParts.has(part)) err(`layout.${part}: "${part}" is another component; its structure is in its own contract`);
-    for (const k of Object.keys(node)) if (!['children', 'direction', 'align', 'justify', 'width', 'slot', 'grow'].includes(k)) err(`layout.${part}: unknown key "${k}"`);
+    for (const k of Object.keys(node)) if (!['children', 'direction', 'align', 'justify', 'width', 'wrap', 'slot', 'grow'].includes(k)) err(`layout.${part}: unknown key "${k}"`);
+    // A slot that holds only the part's own text (a card's content): sample text where anything can go.
+    const textSlot = node.slot !== undefined && part !== 'container' && node.children?.length === 1 && node.children[0] === 'text';
+    if (textSlot && !contract.tokens.some((b) => b.part === part && b.property === 'textStyle')) err(`layout.${part}.children: "text" needs a text style on ${part}`);
     if (!Array.isArray(node.children) || !node.children.length) { err(`layout.${part}.children: list the parts it holds`); continue; }
     for (const child of node.children) {
       // "text": where a container that is itself text (a label) puts its own text among its parts.
       if (child === 'text' && part === 'container' && contract.tokens.some((b) => b.part === 'container' && b.property === 'textStyle')) continue;
+      if (textSlot) continue;
       if (!contract.anatomy.includes(child)) err(`layout.${part}.children: "${child}" is not an anatomy part`);
       if (child === 'container') err(`layout.${part}.children: container is the root; it can't be inside another part`);
       // A slot's children are its sample content: a part may come back there (a menu's items after a separator).
@@ -379,9 +406,10 @@ for (const file of files.sort()) {
     if (node.slot !== undefined) {
       if (tsxSource !== undefined && !new RegExp(`\\b${node.slot}\\b`).test(tsxSource)) err(`layout.${part}.slot: ${name}.tsx has no prop "${node.slot}"`);
       // On container, the slot is a Figma-only frame that fills the variant (code has no element around the items: a menu).
-      if (!node.children.some((ch) => nestedParts.has(ch))) err(`layout.${part}.slot: it must hold at least one other component (listed in "components")`);
+      if (!textSlot && !node.children.some((ch) => nestedParts.has(ch))) err(`layout.${part}.slot: it must hold at least one other component (listed in "components")`);
       if (codeNames(contract.props).includes(node.slot)) err(`layout.${part}.slot: "${node.slot}" is already a property`);
     }
+    if (node.wrap !== undefined && (typeof node.wrap !== 'boolean' || ['vertical', 'stack'].includes(node.direction))) err(`layout.${part}.wrap: only true or false, on a horizontal part`);
     if (node.width !== undefined && !['hug', 'fill'].includes(node.width)) err(`layout.${part}.width: "${node.width}" is not hug or fill`);
     if (node.grow !== undefined && (!node.children.includes(node.grow) || nestedParts.has(node.grow))) err(`layout.${part}.grow: "${node.grow}" must be one of its own children that isn't another component`);
     for (const [key, allowed] of Object.entries(LAYOUT_VALUES)) {
@@ -447,6 +475,7 @@ for (const file of files.sort()) {
   }
   for (const [part, ref] of Object.entries(contract.components ?? {})) {
     if (typeof ref === 'object' && ref.count !== undefined && !(Number.isInteger(ref.count) && ref.count >= 1)) err(`components.${part}.count: ${ref.count} is not a whole number of at least 1`);
+    if (typeof ref === 'object' && ref.each !== undefined && (!Array.isArray(ref.each) || ref.each.length !== (ref.count ?? 1))) err(`components.${part}.each: one entry per instance (${ref.count ?? 1})`);
   }
 
   // 6. stories
@@ -482,7 +511,7 @@ for (const c of out) {
     const where = `${c.source}: components.${part}`;
     if (!nested) { problems.push(`${where} names ${component}, which has no contract`); continue; }
     if (typeof ref === 'string') continue;
-    for (const k of Object.keys(ref)) if (!['component', 'props', 'corners', 'overlay', 'count', 'when', 'toggle', 'content', 'hide'].includes(k)) problems.push(`${where}: unknown key "${k}"`);
+    for (const k of Object.keys(ref)) if (!['component', 'props', 'corners', 'overlay', 'count', 'each', 'when', 'toggle', 'content', 'hide'].includes(k)) problems.push(`${where}: unknown key "${k}"`);
     if (ref.toggle !== undefined && ref.toggle !== showName(ref.content?.prop ?? '')) problems.push(`${where}.toggle: "${ref.toggle}" must be show + the prop in "content" (${showName(ref.content?.prop ?? 'prop')})`);
     if (ref.hide !== undefined && !Array.isArray(ref.hide)) problems.push(`${where}.hide must be a list of ${component} parts`);
     else for (const p of ref.hide ?? []) if (!nested.components?.[p]?.toggle) problems.push(`${where}.hide: ${component}'s "${p}" has no toggle`);
@@ -496,7 +525,9 @@ for (const c of out) {
     const slotProps = new Map(Object.values(nested.iconSlots ?? {}).map((s) => [s.prop, s]));
     // Every value a nested prop can take, one per parent combination.
     const parentCombos = combos(c).filter((combo) => !ref.when || Object.entries(ref.when).every(([k, vals]) => vals.includes(combo[k])));
-    for (const [prop, spec] of Object.entries(ref.props ?? {})) {
+    // `each` sets an instance's props over `props`: every entry's values are checked the same way.
+    const specs = [...Object.entries(ref.props ?? {}), ...(Array.isArray(ref.each) ? ref.each.flatMap((e) => Object.entries(e ?? {})) : [])];
+    for (const [prop, spec] of specs) {
       const allowed = prop === 'state' ? nested.states : nested.props[prop]?.values;
       if (!allowed && !slotProps.has(prop) && prop !== 'children') { problems.push(`${where}.props.${prop}: ${component} has no prop "${prop}"`); continue; }
       const valueFor = (combo) => {

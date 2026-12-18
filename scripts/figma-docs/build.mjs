@@ -74,7 +74,8 @@ const sample = storiesSrc.match(/children:\s*'([^']*)'/)?.[1] || storyArg('label
 // args, or from a rule's example (label, description, errorMessage, options and checked, comma-separated,
 // or defaultValue: the one option a radio group starts with).
 // A slot on container (a Menu) keeps the library's sample content (a heading, items, a separator): it isn't a group of options.
-const slotPart = Object.entries(c.layout ?? {}).find(([p, n]) => n.slot && p !== 'container')?.[0] ?? null;
+// A plain part's slot (a card's content and footer, under "parts") keeps the library's sample content too.
+const slotPart = Object.entries(c.layout ?? {}).find(([p, n]) => n.slot && p !== 'container' && !c.parts?.[p])?.[0] ?? null;
 const contentParts = Object.entries(c.components ?? {}).filter(([, r]) => r.content).map(([part, r]) => [part, r.content.prop]);
 const names = (list) => (list ?? '').split(',').map((n) => n.trim()).filter(Boolean);
 const storyOptions = storiesSrc.match(/const OPTIONS = '([^']*)'/)?.[1];

@@ -14,6 +14,8 @@
   border-radius: var(--tr-container-border-radius);
   background: var(--tr-container-surface-default);
   color: var(--tr-container-content-default);
+  /* A long word (a URL, a name) breaks instead of spilling out of the card. */
+  overflow-wrap: anywhere;
 }
 
 .header {
