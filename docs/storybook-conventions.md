@@ -176,6 +176,13 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   Icon Button (text, neutral), one size smaller than the field: large field → medium, medium →
   small, small → xsmall. Never a custom button or a bare icon. The contract lists it under
   `components`.
+- **Field width** (every field: text field, textarea, select, autocomplete, date and time fields): the
+  field has a natural width that never depends on what is typed or chosen (a select is as wide as its
+  longest option, so choosing another never moves it), and the text under it never widens it
+  (`contain: inline-size` on `description` and `error-message`). It is never wider than its parent:
+  the root has `max-width: 100%` and `min-width: 0`, so in a narrow space the field gets narrower and
+  its value is cut off (a select's with "…"; a text field's scrolls; a textarea's wraps). Its width can
+  also be set from outside, through `className`; the field then fills it.
 - **Required**: every control that takes a value people may have to give (fields, selects,
   autocompletes, a single checkbox, checkbox and radio groups) has a `required` prop in its
   contract (Figma property **Required**, React `isRequired`) and a Required control in its

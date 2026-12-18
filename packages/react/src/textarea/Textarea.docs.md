@@ -81,7 +81,7 @@ Colour alone can’t show an error: not everyone sees the red, and it doesn’t 
 
 ### Width and height
 
-In a form laid out as a column, the field fills the column. The text under it never makes the field wider: long text wraps onto more lines. The field’s height follows its number of lines, and people can drag it taller; it never gets narrower or wider by dragging.
+In a form laid out as a column, the field fills the column. The text under it never makes the field wider: long text wraps onto more lines. In a narrower space, the field gets narrower and its text wraps onto more lines; its width can also be set to fit the layout. The field’s height follows its number of lines, and people can drag it taller; it never gets narrower or wider by dragging.
 
 ### Keyboard and focus
 
