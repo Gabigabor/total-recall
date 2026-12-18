@@ -4,6 +4,14 @@ What changed in Total Recall, newest first. Each release lists what’s new for 
 
 Every change in the code is in the [repository’s pull requests](https://github.com/Gabigabor/total-recall/pulls?q=is%3Apr+is%3Amerged).
 
+## 18 December 2026: Textarea
+
+A new component, for text over several lines.
+
+- **[Textarea](https://total-recall.zeroheight.com/styleguide/s/121484/p/08c6ec):** for a message, a note or a description: when to use it, how many lines to show, and how to write its label, helper text and error message.
+- **A visible resize handle:** the anatomy shows the corner people drag to make the field taller.
+- **A steady width:** helper text and error messages wrap under the field, however long they are.
+
 ## 17 December 2026: Text Field
 
 A new component, for one short line of text.

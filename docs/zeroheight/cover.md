@@ -30,6 +30,7 @@ The [Introduction](https://total-recall.zeroheight.com/styleguide/s/121484/p/973
 - [Radio Group](https://total-recall.zeroheight.com/styleguide/s/121484/p/33d7a3)
 - [Switch](https://total-recall.zeroheight.com/styleguide/s/121484/p/233ecd)
 - [Text Field](https://total-recall.zeroheight.com/styleguide/s/121484/p/24ed79)
+- [Textarea](https://total-recall.zeroheight.com/styleguide/s/121484/p/08c6ec)
 
 ## Latest release
 

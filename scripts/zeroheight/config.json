@@ -15,7 +15,8 @@
     "Radio": 9310546,
     "RadioGroup": 9310547,
     "Switch": 9314515,
-    "TextField": 9314995
+    "TextField": 9314995,
+    "Textarea": 9315992
   },
   "sitePages": {
     "introduction": 5901224,

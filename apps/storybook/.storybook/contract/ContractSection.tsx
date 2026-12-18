@@ -89,6 +89,9 @@ function Anatomy({ contract, theme, nested, children }: { contract: Contract; th
         // The focus ring has no box until the component is focused: point just outside the
         // container. Other parts not rendered in this example get no callout.
         let r = rectOf(part);
+        // A part the browser draws (a textarea's resize grip) is marked by an empty span at its corner: point just inside it.
+        const native = !r && contract.figma.native?.[part] && root.querySelector(`[data-part="${part}"]`);
+        if (native) { const p = native.getBoundingClientRect(); r = new DOMRect(p.left - 8, p.top - 8, 8, 8); }
         if (!r && container && part === 'focus-ring') r = new DOMRect(container.left - 6, container.top - 6, container.width + 12, container.height + 12);
         if (!r) return;
         const big = container ? r.width >= container.width * 0.9 : false;

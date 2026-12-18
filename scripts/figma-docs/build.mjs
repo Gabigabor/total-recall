@@ -133,10 +133,12 @@ const anatomyItem = item({
 }, sample, Object.fromEntries(optional.map(([part]) => [part, true])), messagePart && 'Error message');
 // A field is shown filled in, with its helper text.
 if (isField) anatomyItem.field.value = anatomyItem.field.placeholder;
-const layers = ['container', 'control', 'field', 'value', 'box', 'circle', 'track', 'mark', 'thumb', 'label', 'items', 'item', 'description', 'error-message', ...slots.map(([part]) => part)];
+const layers = ['container', 'control', 'field', 'value', 'box', 'circle', 'track', 'mark', 'thumb', 'label', 'items', 'item', 'description', 'error-message', ...slots.map(([part]) => part), ...Object.keys(c.figma?.native ?? {})];
 const parts = (c.anatomy ?? []).filter((p) => layers.includes(p)).map((p) => ({
   layer: c.layout?.[p]?.slot ?? p, // Figma names a slot's layer after its property
   label: `${human(p)}${optional.some(([s]) => s === p) ? ' (optional)' : ''}`,
+  // A part the browser draws (a textarea's resize grip) sits in a corner: its marker goes beside it, on the right.
+  ...(c.figma?.native?.[p] ? { native: true } : {}),
 }));
 frames.push({ name: `${name} / Anatomy`, kind: 'anatomy', width: WIDE, item: anatomyItem, parts });
 
@@ -363,7 +365,10 @@ for (const spec of SPEC.frames) {
     const targetOf = (layer) => {
       if (layer === 'container') return inst;
       const path = pathTo(main, layer);
-      return path && path.reduce((n, i) => n.children[i], inst);
+      // Follow it by layer name where the instance has that name (it can list its children differently: a
+      // field's hidden placeholder layer), else by position (an icon swap renames the layer).
+      let node = main;
+      return path && path.reduce((n, i) => { node = node.children[i]; return n && (n.children.find((ch) => ch.name === node.name) ?? n.children[i]); }, inst);
     };
     // Child indexes from a component to the named layer: its own layers first, then what is inside them.
     const pathTo = (node, layer) => {
@@ -388,6 +393,7 @@ for (const spec of SPEC.frames) {
     const right = (layer) => {
       const p = paths[layer];
       if (!p) return false;
+      if (spec.parts.some((x) => x.layer === layer && x.native)) return true;
       return (p.length === 1 && p[0] > 0 && main.layoutMode === 'VERTICAL')
         || holders.some((h) => h !== layer && paths[h].length > p.length && p.every((v, i) => paths[h][i] === v));
     };

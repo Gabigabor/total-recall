@@ -16,7 +16,7 @@ for (const name of DATA.componentSets) {
   let paints = 0, bindings = 0;
   const visit = (n, where) => {
     // A part the browser draws (a textarea's resize grip) only shows that it exists: it has no token.
-    if (n.getPluginData && n.getPluginData('native')) return;
+    if (n.type === 'VECTOR' && (DATA.native[name] ?? []).includes(n.name)) return;
     for (const prop of ['fills', 'strokes']) {
       if (!(prop in n) || !Array.isArray(n[prop])) continue;
       for (const p of n[prop]) {
