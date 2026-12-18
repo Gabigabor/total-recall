@@ -18,6 +18,12 @@ declare const contract: {
       readonly "description": "Icon before the text, by name from the Icons page. Use icons for every item of a menu or for none.";
     };
   };
+  readonly "layout": {
+    readonly "container": {
+      readonly "children": readonly ["state-overlay", "icon", "label", "check", "submenu-icon"];
+      readonly "grow": "label";
+    };
+  };
   readonly "props": {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];

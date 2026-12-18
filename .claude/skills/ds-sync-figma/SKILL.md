@@ -78,6 +78,10 @@ nested set's `03` when it is up to date.
   part is an `Icon/<name>` instance (which icon from `figma.icons` when it depends on the props),
   filling its holder when it has no size of its own; a part's `inset` is its holder's padding, from
   the holder's outer edge (a switch thumb in its track); any other part with tokens is a frame.
+  A text part with a height or padding of its own (a menu's section heading) is a frame named after the part,
+  holding a text layer named `text`; a part with `margin-y` (a menu's separator) is a frame with that padding,
+  holding a `line` frame with its other tokens. `max-width` binds the frame's maximum width. The `grow` child of a
+  row fills it and is cut off with "…" (the variant gets a sample width of 240px).
   A `figma.textProps` text with `lines` (a textarea) fills its vertical part, wraps and is at least that many
   lines tall. A `figma.native` part (a textarea's resize grip) is a fixed grey vector in its holder's
   bottom-right corner, drawn where its `when` allows: it binds no variable, because the browser draws it,
@@ -87,7 +91,8 @@ nested set's `03` when it is up to date.
 - **Properties**: `children` (the component's own text; its default follows the contract's sample text), per `figma.textProps` entry a text property and a `show…` boolean (a field's `value` and `placeholder`),
   per nested part with a `toggle` a boolean (on by default; off on the instances of a parent that `hide`s it),
   per `layout` part with a `slot` a slot property that offers the items' component (`children`; Figma names the layer after
-  the property, not after the part; an untouched slot follows
+  the property, not after the part; on `container` the slot is a frame filling the variant, and plain or repeated parts
+  in it are sample content that designers duplicate, delete or reorder; an untouched slot follows
   the variant; once a designer edits it, its items keep their own `size`, `isInvalid` and `isDisabled`), and per icon slot a boolean (`toggle`, hidden by default) and an
   instance swap (`prop`), as in the contract's `iconSlots`. Only the set's own layers get them; a
   nested instance's layers belong to its own set.

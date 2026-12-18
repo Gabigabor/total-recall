@@ -29,7 +29,8 @@
 //      the variant props, and <Name>.stories.tsx builds its controls with iconSlotArgs.
 //  12. "layout" names anatomy parts only; container is the root, every other part has at most
 //      one parent, there are no loops, a part that is another component has no entry of its own,
-//      a "slot" holds only other components, and direction / align / justify resolve to an allowed value for every combination;
+//      a "slot" holds at least one other component (plain parts and repeats only as sample content there),
+//      "grow" names one of the entry's children, and direction / align / justify resolve to an allowed value for every combination;
 //      figma.text names anatomy parts; figma.textProps names value props and their part's tokens (lines: a whole number);
 //      figma.native names token-less anatomy parts marked by an aria-hidden span; figma.icons picks one of the part's icons for every
 //      combination; a "components" count is a whole number of at least 1, and the prop its "content"
@@ -364,23 +365,25 @@ for (const file of files.sort()) {
   for (const [part, node] of Object.entries(contract.layout ?? {})) {
     if (!contract.anatomy.includes(part)) err(`layout.${part}: "${part}" is not an anatomy part`);
     if (nestedParts.has(part)) err(`layout.${part}: "${part}" is another component; its structure is in its own contract`);
-    for (const k of Object.keys(node)) if (!['children', 'direction', 'align', 'justify', 'width', 'slot'].includes(k)) err(`layout.${part}: unknown key "${k}"`);
+    for (const k of Object.keys(node)) if (!['children', 'direction', 'align', 'justify', 'width', 'slot', 'grow'].includes(k)) err(`layout.${part}: unknown key "${k}"`);
     if (!Array.isArray(node.children) || !node.children.length) { err(`layout.${part}.children: list the parts it holds`); continue; }
     for (const child of node.children) {
       // "text": where a container that is itself text (a label) puts its own text among its parts.
       if (child === 'text' && part === 'container' && contract.tokens.some((b) => b.part === 'container' && b.property === 'textStyle')) continue;
       if (!contract.anatomy.includes(child)) err(`layout.${part}.children: "${child}" is not an anatomy part`);
       if (child === 'container') err(`layout.${part}.children: container is the root; it can't be inside another part`);
-      if (parentOf.has(child)) err(`layout.${part}.children: "${child}" is already inside ${parentOf.get(child)}`);
+      // A slot's children are its sample content: a part may come back there (a menu's items after a separator).
+      if (parentOf.has(child) && !(node.slot !== undefined && parentOf.get(child) === part)) err(`layout.${part}.children: "${child}" is already inside ${parentOf.get(child)}`);
       parentOf.set(child, part);
     }
     if (node.slot !== undefined) {
       if (tsxSource !== undefined && !new RegExp(`\\b${node.slot}\\b`).test(tsxSource)) err(`layout.${part}.slot: ${name}.tsx has no prop "${node.slot}"`);
-      if (part === 'container') err('layout.container.slot: a slot is a part inside the component');
-      if (!node.children.every((ch) => nestedParts.has(ch))) err(`layout.${part}.slot: its children must be other components (listed in "components")`);
+      // On container, the slot is a Figma-only frame that fills the variant (code has no element around the items: a menu).
+      if (!node.children.some((ch) => nestedParts.has(ch))) err(`layout.${part}.slot: it must hold at least one other component (listed in "components")`);
       if (codeNames(contract.props).includes(node.slot)) err(`layout.${part}.slot: "${node.slot}" is already a property`);
     }
     if (node.width !== undefined && !['hug', 'fill'].includes(node.width)) err(`layout.${part}.width: "${node.width}" is not hug or fill`);
+    if (node.grow !== undefined && (!node.children.includes(node.grow) || nestedParts.has(node.grow))) err(`layout.${part}.grow: "${node.grow}" must be one of its own children that isn't another component`);
     for (const [key, allowed] of Object.entries(LAYOUT_VALUES)) {
       const spec = node[key];
       if (spec === undefined) continue;

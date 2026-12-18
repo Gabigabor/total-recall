@@ -126,7 +126,7 @@ const sampleText = (part) => (C.text && C.text[part]) ?? C.label;
 
 // Sizes, paddings, gaps, radius, fill and border of a frame (the variant itself or a part).
 function applyFrame(f, b, part) {
-  for (const k of ['paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'itemSpacing', 'width', 'height', 'minHeight', 'strokeWeight', ...RADII]) f.setBoundVariable(k, null);
+  for (const k of ['paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'itemSpacing', 'width', 'height', 'minHeight', 'maxWidth', 'strokeWeight', ...RADII]) f.setBoundVariable(k, null);
   for (const k of ['paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'itemSpacing', ...RADII]) f[k] = 0;
   f.fills = []; f.strokes = [];
   const w = b.width ?? b.size, h = b.height ?? b.size;
@@ -138,6 +138,7 @@ function applyFrame(f, b, part) {
     if (prop === 'height' || prop === 'width') f.setBoundVariable(prop, need(t));
     else if (prop === 'size') { f.setBoundVariable('width', need(t)); f.setBoundVariable('height', need(t)); }
     else if (prop === 'min-height') f.setBoundVariable('minHeight', need(t));
+    else if (prop === 'max-width') f.setBoundVariable('maxWidth', need(t));
     else if (prop === 'padding-x') { f.setBoundVariable('paddingLeft', need(t)); f.setBoundVariable('paddingRight', need(t)); }
     else if (prop === 'padding-y') { f.setBoundVariable('paddingTop', need(t)); f.setBoundVariable('paddingBottom', need(t)); }
     else if (prop === 'padding') for (const k of ['paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom']) f.setBoundVariable(k, need(t));
@@ -182,13 +183,17 @@ for (const row of rows) {
     if (root.direction === 'vertical' && root.align === 'stretch' && !(B.container ?? {}).width) {
       c.counterAxisSizingMode = 'FIXED'; c.resize(240, c.height); sampleWidths.add(240);
     }
+    // A row with a part that takes the room left (a menu item's label) needs a width too.
+    if (LAYOUT.container?.grow && root.direction !== 'vertical' && !(B.container ?? {}).width) {
+      c.primaryAxisSizingMode = 'FIXED'; c.resize(240, c.height); sampleWidths.add(240);
+    }
     const kept = new Set();
     const absolutes = [];
     const natives = [];
     // Get (or make) the layer for `part` inside `holder`, reusing the variant's own layer of that name.
     const take = (holder, part, type, make, index) => {
       // Figma names a slot's layer after its property (children), not after the part.
-      const own = [...findOwn(c, part), ...(LAYOUT[part]?.slot ? findOwn(c, LAYOUT[part].slot) : [])];
+      const own = [...findOwn(c, part), ...(LAYOUT[part]?.slot && part !== 'container' ? findOwn(c, LAYOUT[part].slot) : [])];
       let n = own.find((x) => (x.type === type || (type === 'FRAME' && x.type === 'SLOT')) && !kept.has(x));
       if (!n) { n = make(); n.name = part; }
       holder.insertChild(Math.min(index, holder.children.length), n);
@@ -196,7 +201,17 @@ for (const row of rows) {
       return n;
     };
     const build = async (holder, h) => {
-      const { direction, align } = h === 'container' ? applyLayout(c, 'container', combo) : applyLayout(holder, h, combo);
+      let { direction, align } = h === 'container' ? applyLayout(c, 'container', combo) : applyLayout(holder, h, combo);
+      // A slot on container (a menu: code puts the items straight into its root): a frame that fills the
+      // variant, named after the slot's property, holds the parts.
+      if (h === 'container' && LAYOUT.container?.slot) {
+        const s = take(c, LAYOUT.container.slot, 'FRAME', () => figma.createFrame(), 0);
+        ({ direction, align } = applyLayout(s, 'container', combo));
+        applyFrame(s, {}, 'container');
+        s.layoutSizingHorizontal = 'FILL';
+        holder = s;
+      }
+      const grow = LAYOUT[h]?.grow;
       let i = 0;
       // A container that is itself text (a label): its text is a layer named label, first unless
       // container's layout entry puts "text" elsewhere.
@@ -312,12 +327,26 @@ for (const row of rows) {
             for (const p of Object.keys(b)) if (p !== 'textStyle' && !own.some(([, o]) => o.color === p)) skipped.add(part + '.' + p);
             continue;
           }
-          const t = take(holder, part, 'TEXT', () => figma.createText(), i++);
-          if (b.textStyle) await t.setTextStyleIdAsync(textStyles[b.textStyle].id);
+          // A text part with a height or padding of its own (a menu's section heading): a frame named after
+          // the part, with those tokens, holding a text layer named text.
+          const { textStyle, color, ...box } = b;
+          let tHolder = holder, tName = part, tIndex = i++;
+          if (Object.keys(box).length) {
+            const f = take(holder, part, 'FRAME', () => figma.createFrame(), tIndex);
+            f.layoutMode = 'HORIZONTAL'; f.counterAxisAlignItems = 'CENTER'; f.clipsContent = false;
+            applyFrame(f, box, part);
+            if (align === 'stretch' && direction === 'vertical') f.layoutSizingHorizontal = 'FILL';
+            tHolder = f; tName = 'text'; tIndex = 0;
+          }
+          const t = take(tHolder, tName, 'TEXT', () => figma.createText(), tIndex);
+          if (textStyle) await t.setTextStyleIdAsync(textStyles[textStyle].id);
           if (!t.characters || (C.text && C.text[part] && t.characters !== C.text[part] && part !== 'label')) t.characters = sampleText(part);
-          t.fills = b.color ? [paint(b.color)] : [];
-          if (align === 'stretch' && direction === 'vertical') { t.layoutSizingHorizontal = 'FILL'; t.textAutoResize = 'HEIGHT'; }
-          for (const p of Object.keys(b)) if (p !== 'textStyle' && p !== 'color') skipped.add(part + '.' + p);
+          t.fills = color ? [paint(color)] : [];
+          if (tHolder !== holder) { t.layoutSizingHorizontal = 'FILL'; t.textAutoResize = 'HEIGHT'; t.maxLines = 1; t.textTruncation = 'ENDING'; }
+          else if (align === 'stretch' && direction === 'vertical') { t.layoutSizingHorizontal = 'FILL'; t.textAutoResize = 'HEIGHT'; }
+          // The part that takes the room left (a menu item's label): it fills the row and is cut off with "…", as in code.
+          else if (grow === part) { t.layoutSizingHorizontal = 'FILL'; t.textAutoResize = 'HEIGHT'; t.maxLines = 1; t.textTruncation = 'ENDING'; }
+          for (const p of Object.keys(box)) if (!['height', 'width', 'min-height', 'padding-x', 'padding-y', 'padding', 'gap'].includes(p)) skipped.add(part + '.' + p);
           continue;
         }
         if (C.native[part]) {
@@ -338,8 +367,19 @@ for (const row of rows) {
         if (!Object.keys(b).length) continue;
         const f = take(holder, part, 'FRAME', () => figma.createFrame(), i++);
         f.layoutMode = 'HORIZONTAL';
-        const { inset, ...own } = b;
+        const { inset, 'margin-y': marginY, ...own } = b;
+        if (marginY) {
+          // Space above and below (a menu's separator): the part is a frame with that padding, the line inside it.
+          applyFrame(f, { 'padding-y': marginY }, part);
+          if (align === 'stretch' && direction === 'vertical') f.layoutSizingHorizontal = 'FILL';
+          const line = take(f, 'line', 'FRAME', () => figma.createFrame(), 0);
+          line.layoutMode = 'HORIZONTAL';
+          applyFrame(line, own, part);
+          line.layoutSizingHorizontal = 'FILL';
+          continue;
+        }
         applyFrame(f, own, part);
+        if (align === 'stretch' && direction === 'vertical') f.layoutSizingHorizontal = 'FILL';
         // Inset (a switch's thumb inside its track): the holder's padding on every side.
         // It counts from the holder's outer edge, as in code, so the border takes no room of its own.
         if (inset) {
@@ -425,11 +465,12 @@ for (const [part, n] of Object.entries(C.nested)) {
 const slots = [];
 for (const [part, node] of Object.entries(LAYOUT)) {
   if (!node.slot) continue;
-  const options = { preferredValues: [...new Set(node.children.map((ch) => nestedSets[ch]))].map((s) => ({ type: 'COMPONENT_SET', key: s.key })) };
+  const options = { preferredValues: [...new Set(node.children.map((ch) => nestedSets[ch]).filter(Boolean))].map((s) => ({ type: 'COMPONENT_SET', key: s.key })) };
   let key = propKey(set, node.slot);
   if (key) key = set.editComponentProperty(key, options);
   else key = set.addComponentProperty(node.slot, 'SLOT', '', options);
-  for (const { c } of comps) for (const f of findOwn(c, part)) if (f.componentPropertyReferences?.slotContentId !== key) f.componentPropertyReferences = { slotContentId: key };
+  const layer = part === 'container' ? node.slot : part;
+  for (const { c } of comps) for (const f of findOwn(c, layer)) if (f.componentPropertyReferences?.slotContentId !== key) f.componentPropertyReferences = { slotContentId: key };
   slots.push(node.slot);
 }
 
