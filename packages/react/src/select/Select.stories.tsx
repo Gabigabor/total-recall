@@ -15,8 +15,10 @@ const options = countries.map((c) => (
   </SelectOption>
 ));
 
-/** The options are fixed in the stories; examples and controls set the other props. */
-type SelectStoryArgs = Omit<ComponentProps<typeof Select<object>>, 'children'>;
+/** The options are fixed in the stories; examples and controls set the other props. Omit each branch of
+ * the props (isInvalid with or without a required errorMessage) on its own, so the union survives. */
+type OmitEach<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
+type SelectStoryArgs = OmitEach<ComponentProps<typeof Select<object>>, 'children'>;
 
 const union = (values: readonly string[]) => values.map((v) => `'${v}'`).join(' | ');
 
