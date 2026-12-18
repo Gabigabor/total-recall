@@ -4,6 +4,14 @@ What changed in Total Recall, newest first. Each release lists what’s new for 
 
 Every change in the code is in the [repository’s pull requests](https://github.com/Gabigabor/total-recall/pulls?q=is%3Apr+is%3Amerged).
 
+## 18 December 2026: Modal
+
+A new component, for a short task or a decision that needs an answer before people go on.
+
+- **[Modal](https://total-recall.zeroheight.com/styleguide/s/121484/p/27c4de):** opens over the page, with a title, the content and the actions, for a short task or a decision such as confirming a delete. When to use it instead of a side sheet or a toast, how to name and order its actions, and how to write its title.
+- **Fits the screen:** a modal never gets wider or taller than the screen; long content scrolls inside it while the title and the actions stay in place, and a long word breaks onto the next line.
+- **Keyboard and screen readers:** the keyboard stays inside the modal while it’s open, Escape closes it when people may leave, and the focus returns to the button that opened it.
+
 ## 18 December 2026: Card
 
 A new component, for the content and actions about one subject.
