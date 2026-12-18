@@ -276,13 +276,13 @@ declare const contract: {
       readonly "text": "Use it for long lists people know the answer to, like countries or cities; for a few options, use a select or radios.";
       readonly "example": readonly [{
         readonly "label": "Country";
-        readonly "placeholder": "Start typing a country";
+        readonly "placeholder": "Type a country";
       }];
     }, {
       readonly "text": "Say in the placeholder or helper text that typing narrows the list.";
       readonly "example": readonly [{
         readonly "label": "Country";
-        readonly "placeholder": "Start typing a country";
+        readonly "placeholder": "Type a country";
         readonly "description": "Type a few letters to narrow the list.";
       }];
     }];
@@ -291,6 +291,7 @@ declare const contract: {
       readonly "example": readonly [{
         readonly "label": "Comment";
         readonly "placeholder": "Write anything";
+        readonly "description": "";
       }];
     }, {
       readonly "text": "Don’t write an error that only says something is wrong; say what to pick.";

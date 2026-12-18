@@ -30,7 +30,7 @@ const meta = {
   tags: ['autodocs'],
   args: {
     label: 'Country',
-    placeholder: 'Start typing a country',
+    placeholder: 'Type a country',
     description: 'Where you live, for the delivery estimate.',
     errorMessage: 'Pick the country you live in from the list.',
     size: size.default,
@@ -115,16 +115,16 @@ export const AllVariants: Story = {
       {size.values.map((s) =>
         required.values.map((r) => (
           <div key={`${s}-${r}`} style={{ display: 'flex', gap: 24, alignItems: 'flex-start' }}>
-            <Autocomplete size={s} isRequired={r === 'true'} label="Country" placeholder="Start typing a country" description="Helper text">
+            <Autocomplete size={s} isRequired={r === 'true'} label="Country" placeholder="Type a country" description="Helper text">
               {options}
             </Autocomplete>
             <Autocomplete size={s} isRequired={r === 'true'} label="Country" defaultValue="Hungary">
               {options}
             </Autocomplete>
-            <Autocomplete size={s} isRequired={r === 'true'} label="Country" placeholder="Start typing a country" isInvalid errorMessage="Pick a country from the list.">
+            <Autocomplete size={s} isRequired={r === 'true'} label="Country" placeholder="Type a country" isInvalid errorMessage="Pick a country from the list.">
               {options}
             </Autocomplete>
-            <Autocomplete size={s} isRequired={r === 'true'} label="Country" placeholder="Start typing a country" isDisabled>
+            <Autocomplete size={s} isRequired={r === 'true'} label="Country" placeholder="Type a country" isDisabled>
               {options}
             </Autocomplete>
           </div>
