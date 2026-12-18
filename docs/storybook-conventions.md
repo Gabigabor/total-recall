@@ -124,6 +124,11 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   browser draws it (so the Docs anatomy can point at it), and in Figma a fixed vector of that `shape` (only
   `resize-grip`: two diagonal lines in the bottom-right corner of its holder), drawn where `when` allows. It only
   shows that the feature exists: it binds no variable, so the Figma audit skips it.
+  `figma.codeOnly` lists what only exists in code, around the component, and isn't drawn in the Figma component: a whole
+  anatomy part (`"scrim"`, a modal's backdrop over the page) or one binding of a part (`"container.margin"`, the modal's
+  distance from the screen edges). The Figma component is then what designers place (the dialog box); its tokens and
+  variables leave those out, so nothing lands in `skipped`. Each entry is an anatomy part with token bindings, or
+  `part.property` naming a binding **(checked)**; a part in it is neither a building block nor in `layout`.
 - **Value props**: a prop that takes the component's own value (a Radio's `value`, the option a Radio Group starts with:
   `defaultValue`) has no fixed list of values, so it isn't a variant. List it under `valueProps`:
   `prop`, `default` (what applies without it, in words) and `description`; `<Name>.tsx` declares it **(checked)**. The

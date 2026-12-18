@@ -32,6 +32,7 @@
 //      a "slot" holds at least one other component (plain parts and repeats only as sample content there),
 //      "grow" names one of the entry's children, and direction / align / justify resolve to an allowed value for every combination;
 //      figma.text names anatomy parts; figma.textProps names value props and their part's tokens (lines: a whole number);
+//      figma.codeOnly names an anatomy part outside the layout, or part.property of a binding;
 //      figma.native names token-less anatomy parts marked by an aria-hidden span; figma.icons picks one of the part's icons for every
 //      combination; a "components" count is a whole number of at least 1, and the prop its "content"
 //      names is in <Name>.tsx; every part it "hide"s has a "toggle" in the nested contract; its "each"
@@ -455,6 +456,13 @@ for (const file of files.sort()) {
     if (tsxSource !== undefined && !new RegExp(`aria-hidden="true"[^>]*data-part="${part}"|data-part="${part}"[^>]*aria-hidden="true"`).test(tsxSource)) err(`figma.native.${part}: mark it in ${name}.tsx with an empty aria-hidden span`);
   }
   for (const part of Object.keys(contract.figma?.text ?? {})) if (!contract.anatomy.includes(part)) err(`figma.text.${part}: "${part}" is not an anatomy part`);
+  // What exists only in code, around the component (a modal's scrim, its margin): a part with bindings, or one binding.
+  for (const entry of contract.figma?.codeOnly ?? []) {
+    const [part, property, ...extra] = String(entry).split('.');
+    if (extra.length || !contract.anatomy.includes(part)) { err(`figma.codeOnly: "${entry}" is not an anatomy part or part.property`); continue; }
+    if (!contract.tokens.some((b) => b.part === part && (property === undefined || b.property === property))) err(`figma.codeOnly: no token binding for "${entry}"`);
+    if (property === undefined && (nestedParts.has(part) || part === 'container' || Object.entries(contract.layout ?? {}).some(([k, n]) => k === part || n.children.includes(part)))) err(`figma.codeOnly: "${part}" can't be left out of Figma: it is the container, a building block or in "layout"`);
+  }
   for (const [part, ref] of Object.entries(contract.components ?? {})) {
     if (typeof ref !== 'object' || !ref.when) continue;
     for (const [k, vals] of Object.entries(ref.when)) {

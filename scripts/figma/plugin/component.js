@@ -39,9 +39,11 @@ for (const [part, n] of Object.entries(C.nested)) {
 
 // Contract token → "Collection/name"
 const SEMANTIC = { colors: 'Colors', sizes: 'Sizes', opacity: 'Opacity', typography: 'Typography' };
+// The category collection first, as the contract check does: a Containers token can be named opacity/scrim.
 const varKey = (t) => {
   const [head, ...rest] = t.split('/');
-  return SEMANTIC[head] ? SEMANTIC[head] + '/' + rest.join('/') : C.category + '/' + t;
+  const own = C.category + '/' + t;
+  return SEMANTIC[head] && !V[own] && !(own in C.numbers) ? SEMANTIC[head] + '/' + rest.join('/') : own;
 };
 const need = (t) => { const k = varKey(t); if (!V[k]) throw new Error('Variable missing: ' + k); return V[k]; };
 const num = (t) => C.numbers[varKey(t)];

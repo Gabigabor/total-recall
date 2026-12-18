@@ -267,6 +267,8 @@ export interface Contract {
      * Each gets its own text layer, a text property named after the prop, and a show… boolean.
      */
     textProps?: Readonly<Record<string, TextPropSpec>>;
+    /** What exists only in code, around the component, and isn't drawn in Figma: an anatomy part (a modal's scrim) or one binding, 'part.property' (container.margin). */
+    codeOnly?: readonly string[];
     /** Parts the browser draws (a textarea's resize grip), keyed by anatomy part: a fixed vector, no tokens. */
     native?: Readonly<Record<string, NativePartSpec>>;
     /** Which of a part's icons Figma shows, when it depends on the props: { mark: { checked: { checked: 'check', indeterminate: 'remove' } } }. Default: the first. */

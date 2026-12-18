@@ -4,7 +4,7 @@
   "status": "beta",
   "description": "A dialog in the middle of the screen, over a backdrop, for a short task or a decision that needs an answer before going on: a title, a close button, the content and a footer for actions. The page can’t be used until it closes.",
   "category": "containers",
-  "anatomy": ["scrim", "container", "header", "title", "close", "content", "footer"],
+  "anatomy": ["scrim", "container", "header", "title", "close", "content", "footer", "action"],
   "components": {
     "close": {
       "component": "IconButton",
@@ -12,7 +12,77 @@
         "appearance": "text",
         "variant": "neutral",
         "icon": "close"
+      },
+      "when": {
+        "isDismissable": ["true"]
       }
+    },
+    "action": {
+      "component": "Button",
+      "count": 2,
+      "each": [
+        {
+          "appearance": "outlined",
+          "variant": "neutral",
+          "children": "Cancel"
+        },
+        {
+          "appearance": "filled",
+          "variant": "destructive",
+          "children": "Delete"
+        }
+      ]
+    }
+  },
+  "parts": {
+    "title": {
+      "content": {
+        "prop": "title",
+        "default": "required",
+        "description": "The heading: the question or the task, in a few words. It also names the dialog for screen readers."
+      }
+    },
+    "content": {
+      "content": {
+        "prop": "children",
+        "default": "none",
+        "description": "The content: a short explanation, or a few fields. It scrolls when it is taller than the screen."
+      }
+    },
+    "footer": {
+      "toggle": "showFooter",
+      "content": {
+        "prop": "footer",
+        "default": "none",
+        "description": "Actions at the bottom, the main one last, such as Cancel and Delete. They wrap onto a new row when the dialog is narrow."
+      }
+    }
+  },
+  "layout": {
+    "container": {
+      "direction": "vertical",
+      "align": "stretch",
+      "children": ["header", "content", "footer"]
+    },
+    "header": {
+      "direction": "horizontal",
+      "align": "center",
+      "grow": "title",
+      "children": ["title", "close"]
+    },
+    "content": {
+      "direction": "vertical",
+      "align": "stretch",
+      "slot": "children",
+      "children": ["text"]
+    },
+    "footer": {
+      "direction": "horizontal",
+      "align": "center",
+      "justify": "end",
+      "wrap": true,
+      "slot": "footer",
+      "children": ["action"]
     }
   },
   "props": {
@@ -35,6 +105,18 @@
       }
     }
   },
+  "valueProps": [
+    {
+      "prop": "role",
+      "default": "dialog",
+      "description": "dialog for a task; alertdialog for a decision that interrupts, like confirming a delete, so screen readers announce it at once."
+    },
+    {
+      "prop": "closeLabel",
+      "default": "Close",
+      "description": "The accessible name of the close button, read by screen readers. Translate it with the rest of the interface."
+    }
+  ],
   "states": ["default"],
   "tokens": [
     {"part": "scrim", "property": "fill", "token": "color/scrim"},
@@ -84,7 +166,12 @@
   },
   "figma": {
     "componentSet": "Modal",
-    "stateProperty": "State"
+    "stateProperty": "State",
+    "text": {
+      "title": "Delete project?",
+      "content": "The project and its 24 files will be deleted for everyone. You can’t undo this."
+    },
+    "codeOnly": ["scrim", "container.margin"]
   },
   "storybook": {
     "title": "Containers/Modal"
