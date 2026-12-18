@@ -305,7 +305,8 @@ const contentRows = Object.values(c.components ?? {}).filter((r) => r.content).m
 }));
 const addContent = (prop) => propTable.push(...contentRows.filter((r) => r.after === prop).map((r) => r.row));
 addContent(null);
-for (const v of valueProps) propTable.push([`<code>${esc(v.prop)}</code>`, 'Text', md(v.default), md(v.description)]);
+// A value prop takes text (a field's value), or a number when its default is one (a textarea's rows).
+for (const v of valueProps) propTable.push([`<code>${esc(v.prop)}</code>`, /^\d+$/.test(v.default) ? 'Number' : 'Text', md(v.default), md(v.description)]);
 if (slotNode) propTable.push([`<code>${esc(slotNode.slot)}</code>`, `<code>${esc(slotItem)}</code> elements`, 'required', 'The options: any number of them, in order.']);
 for (const [prop, def] of Object.entries(c.props ?? {})) {
   if (def.args) {
