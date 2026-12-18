@@ -12,6 +12,15 @@ declare const contract: {
       readonly "props": {
         readonly "size": "{size}";
       };
+      readonly "count": 2;
+    };
+  };
+  readonly "layout": {
+    readonly "container": {
+      readonly "direction": "vertical";
+      readonly "align": "stretch";
+      readonly "slot": "children";
+      readonly "children": readonly ["section-header", "item", "separator", "item"];
     };
   };
   readonly "props": {
@@ -94,6 +103,9 @@ declare const contract: {
   };
   readonly "figma": {
     readonly "componentSet": "Menu";
+    readonly "text": {
+      readonly "section-header": "Edit";
+    };
     readonly "stateProperty": "State";
   };
   readonly "storybook": {

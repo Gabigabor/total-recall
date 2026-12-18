@@ -17,6 +17,12 @@
       "description": "Icon before the text, by name from the Icons page. Use icons for every item of a menu or for none."
     }
   },
+  "layout": {
+    "container": {
+      "children": ["state-overlay", "icon", "label", "check", "submenu-icon"],
+      "grow": "label"
+    }
+  },
   "props": {
     "size": {
       "values": ["small", "medium", "large"],

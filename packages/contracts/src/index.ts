@@ -182,8 +182,12 @@ export interface LayoutNode {
    * The Figma slot property of a part that takes any number of the same component (a group's options),
    * named after the prop that takes them, `children`:
    * designers add, remove and reorder them there. It starts with the component's `count` instances.
+   * On `container` it is a Figma-only frame that fills the variant (a menu, whose items code puts straight
+   * into its root); plain parts and repeated parts in its children are sample content (a heading, a separator).
    */
   slot?: string;
+  /** One of `children` that takes the room left along the main axis (a menu item's label, so its marks sit at the end). */
+  grow?: string;
 }
 
 export interface Contract {

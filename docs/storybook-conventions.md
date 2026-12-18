@@ -86,9 +86,15 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   `stack`), `align`, `justify` (literal, `"{prop}"` or a map from one prop, like a switch track's
   `justify` from `selected`) and `width` (`hug`, `fill`). `slot: "children"` makes a part a Figma slot named after the prop: for a part that
   takes any number of the same component (a group’s checkboxes), so designers add, remove and reorder them;
-  it starts with that component’s `count` instances. Parts no entry lists are children of
+  it starts with that component’s `count` instances. On `container` (a menu, whose items code puts straight into its
+  root, with no element around them) the slot is a Figma-only frame that fills the variant; its children are sample
+  content, so plain parts and a part listed twice are allowed there (a heading, items, a separator, more items), as
+  long as it holds at least one other component. `grow` names the child that takes the room left along the main axis
+  (a menu item's label, so the check mark and the submenu arrow sit at the end; the variant then gets a sample width of
+  240px). Parts no entry lists are children of
   `container`, in anatomy order, so a one-row component needs no `layout` **(checked: parts exist,
-  one parent each, no loops, values valid for every combination)**. The Figma generator builds the
+  one parent each (a slot's sample content aside), no loops, values valid for every combination, `grow` one of the
+  entry's own children)**. The Figma generator builds the
   frames from it. In `container`'s entry, `"text"` places the container's own text when the
   container is itself text (a helper text's icon goes before it: `["icon", "text"]`).
 - **Figma extras**: `figma.text` gives the sample text of a text part (`{"required-indicator":

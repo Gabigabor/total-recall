@@ -10,7 +10,16 @@
       "component": "MenuItem",
       "props": {
         "size": "{size}"
-      }
+      },
+      "count": 2
+    }
+  },
+  "layout": {
+    "container": {
+      "direction": "vertical",
+      "align": "stretch",
+      "slot": "children",
+      "children": ["section-header", "item", "separator", "item"]
     }
   },
   "props": {
@@ -71,6 +80,9 @@
   },
   "figma": {
     "componentSet": "Menu",
+    "text": {
+      "section-header": "Edit"
+    },
     "stateProperty": "State"
   },
   "storybook": {
