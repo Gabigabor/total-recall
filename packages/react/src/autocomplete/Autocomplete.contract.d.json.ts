@@ -13,6 +13,12 @@ declare const contract: {
         readonly "size": "{size}";
         readonly "isRequired": "{isRequired}";
       };
+      readonly "toggle": "showLabel";
+      readonly "content": {
+        readonly "prop": "label";
+        readonly "default": "none";
+        readonly "description": "What to pick, above the field. Without one, give the autocomplete an aria-label.";
+      };
     };
     readonly "description": {
       readonly "component": "FormHelperText";
@@ -22,6 +28,12 @@ declare const contract: {
       readonly "when": {
         readonly "isInvalid": readonly ["false"];
       };
+      readonly "toggle": "showDescription";
+      readonly "content": {
+        readonly "prop": "description";
+        readonly "default": "none";
+        readonly "description": "Helper text under the field; the error message replaces it while the field is invalid.";
+      };
     };
     readonly "error-message": {
       readonly "component": "FormHelperText";
@@ -30,6 +42,11 @@ declare const contract: {
       };
       readonly "when": {
         readonly "isInvalid": readonly ["true"];
+      };
+      readonly "content": {
+        readonly "prop": "errorMessage";
+        readonly "default": "required with `isInvalid`";
+        readonly "description": "What to pick, e.g. “Pick the country you live in from the list.” Shown under the field with the error icon while it is invalid. Without it, `isRequired` and `validate` show their own messages.";
       };
     };
     readonly "menu": {
@@ -82,7 +99,7 @@ declare const contract: {
     readonly "isInvalid": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "description": "Shows the error border and the error message instead of the helper text.";
+      readonly "description": "Shows the error border, e.g. when the text matches no option but one is needed. Always with the error message in place of the helper text and its icon, because colour alone can’t show an error.";
       readonly "args": {
         readonly "false": {
           readonly "isInvalid": false;
@@ -106,6 +123,15 @@ declare const contract: {
       };
     };
   };
+  readonly "valueProps": readonly [{
+    readonly "prop": "placeholder";
+    readonly "default": "none";
+    readonly "description": "Shown while the field is empty: say what to pick and that typing narrows the list. Never a replacement for the label.";
+  }, {
+    readonly "prop": "value";
+    readonly "default": "none";
+    readonly "description": "The chosen option’s `id`; the field shows its text. Use `defaultValue` to only set how it starts.";
+  }];
   readonly "states": readonly ["default", "hovered", "focused", "disabled"];
   readonly "stateTokenNames": {
     readonly "hovered": "hover";
@@ -242,8 +268,8 @@ declare const contract: {
   }];
   readonly "a11y": {
     readonly "role": "combobox with a listbox of options";
-    readonly "requires": readonly ["A visible label", "Options with short, distinct text"];
-    readonly "keyboard": readonly ["Typing filters the options", "Down / Up: open the list and move through it", "Enter: pick the option", "Escape: close the list, then clear the text"];
+    readonly "requires": readonly ["A visible label, or aria-label when something next to the field already names it; a placeholder is not a label", "An error message that says what to pick, whenever it is invalid; it always comes with the error icon (WCAG 1.4.1, Use of Color)", "Options with short, distinct text"];
+    readonly "keyboard": readonly ["Typing filters the options", "Down / Up: open the list and move through it", "Enter: pick the option", "Escape: close the list and put back the chosen option’s text (empty when none is chosen)"];
   };
   readonly "rules": {
     readonly "do": readonly [{
@@ -254,9 +280,18 @@ declare const contract: {
       }];
     }, {
       readonly "text": "Say in the placeholder or helper text that typing narrows the list.";
+      readonly "example": readonly [{
+        readonly "label": "Country";
+        readonly "placeholder": "Start typing a country";
+        readonly "description": "Type a few letters to narrow the list.";
+      }];
     }];
     readonly "dont": readonly [{
       readonly "text": "Don’t use it for free text that doesn’t come from a list; use a text field.";
+      readonly "example": readonly [{
+        readonly "label": "Comment";
+        readonly "placeholder": "Write anything";
+      }];
     }, {
       readonly "text": "Don’t write an error that only says something is wrong; say what to pick.";
       readonly "example": readonly [{
@@ -269,8 +304,19 @@ declare const contract: {
   readonly "figma": {
     readonly "componentSet": "Autocomplete";
     readonly "stateProperty": "State";
-    readonly "text": {
-      readonly "value": "Value";
+    readonly "textProps": {
+      readonly "value": {
+        readonly "part": "value";
+        readonly "color": "color";
+        readonly "text": "Value";
+        readonly "shown": true;
+      };
+      readonly "placeholder": {
+        readonly "part": "value";
+        readonly "color": "placeholder-color";
+        readonly "text": "Placeholder";
+        readonly "shown": false;
+      };
     };
   };
   readonly "storybook": {

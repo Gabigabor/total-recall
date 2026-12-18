@@ -4,36 +4,48 @@ import {
   Group,
   Input,
   type ComboBoxProps,
-  type ValidationResult,
 } from 'react-aria-components';
 import { textStyles } from '@total-recall/tokens';
 import type { PropValue } from '@total-recall/contracts';
 import contract from './Autocomplete.contract.json';
 import { IconButton } from '../icon-button/IconButton.tsx';
 import { FormLabel } from '../form-label/FormLabel.tsx';
-import { FormHelperText, FormValidationMessage } from '../form-helper-text/FormHelperText.tsx';
+import { FormHelperText, FormValidationMessage, type ErrorMessage } from '../form-helper-text/FormHelperText.tsx';
 import { MenuListBox, MenuPopover } from '../menu/Menu.tsx';
 import { MenuOption, type MenuOptionProps } from '../menu-item/MenuItem.tsx';
 import styles from './Autocomplete.module.css';
 
 export type AutocompleteSize = PropValue<typeof contract, 'size'>;
 
-export interface AutocompleteProps<T extends object> extends Omit<ComboBoxProps<T>, 'className' | 'style' | 'children'> {
+interface AutocompleteBaseProps<T extends object>
+  extends Omit<ComboBoxProps<T>, 'className' | 'style' | 'children' | 'isInvalid' | 'value' | 'defaultValue'> {
   size?: AutocompleteSize;
-  /** Visible label above the field. Without one, give the field an aria-label. */
+  /** Visible label above the field. Without one, give the autocomplete an aria-label. */
   label?: ReactNode;
-  /** Shown while the field is empty: say that typing narrows the list. */
+  /** Shown while the field is empty: say what to pick and that typing narrows the list. */
   placeholder?: string;
+  /** The chosen option's id; the field shows its text. Use defaultValue to only set how it starts. */
+  value?: ComboBoxProps<T>['value'];
+  /** The option chosen at the start, by id. */
+  defaultValue?: ComboBoxProps<T>['defaultValue'];
   /** Helper text under the field; replaced by the error message while invalid. */
   description?: ReactNode;
-  /** Shown under the field while invalid: say what to pick. A function gets the validation result. */
-  errorMessage?: ReactNode | ((validation: ValidationResult) => ReactNode);
   /** Accessible name of the button that opens the full list. */
   openLabel?: string;
   /** AutocompleteOption elements, or a function that renders one per item. */
   children: ReactNode | ((item: T) => ReactNode);
+  /** Sets the width from outside (the field fills it); never wider than its parent. */
   className?: string;
 }
+
+/**
+ * The error is never shown by colour alone (WCAG 1.4.1): an autocomplete that sets isInvalid must
+ * have an errorMessage, shown under it with the error icon. Say what to pick; a function gets React
+ * Aria's validation result. Without isInvalid it is optional: isRequired and validate bring their
+ * own messages.
+ */
+export type AutocompleteProps<T extends object> = AutocompleteBaseProps<T> &
+  ({ isInvalid?: false; errorMessage?: ErrorMessage } | { isInvalid: boolean; errorMessage: ErrorMessage });
 
 // A button inside a field is an Icon Button one size smaller than the field.
 const INNER_BUTTON: Record<AutocompleteSize, 'xsmall' | 'small' | 'medium'> = { small: 'xsmall', medium: 'small', large: 'medium' };
@@ -45,7 +57,8 @@ const VALUE_STYLE: Record<AutocompleteSize, string> = {
 };
 
 // React Aria's ComboBox: it filters the options by the typed text (contains, ignoring case) unless
-// `items` and `inputValue` are controlled. Invalid is isInvalid (data-invalid on the root); the
+// `items` and `inputValue` are controlled. The chosen option is `value` (its id), React Aria's
+// current name (selectedKey is deprecated). Invalid is isInvalid (data-invalid on the root); the
 // field (a Group) gets data-hovered and data-focus-within. The list is the Menu surface
 // (MenuListBox in a MenuPopover) with MenuOption rows, as in Select.
 export function Autocomplete<T extends object>({
