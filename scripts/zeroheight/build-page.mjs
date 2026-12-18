@@ -137,12 +137,14 @@ for (const [prop, def] of Object.entries(c.props ?? {})) combos = combos.flatMap
 combos = combos.flatMap((x) => states.map((s) => ({ ...x, state: s })));
 const applies = (b, combo) => Object.entries(b.when ?? {}).every(([k, allowed]) => allowed.includes(combo[k]));
 const fill = (t, combo) => t.replace(/\{(\w+)\}/g, (_, k) => (k === 'state' ? (c.stateTokenNames?.[combo.state] ?? combo.state) : combo[k]));
-const dotted = (t) => (SHARED_ROOTS.includes(t.split('/')[0]) ? t : `${c.category}/${t}`).replace(/\//g, '.');
 const exists = (dottedPath) => {
   let node = ZH_TOKENS;
   for (const k of dottedPath.split('.')) { node = node?.[k]; if (node === undefined) return false; }
   return '$value' in node;
 };
+// The category collection first, as the contract check does: a Containers token can be named opacity/scrim.
+const inCategory = (t) => exists(`${c.category}/${t}`.replace(/\//g, '.'));
+const dotted = (t) => (SHARED_ROOTS.includes(t.split('/')[0]) && !inCategory(t) ? t : `${c.category}/${t}`).replace(/\//g, '.');
 const tokenBindings = (c.tokens ?? []).filter((b) => b.property !== 'textStyle');
 const pathsOf = (bindings) => {
   const out = [];
@@ -153,7 +155,7 @@ const missingTokens = pathsOf(tokenBindings).filter((t) => !exists(t));
 if (missingTokens.length) fail(`these tokens aren't in the zeroheight token file (run pnpm tokens): ${missingTokens.join(', ')}`);
 const tokenTable = (paths) =>
   `<tokens-management-v2 show-resolved-alias-values="true"><column name="Light"/>${paths.map((t) => `<token path="${esc(t)}" token-set-id="${config.tokenSetId}"/>`).join('')}</tokens-management-v2>`;
-const isShared = (b) => SHARED_ROOTS.includes(b.token.split('/')[0]);
+const isShared = (b) => SHARED_ROOTS.includes(b.token.split('/')[0]) && !inCategory(fill(b.token, combos[0]));
 const stateOf = (b) => b.when?.state;
 const groups = {
   size: tokenBindings.filter((b) => !isShared(b) && b.token.startsWith('size/')),
