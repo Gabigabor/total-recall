@@ -4,6 +4,14 @@ What changed in Total Recall, newest first. Each release lists what’s new for 
 
 Every change in the code is in the [repository’s pull requests](https://github.com/Gabigabor/total-recall/pulls?q=is%3Apr+is%3Amerged).
 
+## 18 December 2026: Menu and Menu Item
+
+Two new components, for a short list of actions that opens from a button, and a new Containers group.
+
+- **[Menu](https://total-recall.zeroheight.com/styleguide/s/121484/p/8576f2):** for actions that don’t need to be on screen all the time, such as the actions of a row in a table: how to group them under headings, where to put actions that delete something, and when to use a submenu.
+- **[Menu Item](https://total-recall.zeroheight.com/styleguide/s/121484/p/267fef):** one row of a menu, with an optional icon, a check mark for the chosen option and an arrow when it opens a submenu; destructive items are red.
+- **A steady width:** a menu is as wide as its longest item, never wider than its size allows; longer item text is cut off with “…”.
+
 ## 18 December 2026: Autocomplete
 
 A new component, for one choice from a long list.

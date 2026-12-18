@@ -3,7 +3,8 @@
   "componentsCategoryId": 1626778,
   "componentGroups": {
     "Buttons": 2510987,
-    "Inputs": 2510996
+    "Inputs": 2510996,
+    "Containers": 2513764
   },
   "tokenSetId": 26834,
   "storybookId": "1797020204016",
@@ -19,7 +20,8 @@
     "Textarea": 9315992,
     "Select": 9316603,
     "Autocomplete": 9316644,
-    "MenuItem": 9318498
+    "MenuItem": 9318498,
+    "Menu": 9318515
   },
   "sitePages": {
     "introduction": 5901224,

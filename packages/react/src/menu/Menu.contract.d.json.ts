@@ -86,7 +86,7 @@ declare const contract: {
   }];
   readonly "a11y": {
     readonly "role": "menu (actions) or listbox (options)";
-    readonly "requires": readonly ["A trigger with a visible label or aria-label; the menu takes its name from it", "Every item has text, even when it shows an icon"];
+    readonly "requires": readonly ["A trigger with a visible label or aria-label; the menu takes its name from it", "Text in every item, even when it shows an icon"];
     readonly "keyboard": readonly ["Arrow Up / Arrow Down", "Home / End", "Enter / Space", "Escape", "Arrow Right / Arrow Left open and close a submenu", "Typing a letter jumps to the first item that starts with it"];
   };
   readonly "rules": {
