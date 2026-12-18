@@ -24,7 +24,10 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '../..');
 const lib = JSON.parse(fs.readFileSync(path.join(here, 'library.json'), 'utf8'));
 const name = process.argv[2];
-if (!name) fail('Usage: node scripts/figma-docs/build.mjs <ComponentName>');
+if (!name) fail('Usage: node scripts/figma-docs/build.mjs <ComponentName> [--only <frame>,<frame>…]');
+// --only Anatomy,States: rebuild just those frames (named after " / "), e.g. after fixing one of them.
+const onlyArg = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;
+const only = onlyArg ? new Set(onlyArg.split(',').map((s) => s.trim())) : null;
 
 function fail(msg) {
   console.error(`figma-docs: ${msg}`);
@@ -187,8 +190,9 @@ const spec = {
   slots: Object.fromEntries(slots.map(([part, s]) => [part, { toggle: s.toggle ?? null, swap: s.prop, icon: s.default }])),
   textStyles: lib.textStyles,
   variables: lib.variables,
-  frames,
+  frames: only ? frames.filter((f) => only.has(f.name.split(' / ').slice(1).join(' / '))) : frames,
 };
+if (only && spec.frames.length !== only.size) fail(`--only: no frame named ${[...only].filter((o) => !frames.some((f) => f.name.endsWith(' / ' + o))).join(', ')}; the frames are ${frames.map((f) => f.name.split(' / ').slice(1).join(' / ')).join(', ')}`);
 
 const runtime = String.raw`
 const SPEC = __SPEC__;
@@ -294,11 +298,13 @@ const autoLayout = (dir, gap) => {
 };
 
 const ids = {};
-let y = 0;
+// A new frame goes under the page's lowest one; at the end every frame is stacked again in its order,
+// so a frame that grew pushes the ones under it down, also when only some are rebuilt (--only).
+const bottom = () => Math.max(0, ...page.children.filter((n) => n.type === 'FRAME').map((n) => n.y + n.height + 80));
 for (const spec of SPEC.frames) {
   let frame = page.children.find((n) => n.type === 'FRAME' && n.name === spec.name);
   if (frame) { for (const ch of [...frame.children]) ch.remove(); }
-  else { frame = figma.createAutoLayout('HORIZONTAL'); page.appendChild(frame); }
+  else { const y0 = bottom(); frame = figma.createAutoLayout('HORIZONTAL'); page.appendChild(frame); frame.x = 0; frame.y = y0; }
   frame.name = spec.name;
   frame.layoutMode = spec.kind === 'anatomy' ? 'VERTICAL' : 'HORIZONTAL';
   frame.primaryAxisSizingMode = 'AUTO';
@@ -467,16 +473,17 @@ for (const spec of SPEC.frames) {
     frame.appendChild(legend);
   }
 
-  frame.x = 0;
-  frame.y = y;
-  y += frame.height + 80;
   ids[spec.name] = frame.id;
 }
+let y = 0;
+for (const f of page.children.filter((n) => n.type === 'FRAME').sort((a, b) => a.y - b.y)) { f.x = 0; f.y = y; y += f.height + 80; }
 return { page: page.id, frames: ids };
 `;
 
 const outDir = path.join(here, 'out');
 fs.mkdirSync(outDir, { recursive: true });
 const outPath = path.join(outDir, `${name}.js`);
-fs.writeFileSync(outPath, runtime.replace('__SPEC__', JSON.stringify(spec)).trim() + '\n');
-console.log(`Wrote ${path.relative(process.cwd(), outPath)}: ${frames.length} frames (${frames.map((f) => f.name.split(' / ')[1]).join(', ')})`);
+// Sent whole to use_figma: no comment lines, indentation or blank lines.
+const compact = (code) => code.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('//')).join('\n');
+fs.writeFileSync(outPath, compact(runtime).replace('__SPEC__', () => JSON.stringify(spec)) + '\n');
+console.log(`Wrote ${path.relative(process.cwd(), outPath)}: ${spec.frames.length} frames (${spec.frames.map((f) => f.name.split(' / ')[1]).join(', ')})`);

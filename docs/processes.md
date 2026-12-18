@@ -65,7 +65,7 @@ changes here, update that table too (a FigJam table, edited with `use_figma`).
 
 | Tool | Used for |
 | --- | --- |
-| Claude, with the repo's skills | `ds-new-component`, `ds-add-token`, `ds-sync-figma`, `ds-sync-zeroheight` (`.claude/skills/`): the steps below, run on request. |
+| Claude, with the repo's skills | `ds-new-component`, `ds-add-token`, `ds-sync-figma`, `ds-sync-zeroheight`, and `ds-component-cycle`, which runs the last two for one component from contract to pages (`.claude/skills/`): the steps below, run on request. |
 | Figma MCP | Runs the Plugin API scripts in Figma, takes screenshots, builds FigJam diagrams. |
 | zeroheight MCP | Reads and writes the zeroheight pages, lists design ids and tokens. |
 | GitHub | Branches, pushes and pull requests (the `gh` CLI and the GitHub API). |
