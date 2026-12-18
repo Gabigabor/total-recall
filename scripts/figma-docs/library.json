@@ -13,11 +13,16 @@
     "Switch": "0f24fa702eed910f044a8236ab76f57346b602c6",
     "Button": "c4dac74c16e0953d980d9a16fa063d76f2569a30",
     "Icon Button": "5261721360bd1c5bf4ab68eb65f6f8852ac06234",
-    "Split Button": "b474597306b7071adf6576ca8716f304ed1c8e12"
+    "Split Button": "b474597306b7071adf6576ca8716f304ed1c8e12",
+    "Menu Item": "fbcfeff1c74dc61c10078dcb7d35bff7ca8ea23e",
+    "Menu": "48eff66db47bd30e6e8224cb04e086bdd70f82ff"
   },
   "icons": {
     "add": "628792ed020d142f1c6a540589453a38342688ca",
-    "chevron-down": "e3c66b0a5562578760d6fcf84df1c8e6fdc025c1"
+    "chevron-down": "e3c66b0a5562578760d6fcf84df1c8e6fdc025c1",
+    "edit": "a2594c02d826df87e79000de4599ca11b261a1d9",
+    "copy": "e9641866564c40a48f059990bb500c0f54339198",
+    "delete": "98673b30704c6a7fe8a321efa13d79f73fd52ac1"
   },
   "textStyles": {
     "caption": "60e81983fcd0c0a57fe31db26a8922017e03d2f5",
