@@ -73,7 +73,7 @@ Colour alone can’t show an error: not everyone sees the red, and it doesn’t 
 
 ### Width
 
-In a form laid out as a column, the field fills the column. The text under it never makes the field wider: long text wraps onto more lines.
+In a form laid out as a column, the field fills the column. The text under it never makes the field wider: long text wraps onto more lines. In a narrower space, such as a table cell, the field gets narrower, and a value that doesn’t fit scrolls inside it. Its width can also be set to fit the layout.
 
 ### Keyboard and focus
 

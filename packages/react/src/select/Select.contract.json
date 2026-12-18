@@ -2,7 +2,7 @@
   "$schema": "../../../contracts/contract.schema.json",
   "name": "Select",
   "status": "beta",
-  "description": "Picks one option from a list that opens under the field. Hovered, Pressed and Focused come from React Aria.",
+  "description": "Picks one option from a list that opens under the field. The field is as wide as its longest option, so choosing another never moves it. Hovered, Pressed and Focused come from React Aria.",
   "category": "inputs",
   "anatomy": [
     "container",
@@ -23,6 +23,12 @@
       "props": {
         "size": "{size}",
         "isRequired": "{isRequired}"
+      },
+      "toggle": "showLabel",
+      "content": {
+        "prop": "label",
+        "default": "none",
+        "description": "What to choose, above the field. Without one, give the select an aria-label."
       }
     },
     "description": {
@@ -32,6 +38,12 @@
       },
       "when": {
         "isInvalid": ["false"]
+      },
+      "toggle": "showDescription",
+      "content": {
+        "prop": "description",
+        "default": "none",
+        "description": "Helper text under the field; the error message replaces it while the field is invalid."
       }
     },
     "error-message": {
@@ -41,6 +53,11 @@
       },
       "when": {
         "isInvalid": ["true"]
+      },
+      "content": {
+        "prop": "errorMessage",
+        "default": "required with `isInvalid`",
+        "description": "What to choose, e.g. “Choose the country you live in.” Shown under the field with the error icon while it is invalid. Without it, `isRequired` and `validate` show their own messages."
       }
     },
     "menu": {
@@ -81,7 +98,7 @@
     "isInvalid": {
       "values": ["false", "true"],
       "default": "false",
-      "description": "Shows the error border and the error message instead of the helper text.",
+      "description": "Shows the error border, e.g. when nothing is chosen but a choice is needed. Always with the error message in place of the helper text and its icon, because colour alone can’t show an error.",
       "args": {
         "false": {
           "isInvalid": false
@@ -105,6 +122,18 @@
       }
     }
   },
+  "valueProps": [
+    {
+      "prop": "placeholder",
+      "default": "none",
+      "description": "Shown in the field while nothing is chosen: say what to choose. Never a replacement for the label."
+    },
+    {
+      "prop": "value",
+      "default": "none",
+      "description": "The chosen option’s `id`. Use `defaultValue` to only set how it starts."
+    }
+  ],
   "states": ["default", "hovered", "pressed", "focused", "disabled"],
   "stateTokenNames": {
     "hovered": "hover",
@@ -139,7 +168,10 @@
   ],
   "a11y": {
     "role": "button + listbox",
-    "requires": ["A visible label", "An error message that says what to choose"],
+    "requires": [
+      "A visible label, or aria-label when something next to the field already names it; a placeholder is not a label",
+      "An error message that says what to choose, whenever it is invalid; it always comes with the error icon (WCAG 1.4.1, Use of Color)"
+    ],
     "keyboard": ["Enter", "Space", "Arrow keys", "Escape"]
   },
   "rules": {
@@ -175,8 +207,19 @@
   "figma": {
     "componentSet": "Select",
     "stateProperty": "State",
-    "text": {
-      "value": "Value"
+    "textProps": {
+      "value": {
+        "part": "value",
+        "color": "color",
+        "text": "Value",
+        "shown": true
+      },
+      "placeholder": {
+        "part": "value",
+        "color": "placeholder-color",
+        "text": "Placeholder",
+        "shown": false
+      }
     }
   },
   "storybook": {

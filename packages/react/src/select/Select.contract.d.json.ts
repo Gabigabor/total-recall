@@ -3,7 +3,7 @@
 declare const contract: {
   readonly "name": "Select";
   readonly "status": "beta";
-  readonly "description": "Picks one option from a list that opens under the field. Hovered, Pressed and Focused come from React Aria.";
+  readonly "description": "Picks one option from a list that opens under the field. The field is as wide as its longest option, so choosing another never moves it. Hovered, Pressed and Focused come from React Aria.";
   readonly "category": "inputs";
   readonly "anatomy": readonly ["container", "label", "field", "value", "icon", "description", "error-message", "state-overlay", "focus-ring", "menu", "option"];
   readonly "components": {
@@ -12,6 +12,12 @@ declare const contract: {
       readonly "props": {
         readonly "size": "{size}";
         readonly "isRequired": "{isRequired}";
+      };
+      readonly "toggle": "showLabel";
+      readonly "content": {
+        readonly "prop": "label";
+        readonly "default": "none";
+        readonly "description": "What to choose, above the field. Without one, give the select an aria-label.";
       };
     };
     readonly "description": {
@@ -22,6 +28,12 @@ declare const contract: {
       readonly "when": {
         readonly "isInvalid": readonly ["false"];
       };
+      readonly "toggle": "showDescription";
+      readonly "content": {
+        readonly "prop": "description";
+        readonly "default": "none";
+        readonly "description": "Helper text under the field; the error message replaces it while the field is invalid.";
+      };
     };
     readonly "error-message": {
       readonly "component": "FormHelperText";
@@ -30,6 +42,11 @@ declare const contract: {
       };
       readonly "when": {
         readonly "isInvalid": readonly ["true"];
+      };
+      readonly "content": {
+        readonly "prop": "errorMessage";
+        readonly "default": "required with `isInvalid`";
+        readonly "description": "What to choose, e.g. “Choose the country you live in.” Shown under the field with the error icon while it is invalid. Without it, `isRequired` and `validate` show their own messages.";
       };
     };
     readonly "menu": {
@@ -70,7 +87,7 @@ declare const contract: {
     readonly "isInvalid": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "description": "Shows the error border and the error message instead of the helper text.";
+      readonly "description": "Shows the error border, e.g. when nothing is chosen but a choice is needed. Always with the error message in place of the helper text and its icon, because colour alone can’t show an error.";
       readonly "args": {
         readonly "false": {
           readonly "isInvalid": false;
@@ -94,6 +111,15 @@ declare const contract: {
       };
     };
   };
+  readonly "valueProps": readonly [{
+    readonly "prop": "placeholder";
+    readonly "default": "none";
+    readonly "description": "Shown in the field while nothing is chosen: say what to choose. Never a replacement for the label.";
+  }, {
+    readonly "prop": "value";
+    readonly "default": "none";
+    readonly "description": "The chosen option’s `id`. Use `defaultValue` to only set how it starts.";
+  }];
   readonly "states": readonly ["default", "hovered", "pressed", "focused", "disabled"];
   readonly "stateTokenNames": {
     readonly "hovered": "hover";
@@ -249,7 +275,7 @@ declare const contract: {
   }];
   readonly "a11y": {
     readonly "role": "button + listbox";
-    readonly "requires": readonly ["A visible label", "An error message that says what to choose"];
+    readonly "requires": readonly ["A visible label, or aria-label when something next to the field already names it; a placeholder is not a label", "An error message that says what to choose, whenever it is invalid; it always comes with the error icon (WCAG 1.4.1, Use of Color)"];
     readonly "keyboard": readonly ["Enter", "Space", "Arrow keys", "Escape"];
   };
   readonly "rules": {
@@ -285,8 +311,19 @@ declare const contract: {
   readonly "figma": {
     readonly "componentSet": "Select";
     readonly "stateProperty": "State";
-    readonly "text": {
-      readonly "value": "Value";
+    readonly "textProps": {
+      readonly "value": {
+        readonly "part": "value";
+        readonly "color": "color";
+        readonly "text": "Value";
+        readonly "shown": true;
+      };
+      readonly "placeholder": {
+        readonly "part": "value";
+        readonly "color": "placeholder-color";
+        readonly "text": "Placeholder";
+        readonly "shown": false;
+      };
     };
   };
   readonly "storybook": {
