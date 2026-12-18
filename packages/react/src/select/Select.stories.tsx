@@ -8,7 +8,8 @@ const { label, description, 'error-message': message } = contract.components;
 const valueProp = (prop: string) => contract.valueProps.find((v) => v.prop === prop)!;
 const placeholder = valueProp('placeholder');
 
-const countries = ['Austria', 'Croatia', 'Czechia', 'Germany', 'Hungary', 'Poland', 'Romania', 'Serbia', 'Slovakia', 'Slovenia'];
+const OPTIONS = 'Austria, Croatia, Czechia, Germany, Hungary, Poland, Romania, Serbia, Slovakia, Slovenia';
+const countries = OPTIONS.split(', ');
 const options = countries.map((c) => (
   <SelectOption key={c} id={c}>
     {c}

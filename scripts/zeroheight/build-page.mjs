@@ -191,6 +191,8 @@ usage.push(`<callout background="2">${p(`<strong>Status:</strong> ${statusLine}`
 const tall = Object.values(c.layout ?? {}).some((n) => n.slot);
 // A field people type in: its label and the text under it need some room too.
 const isField = c.anatomy.includes('field');
+// A field that is a button (a select: it has a pressed state) opens a list: no editing, and the focus ring is for the keyboard only.
+const isButtonField = isField && (c.states ?? []).includes('pressed');
 usage.push(h(2, 'Example'), storybook(exampleId, { height: tall ? 210 : isField ? 160 : 120, code: false, controls: false }));
 
 usage.push(h(2, 'What it does'), ul(bullets(sec('What it does').body).map(md)));
@@ -287,9 +289,13 @@ const slotItem = slotNode && c.components[slotNode.children[0]].component;
 const slotOptions = slotNode ? (storiesSrc.match(/const OPTIONS = '([^']*)'/)?.[1] ?? '').split(',').map((x) => x.trim()).filter(Boolean) : [];
 const groupLabel = (slotNode || isField) && storiesSrc.match(/\n    label:\s*'([^']*)'/)?.[1];
 if (groupLabel) attrs.unshift(`label="${groupLabel}"`);
-const slotCode = slotOptions.map((x) => `  <${slotItem} value="${kebab(x).replace(/ /g, '-')}">${x}</${slotItem}>\n`).join('');
+// A list that opens over the page (a select's options) is shown with the stories' first three options, as <NameOption id="…">.
+const listItem = !slotNode && c.components?.option?.overlay && new RegExp(`export function ${name}Option\\b`).test(fs.readFileSync(path.join(dir, `${name}.tsx`), 'utf8')) ? `${name}Option` : null;
+const listOptions = listItem ? (storiesSrc.match(/const OPTIONS = '([^']*)'/)?.[1] ?? '').split(',').map((x) => x.trim()).filter(Boolean).slice(0, 3) : [];
+const slotCode = slotOptions.map((x) => `  <${slotItem} value="${kebab(x).replace(/ /g, '-')}">${x}</${slotItem}>\n`).join('')
+  + listOptions.map((x) => `  <${listItem} id="${x}">${x}</${listItem}>\n`).join('');
 const open = `<${name}\n${attrs.map((a) => `  ${a}\n`).join('')}`;
-const snippet = `import { ${[name, slotItem].filter(Boolean).sort().join(', ')} } from '@total-recall/react';\n\n${slotCode ? `${open}>\n${slotCode}</${name}>` : label === undefined ? `${open}/>` : `${open}>\n  ${label}\n</${name}>`}`;
+const snippet = `import { ${[name, slotItem, listOptions.length ? listItem : null].filter(Boolean).sort().join(', ')} } from '@total-recall/react';\n\n${slotCode ? `${open}>\n${slotCode}</${name}>` : label === undefined ? `${open}/>` : `${open}>\n  ${label}\n</${name}>`}`;
 if (snippet.includes(']]>')) fail('the code snippet can\'t contain "]]>"');
 code.push(h(2, 'Usage'), p(`The options are at their default values${slot?.toggle ? `; <code>${esc(slot.prop)}</code> is optional` : ''}. Select the copy button to copy the code.`),
   `<livecode template="jsx"><code-file name="/main.jsx"><![CDATA[${snippet}]]></code-file></livecode>`);
@@ -322,7 +328,7 @@ for (const [prop, def] of Object.entries(c.props ?? {})) {
   addContent(prop);
 }
 for (const slot of Object.values(c.iconSlots ?? {})) propTable.push([`<code>${esc(slot.prop)}</code>`, 'Icon name from the Icons page', slot.toggle ? 'none' : 'required', md(slot.description ?? '')]);
-if (states.includes('disabled')) propTable.push(['<code>isDisabled</code>', '<code>true</code>, <code>false</code>', '<code>false</code>', isField ? 'Uses the shared disabled colours and can’t be edited.' : 'Uses the shared disabled colours and ignores presses.']);
+if (states.includes('disabled')) propTable.push(['<code>isDisabled</code>', '<code>true</code>, <code>false</code>', '<code>false</code>', isButtonField ? 'Uses the shared disabled colours and doesn’t open.' : isField ? 'Uses the shared disabled colours and can’t be edited.' : 'Uses the shared disabled colours and ignores presses.']);
 code.push(h(2, 'Props'), table(propTable));
 if (interactive.length) {
   const names = interactive.map(cap);
@@ -358,7 +364,7 @@ if (a11y.role) accItems.push(`Role: <code>${esc(a11y.role)}</code>. Built on Rea
 for (const r of a11y.requires ?? []) accItems.push(`Needs ${md(r.charAt(0).toLowerCase() + r.slice(1))}.`);
 if (a11y.keyboard?.length) accItems.push(`Keyboard: ${a11y.keyboard.map((k) => `<code>${esc(k)}</code>`).join(', ')}.`);
 for (const n of a11y.notes ?? []) accItems.push(md(n));
-if (groups.focus.length) accItems.push(isField ? 'The focus ring shows while the field has focus, after a click too.' : 'The focus ring appears only for keyboard focus.');
+if (groups.focus.length) accItems.push(isField && !isButtonField ? 'The focus ring shows while the field has focus, after a click too.' : 'The focus ring appears only for keyboard focus.');
 if (Object.keys(c.iconSlots ?? {}).length) accItems.push('Icons are decorative and hidden from assistive technology.');
 
 // ---- page -------------------------------------------------------------------------------------

@@ -4,6 +4,14 @@ What changed in Total Recall, newest first. Each release lists what’s new for 
 
 Every change in the code is in the [repository’s pull requests](https://github.com/Gabigabor/total-recall/pulls?q=is%3Apr+is%3Amerged).
 
+## 18 December 2026: Select
+
+A new component, for one choice from a list.
+
+- **[Select](https://total-recall.zeroheight.com/styleguide/s/121484/p/483615):** for one choice from about 5 to 15 options, such as a country: when to use it instead of a radio group or an autocomplete, and how to write its label, placeholder and options.
+- **A steady width:** the field is as wide as its longest option, so choosing another never moves it.
+- **Fields fit their space:** in a narrow space, a text field, a textarea and a select get narrower instead of spilling out, and their width can be set to fit the layout.
+
 ## 18 December 2026: Textarea
 
 A new component, for text over several lines.
