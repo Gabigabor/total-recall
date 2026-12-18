@@ -30,7 +30,8 @@
 //  12. "layout" names anatomy parts only; container is the root, every other part has at most
 //      one parent, there are no loops, a part that is another component has no entry of its own,
 //      a "slot" holds only other components, and direction / align / justify resolve to an allowed value for every combination;
-//      figma.text names anatomy parts; figma.textProps names value props and their part's tokens; figma.icons picks one of the part's icons for every
+//      figma.text names anatomy parts; figma.textProps names value props and their part's tokens (lines: a whole number);
+//      figma.native names token-less anatomy parts marked by an aria-hidden span; figma.icons picks one of the part's icons for every
 //      combination; a "components" count is a whole number of at least 1, and the prop its "content"
 //      names is in <Name>.tsx; every part it "hide"s has a "toggle" in the nested contract.
 //  13. one name everywhere: a prop's key is the code prop's name, and Figma and Storybook use it as it
@@ -407,6 +408,20 @@ for (const file of files.sort()) {
     if (!contract.tokens.some((b) => b.part === t.part && b.property === t.color)) err(`figma.textProps.${prop}: no token gives "${t.part}" a "${t.color}"`);
     if (!contract.tokens.some((b) => b.part === t.part && b.property === 'textStyle')) err(`figma.textProps.${prop}: "${t.part}" has no text style`);
     if (typeof t.text !== 'string' || !t.text || typeof t.shown !== 'boolean') err(`figma.textProps.${prop} needs "text" and "shown"`);
+    if (t.lines !== undefined && !(Number.isInteger(t.lines) && t.lines >= 1)) err(`figma.textProps.${prop}.lines: ${t.lines} is not a whole number of at least 1`);
+  }
+  // Parts the browser draws (a textarea's resize grip): no tokens of their own, a known shape, a valid when.
+  for (const [part, n] of Object.entries(contract.figma?.native ?? {})) {
+    if (!contract.anatomy.includes(part)) err(`figma.native.${part}: "${part}" is not an anatomy part`);
+    if (contract.tokens.some((b) => b.part === part)) err(`figma.native.${part}: the browser draws "${part}"; it can't have tokens`);
+    if (nestedParts.has(part) || contract.icons?.[part] || contract.iconSlots?.[part]) err(`figma.native.${part}: "${part}" is already a component or an icon`);
+    if (n.shape !== 'resize-grip') err(`figma.native.${part}.shape: "${n.shape}" is not resize-grip`);
+    for (const [k, vals] of Object.entries(n.when ?? {})) {
+      const allowed = k === 'state' ? contract.states : contract.props[k]?.values;
+      if (!allowed) { err(`figma.native.${part}.when: "${k}" is not a prop of ${name}`); continue; }
+      for (const v of vals) if (!allowed.includes(v)) err(`figma.native.${part}.when.${k}: "${v}" is not one of ${allowed.join(', ')}`);
+    }
+    if (tsxSource !== undefined && !new RegExp(`aria-hidden="true"[^>]*data-part="${part}"|data-part="${part}"[^>]*aria-hidden="true"`).test(tsxSource)) err(`figma.native.${part}: mark it in ${name}.tsx with an empty aria-hidden span`);
   }
   for (const part of Object.keys(contract.figma?.text ?? {})) if (!contract.anatomy.includes(part)) err(`figma.text.${part}: "${part}" is not an anatomy part`);
   for (const [part, ref] of Object.entries(contract.components ?? {})) {

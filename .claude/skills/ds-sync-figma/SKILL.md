@@ -78,6 +78,10 @@ nested set's `03` when it is up to date.
   part is an `Icon/<name>` instance (which icon from `figma.icons` when it depends on the props),
   filling its holder when it has no size of its own; a part's `inset` is its holder's padding, from
   the holder's outer edge (a switch thumb in its track); any other part with tokens is a frame.
+  A `figma.textProps` text with `lines` (a textarea) fills its vertical part, wraps and is at least that many
+  lines tall. A `figma.native` part (a textarea's resize grip) is a fixed grey vector in its holder's
+  bottom-right corner, drawn where its `when` allows: it binds no variable, because the browser draws it,
+  and the audit (`04`) skips it.
 - **A paint stores its variable's value** beside the binding (Figma doesn't always refresh it, and then
   draws the placeholder black): the last step of `03` writes it, and reports how many as `refreshed`.
 - **Properties**: `children` (the component's own text; its default follows the contract's sample text), per `figma.textProps` entry a text property and a `show…` boolean (a field's `value` and `placeholder`),

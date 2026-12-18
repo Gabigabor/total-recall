@@ -41,7 +41,8 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   Radio's `isSelected` (the group's `value`) and `isInvalid`. The description says where each one is set.
 - **Anatomy**: every layer the Figma component will have, including `state-overlay` and
   `focus-ring`. Each one is a real element marked `data-part="<name>"` in `<Name>.tsx`
-  **(checked)**; the root is `container`.
+  **(checked)**; the root is `container`. A part the browser draws (`figma.native`) is marked by an
+  empty `aria-hidden` span where it appears.
 - **Tokens**: only the category collection, text styles and the shared semantic tokens
   **(checked)**: the focus ring (`colors/focus-ring`, `sizes/focus-ring/width`,
   `sizes/focus-ring/offset`), the state overlays (`colors/state/{state}`,
@@ -93,13 +94,21 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   " *"}`, with the no-break space the code puts before it; `"container"` for a container that is itself text); `figma.icons` picks which of a part's `icons` Figma shows when it depends on the props
   (`{"mark": {"checked": {"checked": "check", "indeterminate": "remove", "unchecked": "check"}}}`)
   **(checked)**.
+  `figma.native` lists parts the browser draws itself, unstyled, that the anatomy still shows (a textarea's
+  resize grip): `{"resize-handle": {"shape": "resize-grip", "when": {"state": ["default", "hovered", "focused"]}}}`.
+  Such a part has no tokens **(checked)**; in code it is an empty `aria-hidden` marker span with `data-part` where the
+  browser draws it (so the Docs anatomy can point at it), and in Figma a fixed vector of that `shape` (only
+  `resize-grip`: two diagonal lines in the bottom-right corner of its holder), drawn where `when` allows. It only
+  shows that the feature exists: it binds no variable, so the Figma audit skips it.
 - **Value props**: a prop that takes the component's own value (a Radio's `value`, the option a Radio Group starts with:
   `defaultValue`) has no fixed list of values, so it isn't a variant. List it under `valueProps`:
   `prop`, `default` (what applies without it, in words) and `description`; `<Name>.tsx` declares it **(checked)**. The
   zeroheight props table lists it, and the story's control takes its description from it. It has a Figma property only when
   `figma.textProps` draws it: a field's `value` and `placeholder`, which share one part in code, are two text layers in Figma,
   each with a text property named after the prop and a `show…` boolean (`{"placeholder": {"part": "value", "color":
-  "placeholder-color", "text": "Placeholder", "shown": false}}`) **(checked)**.
+  "placeholder-color", "text": "Placeholder", "shown": false}}`) **(checked)**. A multi-line field adds `lines` (a textarea's
+  `rows` default): in a part laid out `vertical` / `stretch` the text layer fills the width, wraps, and is at least that many
+  lines of its text style tall **(checked: a whole number of at least 1)**.
 - **Icon slots**: an icon the user can swap (an instance swap in Figma) is listed under
   `iconSlots`, keyed by its part: `prop` (e.g. `leadingIcon`, also the instance-swap
   property in Figma), `toggle` for optional slots (the boolean, `showLeadingIcon`), `default` (an icon name) and `description`. The prop's type is `IconSlot`

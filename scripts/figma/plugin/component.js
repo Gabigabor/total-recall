@@ -113,6 +113,15 @@ const findOwn = (root, name) => {
   walk(root);
   return out;
 };
+// The resize grip a browser draws in a textarea's corner: two diagonal lines, a fixed grey that reads on light and dark.
+const GRIP = { size: 10, inset: 3, path: 'M 9 1 L 1 9 M 9 5 L 5 9', color: { r: 0.55, g: 0.55, b: 0.55 } };
+// A text style's line height in px (a field's minimum height for its lines).
+const lineHeightOf = (s) => {
+  const lh = s.lineHeight;
+  if (lh.unit === 'PIXELS') return lh.value;
+  if (lh.unit === 'PERCENT') return (lh.value / 100) * s.fontSize;
+  return 1.2 * s.fontSize;
+};
 const sampleText = (part) => (C.text && C.text[part]) ?? C.label;
 
 // Sizes, paddings, gaps, radius, fill and border of a frame (the variant itself or a part).
@@ -175,6 +184,7 @@ for (const row of rows) {
     }
     const kept = new Set();
     const absolutes = [];
+    const natives = [];
     // Get (or make) the layer for `part` inside `holder`, reusing the variant's own layer of that name.
     const take = (holder, part, type, make, index) => {
       // Figma names a slot's layer after its property (children), not after the part.
@@ -293,6 +303,9 @@ for (const row of rows) {
               if (b.textStyle) await t.setTextStyleIdAsync(textStyles[b.textStyle].id);
               if (!t.characters) t.characters = p.text;
               t.fills = b[p.color] ? [paint(b[p.color])] : [];
+              // A multi-line field (a textarea): the text fills the part, wraps, and is at least `lines` tall.
+              if (align === 'stretch' && direction === 'vertical') { t.layoutSizingHorizontal = 'FILL'; t.textAutoResize = 'HEIGHT'; }
+              t.minHeight = p.lines && b.textStyle ? p.lines * lineHeightOf(textStyles[b.textStyle]) : null;
             }
             for (const p of Object.keys(b)) if (p !== 'textStyle' && !own.some(([, o]) => o.color === p)) skipped.add(part + '.' + p);
             continue;
@@ -303,6 +316,22 @@ for (const row of rows) {
           t.fills = b.color ? [paint(b.color)] : [];
           if (align === 'stretch' && direction === 'vertical') { t.layoutSizingHorizontal = 'FILL'; t.textAutoResize = 'HEIGHT'; }
           for (const p of Object.keys(b)) if (p !== 'textStyle' && p !== 'color') skipped.add(part + '.' + p);
+          continue;
+        }
+        if (C.native[part]) {
+          // A part the browser draws (a textarea's resize grip): a fixed vector that only shows it exists.
+          // It binds no variable, as in code it takes no token; the audit skips it.
+          const n = C.native[part];
+          if (!matches(n.when, combo)) continue;
+          const v = take(holder, part, 'VECTOR', () => figma.createVector(), i++);
+          v.layoutPositioning = 'ABSOLUTE';
+          v.vectorPaths = [{ windingRule: 'NONE', data: GRIP.path }];
+          v.resize(GRIP.size, GRIP.size);
+          v.fills = [];
+          v.strokes = [{ type: 'SOLID', color: GRIP.color }];
+          v.strokeWeight = 1; v.strokeCap = 'ROUND';
+          v.setPluginData('native', n.shape);
+          natives.push({ v, holder });
           continue;
         }
         if (!Object.keys(b).length) continue;
@@ -330,6 +359,11 @@ for (const row of rows) {
       for (const k of RADII) r.setBoundVariable(k, null);
       if (out) r.cornerRadius = (radius ? num(radius) : 0) + out;
       else if (radius) for (const k of RADII) r.setBoundVariable(k, need(radius));
+    }
+    // The browser's resize grip sits in its holder's bottom-right corner, and stays there as it grows.
+    for (const { v, holder } of natives) {
+      v.x = holder.width - GRIP.size - GRIP.inset; v.y = holder.height - GRIP.size - GRIP.inset;
+      v.constraints = { horizontal: 'MAX', vertical: 'MAX' };
     }
     c.clearExplicitVariableModeForCollection(colors);
     if (locked(combo)) c.setExplicitVariableModeForCollection(colors, fixedMode.modeId);

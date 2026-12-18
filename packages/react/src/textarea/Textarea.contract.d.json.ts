@@ -3,15 +3,21 @@
 declare const contract: {
   readonly "name": "Textarea";
   readonly "status": "beta";
-  readonly "description": "Several lines of text input (a message, a note, an address) with its label, helper text and error message. It grows by dragging its corner. Hovered and Focused come from React Aria.";
+  readonly "description": "Several lines of text input (a message, a note, an address) with its label, helper text and error message. People can drag its bottom-right corner to make it taller. Hovered and Focused come from React Aria.";
   readonly "category": "inputs";
-  readonly "anatomy": readonly ["container", "label", "field", "value", "description", "error-message", "state-overlay", "focus-ring"];
+  readonly "anatomy": readonly ["container", "label", "field", "value", "resize-handle", "description", "error-message", "state-overlay", "focus-ring"];
   readonly "components": {
     readonly "label": {
       readonly "component": "FormLabel";
       readonly "props": {
         readonly "size": "{size}";
         readonly "isRequired": "{isRequired}";
+      };
+      readonly "toggle": "showLabel";
+      readonly "content": {
+        readonly "prop": "label";
+        readonly "default": "none";
+        readonly "description": "What to enter, above the field. Without one, give the field an aria-label.";
       };
     };
     readonly "description": {
@@ -22,6 +28,12 @@ declare const contract: {
       readonly "when": {
         readonly "isInvalid": readonly ["false"];
       };
+      readonly "toggle": "showDescription";
+      readonly "content": {
+        readonly "prop": "description";
+        readonly "default": "none";
+        readonly "description": "Helper text under the field: what to write, and any limit. The error message replaces it while the field is invalid.";
+      };
     };
     readonly "error-message": {
       readonly "component": "FormHelperText";
@@ -30,6 +42,11 @@ declare const contract: {
       };
       readonly "when": {
         readonly "isInvalid": readonly ["true"];
+      };
+      readonly "content": {
+        readonly "prop": "errorMessage";
+        readonly "default": "required with `isInvalid`";
+        readonly "description": "What is wrong and how to fix it, e.g. “Write at least one sentence, so we can help.” Shown under the field with the error icon while it is invalid. Without it, `isRequired` and `validate` show their own messages.";
       };
     };
   };
@@ -40,7 +57,9 @@ declare const contract: {
       readonly "children": readonly ["label", "field", "description", "error-message"];
     };
     readonly "field": {
-      readonly "children": readonly ["state-overlay", "value", "focus-ring"];
+      readonly "direction": "vertical";
+      readonly "align": "stretch";
+      readonly "children": readonly ["state-overlay", "value", "resize-handle", "focus-ring"];
     };
   };
   readonly "props": {
@@ -52,7 +71,7 @@ declare const contract: {
     readonly "isInvalid": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "description": "Shows the error border and the error message instead of the helper text.";
+      readonly "description": "Shows the error border, e.g. when the text is too short. Always with the error message in place of the helper text and its icon, because colour alone can’t show an error.";
       readonly "args": {
         readonly "false": {
           readonly "isInvalid": false;
@@ -76,6 +95,19 @@ declare const contract: {
       };
     };
   };
+  readonly "valueProps": readonly [{
+    readonly "prop": "placeholder";
+    readonly "default": "none";
+    readonly "description": "An example of what to write, shown while the field is empty. Never a replacement for the label.";
+  }, {
+    readonly "prop": "value";
+    readonly "default": "empty";
+    readonly "description": "The text in the field. Use `defaultValue` to only set how it starts.";
+  }, {
+    readonly "prop": "rows";
+    readonly "default": "3";
+    readonly "description": "How many lines the field shows before its text scrolls. People can drag the bottom-right corner to make it taller.";
+  }];
   readonly "states": readonly ["default", "hovered", "focused", "disabled"];
   readonly "stateTokenNames": {
     readonly "hovered": "hover";
@@ -208,7 +240,7 @@ declare const contract: {
   }];
   readonly "a11y": {
     readonly "role": "textbox (multi-line)";
-    readonly "requires": readonly ["A visible label (not just a placeholder)", "An error message that says how to fix the value"];
+    readonly "requires": readonly ["A visible label, or aria-label when something next to the field already names it; a placeholder is not a label", "An error message that says how to fix the value, whenever it is invalid; it always comes with the error icon (WCAG 1.4.1, Use of Color)"];
     readonly "keyboard": readonly ["Tab", "Enter adds a new line"];
   };
   readonly "rules": {
@@ -246,8 +278,29 @@ declare const contract: {
   readonly "figma": {
     readonly "componentSet": "Textarea";
     readonly "stateProperty": "State";
-    readonly "text": {
-      readonly "value": "Value";
+    readonly "textProps": {
+      readonly "value": {
+        readonly "part": "value";
+        readonly "color": "color";
+        readonly "text": "Value";
+        readonly "shown": true;
+        readonly "lines": 3;
+      };
+      readonly "placeholder": {
+        readonly "part": "value";
+        readonly "color": "placeholder-color";
+        readonly "text": "Placeholder";
+        readonly "shown": false;
+        readonly "lines": 3;
+      };
+    };
+    readonly "native": {
+      readonly "resize-handle": {
+        readonly "shape": "resize-grip";
+        readonly "when": {
+          readonly "state": readonly ["default", "hovered", "focused"];
+        };
+      };
     };
   };
   readonly "storybook": {

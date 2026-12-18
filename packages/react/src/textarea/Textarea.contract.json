@@ -2,13 +2,14 @@
   "$schema": "../../../contracts/contract.schema.json",
   "name": "Textarea",
   "status": "beta",
-  "description": "Several lines of text input (a message, a note, an address) with its label, helper text and error message. It grows by dragging its corner. Hovered and Focused come from React Aria.",
+  "description": "Several lines of text input (a message, a note, an address) with its label, helper text and error message. People can drag its bottom-right corner to make it taller. Hovered and Focused come from React Aria.",
   "category": "inputs",
   "anatomy": [
     "container",
     "label",
     "field",
     "value",
+    "resize-handle",
     "description",
     "error-message",
     "state-overlay",
@@ -20,6 +21,12 @@
       "props": {
         "size": "{size}",
         "isRequired": "{isRequired}"
+      },
+      "toggle": "showLabel",
+      "content": {
+        "prop": "label",
+        "default": "none",
+        "description": "What to enter, above the field. Without one, give the field an aria-label."
       }
     },
     "description": {
@@ -29,6 +36,12 @@
       },
       "when": {
         "isInvalid": ["false"]
+      },
+      "toggle": "showDescription",
+      "content": {
+        "prop": "description",
+        "default": "none",
+        "description": "Helper text under the field: what to write, and any limit. The error message replaces it while the field is invalid."
       }
     },
     "error-message": {
@@ -38,6 +51,11 @@
       },
       "when": {
         "isInvalid": ["true"]
+      },
+      "content": {
+        "prop": "errorMessage",
+        "default": "required with `isInvalid`",
+        "description": "What is wrong and how to fix it, e.g. “Write at least one sentence, so we can help.” Shown under the field with the error icon while it is invalid. Without it, `isRequired` and `validate` show their own messages."
       }
     }
   },
@@ -48,7 +66,9 @@
       "children": ["label", "field", "description", "error-message"]
     },
     "field": {
-      "children": ["state-overlay", "value", "focus-ring"]
+      "direction": "vertical",
+      "align": "stretch",
+      "children": ["state-overlay", "value", "resize-handle", "focus-ring"]
     }
   },
   "props": {
@@ -60,7 +80,7 @@
     "isInvalid": {
       "values": ["false", "true"],
       "default": "false",
-      "description": "Shows the error border and the error message instead of the helper text.",
+      "description": "Shows the error border, e.g. when the text is too short. Always with the error message in place of the helper text and its icon, because colour alone can’t show an error.",
       "args": {
         "false": {
           "isInvalid": false
@@ -84,6 +104,23 @@
       }
     }
   },
+  "valueProps": [
+    {
+      "prop": "placeholder",
+      "default": "none",
+      "description": "An example of what to write, shown while the field is empty. Never a replacement for the label."
+    },
+    {
+      "prop": "value",
+      "default": "empty",
+      "description": "The text in the field. Use `defaultValue` to only set how it starts."
+    },
+    {
+      "prop": "rows",
+      "default": "3",
+      "description": "How many lines the field shows before its text scrolls. People can drag the bottom-right corner to make it taller."
+    }
+  ],
   "states": ["default", "hovered", "focused", "disabled"],
   "stateTokenNames": {
     "hovered": "hover",
@@ -113,7 +150,10 @@
   ],
   "a11y": {
     "role": "textbox (multi-line)",
-    "requires": ["A visible label (not just a placeholder)", "An error message that says how to fix the value"],
+    "requires": [
+      "A visible label, or aria-label when something next to the field already names it; a placeholder is not a label",
+      "An error message that says how to fix the value, whenever it is invalid; it always comes with the error icon (WCAG 1.4.1, Use of Color)"
+    ],
     "keyboard": ["Tab", "Enter adds a new line"]
   },
   "rules": {
@@ -149,8 +189,29 @@
   "figma": {
     "componentSet": "Textarea",
     "stateProperty": "State",
-    "text": {
-      "value": "Value"
+    "textProps": {
+      "value": {
+        "part": "value",
+        "color": "color",
+        "text": "Value",
+        "shown": true,
+        "lines": 3
+      },
+      "placeholder": {
+        "part": "value",
+        "color": "placeholder-color",
+        "text": "Placeholder",
+        "shown": false,
+        "lines": 3
+      }
+    },
+    "native": {
+      "resize-handle": {
+        "shape": "resize-grip",
+        "when": {
+          "state": ["default", "hovered", "focused"]
+        }
+      }
     }
   },
   "storybook": {

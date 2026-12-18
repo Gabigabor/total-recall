@@ -229,6 +229,7 @@ build.forEach((c, i) => {
     layout: c.layout ?? {},
     text: c.figma?.text ?? {},
     textProps: c.figma?.textProps ?? {},
+    native: c.figma?.native ?? {},
     iconFor: c.figma?.icons ?? {},
     overlays: Object.entries(c.components ?? {}).filter(([, r]) => refOf(r).overlay).map(([part]) => part),
     nested: Object.fromEntries(nestedRefs(c).map(([part, r]) => [part, { ...nestedInfo(contracts.get(r.component)), set: r.props ?? {}, corners: r.corners ?? null, count: r.count ?? 1, when: r.when ?? null, toggle: r.toggle ?? null, hide: (r.hide ?? []).map((p) => contracts.get(r.component).components[p].toggle) }])),
