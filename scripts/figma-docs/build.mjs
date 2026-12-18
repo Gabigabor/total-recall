@@ -131,9 +131,11 @@ const anatomyItem = item({
   // And one with its own error message is shown invalid, so the message is there too.
   ...(messagePart && !slotPart && !isField && props.isInvalid ? { isInvalid: 'true' } : {}),
 }, sample, Object.fromEntries(optional.map(([part]) => [part, true])), messagePart && 'Error message');
-// A field is shown filled in, with its helper text.
-if (isField) anatomyItem.field.value = anatomyItem.field.placeholder;
-const layers = ['container', 'control', 'field', 'value', 'box', 'circle', 'track', 'mark', 'thumb', 'label', 'items', 'item', 'description', 'error-message', ...slots.map(([part]) => part), ...Object.keys(c.figma?.native ?? {})];
+// A field is shown filled in: with the value the Storybook anatomy shows (contractDocs.anatomy.defaultValue,
+// a select's chosen option), else its placeholder text as the value.
+const anatomyValue = storiesSrc.match(/contractDocs:[^\n]*anatomy:\s*\{[^}\n]*defaultValue:\s*'([^']*)'/)?.[1];
+if (isField) anatomyItem.field.value = anatomyValue ?? anatomyItem.field.placeholder;
+const layers = ['container', 'control', 'field', 'value', 'box', 'circle', 'track', 'mark', 'thumb', 'label', 'items', 'item', 'description', 'error-message', ...slots.map(([part]) => part), ...Object.keys(c.icons ?? {}), ...Object.keys(c.figma?.native ?? {})];
 const parts = (c.anatomy ?? []).filter((p) => layers.includes(p)).map((p) => ({
   layer: c.layout?.[p]?.slot ?? p, // Figma names a slot's layer after its property
   label: `${human(p)}${optional.some(([s]) => s === p) ? ' (optional)' : ''}`,
@@ -206,6 +208,10 @@ const styles = Object.fromEntries(styleList);
 const vars = Object.fromEntries(varList);
 for (const s of Object.values(styles)) await figma.loadFontAsync(s.fontName);
 await figma.loadFontAsync({ family: 'Inter', style: 'Regular' });
+// The instances' own texts (a field's value, its label) must have their fonts loaded before they are placed.
+const setFonts = new Map();
+for (const t of set.findAllWithCriteria({ types: ['TEXT'] })) if (t.fontName !== figma.mixed) setFonts.set(t.fontName.family + '/' + t.fontName.style, t.fontName);
+for (const f of setFonts.values()) await figma.loadFontAsync(f);
 
 const defs = set.componentPropertyDefinitions;
 const propKey = (prefix) => Object.keys(defs).find((k) => k.split('#')[0] === prefix);
@@ -397,6 +403,15 @@ for (const spec of SPEC.frames) {
       return (p.length === 1 && p[0] > 0 && main.layoutMode === 'VERTICAL')
         || holders.some((h) => h !== layer && paths[h].length > p.length && p.every((v, i) => paths[h][i] === v));
     };
+    // A part after the first in a row inside the component (a select's arrow after its value) is marked from above,
+    // with a leader down to it: beside the row, its marker would cover the first part's.
+    const fromAbove = (layer) => {
+      const t = targetOf(layer);
+      const row = t && t.parent;
+      if (!row || row === inst || row.layoutMode !== 'HORIZONTAL' || spec.parts.some((x) => x.layer === layer && x.native)) return false;
+      const shownSiblings = row.children.filter((n) => n.visible && n.layoutPositioning !== 'ABSOLUTE');
+      return shownSiblings.indexOf(t) > 0;
+    };
     const nestedParts = spec.parts.some((p) => holds(p.layer));
     const shown = spec.parts.filter((p) => { const t = targetOf(p.layer); return t && t.visible; });
     shown.forEach((p, i) => {
@@ -424,7 +439,10 @@ for (const spec of SPEC.frames) {
       stage.appendChild(marker);
       marker.x = Math.round(cx - 10);
       line.x = Math.round(cx);
-      if (right(p.layer)) {
+      if (fromAbove(p.layer)) {
+        marker.y = inst.y - 40; line.y = inst.y - 20;
+        line.resize(1, Math.max(1, Math.round(box.y - ib.y) + 18));
+      } else if (right(p.layer)) {
         const cy = inst.y + (box.y - ib.y) + box.height / 2;
         const from = inst.x + (box.x - ib.x) + box.width + 6;
         marker.x = Math.round(inst.x + inst.width + 24); marker.y = Math.round(cy - 10);

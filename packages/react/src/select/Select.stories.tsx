@@ -8,7 +8,8 @@ const { label, description, 'error-message': message } = contract.components;
 const valueProp = (prop: string) => contract.valueProps.find((v) => v.prop === prop)!;
 const placeholder = valueProp('placeholder');
 
-const countries = ['Austria', 'Croatia', 'Czechia', 'Germany', 'Hungary', 'Poland', 'Romania', 'Serbia', 'Slovakia', 'Slovenia'];
+const OPTIONS = 'Austria, Croatia, Czechia, Germany, Hungary, Poland, Romania, Serbia, Slovakia, Slovenia';
+const countries = OPTIONS.split(', ');
 const options = countries.map((c) => (
   <SelectOption key={c} id={c}>
     {c}
@@ -139,7 +140,7 @@ export const Width: Story = {
   tags: ['!autodocs'],
   parameters: { tokenInspector: { disable: true } },
   render: (args) => (
-    <div style={{ display: 'grid', gap: 24 }}>
+    <div style={{ display: 'grid', gap: 24, justifyItems: 'start' }}>
       <Select {...args} defaultValue="Austria">
         {options}
       </Select>
