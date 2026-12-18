@@ -5,18 +5,28 @@ description: Use when an existing component is brought to the Text Field standar
 
 # One component, start to finish
 
-The cycle every input went through (Text Field #93–#94, Textarea #95–#96, Select #97–#98). Its steps
+The cycle every input went through (Text Field #93–#94, Textarea #95–#96, Select #97–#98), and Menu with
+Menu Item (#103–#106). Its steps
 call the other skills: `ds-sync-figma` for the Figma component, `ds-sync-zeroheight` for the Docs images
 and the pages. Follow `CLAUDE.md` and `docs/component-docs.md` throughout.
 
 **One component per conversation.** Every step re-reads the whole conversation, and the Figma scripts
 and zeroheight pages stay in it. Start a new conversation for the next component, with this skill.
 
-**At the start, ask once** (the user decides; not decided yet): should the large `use_figma` and
-zeroheight calls (the component script, the Docs frames, a new page) run in a subagent, so that their
-text stays out of this conversation? If yes, give the subagent the file to send, the skills to load
-(`figma:figma-use`, `figma:figma-generate-library`) and what to report (ids, counts, audit, errors),
-and tell it to stop and report on any error.
+## 0. Ask about subagents first
+
+**Before anything else** (before reading the component, before the contract questions), ask the user
+with `AskUserQuestion` whether you may use subagents in this cycle, for the large `use_figma` and
+zeroheight calls (the component script, the Docs frames, a new page), so that their text stays out of
+this conversation. Offer two options: "Igen, subagentben (Javasolt)" and "Nem, itt fussanak". Ask once
+per conversation; the answer holds for the whole cycle, and a "no" is never overridden. Never start a
+subagent before the answer.
+
+If yes, give each subagent the file to send, the skills to load (`figma:figma-use`,
+`figma:figma-generate-library`, or `figma:figma-use` alone for the Docs frames) and what to report
+(ids, counts, audit, errors, what the screenshot shows), and tell it to stop and report on any error,
+never fixing anything by hand in Figma. Relay what it reports; it isn't the user's approval for anything.
+If no, run those calls yourself, one at a time.
 
 ## 1. Agree the contract
 
