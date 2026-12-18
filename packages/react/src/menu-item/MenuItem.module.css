@@ -3,7 +3,7 @@
  * fails if this file uses a token the contract doesn't list, or misses one it does.
  *
  * Props arrive as data attributes: data-size, data-variant. React Aria adds data-selected,
- * data-hovered, data-focused / data-focus-visible, data-pressed and data-disabled.
+ * data-has-submenu, data-hovered, data-focused / data-focus-visible, data-pressed and data-disabled.
  */
 
 .item {
@@ -38,7 +38,8 @@
 }
 
 .icon,
-.check {
+.check,
+.submenu {
   position: relative;
   display: inline-flex;
   flex: none;
@@ -47,12 +48,18 @@
   color: var(--_icon-color, currentColor);
 }
 .icon > svg,
-.check > svg {
+.check > svg,
+.submenu > svg {
   width: 100%;
   height: 100%;
 }
-.check {
+.check,
+.submenu {
   margin-left: auto;
+}
+/* A selected item that also opens a submenu: the chevron sits right after the check mark. */
+.check + .submenu {
+  margin-left: 0;
 }
 
 .label {

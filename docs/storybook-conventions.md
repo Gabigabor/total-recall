@@ -38,7 +38,8 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   A contract key that stands for several props at once lists them in `args`, and Figma and Storybook show those:
   a checkbox's `checked` is `isSelected` and `isIndeterminate`.
   An item that always sits in a group keeps the names React Aria gives its state, though the group sets them: a
-  Radio's `isSelected` (the group's `value`) and `isInvalid`. The description says where each one is set.
+  Radio's `isSelected` (the group's `value`) and `isInvalid`, a Menu Item's `isSelected` (the Menu's `selectedKeys`)
+  and `hasSubmenu` (a `SubmenuTrigger` around it). The description says where each one is set.
 - **Anatomy**: every layer the Figma component will have, including `state-overlay` and
   `focus-ring`. Each one is a real element marked `data-part="<name>"` in `<Name>.tsx`
   **(checked)**; the root is `container`. A part the browser draws (`figma.native`) is marked by an

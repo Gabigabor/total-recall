@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ComponentProps, ComponentType } from 'react';
-import { Menu, MenuPopover, MenuSection, MenuSeparator, MenuTrigger } from './Menu.tsx';
+import { Menu, MenuPopover, MenuSection, MenuSeparator, MenuTrigger, SubmenuTrigger } from './Menu.tsx';
 import contract from './Menu.contract.json';
 import { MenuItem } from '../menu-item/MenuItem.tsx';
 import { Button } from '../button/Button.tsx';
@@ -102,6 +102,38 @@ export const Selection: Story = {
         </MenuSection>
       </Menu>
     </div>
+  ),
+};
+
+/** An item that opens a submenu shows a chevron; Arrow Right opens the submenu, Arrow Left closes it. */
+export const Submenu: Story = {
+  parameters: { tokenInspector: { disable: true } },
+  render: (args) => (
+    <div style={{ width: 240, minHeight: 200 }}>
+      <Menu {...args}>
+        <MenuItem id="edit" icon="edit">Edit</MenuItem>
+        <SubmenuTrigger>
+          <MenuItem id="share" icon="external-link">Share</MenuItem>
+          <MenuPopover placement="end top">
+            <Menu size={args.size} aria-label="Share">
+              <MenuItem id="link">Copy link</MenuItem>
+              <MenuItem id="email">Email</MenuItem>
+            </Menu>
+          </MenuPopover>
+        </SubmenuTrigger>
+      </Menu>
+    </div>
+  ),
+};
+
+/** Long item text is cut with an ellipsis: the menu is never wider than its size’s panel width. */
+export const LongItems: Story = {
+  name: 'Long items',
+  render: (args) => (
+    <Menu {...args}>
+      <MenuItem id="short">Edit</MenuItem>
+      <MenuItem id="long">Copy a link to this document that anyone in the organisation can open</MenuItem>
+    </Menu>
   ),
 };
 

@@ -17,7 +17,7 @@
     "size": {
       "values": ["small", "medium", "large"],
       "default": "medium",
-      "description": "Size of the items inside: small 1.5rem (24px), medium 2rem (32px), large 2.75rem (44px) high."
+      "description": "Size of the items inside: small 1.5rem (24px), medium 2rem (32px), large 2.75rem (44px) high. It also sets the widest the menu gets: 20rem (320px), 24rem (384px) or 30rem (480px)."
     }
   },
   "states": ["default"],
@@ -27,6 +27,7 @@
     {"part": "container", "property": "border-width", "token": "size/border-width"},
     {"part": "container", "property": "corner-radius", "token": "size/overlay/border-radius"},
     {"part": "container", "property": "padding", "token": "size/overlay/padding"},
+    {"part": "container", "property": "max-width", "token": "size/{size}/panel-width"},
     {"part": "section-header", "property": "height", "token": "size/{size}/row-height"},
     {"part": "section-header", "property": "padding-x", "token": "size/{size}/inset"},
     {"part": "section-header", "property": "color", "token": "color/content/subtle"},
@@ -46,6 +47,7 @@
       "Home / End",
       "Enter / Space",
       "Escape",
+      "Arrow Right / Arrow Left open and close a submenu",
       "Typing a letter jumps to the first item that starts with it"
     ]
   },

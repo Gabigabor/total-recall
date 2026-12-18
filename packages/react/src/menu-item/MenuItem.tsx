@@ -52,7 +52,15 @@ function useLook({ size, variant = contract.props.variant.default, className, ch
   };
 }
 
-function Content({ size, icon, isSelected, children }: { size: MenuItemSize; icon?: IconSlot; isSelected: boolean; children?: ReactNode }) {
+interface ContentProps {
+  size: MenuItemSize;
+  icon?: IconSlot;
+  isSelected: boolean;
+  hasSubmenu: boolean;
+  children?: ReactNode;
+}
+
+function Content({ size, icon, isSelected, hasSubmenu, children }: ContentProps) {
   return (
     <>
       <span className={styles.overlay} data-part="state-overlay" aria-hidden="true" />
@@ -69,17 +77,25 @@ function Content({ size, icon, isSelected, children }: { size: MenuItemSize; ico
           <Icon name="check" />
         </span>
       )}
+      {hasSubmenu && (
+        <span className={styles.submenu} data-part="submenu-icon" aria-hidden="true">
+          <Icon name="chevron-right" />
+        </span>
+      )}
     </>
   );
 }
 
-/** An action in a Menu (Edit, Copy, Delete…). With the Menu’s selectionMode it can be selected. */
+/**
+ * An action in a Menu (Edit, Copy, Delete…). With the Menu’s selectionMode it can be selected; inside a
+ * SubmenuTrigger it opens a submenu and shows a chevron.
+ */
 export function MenuItem({ size, variant, icon, children, className, ...rest }: MenuItemProps) {
   const look = useLook({ size, variant, className, children });
   return (
     <AriaMenuItem data-part="container" {...look.root} {...rest}>
-      {({ isSelected }) => (
-        <Content size={look.size} icon={icon} isSelected={isSelected}>
+      {({ isSelected, hasSubmenu }) => (
+        <Content size={look.size} icon={icon} isSelected={isSelected} hasSubmenu={hasSubmenu}>
           {children}
         </Content>
       )}
@@ -93,7 +109,7 @@ export function MenuOption({ size, variant, icon, children, className, ...rest }
   return (
     <ListBoxItem data-part="container" {...look.root} {...rest}>
       {({ isSelected }) => (
-        <Content size={look.size} icon={icon} isSelected={isSelected}>
+        <Content size={look.size} icon={icon} isSelected={isSelected} hasSubmenu={false}>
           {children}
         </Content>
       )}

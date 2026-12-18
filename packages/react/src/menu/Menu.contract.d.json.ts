@@ -18,7 +18,7 @@ declare const contract: {
     readonly "size": {
       readonly "values": readonly ["small", "medium", "large"];
       readonly "default": "medium";
-      readonly "description": "Size of the items inside: small 1.5rem (24px), medium 2rem (32px), large 2.75rem (44px) high.";
+      readonly "description": "Size of the items inside: small 1.5rem (24px), medium 2rem (32px), large 2.75rem (44px) high. It also sets the widest the menu gets: 20rem (320px), 24rem (384px) or 30rem (480px).";
     };
   };
   readonly "states": readonly ["default"];
@@ -42,6 +42,10 @@ declare const contract: {
     readonly "part": "container";
     readonly "property": "padding";
     readonly "token": "size/overlay/padding";
+  }, {
+    readonly "part": "container";
+    readonly "property": "max-width";
+    readonly "token": "size/{size}/panel-width";
   }, {
     readonly "part": "section-header";
     readonly "property": "height";
@@ -74,7 +78,7 @@ declare const contract: {
   readonly "a11y": {
     readonly "role": "menu (actions) or listbox (options)";
     readonly "requires": readonly ["A trigger with a visible label or aria-label; the menu takes its name from it", "Every item has text, even when it shows an icon"];
-    readonly "keyboard": readonly ["Arrow Up / Arrow Down", "Home / End", "Enter / Space", "Escape", "Typing a letter jumps to the first item that starts with it"];
+    readonly "keyboard": readonly ["Arrow Up / Arrow Down", "Home / End", "Enter / Space", "Escape", "Arrow Right / Arrow Left open and close a submenu", "Typing a letter jumps to the first item that starts with it"];
   };
   readonly "rules": {
     readonly "do": readonly [{

@@ -2,11 +2,12 @@
   "$schema": "../../../contracts/contract.schema.json",
   "name": "MenuItem",
   "status": "beta",
-  "description": "One row in a Menu: an action to run (MenuItem) or an option to choose (MenuOption). It can show an icon before the text and a check mark when selected; destructive items are red. Hovered, Focused and Pressed come from React Aria.",
+  "description": "One row in a Menu: an action to run (MenuItem) or an option to choose (MenuOption). It can show an icon before the text, a check mark when selected and a chevron when it opens a submenu; destructive items are red. Hovered, Focused and Pressed come from React Aria.",
   "category": "inputs",
-  "anatomy": ["container", "state-overlay", "icon", "label", "check"],
+  "anatomy": ["container", "state-overlay", "icon", "label", "check", "submenu-icon"],
   "icons": {
-    "check": ["check"]
+    "check": ["check"],
+    "submenu-icon": ["chevron-right"]
   },
   "iconSlots": {
     "icon": {
@@ -39,6 +40,19 @@
           "isSelected": true
         }
       }
+    },
+    "hasSubmenu": {
+      "values": ["false", "true"],
+      "default": "false",
+      "description": "The item opens a submenu: a chevron after the text. Set by the SubmenuTrigger around the item.",
+      "args": {
+        "false": {
+          "hasSubmenu": false
+        },
+        "true": {
+          "hasSubmenu": true
+        }
+      }
     }
   },
   "states": ["default", "hovered", "focused", "pressed", "disabled"],
@@ -67,12 +81,16 @@
     {"part": "check", "property": "size", "token": "size/{size}/icon-size", "when": {"isSelected": ["true"]}},
     {"part": "check", "property": "color", "token": "color/content/default", "when": {"isSelected": ["true"], "variant": ["neutral"], "state": ["default", "hovered", "focused", "pressed"]}},
     {"part": "check", "property": "color", "token": "color/destructive/text/label", "when": {"isSelected": ["true"], "variant": ["destructive"], "state": ["default", "hovered", "focused", "pressed"]}},
-    {"part": "check", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"isSelected": ["true"], "state": ["disabled"]}}
+    {"part": "check", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"isSelected": ["true"], "state": ["disabled"]}},
+    {"part": "submenu-icon", "property": "size", "token": "size/{size}/icon-size", "when": {"hasSubmenu": ["true"]}},
+    {"part": "submenu-icon", "property": "color", "token": "color/content/default", "when": {"hasSubmenu": ["true"], "variant": ["neutral"], "state": ["default", "hovered", "focused", "pressed"]}},
+    {"part": "submenu-icon", "property": "color", "token": "color/destructive/text/label", "when": {"hasSubmenu": ["true"], "variant": ["destructive"], "state": ["default", "hovered", "focused", "pressed"]}},
+    {"part": "submenu-icon", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"hasSubmenu": ["true"], "state": ["disabled"]}}
   ],
   "a11y": {
     "role": "menuitem (actions), menuitemradio / menuitemcheckbox (selection) or option (MenuOption)",
     "requires": ["Text in every item, even with an icon (or textValue for custom content)"],
-    "keyboard": ["Enter / Space", "Arrow keys move between items"]
+    "keyboard": ["Enter / Space", "Arrow keys move between items", "Arrow Right opens a submenu, Arrow Left closes it"]
   },
   "rules": {
     "do": [
