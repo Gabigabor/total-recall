@@ -73,7 +73,8 @@ const sample = storiesSrc.match(/children:\s*'([^']*)'/)?.[1] || storyArg('label
 // A component that holds others in a slot (a Checkbox Group): its texts and options come from the stories'
 // args, or from a rule's example (label, description, errorMessage, options and checked, comma-separated,
 // or defaultValue: the one option a radio group starts with).
-const slotPart = Object.entries(c.layout ?? {}).find(([, n]) => n.slot)?.[0] ?? null;
+// A slot on container (a Menu) keeps the library's sample content (a heading, items, a separator): it isn't a group of options.
+const slotPart = Object.entries(c.layout ?? {}).find(([p, n]) => n.slot && p !== 'container')?.[0] ?? null;
 const contentParts = Object.entries(c.components ?? {}).filter(([, r]) => r.content).map(([part, r]) => [part, r.content.prop]);
 const names = (list) => (list ?? '').split(',').map((n) => n.trim()).filter(Boolean);
 const storyOptions = storiesSrc.match(/const OPTIONS = '([^']*)'/)?.[1];
@@ -101,6 +102,9 @@ const fieldContent = (ex = {}, invalid = false) => (isField ? {
 } : {});
 const isBoolean = (def) => def.values.every((v) => v === 'true' || v === 'false');
 for (const [, slot] of slots) if (!lib.icons[slot.default]) fail(`library.json has no key for icon "${slot.default}"`);
+// The icons the rules' examples name (a menu item's copy and delete icons).
+const exampleIcons = [...new Set(['do', 'dont'].flatMap((t) => (c.rules?.[t] ?? []).flatMap((r) => r.example ?? [])).flatMap((ex) => slots.map(([, s]) => ex[s.prop]).filter((v) => typeof v === 'string')))];
+for (const n of exampleIcons) if (!lib.icons[n]) fail(`library.json has no key for icon "${n}"`);
 
 // The showcase defaults: every prop at its default, medium size when there is one.
 const base = Object.assign({}, ...Object.entries(props).map(([k, d]) => valuesOf(k, k === 'size' && d.values.includes('medium') ? 'medium' : d.default)));
@@ -126,11 +130,15 @@ const RULE = 424;
 const frames = [];
 
 // Anatomy: large, every icon slot on, numbered parts.
+const anatomyArgs = storiesSrc.match(/contractDocs:[^\n]*anatomy:\s*\{([^}\n]*)\}/)?.[1] ?? '';
+const anatomyFlags = Object.fromEntries([...anatomyArgs.matchAll(/(\w+):\s*true/g)].map((m) => m[1]).filter((k) => props[k] && isBoolean(props[k])).map((k) => [k, 'true']));
 const anatomyItem = item({
   ...(props.size?.values.includes('large') ? { size: 'large' } : {}),
   // A checkable component is shown checked, so its mark is there to point at.
   ...(props.checked?.values.includes('checked') ? valuesOf('checked', 'checked') : {}),
   ...(props.isSelected && c.anatomy.some((p) => ['circle', 'track'].includes(p)) ? { isSelected: 'true' } : {}),
+  // The parts the Storybook anatomy switches on (a menu item's check mark and submenu arrow): its boolean props set to true.
+  ...anatomyFlags,
   // And one with its own error message is shown invalid, so the message is there too.
   ...(messagePart && !slotPart && !isField && props.isInvalid ? { isInvalid: 'true' } : {}),
 }, sample, Object.fromEntries(optional.map(([part]) => [part, true])), messagePart && 'Error message');
@@ -138,9 +146,9 @@ const anatomyItem = item({
 // a select's chosen option), else its placeholder text as the value.
 const anatomyValue = storiesSrc.match(/contractDocs:[^\n]*anatomy:\s*\{[^}\n]*defaultValue:\s*'([^']*)'/)?.[1];
 if (isField) anatomyItem.field.value = anatomyValue ?? anatomyItem.field.placeholder;
-const layers = ['container', 'control', 'field', 'value', 'box', 'circle', 'track', 'mark', 'thumb', 'label', 'items', 'item', 'description', 'error-message', ...slots.map(([part]) => part), ...Object.keys(c.icons ?? {}), ...Object.keys(c.figma?.native ?? {})];
+const layers = ['container', 'control', 'field', 'value', 'box', 'circle', 'track', 'mark', 'thumb', 'label', 'items', 'item', 'section-header', 'separator', 'description', 'error-message', ...slots.map(([part]) => part), ...Object.keys(c.icons ?? {}), ...Object.keys(c.figma?.native ?? {})];
 const parts = (c.anatomy ?? []).filter((p) => layers.includes(p)).map((p) => ({
-  layer: c.layout?.[p]?.slot ?? p, // Figma names a slot's layer after its property
+  layer: (p !== 'container' && c.layout?.[p]?.slot) || p, // Figma names a slot's layer after its property; container is the variant itself
   label: `${human(p)}${optional.some(([s]) => s === p) ? ' (optional)' : ''}`,
   // A part the browser draws (a textarea's resize grip) sits in a corner: its marker goes beside it, on the right.
   ...(c.figma?.native?.[p] ? { native: true } : {}),
@@ -169,7 +177,9 @@ if (states.length > 1) {
 const toVariant = (ex) => {
   const over = {};
   for (const [k, v] of Object.entries(ex)) if (k in base) over[k] = String(v);
-  return { ...item(over, ex.children ?? sample, {}, ex.errorMessage), ...groupContent(ex), ...fieldContent(ex, over.isInvalid === 'true') };
+  // An example's icon: its slot's toggle on, and the icon it names (a menu item's copy icon).
+  const icons = Object.fromEntries(slots.filter(([, s]) => (s.toggle ? ex[s.toggle] : ex[s.prop])).map(([part, s]) => [part, ex[s.prop] ?? true]));
+  return { ...item(over, ex.children ?? sample, icons, ex.errorMessage), ...groupContent(ex), ...fieldContent(ex, over.isInvalid === 'true') };
 };
 for (const [type, label] of [['do', 'Do'], ['dont', 'Don’t']]) {
   (c.rules?.[type] ?? []).forEach((r, i) => {
@@ -186,7 +196,9 @@ const spec = {
   setKey,
   messageToggle: messagePart?.toggle ?? null,
   itemHide: slotPart ? Object.values(c.components).flatMap((r) => r.hide ?? []).map((p) => `show${p.split('-').map(cap).join('')}`) : [],
-  iconKeys: Object.fromEntries(slots.map(([, s]) => [s.default, lib.icons[s.default]])),
+  iconKeys: Object.fromEntries([...slots.map(([, s]) => s.default), ...exampleIcons].map((n) => [n, lib.icons[n]])),
+  // A component as wide as the room it's given (a menu, a menu item whose label fills the row) fills its tile.
+  fillTiles: !!(c.layout?.container?.grow || c.layout?.container?.slot),
   slots: Object.fromEntries(slots.map(([part, s]) => [part, { toggle: s.toggle ?? null, swap: s.prop, icon: s.default }])),
   textStyles: lib.textStyles,
   variables: lib.variables,
@@ -219,7 +231,8 @@ for (const f of setFonts.values()) await figma.loadFontAsync(f);
 
 const defs = set.componentPropertyDefinitions;
 const propKey = (prefix) => Object.keys(defs).find((k) => k.split('#')[0] === prefix);
-const labelKey = propKey('children');
+// The component's own text; a children property that is a slot (a Menu's items) isn't one.
+const labelKey = Object.keys(defs).find((k) => k.split('#')[0] === 'children' && defs[k].type === 'TEXT');
 // Bind a fill to a variable, with the resolved colour as the paint's own colour: some exports
 // (and node screenshots) show that colour instead of resolving the variable.
 const fill = (node, v) => {
@@ -342,6 +355,11 @@ for (const spec of SPEC.frames) {
       const row = tileFrame.children.find((n) => n.name === 'Items');
       // Options that don't fit in a row continue in the next one, as in code.
       const room = tileFrame.width - tileFrame.paddingLeft - tileFrame.paddingRight;
+      if (SPEC.fillTiles) {
+        row.layoutSizingHorizontal = 'FILL';
+        for (const inst of row.children) inst.layoutSizingHorizontal = 'FILL';
+        continue;
+      }
       for (const inst of row.children) {
         // A field wider than its tile takes the tile's width, and the text under it wraps.
         if (t.items[0].field && inst.width > room) { inst.resize(room, inst.height); inst.layoutSizingVertical = 'HUG'; }
@@ -399,7 +417,13 @@ for (const spec of SPEC.frames) {
     const holds = (layer) => paths[layer] && Object.entries(paths).some(([k, p]) => k !== layer && p && p.length > paths[layer].length && paths[layer].every((v, i) => p[i] === v));
     const holders = spec.parts.filter((p) => holds(p.layer)).map((p) => p.layer);
     // Inside a part that isn't the first of a vertical stack (an option): on the left, level with it.
-    const left = (layer) => paths[layer]?.length > 1 && paths[layer][0] > 0 && main.layoutMode === 'VERTICAL';
+    // Also any part stacked in a vertical slot (a menu's heading, items and separator):
+    // they span its width, so from above their markers would all meet in the middle.
+    const left = (layer) => {
+      if (paths[layer]?.length > 1 && paths[layer][0] > 0 && main.layoutMode === 'VERTICAL') return true;
+      const t = targetOf(layer);
+      return !!t && t.parent?.type === 'SLOT' && t.parent.layoutMode === 'VERTICAL';
+    };
     // On the right, so it doesn't cover a marker on the left or on top: a part that holds another
     // holder (a control around its box), and a part under the first one (an error message).
     const right = (layer) => {
@@ -425,7 +449,9 @@ for (const spec of SPEC.frames) {
       // A label as wide as its field is marked over its text.
       const box = ((p.layer === 'label' && target.type === 'INSTANCE' && target.children.find((n) => n.type === 'TEXT')) || target).absoluteBoundingBox;
       const ib = inst.absoluteBoundingBox;
-      const cx = inst.x + (box.x - ib.x) + (p.layer === 'container' ? (nestedParts ? box.width / 2 : 6) : box.width / 2);
+      // A text that fills its row (a menu item's label) is marked near its start, where the words are.
+      const half = target.type === 'TEXT' && target.layoutSizingHorizontal === 'FILL' ? Math.min(box.width / 2, 16) : box.width / 2;
+      const cx = inst.x + (box.x - ib.x) + (p.layer === 'container' ? (nestedParts ? box.width / 2 : 6) : half);
       const above = p.layer !== 'container';
       const marker = autoLayout('HORIZONTAL');
       marker.name = 'Marker ' + (i + 1);

@@ -284,15 +284,18 @@ const attrs = [
 ];
 // A component that holds others in a slot (a Checkbox Group) is shown with its title and the stories' options,
 // a field with its label.
-const slotNode = Object.values(c.layout ?? {}).find((n) => n.slot);
-const slotItem = slotNode && c.components[slotNode.children[0]].component;
+const slotEntry = Object.entries(c.layout ?? {}).find(([, n]) => n.slot);
+const slotNode = slotEntry?.[1];
+// A slot on container (a Menu) holds its items straight in the component; they take an id, as React Aria's collections do.
+const slotOnContainer = slotEntry?.[0] === 'container';
+const slotItem = slotNode && c.components[slotNode.children.find((ch) => c.components?.[ch])].component;
 const slotOptions = slotNode ? (storiesSrc.match(/const OPTIONS = '([^']*)'/)?.[1] ?? '').split(',').map((x) => x.trim()).filter(Boolean) : [];
-const groupLabel = (slotNode || isField) && storiesSrc.match(/\n    label:\s*'([^']*)'/)?.[1];
+const groupLabel = ((slotNode && !slotOnContainer) || isField) && storiesSrc.match(/\n    label:\s*'([^']*)'/)?.[1];
 if (groupLabel) attrs.unshift(`label="${groupLabel}"`);
 // A list that opens over the page (a select's options) is shown with the stories' first three options, as <NameOption id="…">.
 const listItem = !slotNode && c.components?.option?.overlay && new RegExp(`export function ${name}Option\\b`).test(fs.readFileSync(path.join(dir, `${name}.tsx`), 'utf8')) ? `${name}Option` : null;
 const listOptions = listItem ? (storiesSrc.match(/const OPTIONS = '([^']*)'/)?.[1] ?? '').split(',').map((x) => x.trim()).filter(Boolean).slice(0, 3) : [];
-const slotCode = slotOptions.map((x) => `  <${slotItem} value="${kebab(x).replace(/ /g, '-')}">${x}</${slotItem}>\n`).join('')
+const slotCode = slotOptions.map((x) => `  <${slotItem} ${slotOnContainer ? 'id' : 'value'}="${kebab(x).replace(/ /g, '-')}">${x}</${slotItem}>\n`).join('')
   + listOptions.map((x) => `  <${listItem} id="${x}">${x}</${listItem}>\n`).join('');
 const open = `<${name}\n${attrs.map((a) => `  ${a}\n`).join('')}`;
 const snippet = `import { ${[name, slotItem, listOptions.length ? listItem : null].filter(Boolean).sort().join(', ')} } from '@total-recall/react';\n\n${slotCode ? `${open}>\n${slotCode}</${name}>` : label === undefined ? `${open}/>` : `${open}>\n  ${label}\n</${name}>`}`;
@@ -313,7 +316,7 @@ const addContent = (prop) => propTable.push(...contentRows.filter((r) => r.after
 addContent(null);
 // A value prop takes text (a field's value), or a number when its default is one (a textarea's rows).
 for (const v of valueProps) propTable.push([`<code>${esc(v.prop)}</code>`, /^\d+$/.test(v.default) ? 'Number' : 'Text', md(v.default), md(v.description)]);
-if (slotNode) propTable.push([`<code>${esc(slotNode.slot)}</code>`, `<code>${esc(slotItem)}</code> elements`, 'required', 'The options: any number of them, in order.']);
+if (slotNode) propTable.push([`<code>${esc(slotNode.slot)}</code>`, `<code>${esc(slotItem)}</code> elements`, 'required', slotOnContainer ? 'The items: any number of them, in order.' : 'The options: any number of them, in order.']);
 for (const [prop, def] of Object.entries(c.props ?? {})) {
   if (def.args) {
     for (const key of codeProps(def)) {
