@@ -4,6 +4,14 @@ What changed in Total Recall, newest first. Each release lists what’s new for 
 
 Every change in the code is in the [repository’s pull requests](https://github.com/Gabigabor/total-recall/pulls?q=is%3Apr+is%3Amerged).
 
+## 18 December 2026: Autocomplete
+
+A new component, for one choice from a long list.
+
+- **[Autocomplete](https://total-recall.zeroheight.com/styleguide/s/121484/p/375732):** for one choice from a long list that people know the answer to, such as a country or a city: people type a few letters and pick from the matching options. When to use it instead of a select or a text field, and how to write its label, placeholder and error message.
+- **A steady width:** the field stays the same whatever is typed or picked, and helper text and error messages wrap under it, however long they are.
+- **Fits its space:** in a narrow space it gets narrower instead of spilling out, and its width can be set to fit the layout.
+
 ## 18 December 2026: Select
 
 A new component, for one choice from a list.
