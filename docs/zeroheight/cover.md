@@ -36,6 +36,7 @@ The [Introduction](https://total-recall.zeroheight.com/styleguide/s/121484/p/973
 - [Textarea](https://total-recall.zeroheight.com/styleguide/s/121484/p/08c6ec)
 - [Menu](https://total-recall.zeroheight.com/styleguide/s/121484/p/8576f2)
 - [Card](https://total-recall.zeroheight.com/styleguide/s/121484/p/135944)
+- [Modal](https://total-recall.zeroheight.com/styleguide/s/121484/p/27c4de)
 
 ## Latest release
 
