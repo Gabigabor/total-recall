@@ -529,7 +529,25 @@ for (const c of out) {
       const tsx = path.join(repo, c.source).replace(/\.contract\.json$/, '.tsx');
       if (ref.content.prop && fs.existsSync(tsx) && !new RegExp(`\\b${ref.content.prop}\\b`).test(fs.readFileSync(tsx, 'utf8'))) problems.push(`${where}.content.prop: ${path.basename(tsx)} has no prop "${ref.content.prop}"`);
     }
-    if (ref.corners && !['start', 'end'].includes(ref.corners)) problems.push(`${where}.corners: "${ref.corners}" is not start or end`);
+    if (ref.corners !== undefined) {
+      // A literal, or a map from one parent prop's values (every value covered) to a literal or none.
+      const CORNERS = ['start', 'end', 'joined'];
+      if (typeof ref.corners === 'string') {
+        if (!CORNERS.includes(ref.corners)) problems.push(`${where}.corners: "${ref.corners}" is not start, end or joined`);
+      } else {
+        const entries = Object.entries(ref.corners ?? {});
+        const [prop, map] = entries[0] ?? [];
+        if (entries.length !== 1 || !c.props[prop]) problems.push(`${where}.corners: a map must follow one of ${c.name}'s props`);
+        else {
+          for (const v of c.props[prop].values) if (!(v in map)) problems.push(`${where}.corners.${prop}: no value for "${v}"`);
+          for (const [k, v] of Object.entries(map)) {
+            if (!c.props[prop].values.includes(k)) problems.push(`${where}.corners.${prop}: ${prop} has no value "${k}"`);
+            if (![...CORNERS, 'none'].includes(v)) problems.push(`${where}.corners.${prop}.${k}: "${v}" is not start, end, joined or none`);
+          }
+        }
+      }
+      if ((ref.corners === 'joined' || Object.values(Object.values(ref.corners ?? {})[0] ?? {}).includes('joined')) && !(ref.count > 1)) problems.push(`${where}.corners: joined needs a count above 1`);
+    }
     const slotProps = new Map(Object.values(nested.iconSlots ?? {}).map((s) => [s.prop, s]));
     // Every value a nested prop can take, one per parent combination.
     const parentCombos = combos(c).filter((combo) => !ref.when || Object.entries(ref.when).every(([k, vals]) => vals.includes(combo[k])));

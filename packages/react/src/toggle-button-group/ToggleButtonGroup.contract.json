@@ -10,7 +10,21 @@
       "component": "ToggleButton",
       "props": {
         "size": "{size}"
-      }
+      },
+      "count": 3,
+      "each": [
+        {"children": "List", "isSelected": "true"},
+        {"children": "Grid", "isSelected": {"selectionMode": {"single": "false", "multiple": "true"}}},
+        {"children": "Calendar"}
+      ],
+      "corners": {"isAttached": {"true": "joined", "false": "none"}}
+    }
+  },
+  "layout": {
+    "container": {
+      "direction": "{orientation}",
+      "align": {"orientation": {"horizontal": "center", "vertical": "stretch"}},
+      "children": ["item"]
     }
   },
   "props": {

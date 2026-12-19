@@ -12,6 +12,39 @@ declare const contract: {
       readonly "props": {
         readonly "size": "{size}";
       };
+      readonly "count": 3;
+      readonly "each": readonly [{
+        readonly "children": "List";
+        readonly "isSelected": "true";
+      }, {
+        readonly "children": "Grid";
+        readonly "isSelected": {
+          readonly "selectionMode": {
+            readonly "single": "false";
+            readonly "multiple": "true";
+          };
+        };
+      }, {
+        readonly "children": "Calendar";
+      }];
+      readonly "corners": {
+        readonly "isAttached": {
+          readonly "true": "joined";
+          readonly "false": "none";
+        };
+      };
+    };
+  };
+  readonly "layout": {
+    readonly "container": {
+      readonly "direction": "{orientation}";
+      readonly "align": {
+        readonly "orientation": {
+          readonly "horizontal": "center";
+          readonly "vertical": "stretch";
+        };
+      };
+      readonly "children": readonly ["item"];
     };
   };
   readonly "props": {
