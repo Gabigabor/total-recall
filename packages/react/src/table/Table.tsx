@@ -199,7 +199,33 @@ export function TableLoadMoreItem({ children = 'Loading more…', className, ...
   const { size } = useContext(TableContext);
   return (
     <AriaTableLoadMoreItem {...rest} className={cx(styles.loader, CELL_STYLE[size], className)}>
-      <span data-part="loader">{children}</span>
+      <LoaderMessage>{children}</LoaderMessage>
     </AriaTableLoadMoreItem>
+  );
+}
+
+/**
+ * The loader's message. React Aria gives the loader row aria-level, which only treegrid rows may
+ * have; on a plain grid (this Table) screen readers and axe flag it, so it is removed there, and
+ * again whenever React Aria sets it back. This runs here, inside the row, because React Aria
+ * renders TableLoadMoreItem itself in a separate pass, before the real row exists.
+ */
+function LoaderMessage({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const row = ref.current?.closest('[role="row"]');
+    if (!row || !row.closest('[role="grid"]')) return;
+    const strip = () => {
+      if (row.hasAttribute('aria-level')) row.removeAttribute('aria-level');
+    };
+    strip();
+    const observer = new MutationObserver(strip);
+    observer.observe(row, { attributes: true, attributeFilter: ['aria-level'] });
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <span ref={ref} data-part="loader">
+      {children}
+    </span>
   );
 }
