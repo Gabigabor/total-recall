@@ -77,7 +77,7 @@ export const Playground: Story = { tags: ['!dev'] };
 /** Off: an outlined neutral button. */
 export const Off: Story = { args: { isSelected: false } };
 
-/** On: the selected background, border and label. */
+/** On: filled primary, like a filled primary button. */
 export const On: Story = { args: { isSelected: true } };
 
 /** Only an icon; the aria-label says what it turns on. */

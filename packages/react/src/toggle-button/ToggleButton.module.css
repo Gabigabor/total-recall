@@ -2,7 +2,8 @@
  * Toggle Button. Every value comes from a token listed in ToggleButton.contract.json; the
  * contract check fails if this file uses a token the contract doesn't list, or misses one it does.
  *
- * Off: an outlined neutral button. On (data-selected): the selected background, border and label.
+ * Off: an outlined neutral button. On (data-selected): a filled primary button (its border takes
+ * the background colour, so the size and an attached group's overlaps stay the same).
  * Props arrive as data-size (and data-icon-only without a label). React Aria adds data-selected,
  * data-hovered, data-pressed, data-focus-visible and data-disabled.
  */
@@ -100,9 +101,9 @@
 
 /* ---- Selected --------------------------------------------------------------------------- */
 .toggle[data-selected] {
-  --_bg: var(--tr-input-selected-background);
-  --_border: var(--tr-input-selected-border);
-  --_label: var(--tr-input-selected-label);
+  --_bg: var(--tr-input-primary-filled-background);
+  --_border: var(--tr-input-primary-filled-background);
+  --_label: var(--tr-input-primary-filled-label);
 }
 
 /* ---- States (later rules win: focus < hover < pressed) ---------------------------------- */
@@ -120,4 +121,5 @@
 }
 .toggle[data-disabled][data-selected] {
   --_bg: var(--tr-color-state-disabled);
+  --_border: var(--tr-color-state-disabled);
 }

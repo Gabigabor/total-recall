@@ -3,7 +3,7 @@
 declare const contract: {
   readonly "name": "ToggleButton";
   readonly "status": "beta";
-  readonly "description": "A button that stays on or off, e.g. Bold, or a view in a Toggle Button Group. Off it looks like an outlined neutral button; on it gets the selected background, border and label. Hovered, Pressed and Focused come from React Aria.";
+  readonly "description": "A button that stays on or off, e.g. Bold, or a view in a Toggle Button Group. Off it looks like an outlined neutral button; on it looks like a filled primary button. Hovered, Pressed and Focused come from React Aria.";
   readonly "category": "inputs";
   readonly "anatomy": readonly ["container", "state-overlay", "icon", "label", "focus-ring"];
   readonly "iconSlots": {
@@ -23,7 +23,7 @@ declare const contract: {
     readonly "isSelected": {
       readonly "values": readonly ["false", "true"];
       readonly "default": "false";
-      readonly "description": "On: the selected background, border and label.";
+      readonly "description": "On: filled primary, like a filled primary button.";
       readonly "args": {
         readonly "false": {
           readonly "isSelected": false;
@@ -63,7 +63,7 @@ declare const contract: {
   }, {
     readonly "part": "container";
     readonly "property": "background";
-    readonly "token": "color/selected/background";
+    readonly "token": "color/primary/filled/background";
     readonly "when": {
       readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
@@ -87,7 +87,7 @@ declare const contract: {
   }, {
     readonly "part": "container";
     readonly "property": "border";
-    readonly "token": "color/selected/border";
+    readonly "token": "color/primary/filled/background";
     readonly "when": {
       readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
@@ -97,6 +97,15 @@ declare const contract: {
     readonly "property": "border";
     readonly "token": "colors/border/disabled";
     readonly "when": {
+      readonly "isSelected": readonly ["false"];
+      readonly "state": readonly ["disabled"];
+    };
+  }, {
+    readonly "part": "container";
+    readonly "property": "border";
+    readonly "token": "colors/state/disabled";
+    readonly "when": {
+      readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["disabled"];
     };
   }, {
@@ -121,7 +130,7 @@ declare const contract: {
   }, {
     readonly "part": "icon";
     readonly "property": "color";
-    readonly "token": "color/selected/label";
+    readonly "token": "color/primary/filled/label";
     readonly "when": {
       readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];
@@ -144,7 +153,7 @@ declare const contract: {
   }, {
     readonly "part": "label";
     readonly "property": "color";
-    readonly "token": "color/selected/label";
+    readonly "token": "color/primary/filled/label";
     readonly "when": {
       readonly "isSelected": readonly ["true"];
       readonly "state": readonly ["default", "hovered", "pressed", "focused"];

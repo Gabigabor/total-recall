@@ -2,7 +2,7 @@
   "$schema": "../../../contracts/contract.schema.json",
   "name": "ToggleButton",
   "status": "beta",
-  "description": "A button that stays on or off, e.g. Bold, or a view in a Toggle Button Group. Off it looks like an outlined neutral button; on it gets the selected background, border and label. Hovered, Pressed and Focused come from React Aria.",
+  "description": "A button that stays on or off, e.g. Bold, or a view in a Toggle Button Group. Off it looks like an outlined neutral button; on it looks like a filled primary button. Hovered, Pressed and Focused come from React Aria.",
   "category": "inputs",
   "anatomy": ["container", "state-overlay", "icon", "label", "focus-ring"],
   "iconSlots": {
@@ -22,7 +22,7 @@
     "isSelected": {
       "values": ["false", "true"],
       "default": "false",
-      "description": "On: the selected background, border and label.",
+      "description": "On: filled primary, like a filled primary button.",
       "args": {
         "false": {
           "isSelected": false
@@ -45,18 +45,19 @@
     {"part": "container", "property": "gap", "token": "size/{size}/gap"},
     {"part": "container", "property": "corner-radius", "token": "size/border-radius"},
     {"part": "container", "property": "border-width", "token": "size/border-width"},
-    {"part": "container", "property": "background", "token": "color/selected/background", "when": {"isSelected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "container", "property": "background", "token": "color/primary/filled/background", "when": {"isSelected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
     {"part": "container", "property": "background", "token": "colors/state/disabled", "when": {"isSelected": ["true"], "state": ["disabled"]}},
     {"part": "container", "property": "border", "token": "color/neutral/outlined/border", "when": {"isSelected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "container", "property": "border", "token": "color/selected/border", "when": {"isSelected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "container", "property": "border", "token": "colors/border/disabled", "when": {"state": ["disabled"]}},
+    {"part": "container", "property": "border", "token": "color/primary/filled/background", "when": {"isSelected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "container", "property": "border", "token": "colors/border/disabled", "when": {"isSelected": ["false"], "state": ["disabled"]}},
+    {"part": "container", "property": "border", "token": "colors/state/disabled", "when": {"isSelected": ["true"], "state": ["disabled"]}},
     {"part": "state-overlay", "property": "fill", "token": "colors/state/{state}", "when": {"state": ["hovered", "pressed", "focused"]}},
     {"part": "icon", "property": "size", "token": "size/{size}/icon-size"},
     {"part": "icon", "property": "color", "token": "color/neutral/outlined/label", "when": {"isSelected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "icon", "property": "color", "token": "color/selected/label", "when": {"isSelected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "icon", "property": "color", "token": "color/primary/filled/label", "when": {"isSelected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
     {"part": "icon", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
     {"part": "label", "property": "color", "token": "color/neutral/outlined/label", "when": {"isSelected": ["false"], "state": ["default", "hovered", "pressed", "focused"]}},
-    {"part": "label", "property": "color", "token": "color/selected/label", "when": {"isSelected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
+    {"part": "label", "property": "color", "token": "color/primary/filled/label", "when": {"isSelected": ["true"], "state": ["default", "hovered", "pressed", "focused"]}},
     {"part": "label", "property": "color", "token": "colors/surface/on-surface/disabled", "when": {"state": ["disabled"]}},
     {"part": "label", "property": "textStyle", "token": "Label/Small", "when": {"size": ["small"]}},
     {"part": "label", "property": "textStyle", "token": "Label/Medium", "when": {"size": ["medium"]}},
