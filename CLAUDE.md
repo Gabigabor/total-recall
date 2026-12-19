@@ -184,3 +184,8 @@ pnpm storybook       # http://localhost:6006
 `pnpm check` needs no installed packages, so run it after every change. `pnpm test-storybook`
 needs them and a Chromium (Playwright); the CI runs it on every pushed branch. A story's `play`
 function is a test: an interaction it checks must pass there, and an a11y violation fails it.
+
+Every Storybook package (`storybook`, `@storybook/*` in `apps/storybook/package.json`) has the
+same version floor, raised together: an addon newer than the core fails to start (e.g.
+`addon-vitest` asking the core for an export it doesn't have yet). If that happens locally, run
+`pnpm up -r storybook "@storybook/*"`.
