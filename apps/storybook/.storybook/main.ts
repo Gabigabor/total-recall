@@ -7,7 +7,9 @@ const config: StorybookConfig = {
   stories: ['../src/**/*.mdx', '../../../packages/*/src/**/*.stories.@(ts|tsx)'],
   // The Total Recall logo (sidebar) and favicon.
   staticDirs: ['../public'],
-  addons: ['@storybook/addon-docs', '@storybook/addon-a11y'],
+  // addon-vitest runs every story as a test (render, play function, a11y): `pnpm test-storybook`,
+  // or the testing widget at the bottom of the sidebar.
+  addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-vitest'],
   framework: { name: '@storybook/react-vite', options: {} },
   // GitHub Pages serves the site from /<repository name>/ (now /total-recall/); CI sets STORYBOOK_BASE.
   viteFinal: async (cfg, { configType }) =>

@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   check:
-    name: Tokens, contracts, types, Storybook
+    name: Tokens, contracts, types, story tests, Storybook
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,6 +32,10 @@ jobs:
         run: pnpm icons:sync --check
       - name: Typecheck components
         run: pnpm typecheck
+      - name: Install Chromium for the story tests
+        run: pnpm --filter @total-recall/storybook exec playwright install --with-deps chromium
+      - name: Story tests (render, play functions, accessibility)
+        run: pnpm test-storybook
       - name: Build Storybook
         run: pnpm build-storybook
         env:

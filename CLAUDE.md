@@ -175,9 +175,12 @@ After a PR is merged: `git checkout main` and `git pull` (plus `pnpm install` if
 ```sh
 pnpm check           # build icons and tokens, validate taxonomy, validate contracts, check component CSS
 pnpm typecheck
+pnpm test-storybook  # every story as a test: render, play function, a11y (needs `pnpm --filter @total-recall/storybook exec playwright install chromium` once)
 pnpm icons:sync      # after editing icons.json: copy the SVGs from node_modules/remixicon
 pnpm tokens:on-colours --write   # after changing a colour group's default: on-colours follow
 pnpm storybook       # http://localhost:6006
 ```
 
-`pnpm check` needs no installed packages, so run it after every change.
+`pnpm check` needs no installed packages, so run it after every change. `pnpm test-storybook`
+needs them and a Chromium (Playwright); the CI runs it on every pushed branch. A story's `play`
+function is a test: an interaction it checks must pass there, and an a11y violation fails it.

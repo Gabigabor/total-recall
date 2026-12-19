@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ComponentProps } from 'react';
 import { Tab } from './Tab.tsx';
 import contract from './Tab.contract.json';
-import { Tabs, TabList } from '../tabs/Tabs.tsx';
+import { Tabs, TabList, TabPanel } from '../tabs/Tabs.tsx';
 import { iconSlotArgs } from '../_stories/icon-slots.ts';
 
 const { size, appearance, isSelected: selected } = contract.props;
@@ -67,6 +67,7 @@ const meta = {
     controls: { include: ['children', 'size', 'appearance', 'isSelected', ...slots.include, 'isDisabled'] },
   },
   // A Tab lives in a TabList inside Tabs. Selected selects it; otherwise a neighbour is selected.
+  // Each Tab has its (empty) TabPanel, as in real use: the selected tab's aria-controls points to it.
   render: (args) => {
     const { size: s, appearance: a, isSelected, ...props } = slots.apply(args) as TabStoryArgs;
     return (
@@ -75,6 +76,8 @@ const meta = {
           <Tab {...props} id="tab" />
           {!isSelected && <Tab id="other">Other</Tab>}
         </TabList>
+        <TabPanel id="tab" />
+        {!isSelected && <TabPanel id="other" />}
       </Tabs>
     );
   },
@@ -109,6 +112,9 @@ export const AllVariants: Story = {
               <Tab id="other" icon="settings">Not selected</Tab>
               <Tab id="disabled" isDisabled>Disabled</Tab>
             </TabList>
+            <TabPanel id="selected" />
+            <TabPanel id="other" />
+            <TabPanel id="disabled" />
           </Tabs>
         )),
       )}

@@ -351,9 +351,14 @@ Use the shared pieces, never a local copy: `aliasRefs` and `rawValue` from
 ## 7. Before you hand off
 
 ```sh
-pnpm check       # icons, tokens, taxonomy, contracts, component CSS
+pnpm check           # icons, tokens, taxonomy, contracts, component CSS
 pnpm typecheck
-pnpm storybook   # Docs page in Light and Dark; each story; Tokens and Contract tabs; Icons page
+pnpm test-storybook  # every story renders, its play function passes, no a11y violation
+pnpm storybook       # Docs page in Light and Dark; each story; Tokens and Contract tabs; Icons page
 ```
+
+Every story is a test (`@storybook/addon-vitest`), and the CI runs them all. A `play` function
+is the place for an interaction check (keyboard, open and close, selection): what it asserts
+must hold, and `parameters.a11y.test: 'error'` makes an accessibility violation fail the story.
 
 Then commit on a branch and ask whether to open a pull request.

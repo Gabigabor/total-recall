@@ -33,6 +33,10 @@ const text = {
   subtle: 'var(--tr-color-surface-on-surface-subtle)',
 };
 const rule = 'color-mix(in srgb, currentColor 15%, transparent)';
+// Text for screen readers only (the preview column's header has no visible label).
+const visuallyHidden: React.CSSProperties = {
+  position: 'absolute', width: 1, height: 1, padding: 0, margin: -1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap', border: 0,
+};
 const checker =
   'repeating-conic-gradient(#ccc 0% 25%, #fff 0% 50%) 50% / 12px 12px';
 
@@ -119,13 +123,15 @@ function TokenTable({ collection, theme, modes }: { collection: string; theme: s
           <table style={{ borderCollapse: 'collapse', width: '100%' }}>
             <thead>
               <tr>
-                <th style={{ ...head, width: 72 }} />
+                <th style={{ ...head, width: 72 }}>
+                  <span style={visuallyHidden}>Preview</span>
+                </th>
                 <th style={head}>Token</th>
                 <th style={head}>CSS variable</th>
                 {modes ? (
                   <>
-                    <th style={head}>Light</th>
-                    <th style={head}>Dark</th>
+                    <th style={head}>{theme === 'light' ? 'Light · shown' : 'Light'}</th>
+                    <th style={head}>{theme === 'dark' ? 'Dark · shown' : 'Dark'}</th>
                   </>
                 ) : (
                   <th style={head}>Value</th>
@@ -153,10 +159,10 @@ function TokenTable({ collection, theme, modes }: { collection: string; theme: s
                       </td>
                       {modes ? (
                         <>
-                          <td style={{ ...cell, opacity: theme === 'light' ? 1 : 0.7 }}>
+                          <td style={cell}>
                             <TokenValue cssVar={t.cssVar} mode="light" />
                           </td>
-                          <td style={{ ...cell, opacity: theme === 'dark' ? 1 : 0.7 }}>
+                          <td style={cell}>
                             <TokenValue cssVar={t.cssVar} mode="dark" />
                           </td>
                         </>

@@ -23,7 +23,8 @@
     "check": "pnpm icons && pnpm tokens && pnpm tokens:validate && pnpm contracts && pnpm lint:css && node scripts/brand/logo-variants.mjs --check",
     "typecheck": "tsc -p packages/react --noEmit && tsc -p packages/tokens --noEmit && tsc -p packages/icons --noEmit && tsc -p apps/storybook --noEmit",
     "storybook": "pnpm icons && pnpm tokens && pnpm contracts && pnpm --filter @total-recall/storybook dev",
-    "build-storybook": "pnpm icons && pnpm tokens && pnpm contracts && pnpm --filter @total-recall/storybook build"
+    "build-storybook": "pnpm icons && pnpm tokens && pnpm contracts && pnpm --filter @total-recall/storybook build",
+    "test-storybook": "pnpm icons && pnpm tokens && pnpm contracts && pnpm --filter @total-recall/storybook test"
   },
   "devDependencies": {
     "typescript": "^5.9.0"

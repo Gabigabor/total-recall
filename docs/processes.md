@@ -29,6 +29,7 @@ changes here, update that table too (a FigJam table, edited with `use_figma`).
 | React Aria Components | 1.13 | The accessible base every component builds on (keyboard, focus, screen readers). |
 | CSS Modules | | Component styles, using only `--tr-…` token variables. |
 | Vite | 7 | Storybook's bundler. |
+| Vitest (browser mode) and Playwright | 4 | Story tests through `@storybook/addon-vitest`: every story renders, its play function passes, addon-a11y finds no violation; `pnpm test-storybook`, headless Chromium. |
 
 ### Tokens, icons and type
 
@@ -43,7 +44,7 @@ changes here, update that table too (a FigJam table, edited with `use_figma`).
 | Tool | Used for |
 | --- | --- |
 | Repo scripts (`pnpm check`) | Token build and taxonomy, contrast, contracts and `docs.md`, component CSS, icons. |
-| GitHub Actions | CI on every pushed branch: the checks, generated files current, typecheck, Storybook build. |
+| GitHub Actions | CI on every pushed branch: the checks, generated files current, typecheck, story tests, Storybook build. |
 | GitHub Pages | Storybook, published from `main` by the CI: https://gabigabor.github.io/total-recall |
 
 ### Preview and documentation
