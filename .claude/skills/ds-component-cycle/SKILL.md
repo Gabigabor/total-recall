@@ -69,6 +69,8 @@ After the publish: find the set's key (`search_design_system`, scoped to the Tot
 it to `scripts/figma-docs/library.json`, build and run the frames, and look at one screenshot of the
 page. After a fix, rebuild only the frames that changed: `node scripts/figma-docs/build.mjs <Name>
 --only Anatomy,States`. **Ask for the Docs library sync in zeroheight only when every image is final.**
+**Until 2027-01-01** the page is built by hand from `build-md.mjs`'s Markdown (`ds-sync-zeroheight`,
+Manual mode) instead of `get-designs` and `create-page`; the site pages wait for the MCP or are edited by hand.
 Then `get-designs` → `out/<Name>.designs.json`, build the page from `main` and create it in the group
 (`config.json` → `componentGroups`). Read the XML before sending it, and send it as text: the filter
 refuses a file reference because of the token names. Check the viewer output for every image (the
