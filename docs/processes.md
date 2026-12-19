@@ -67,7 +67,7 @@ changes here, update that table too (a FigJam table, edited with `use_figma`).
 | --- | --- |
 | Claude, with the repo's skills | `ds-new-component`, `ds-add-token`, `ds-sync-figma`, `ds-sync-zeroheight`, and `ds-component-cycle`, which runs the last two for one component from contract to pages (`.claude/skills/`): the steps below, run on request. |
 | Figma MCP | Runs the Plugin API scripts in Figma, takes screenshots, builds FigJam diagrams. |
-| zeroheight MCP | Reads and writes the zeroheight pages, lists design ids and tokens. |
+| zeroheight MCP | Reads and writes the zeroheight pages, lists design ids and tokens. Not used until 2027-01-01 (manual mode). |
 | GitHub | Branches, pushes and pull requests (the `gh` CLI and the GitHub API). |
 
 ### Done by hand
@@ -81,6 +81,9 @@ Steps no tool can do from here, and who does them:
 - Set the Cover page's background in zeroheight (Change cover), after the logo changes: a PNG of
   `docs/zeroheight/images/cover-background.svg`.
 - Re-import the token set in zeroheight, after a token change is merged.
+- Until 2027-01-01 (manual mode, `ds-sync-zeroheight`): build each new component page in zeroheight with
+  Build with AI from `scripts/zeroheight/build-md.mjs`'s Markdown, then fill its intro, Storybook, Design,
+  Rules images and Tokens blocks and the table settings by hand. The Zeroheight MCP isn't used until then.
 - Review and merge pull requests; approve a new primitive or semantic token, a new icon name, a
   breaking change and a status change; design's review of a `docs.md`.
 

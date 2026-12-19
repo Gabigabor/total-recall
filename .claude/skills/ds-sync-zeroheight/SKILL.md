@@ -12,6 +12,11 @@ Total Recall Docs Figma frames, which are generated from the contract too. Follo
 
 **Run on request only**, after the change is merged. Nothing here runs on a schedule.
 
+> **Until 2027-01-01: manual mode.** Don't call the Zeroheight MCP. New pages are built by hand in
+> zeroheight from a generated Markdown: follow **Manual mode** below instead of steps 4–6. From
+> 2027-01-01 the steps below apply again, unchanged; then delete `scripts/zeroheight/build-md.mjs`,
+> the `zeroheight:md` script and the Manual mode section (a pull request).
+
 | What | Where |
 | --- | --- |
 | Styleguide | https://total-recall.zeroheight.com (`scripts/zeroheight/config.json`: `styleguideId`) |
@@ -192,6 +197,38 @@ frames rebuilt; the page link; the manual steps left.
 Changes to the repo (a new `pages` entry, a new `library.json` key, a generator fix) go through the
 usual flow: commit on a branch, `pnpm check`, then ask whether to open a pull request (in the
 user's language). The zeroheight and Figma changes themselves are not committed anywhere.
+
+## Manual mode (until 2027-01-01)
+
+The same page, built by a person with zeroheight's **Build with AI**, because the Zeroheight MCP isn't
+used until then. The content is exactly build-page.mjs's: `build-md.mjs` runs it and turns its XML into
+Markdown. Steps 1–3 (main, what changed, the frames) are as above; the Figma MCP is still used.
+
+1. **Frame ids.** The Docs frames' run (`scripts/figma-docs/out/<Name>.js` with `use_figma`) returns
+   `{ "page": …, "frames": { "<Name> / Anatomy": "90:222", … } }`: write it to
+   `scripts/zeroheight/out/<Name>.frames.json` (git-ignored). For frames built earlier, read the ids
+   with `get_metadata` on the `<Name>` page of the Docs file (the top-level frames). Never invent an id.
+2. **Markdown.** `node scripts/zeroheight/build-md.mjs <Name>` (from `main`; `--preview` from a branch,
+   for a trial only) → `scripts/zeroheight/out/<Name>.zeroheight.md`. Send it to the user as a file.
+3. **The user builds the page** (Done by hand, `docs/processes.md`):
+   - sync the Total Recall Docs library in zeroheight, when frames changed;
+   - on an empty page in the component's group, named after the Storybook title's last part:
+     **Build a page with AI**, the whole Markdown as the page objective;
+   - fill by hand what Build with AI leaves empty (tested on Toggle Button, 2026-12-19):
+     - `PAGE INTRO`: the text under the page title;
+     - `STORYBOOK:` lines: the Storybook block, the story named on the line (preview only for the
+       Example; code and controls for the Playground);
+     - `DESIGN:` lines: the Design block, the Total Recall Docs frame named on the line;
+     - the Rules block's images: the `<Name> / Do n` / `Don’t n` frames named in the list;
+     - `TOKENS` lines: the Tokens block, the token paths listed on the line (Light);
+     - `TABLE SETTINGS:` lines: each table's settings (full width, header row, borders);
+     - hide the Tokens tab (principle 12).
+   - The Code tab's callout names the commit, as in the MCP flow, so the next sync can diff from it.
+4. **Existing pages** aren't rebuilt this way: Build with AI only adds content. List what changed
+   (step 2's diff, section by section, from the new Markdown) for the user to edit by hand, or leave
+   the update until the MCP is used again.
+5. Add a new page's id to `config.json` → `pages` when the user gives the page link (the id is in it),
+   through a pull request.
 
 ## Don't
 

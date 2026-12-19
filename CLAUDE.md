@@ -52,6 +52,8 @@ Never treat Figma as an input: a difference between Figma and code is drift to f
   `scripts/figma-docs/typography.mjs`; the Icons, Layout and Tokens pages' do/don't frames come from `scripts/figma-docs/icons.mjs`, `layout.mjs` and `tokens.mjs`
   (`config.json` → `sitePages`; images uploaded once, `assets` keeps their path and sha256). It builds from `main` only (`--preview`
   for a look from a branch) and writes the commit into the Code tab, so the next sync knows what changed.
+  Until 2027-01-01 the Zeroheight MCP isn't used: `build-md.mjs <Name>` (`pnpm zeroheight:md`) turns the same page
+  into Markdown for zeroheight's Build with AI, filled in by hand (`ds-sync-zeroheight`, Manual mode).
 - `apps/storybook/public/`: the logo. `total-recall-logo.svg` follows the viewer's colour scheme (the Storybook
   sidebar); `-on-light.svg` and `-on-dark.svg` have fixed colours, for backgrounds that don't follow it
   (zeroheight is light). Edit only the first: `pnpm brand` generates the other two, `pnpm check` checks them.

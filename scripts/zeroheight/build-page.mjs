@@ -1,6 +1,7 @@
 // Builds a component's zeroheight page (editor XML) from code. See docs/component-docs.md.
 //
 //   node scripts/zeroheight/build-page.mjs Button      ->  scripts/zeroheight/out/Button.xml
+//   [--preview] [--designs=<file>] [--xml=<file>]       (build-md.mjs passes the last two)
 //
 // Sources, in packages/react/src/<component>/:
 //   <Name>.docs.md        every plain-language word (Usage and Content tabs)
@@ -62,7 +63,9 @@ if (!fs.existsSync(docsPath)) fail(`${name} has no ${name}.docs.md: write its pl
 const doc = parseDocs(fs.readFileSync(docsPath, 'utf8'));
 const sec = (s) => doc.sections[s];
 const storiesSrc = fs.readFileSync(path.join(dir, `${name}.stories.tsx`), 'utf8');
-const designsPath = path.join(here, 'out', `${name}.designs.json`);
+// --designs=<file> and --xml=<file>: another designs file and output path (build-md.mjs uses them).
+const opt = (key) => process.argv.find((a) => a.startsWith(`--${key}=`))?.slice(key.length + 3);
+const designsPath = opt('designs') ? path.resolve(opt('designs')) : path.join(here, 'out', `${name}.designs.json`);
 const designs = fs.existsSync(designsPath) ? JSON.parse(fs.readFileSync(designsPath, 'utf8')) : {};
 const displayName = (contractName) => {
   const f = contractFiles.find((p) => path.basename(p) === `${contractName}.contract.json`);
@@ -392,7 +395,7 @@ const xml = `<zh-doc><zh-intro>${p(md(doc.summary))}</zh-intro>${tabs.map(([labe
 
 const outDir = path.join(here, 'out');
 fs.mkdirSync(outDir, { recursive: true });
-const outPath = path.join(outDir, `${name}.xml`);
+const outPath = opt('xml') ? path.resolve(opt('xml')) : path.join(outDir, `${name}.xml`);
 fs.writeFileSync(outPath, xml);
 console.log(`Wrote ${path.relative(process.cwd(), outPath)} (${xml.length} chars, tabs: ${tabs.map(([l]) => l + (hidden(l) ? ' (hidden)' : '')).join(', ')})`);
 if (missingDesigns.length) console.warn(`No zeroheight design ids for ${missingDesigns.length} frame(s), so no image there: ${missingDesigns.join(', ')}. Write ${path.relative(process.cwd(), designsPath)} (docs/component-docs.md).`);
