@@ -3542,17 +3542,17 @@
         "background": {
           "$type": "color",
           "$value": "{colors.state.selected}",
-          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Background of a selected item or toggle (menu item, toggle button). Pair with color/selected/border and color/selected/label."
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Background of a selected item (menu item, tag, calendar date). Pair with color/selected/border and color/selected/label."
         },
         "border": {
           "$type": "color",
           "$value": "{colors.primary.default}",
-          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Border of a selected toggle. Pair with color/selected/background."
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Border of a selected item (tag). Pair with color/selected/background."
         },
         "label": {
           "$type": "color",
           "$value": "{colors.surface.on-surface.default}",
-          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Label and icon of a selected toggle, on color/selected/background: the main text colour, so it stays readable; the selected border and background show the state."
+          "$description": "Shared by all input components (buttons, text fields, selects, checkboxes, toggles…). Label and icon of a selected item, on color/selected/background: the main text colour, so it stays readable; the selected border and background show the state."
         }
       }
     },
