@@ -302,7 +302,9 @@ blocks (title, description, primary story, controls), then the **Contract sectio
 - **Anatomy**: the real component with numbered callouts on each `data-part`, except `state-overlay`
   and `focus-ring` (they only show in a state; their tokens are listed unnumbered). As in the Figma
   Docs frames, every leader is straight, vertical (badge above or below) or horizontal (badge right
-  beside the component when there is no room above or below), drawn at 50% opacity;
+  beside the component), drawn at 50% opacity. Each part is marked from a side where its leader
+  crosses no other part except the ones that hold it, the shortest such side first (a field's label
+  from above, its hint from below, an icon inside the field from beside);
 - **Variants**: every value of every prop, rendered, the default marked;
 - **States** and **Accessibility**;
 - **Tokens**: grouped by part, numbered like the anatomy, conditions in plain words.
