@@ -17,14 +17,16 @@
     "Menu Item": "fbcfeff1c74dc61c10078dcb7d35bff7ca8ea23e",
     "Menu": "48eff66db47bd30e6e8224cb04e086bdd70f82ff",
     "Card": "36bf62954494e0258fb90e94486eae0a7e3c1b15",
-    "Modal": "6754b41e143716a25e9b188f7be92bf8d016804f"
+    "Modal": "6754b41e143716a25e9b188f7be92bf8d016804f",
+    "Toggle Button": "d36586f3010837472ea80b9589527e69db78e075"
   },
   "icons": {
     "add": "628792ed020d142f1c6a540589453a38342688ca",
     "chevron-down": "e3c66b0a5562578760d6fcf84df1c8e6fdc025c1",
     "edit": "a2594c02d826df87e79000de4599ca11b261a1d9",
     "copy": "e9641866564c40a48f059990bb500c0f54339198",
-    "delete": "98673b30704c6a7fe8a321efa13d79f73fd52ac1"
+    "delete": "98673b30704c6a7fe8a321efa13d79f73fd52ac1",
+    "filter": "f31ec5bff450312eeb82683fe677ced60a882fc4"
   },
   "textStyles": {
     "caption": "60e81983fcd0c0a57fe31db26a8922017e03d2f5",
