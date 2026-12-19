@@ -116,3 +116,8 @@ export type ContractResult = {
 
 /** The component a contract's `components` entry names, in either form. */
 export const componentName = (ref: string | ComponentRef): string => (typeof ref === 'string' ? ref : ref.component);
+
+/** Parts every interactive component has but the anatomy doesn't mark: they only show in a state. */
+export const UNMARKED_PARTS: readonly string[] = ['state-overlay', 'focus-ring'];
+/** The anatomy parts the Docs page numbers, in contract order. */
+export const markedParts = (contract: Contract): string[] => contract.anatomy.filter((p) => !UNMARKED_PARTS.includes(p));

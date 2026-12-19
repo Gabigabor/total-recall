@@ -10,6 +10,7 @@ export type Callout = { n: number; part: string; bx: number; by: number; tx: num
 const GAP = 30; // badge centres at least this far apart (a badge is 22 px)
 const EDGE = 18; // badge centre to the stage edge
 const INSET = 4; // a leader meets a part at least this far inside its corners
+const BESIDE = 28; // a badge beside the component: its centre this far from the component's edge
 // Big parts (as wide as the container) are marked near their ends first, like the Figma frames.
 const BIG_FRACTIONS = { top: [0.06, 0.94, 0.5], bottom: [0.94, 0.06, 0.5] } as const;
 
@@ -71,15 +72,26 @@ export function layoutCallouts(items: AnatomyItem[], width: number, height: numb
   // Beside the component, with a horizontal leader to the part's near edge. Big parts go left
   // first (the container's edge is clear there); others to the side they are nearer.
   const middle = width / 2;
+  // Badges beside sit next to the component, not at the stage's edge.
+  const left = Math.max(EDGE, Math.min(...items.map((it) => it.r.left)) - BESIDE);
+  const right = Math.min(width - EDGE, Math.max(...items.map((it) => it.r.right)) + BESIDE);
+  // What doesn't fit on its side tries the other one; past that (very crowded) it is marked level
+  // with the part's middle even if badges touch, so a leader never misses its part.
+  const sides: Record<'left' | 'right', Slot[]> = { left: [], right: [] };
+  const slotOf = (item: AnatomyItem): Slot => ({ item, x: 0, ...range(item.r.top, item.r.bottom, (item.r.top + item.r.bottom) / 2) });
+  const place = (side: 'left' | 'right', items: AnatomyItem[]): AnatomyItem[] => {
+    const all = [...sides[side], ...items.map(slotOf)];
+    const overflow = spread(all, EDGE, height - EDGE);
+    sides[side] = all.filter((s) => !overflow.includes(s));
+    return overflow.map((s) => s.item);
+  };
+  const leftFirst = beside.filter((it) => it.big || (it.r.left + it.r.right) / 2 < middle);
+  let rest = place('left', leftFirst);
+  rest = place('right', [...beside.filter((it) => !leftFirst.includes(it)), ...rest]);
+  rest = place('left', rest);
+  for (const item of rest) sides.left.push({ ...slotOf(item), x: (item.r.top + item.r.bottom) / 2 });
   for (const side of ['left', 'right'] as const) {
-    const onSide = beside.filter((it) => (it.big ? side === 'left' : ((it.r.left + it.r.right) / 2 < middle) === (side === 'left')));
-    const slots = onSide.map((item): Slot => ({ item, x: 0, ...range(item.r.top, item.r.bottom, (item.r.top + item.r.bottom) / 2) }));
-    const overflow = spread(slots, EDGE, height - EDGE);
-    for (const s of slots.filter((s) => !overflow.includes(s))) {
-      out.push({ n: s.item.n, part: s.item.part, bx: side === 'left' ? EDGE : width - EDGE, by: s.x, tx: side === 'left' ? s.item.r.left : s.item.r.right, ty: s.x });
-    }
-    // Still no room (very crowded): stack it on its own row anyway rather than drop it.
-    for (const s of overflow) out.push({ n: s.item.n, part: s.item.part, bx: side === 'left' ? EDGE : width - EDGE, by: s.x, tx: side === 'left' ? s.item.r.left : s.item.r.right, ty: s.x });
+    for (const s of sides[side]) out.push({ n: s.item.n, part: s.item.part, bx: side === 'left' ? left : right, by: s.x, tx: side === 'left' ? s.item.r.left : s.item.r.right, ty: s.x });
   }
   return out.sort((a, b) => a.n - b.n);
 }

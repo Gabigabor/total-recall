@@ -299,9 +299,10 @@ blocks (title, description, primary story, controls), then the **Contract sectio
 
 - header: status, combinations, token count, a Light/Dark switch for the examples;
 - **Usage**: do / don't cards with the live examples;
-- **Anatomy**: the real component with numbered callouts on each `data-part`. As in the Figma Docs
-  frames, every leader is straight, vertical (badge above or below) or horizontal (badge beside the
-  component when there is no room above or below), drawn at 50% opacity;
+- **Anatomy**: the real component with numbered callouts on each `data-part`, except `state-overlay`
+  and `focus-ring` (they only show in a state; their tokens are listed unnumbered). As in the Figma
+  Docs frames, every leader is straight, vertical (badge above or below) or horizontal (badge right
+  beside the component when there is no room above or below), drawn at 50% opacity;
 - **Variants**: every value of every prop, rendered, the default marked;
 - **States** and **Accessibility**;
 - **Tokens**: grouped by part, numbered like the anatomy, conditions in plain words.

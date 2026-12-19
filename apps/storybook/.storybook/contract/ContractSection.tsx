@@ -5,7 +5,7 @@ import { useOf } from '@storybook/addon-docs/blocks';
 import { Icon, icons, type IconName } from '@total-recall/icons';
 import contractsData from '../../../../packages/contracts/dist/contracts.json';
 import { layoutCallouts, type AnatomyItem, type Callout } from './anatomy-layout';
-import { argsFor, axisName, componentName, combinationCount, docsHref, isLockedLight, whenText, type Contract, type ContractParameters, type ContractRule } from './shared';
+import { argsFor, markedParts, axisName, componentName, combinationCount, docsHref, isLockedLight, whenText, type Contract, type ContractParameters, type ContractRule } from './shared';
 
 type Render = (args: Record<string, unknown>) => ReactNode;
 type Theme = 'light' | 'dark';
@@ -82,14 +82,13 @@ function Anatomy({ contract, theme, nested, children }: { contract: Contract; th
       };
       const container = rectOf(contract.anatomy[0] ?? 'container');
       const items: AnatomyItem[] = [];
-      contract.anatomy.forEach((part, i) => {
-        // The focus ring has no box until the component is focused: point just outside the
-        // container. Other parts not rendered in this example get no callout.
+      // The state overlay and the focus ring aren't marked (they only show in a state).
+      markedParts(contract).forEach((part, i) => {
+        // Parts not rendered in this example get no callout.
         let r = rectOf(part);
         // A part the browser draws (a textarea's resize grip) is marked by an empty span at its corner: point just inside it.
         const native = !r && contract.figma.native?.[part] && root.querySelector(`[data-part="${part}"]`);
         if (native) { const p = native.getBoundingClientRect(); r = new DOMRect(p.left - 8, p.top - 8, 8, 8); }
-        if (!r && container && part === 'focus-ring') r = new DOMRect(container.left - 6, container.top - 6, container.width + 12, container.height + 12);
         if (!r) return;
         items.push({
           n: i + 1,
@@ -129,7 +128,7 @@ function Anatomy({ contract, theme, nested, children }: { contract: Contract; th
         ))}
       </div>
       <ol style={{ flex: '0 0 280px', margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: 8 }}>
-        {contract.anatomy.map((part, i) => (
+        {markedParts(contract).map((part, i) => (
           <li key={part} style={{ display: 'flex', gap: 10, alignItems: 'center', fontSize: 13, color: ink }}>
             {badge(i + 1)}
             <code style={{ ...chip, whiteSpace: 'nowrap' }}>{part}</code>
@@ -230,7 +229,9 @@ export function ContractSection() {
     );
   };
   const tokenCount = built ? Object.keys(built.resolvedTokens).length : undefined;
-  const anatomyNumber = (part: string) => contract.anatomy.indexOf(part) + 1;
+  // Numbered like the anatomy; the unmarked parts (state overlay, focus ring) get no number.
+  const anatomyNumber = (part: string) => markedParts(contract).indexOf(part) + 1;
+  const partBadge = (part: string) => (anatomyNumber(part) > 0 ? badge(anatomyNumber(part)) : <span style={{ width: 22, flex: 'none' }} />);
 
   const toggle = (
     <div role="radiogroup" aria-label="Examples colour mode" style={{ display: 'inline-flex', border: `1px solid ${line}`, borderRadius: 8, overflow: 'hidden' }}>
@@ -370,7 +371,7 @@ export function ContractSection() {
                   <tr key={`${part}-nested`}>
                     <td style={{ padding: '6px 8px', borderBottom: `1px solid ${line}`, whiteSpace: 'nowrap' }}>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                        {badge(anatomyNumber(part))}
+                        {partBadge(part)}
                         {part}
                       </span>
                     </td>
@@ -386,7 +387,7 @@ export function ContractSection() {
                   <td style={{ padding: '6px 8px', borderBottom: `1px solid ${line}`, whiteSpace: 'nowrap' }}>
                     {i === 0 && (
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                        {badge(anatomyNumber(part))}
+                        {partBadge(part)}
                         {part}
                       </span>
                     )}
