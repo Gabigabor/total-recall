@@ -92,11 +92,13 @@ fits. Missing ones go through the `ds-add-token` skill. Show the plan and wait f
 ```sh
 pnpm check       # tokens, taxonomy, contracts (tokens ↔ CSS ↔ stories), component CSS
 pnpm typecheck
-pnpm storybook   # look at each story and AllVariants in Light and Dark; hover, press and tab
+pnpm test-storybook  # every story renders, its play function passes, no a11y violation
+pnpm storybook       # look at each story and AllVariants in Light and Dark; hover, press and tab
 ```
 
-All must pass. In Storybook, check the a11y panel shows no violations and that focus rings
-are whole.
+All must pass. `pnpm test-storybook` needs installed packages and Chromium; where it can't run,
+the CI runs it on the pushed branch, so check that run. In Storybook, check that focus rings are
+whole.
 
 ## 5. Hand off
 

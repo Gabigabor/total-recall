@@ -6,3 +6,5 @@ storybook-static/
 scripts/figma/out/
 scripts/zeroheight/out/
 scripts/figma-docs/out/
+__screenshots__/
+.vitest-attachments/

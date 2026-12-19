@@ -95,7 +95,7 @@ const preview: Preview = {
         </>
       ),
     },
-    // Accessibility violations fail story tests (when the Vitest addon is added).
+    // Accessibility violations fail story tests (`pnpm test-storybook`, run by the CI).
     // WCAG 1.4.3 exempts the text of disabled controls from the contrast minimum, but axe can't
     // tell that a label or helper text belongs to one. Every disabled component (and its label
     // and helper text building blocks) carries data-disabled, so the contrast check skips
