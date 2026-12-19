@@ -292,8 +292,17 @@ for (const row of rows) {
               props[key] = false;
             }
             if (Object.keys(props).length) inst.setProperties(props);
-            // Joined to a neighbour: only the start (or end) corners stay rounded, as in code.
-            const square = n.corners === 'start' ? ['topRightRadius', 'bottomRightRadius'] : n.corners === 'end' ? ['topLeftRadius', 'bottomLeftRadius'] : [];
+            // Joined to a neighbour: only the start (or end) corners stay rounded, as in code. joined: the
+            // instances touch along the holder's direction, so the first keeps its start corners, the last its
+            // end corners and any between none (an attached group).
+            const corners = n.corners ? nestedValue(n.corners, combo) : null;
+            const count = n.count ?? 1;
+            const START = direction === 'vertical' ? ['bottomLeftRadius', 'bottomRightRadius'] : ['topRightRadius', 'bottomRightRadius'];
+            const END = direction === 'vertical' ? ['topLeftRadius', 'topRightRadius'] : ['topLeftRadius', 'bottomLeftRadius'];
+            const square =
+              corners === 'start' ? ['topRightRadius', 'bottomRightRadius'] :
+              corners === 'end' ? ['topLeftRadius', 'bottomLeftRadius'] :
+              corners === 'joined' ? [...(k < count - 1 ? START : []), ...(k > 0 ? END : [])] : [];
             for (const r of square) { inst.setBoundVariable(r, null); inst[r] = 0; }
             // Figma can't expose an instance inside a slot: there it is edited in the slot itself.
             if (!LAYOUT[h]?.slot) inst.isExposedInstance = true;

@@ -443,8 +443,19 @@
                 }
               },
               "corners": {
-                "enum": ["start", "end"],
-                "description": "Joined to a neighbour: only these corners stay rounded."
+                "description": "Joined to a neighbour: only these corners stay rounded. joined: the instances of count touch along the parent's direction, so only the outer corners of the first and last stay rounded. A map from one parent prop's values ({\"isAttached\": {\"true\": \"joined\", \"false\": \"none\"}}) makes it follow that prop.",
+                "oneOf": [
+                  {"enum": ["start", "end", "joined"]},
+                  {
+                    "type": "object",
+                    "minProperties": 1,
+                    "maxProperties": 1,
+                    "additionalProperties": {
+                      "type": "object",
+                      "additionalProperties": {"enum": ["start", "end", "joined", "none"]}
+                    }
+                  }
+                ]
               },
               "overlay": {
                 "type": "boolean",

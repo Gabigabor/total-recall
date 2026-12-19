@@ -70,7 +70,10 @@ skill follows this file; `pnpm contracts` enforces the rules marked **(checked)*
   from one parent prop (`{"size": {"small": "xsmall", "medium": "small"}}`); keys are the
   building block's props, its icon-slot props, `children` (its label) or `state` (default: disabled
   when the parent is). `corners: "start" | "end"` keeps only those corners rounded (joined
-  controls, like a split button); `overlay: true` marks a part that opens over the page (a menu)
+  controls, like a split button); `"joined"` is for the `count` instances of an attached group: they
+  touch along the holder's direction, so only the outer corners of the first and last stay rounded.
+  It can follow one parent prop, with `"none"` for every corner rounded
+  (`{"isAttached": {"true": "joined", "false": "none"}}`); `overlay: true` marks a part that opens over the page (a menu)
   and isn't drawn in the Figma component. Every value is checked against the building block's
   contract for every combination **(checked)**.
   `count: 3` draws that many instances in Figma (menu items, tabs, a group's items); `when`
