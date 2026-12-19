@@ -98,10 +98,12 @@ export interface IconSlotSpec {
  * part is disabled when the parent is.
  */
 export type Corners = 'start' | 'end' | 'joined';
+/** A nested prop's value: a literal, the parent's value ('{size}') or a map from one parent prop's values. */
+export type NestedPropValue = string | Readonly<Record<string, Readonly<Record<string, string>>>>;
 
 export interface ComponentRef {
   component: string;
-  props?: Readonly<Record<string, string | Readonly<Record<string, Readonly<Record<string, string>>>>>>;
+  props?: Readonly<Record<string, NestedPropValue>>;
   /**
    * Joined to a neighbour: only the start (or end) corners stay rounded, like a split button.
    * joined: the instances of `count` touch along the parent's direction, so only the outer corners
@@ -113,8 +115,8 @@ export interface ComponentRef {
   overlay?: boolean;
   /** How many instances Figma draws (menu items, tabs, a group's items). Default 1. */
   count?: number;
-  /** The props of each instance in turn, over `props`: one entry per instance of `count` (a card's sample actions). */
-  each?: readonly Readonly<Record<string, string>>[];
+  /** The props of each instance in turn, over `props`: one entry per instance of `count` (a card's sample actions). Values as in `props`. */
+  each?: readonly Readonly<Record<string, NestedPropValue>>[];
   /** Shown only in these combinations (like a token binding's when), e.g. an error message only when invalid. */
   when?: Readonly<Record<string, readonly string[]>>;
   /** The Figma boolean (on by default) that hides the part, an optional one or one a parent shows instead: show + the prop, showErrorMessage. */
