@@ -197,9 +197,20 @@ export interface TableLoadMoreItemProps extends Omit<AriaTableLoadMoreItemProps,
 /** At the end of TableBody: calls onLoadMore when it scrolls into view, and shows a message while isLoading. */
 export function TableLoadMoreItem({ children = 'Loading more…', className, ...rest }: TableLoadMoreItemProps) {
   const { size } = useContext(TableContext);
-  // React Aria gives the loader row aria-level, which only treegrid rows may have; on a plain
-  // grid (this Table) screen readers and axe flag it, so it is removed there, and again whenever
-  // React Aria sets it back. The row is found from the message inside it.
+  return (
+    <AriaTableLoadMoreItem {...rest} className={cx(styles.loader, CELL_STYLE[size], className)}>
+      <LoaderMessage>{children}</LoaderMessage>
+    </AriaTableLoadMoreItem>
+  );
+}
+
+/**
+ * The loader's message. React Aria gives the loader row aria-level, which only treegrid rows may
+ * have; on a plain grid (this Table) screen readers and axe flag it, so it is removed there, and
+ * again whenever React Aria sets it back. This runs here, inside the row, because React Aria
+ * renders TableLoadMoreItem itself in a separate pass, before the real row exists.
+ */
+function LoaderMessage({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
     const row = ref.current?.closest('[role="row"]');
@@ -211,10 +222,10 @@ export function TableLoadMoreItem({ children = 'Loading more…', className, ...
     const observer = new MutationObserver(strip);
     observer.observe(row, { attributes: true, attributeFilter: ['aria-level'] });
     return () => observer.disconnect();
-  });
+  }, []);
   return (
-    <AriaTableLoadMoreItem {...rest} className={cx(styles.loader, CELL_STYLE[size], className)}>
-      <span ref={ref} data-part="loader">{children}</span>
-    </AriaTableLoadMoreItem>
+    <span ref={ref} data-part="loader">
+      {children}
+    </span>
   );
 }
