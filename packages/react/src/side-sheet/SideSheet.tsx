@@ -70,19 +70,21 @@ export function SideSheet({
         };
         return (
           <>
-            <header className={styles.header} data-part="header">
+            {/* Plain divs, not <header>/<footer>: inside a dialog those would be exposed as page-level
+                banner and contentinfo landmarks. The sheet is named by its title. */}
+            <div className={styles.header} data-part="header">
               <Heading slot="title" className={[styles.title, textStyles['Title/Large']].join(' ')} data-part="title">
                 {title}
               </Heading>
               <IconButton appearance="text" variant="neutral" icon="close" aria-label={closeLabel} onPress={done} data-part="close" />
-            </header>
+            </div>
             <div className={[styles.content, textStyles['Body/Medium']].join(' ')} data-part="content">
               {children}
             </div>
             {footer != null && (
-              <footer className={styles.footer} data-part="footer">
+              <div className={styles.footer} data-part="footer">
                 {typeof footer === 'function' ? footer(done) : footer}
-              </footer>
+              </div>
             )}
           </>
         );

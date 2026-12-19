@@ -197,8 +197,15 @@ export interface TableLoadMoreItemProps extends Omit<AriaTableLoadMoreItemProps,
 /** At the end of TableBody: calls onLoadMore when it scrolls into view, and shows a message while isLoading. */
 export function TableLoadMoreItem({ children = 'Loading more…', className, ...rest }: TableLoadMoreItemProps) {
   const { size } = useContext(TableContext);
+  // React Aria gives the loader row aria-level, which only treegrid rows may have; on a plain
+  // grid (this Table) screen readers and axe flag it, so it is removed there.
+  const ref = useRef<HTMLTableRowElement>(null);
+  useLayoutEffect(() => {
+    const row = ref.current;
+    if (row?.closest('[role="grid"]')) row.removeAttribute('aria-level');
+  });
   return (
-    <AriaTableLoadMoreItem {...rest} className={cx(styles.loader, CELL_STYLE[size], className)}>
+    <AriaTableLoadMoreItem {...rest} ref={ref} className={cx(styles.loader, CELL_STYLE[size], className)}>
       <span data-part="loader">{children}</span>
     </AriaTableLoadMoreItem>
   );

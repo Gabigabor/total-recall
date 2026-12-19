@@ -108,12 +108,7 @@ export const Open: Story = {
 /** Every Size × Dismissable, like the Figma component set. */
 export const AllVariants: Story = {
   tags: ['!autodocs'],
-  parameters: {
-    tokenInspector: { disable: true },
-    // Several modals side by side repeat their header and footer landmarks, which never happens
-    // in use (one modal is open at a time); only these landmark rules are off, the rest still run.
-    a11y: { options: { rules: { 'landmark-no-duplicate-banner': { enabled: false }, 'landmark-no-duplicate-contentinfo': { enabled: false }, 'landmark-unique': { enabled: false } } } },
-  },
+  parameters: { tokenInspector: { disable: true } },
   render: () => (
     <div style={{ display: 'grid', gap: 24, justifyItems: 'start' }}>
       {size.values.map((s) =>
