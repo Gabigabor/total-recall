@@ -198,15 +198,23 @@ export interface TableLoadMoreItemProps extends Omit<AriaTableLoadMoreItemProps,
 export function TableLoadMoreItem({ children = 'Loading more…', className, ...rest }: TableLoadMoreItemProps) {
   const { size } = useContext(TableContext);
   // React Aria gives the loader row aria-level, which only treegrid rows may have; on a plain
-  // grid (this Table) screen readers and axe flag it, so it is removed there.
-  const ref = useRef<HTMLTableRowElement>(null);
+  // grid (this Table) screen readers and axe flag it, so it is removed there, and again whenever
+  // React Aria sets it back. The row is found from the message inside it.
+  const ref = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
-    const row = ref.current;
-    if (row?.closest('[role="grid"]')) row.removeAttribute('aria-level');
+    const row = ref.current?.closest('[role="row"]');
+    if (!row || !row.closest('[role="grid"]')) return;
+    const strip = () => {
+      if (row.hasAttribute('aria-level')) row.removeAttribute('aria-level');
+    };
+    strip();
+    const observer = new MutationObserver(strip);
+    observer.observe(row, { attributes: true, attributeFilter: ['aria-level'] });
+    return () => observer.disconnect();
   });
   return (
-    <AriaTableLoadMoreItem {...rest} ref={ref} className={cx(styles.loader, CELL_STYLE[size], className)}>
-      <span data-part="loader">{children}</span>
+    <AriaTableLoadMoreItem {...rest} className={cx(styles.loader, CELL_STYLE[size], className)}>
+      <span ref={ref} data-part="loader">{children}</span>
     </AriaTableLoadMoreItem>
   );
 }
