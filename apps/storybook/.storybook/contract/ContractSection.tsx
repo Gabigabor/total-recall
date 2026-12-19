@@ -4,6 +4,7 @@ import { createElement, useLayoutEffect, useRef, useState, type ComponentType, t
 import { useOf } from '@storybook/addon-docs/blocks';
 import { Icon, icons, type IconName } from '@total-recall/icons';
 import contractsData from '../../../../packages/contracts/dist/contracts.json';
+import { layoutCallouts, type AnatomyItem, type Callout } from './anatomy-layout';
 import { argsFor, axisName, componentName, combinationCount, docsHref, isLockedLight, whenText, type Contract, type ContractParameters, type ContractRule } from './shared';
 
 type Render = (args: Record<string, unknown>) => ReactNode;
@@ -36,7 +37,6 @@ function Stage({ theme, inverse, height = 120, align = 'center', children }: { t
 }
 
 // ---- anatomy ----------------------------------------------------------------------------
-type Callout = { n: number; part: string; bx: number; by: number; tx: number; ty: number };
 
 function Anatomy({ contract, theme, nested, children }: { contract: Contract; theme: Theme; nested: (part: string) => ReactNode; children: ReactNode }) {
   const stage = useRef<HTMLDivElement>(null);
@@ -81,11 +81,8 @@ function Anatomy({ contract, theme, nested, children }: { contract: Contract; th
         return r && r.width > 0 ? r : null;
       };
       const container = rectOf(contract.anatomy[0] ?? 'container');
-      const rows: { top: Callout[]; bottom: Callout[] } = { top: [], bottom: [] };
-      const bigFractions = { top: [0.06, 0.94, 0.5], bottom: [0.94, 0.06, 0.5] };
-      const bigUsed = { top: 0, bottom: 0 };
+      const items: AnatomyItem[] = [];
       contract.anatomy.forEach((part, i) => {
-        const row = i % 2 === 0 ? 'top' : 'bottom';
         // The focus ring has no box until the component is focused: point just outside the
         // container. Other parts not rendered in this example get no callout.
         let r = rectOf(part);
@@ -94,24 +91,16 @@ function Anatomy({ contract, theme, nested, children }: { contract: Contract; th
         if (native) { const p = native.getBoundingClientRect(); r = new DOMRect(p.left - 8, p.top - 8, 8, 8); }
         if (!r && container && part === 'focus-ring') r = new DOMRect(container.left - 6, container.top - 6, container.width + 12, container.height + 12);
         if (!r) return;
-        const big = container ? r.width >= container.width * 0.9 : false;
-        const f = big ? (bigFractions[row][bigUsed[row]++ % 3] ?? 0.5) : 0.5;
-        const tx = r.left - box.left + r.width * f;
-        const ty = row === 'top' ? r.top - box.top + (big ? 3 : 0) : r.bottom - box.top - (big ? 3 : 0);
-        rows[row].push({ n: i + 1, part, bx: tx, by: row === 'top' ? 18 : height - 18, tx, ty });
+        items.push({
+          n: i + 1,
+          part,
+          row: i % 2 === 0 ? 'top' : 'bottom',
+          big: container ? r.width >= container.width * 0.9 : false,
+          r: { left: r.left - box.left, top: r.top - box.top, right: r.right - box.left, bottom: r.bottom - box.top },
+        });
       });
-      // Spread the badges of each row so they never overlap (at least 32 px apart).
-      for (const row of [rows.top, rows.bottom]) {
-        row.sort((a, b) => a.tx - b.tx);
-        for (let i = 1; i < row.length; i++) {
-          const prev = row[i - 1]!;
-          const cur = row[i]!;
-          cur.bx = Math.max(cur.bx, prev.bx + 32);
-        }
-        const overflow = (row.at(-1)?.bx ?? 0) - (box.width - 18);
-        if (overflow > 0) row.forEach((c) => (c.bx -= overflow));
-      }
-      setCallouts([...rows.top, ...rows.bottom].sort((a, b) => a.n - b.n));
+      // Straight leaders only: vertical to a badge above or below, horizontal to one beside.
+      setCallouts(layoutCallouts(items, box.width, height));
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -120,16 +109,16 @@ function Anatomy({ contract, theme, nested, children }: { contract: Contract; th
   }, [contract, theme, height]);
 
   return (
-    // The stage is at least as wide as the component (plus room for the badges); when the parts
+    // The stage is at least as wide as the component (plus room for badges beside it); when the parts
     // list no longer fits beside it, the list wraps below.
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'center' }}>
-      <div ref={stage} data-theme={theme} style={{ position: 'relative', flex: `1 1 ${width + 64}px`, minWidth: `min(100%, ${width + 64}px)`, height, borderRadius: 12, background: 'var(--tr-color-surface-muted)' }}>
+      <div ref={stage} data-theme={theme} style={{ position: 'relative', flex: `1 1 ${width + 112}px`, minWidth: `min(100%, ${width + 112}px)`, height, borderRadius: 12, background: 'var(--tr-color-surface-muted)' }}>
         <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <div ref={content}>{children}</div>
         </div>
         <svg width="100%" height={height} style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'visible' }} aria-hidden="true">
           {callouts.map((c) => (
-            <g key={c.part}>
+            <g key={c.part} opacity={0.5}>
               <line x1={c.bx} y1={c.by} x2={c.tx} y2={c.ty} stroke={quiet} strokeWidth={1} />
               <circle cx={c.tx} cy={c.ty} r={2.5} fill={quiet} />
             </g>
